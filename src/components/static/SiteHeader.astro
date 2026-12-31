@@ -18,9 +18,11 @@ interface Props {
   locale?: Locale;
   /** Locale-less path the language links go to when this page has only one language. */
   fallbackPath?: string;
+  /** The id of "More": the 404 page has one menu per language, and the button of the visible one opened the hidden one's. */
+  panelId?: string;
 }
 
-const { locale = 'en', fallbackPath } = Astro.props;
+const { locale = 'en', fallbackPath, panelId = 'site-more' } = Astro.props;
 const base = import.meta.env.BASE_URL || '/';
 const menu = siteMenu(locale, base);
 const more = moreMenu(locale, base, getSeoIndex().entityPages?.size ?? 0);
@@ -42,20 +44,24 @@ const current = menuItemOf(Astro.url.pathname, base);
     </nav>
     <LanguageSwitcher locale={locale} fallbackPath={fallbackPath} class="sh-lang" />
     <AlertsBell locale={locale} />
-    <button type="button" class="sh-more" popovertarget="site-more" data-testid="menu-more">
+    <button type="button" class="sh-more" popovertarget={panelId} data-testid="menu-more">
       <span>{t('site.more', locale)}</span>
       <svg class="sh-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
       <svg class="sh-lines" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
       <svg class="sh-x" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
     </button>
-    <nav id="site-more" popover class="sh-panel" aria-label={t('site.more', locale)} data-pagefind-ignore>
+    <nav id={panelId} popover class="sh-panel" aria-label={t('site.more', locale)} data-pagefind-ignore>
+      {/* What the bar leaves out on a narrow phone. */}
+      <ul class="sh-rest">
+        {menu.items.filter((m) => m.id === 'graph' || m.id === 'map').map((m) => <li data-rest={m.id}><a href={m.href} hreflang={m.id === 'graph' && locale !== 'en' && locale !== 'es' ? 'en' : undefined}>{m.label}</a></li>)}
+      </ul>
       {more.map((g) => (
         <div data-more-group={g.id}>
           <h2>{g.label}</h2>
           <ul>
             {g.links.map((l) => l.href
               ? <li><a href={l.href} hreflang={l.hreflang} data-more-link={l.id}>{l.label}{l.note && <small>{l.note}</small>}</a></li>
-              : <li data-needs-alerts hidden><button type="button" popovertarget="site-more" popovertargetaction="hide" data-open-alerts data-more-link={l.id}>{l.label}</button></li>)}
+              : <li data-needs-alerts hidden><button type="button" popovertarget={panelId} popovertargetaction="hide" data-open-alerts data-more-link={l.id}>{l.label}</button></li>)}
           </ul>
         </div>
       ))}
@@ -154,6 +160,12 @@ const current = menuItemOf(Astro.url.pathname, base);
   .sh-panel a:hover, .sh-panel li button:hover { text-decoration: underline; text-underline-offset: 3px; }
   .sh-panel small { font-size: var(--size-control); color: var(--text-secondary); }
 
+  .sh-panel .sh-rest, .sh-rest li { display: none; }
+  /* Four languages beside the menu, and the app's own reload button. */
+  @media (min-width: 769px) and (max-width: 900px) {
+    .sh-in { gap: 4px 6px; }
+    .sh-nav a { padding: 0 8px; }
+  }
   @media (max-width: 768px) {
     .sh-in { gap: 4px 8px; padding: 0 14px; }
     .sh-brand { margin-right: 0; }
@@ -205,6 +217,27 @@ const current = menuItemOf(Astro.url.pathname, base);
     .sh-brand { padding: 0 2px; }
     .sh-nav a { padding: 0 5px; font-size: 0.875rem; }
     .sh-nav [data-menu="search"] { padding: 0 6px; }
+  }
+  /* A word cut in half against the search says nothing: the last ones move to "More". Two
+     languages in the bar, or a mark of English, leave less room. */
+  @media (max-width: 440px) {
+    :is(:lang(fr), :lang(pt)) .sh-nav [data-menu="graph"], .sh-in:has(a.lang-switch-item[data-mine]) .sh-nav [data-menu="graph"] { display: none; }
+    :is(:lang(fr), :lang(pt)) .sh-panel .sh-rest, .sh-in:has(a.lang-switch-item[data-mine]) .sh-panel .sh-rest,
+    :is(:lang(fr), :lang(pt)) .sh-rest [data-rest="graph"], .sh-in:has(a.lang-switch-item[data-mine]) .sh-rest [data-rest="graph"] { display: block; }
+  }
+  @media (max-width: 400px) {
+    .sh:lang(fr) .sh-nav a { padding-inline: 4px; }
+  }
+  @media (max-width: 375px) {
+    /* "Aujourd'hui" is twice as long as "Hoy". */
+    .sh:lang(fr) .sh-nav [data-menu="map"] { display: none; }
+    .sh:lang(fr) .sh-rest [data-rest="map"] { display: block; }
+    .sh-nav [data-menu="graph"] { display: none; }
+    .sh-panel .sh-rest, .sh-rest [data-rest="graph"] { display: block; }
+  }
+  @media (max-width: 340px) {
+    .sh-nav [data-menu="map"] { display: none; }
+    .sh-rest [data-rest="map"] { display: block; }
   }
   @media (max-width: 600px) and (pointer: coarse) {
     .sh :global(.wb-refresh-btn) { display: none; }

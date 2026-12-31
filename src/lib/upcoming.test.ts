@@ -85,6 +85,18 @@ describe('editionDates', () => {
     expect(editionDates([], twice, o)).toHaveLength(2);
     expect(editionDates(next, twice, o)).toHaveLength(2);
   });
+  it('and once too when each tells it in its own words, with every topic named', () => {
+    const row = (slug: string, title: string) => ({ slug, row: dateRow(slug, item({ id: slug, title }), { ...o, basePath: '/', topic: { name: slug, href: `/${slug}/` } }) });
+    const rows = editionDates([], [
+      row('russia', 'New Year truce between Russia and Ukraine, until 23:01 Kyiv time on the second day'),
+      row('peace', 'Second holiday truce between Russia and Ukraine, for New Year'),
+      { ...row('ukraine', 'The New Year truce between Russia and Ukraine begins at 23:01 Kyiv time on the first day'), until: TODAY },
+      row('niger', 'Deadline set by Niger for its Mahamid Arab community to leave the country'),
+    ], o);
+    // One that ends another day is another date.
+    expect(rows).toHaveLength(2);
+    expect(rows.map((r) => [r.topic?.name, r.also?.map((a) => a.name)])).toEqual([['russia', ['peace', 'ukraine']], ['niger', undefined]]);
+  });
   it('without a line of its own, the edition still has the dates', () => expect(editionDates([], ahead, o).map((r) => r.day)).toEqual(['2026-12-31', '2027-01-05']));
   it('a line whose day has passed is not ahead', () => expect(editionDates(next, [], { ...o, today: '2027-01-02' })).toEqual([]));
   it('is one list by day: what is on today comes before the edition’s own later date', () => {

@@ -55,10 +55,14 @@ export function videosOfEdition(videos: readonly SiteVideo[], date: string, loca
   return videosIn(videos, locale).filter((v) => v.date === date);
 }
 
-/** The one video of a topic's page: its explainer, else the newest brief that tells something of it. */
+/**
+ * The one video of a topic's page: its explainer, else the newest brief that
+ * opens with it. One that only mentions it has another story on its cover:
+ * Iran's page showed a video that said "the US attacked Cuba" (30 Dec 2026).
+ */
 export function videoOfTopic(videos: readonly SiteVideo[], slug: string, locale: VideoLocale): SiteVideo | undefined {
-  const own = videosIn(videos, locale).filter((v) => v.stories.some((s) => s.slug === slug));
-  return own.find((v) => v.format === 'deepdive') ?? own[0];
+  const all = videosIn(videos, locale);
+  return all.find((v) => v.format === 'deepdive' && v.stories.some((s) => s.slug === slug)) ?? all.find((v) => v.stories[0].slug === slug);
 }
 
 export const VIDEO_TEXT = {

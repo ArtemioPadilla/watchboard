@@ -16,7 +16,7 @@ function page(supported = true) {
   });
   const opener = new EventTarget();
   const links = [{ hidden: true, querySelector: () => opener }];
-  const doc = { documentElement: root, querySelector: () => bell, querySelectorAll: () => links } as unknown as Document;
+  const doc = { documentElement: root, querySelectorAll: (s: string) => (s.startsWith('button') ? [bell] : links) } as unknown as Document;
   vi.stubGlobal('window', Object.assign(win, supported ? { PushManager: class {}, Notification: { permission: 'default' } } : {}));
   vi.stubGlobal('document', doc);
   vi.stubGlobal('navigator', supported ? { serviceWorker: {} } : {});

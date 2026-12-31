@@ -19,7 +19,8 @@ import { fallbackLang, metaEnglish, NO_FALLBACK, type EnglishFallback } from '..
 import { overdueHours } from '../../lib/ago';
 import { glossarist } from '../../lib/glossary';
 import { STORY_PROVENANCE } from '../../lib/topic-stories';
-import { plain, splitLead, SUMMARY_LEAD, TOPIC_TEXT } from '../../lib/topic-view';
+import { paragraphs } from '../../lib/paragraphs';
+import { plain, rowDay, splitLead, SUMMARY_LEAD, SUMMARY_PARAGRAPH, TOPIC_TEXT } from '../../lib/topic-view';
 
 interface Props {
   slug: string;
@@ -40,37 +41,46 @@ interface Props {
   told?: FlatEvent;
   /** That event's page, where it exists in the page's language. */
   toldHref?: string;
+  /** While the headline waits for its translation: the newest event told in the page's language (topic-view.ts `ownOpening`). */
+  own?: { title: string; text?: string; day: string };
   /** What of the opening is still in English (fallback-lang.ts). */
   fallback?: Pick<EnglishFallback, 'meta' | 'ownText'>;
   /** How many days it usually takes to be reviewed; the badge warns only well past that. */
   reviewDays?: number;
 }
 
-const { slug, name, nameLang, meta, story, told, toldHref, locale, basePath, domain, state, stateNote, fallback = NO_FALLBACK, reviewDays } = Astro.props;
+const { slug, name, nameLang, meta, story, told, toldHref, own, locale, basePath, domain, state, stateNote, fallback = NO_FALLBACK, reviewDays } = Astro.props;
 /** Topics people open looking for what to do about their own case. */
 const NOT_LEGAL_ADVICE = new Set(['ice-history']);
 const w = TOPIC_TEXT[locale];
-const headline = plain(meta.heroHeadline);
-const { lead, rest } = splitLead(meta.heroSubtitle ?? '', SUMMARY_LEAD);
-const lang = fallbackLang(locale, metaEnglish(fallback, 'headline'));
-const summaryLang = fallbackLang(locale, metaEnglish(fallback, 'summary'));
+const lang = own ? undefined : fallbackLang(locale, metaEnglish(fallback, 'headline'));
+const summaryWaits = metaEnglish(fallback, 'summary');
+const summaryLang = own ? undefined : fallbackLang(locale, summaryWaits);
+const headline = own?.title ?? plain(meta.heroHeadline);
+const { lead, rest } = splitLead((own && summaryWaits ? own.text : meta.heroSubtitle) ?? '', SUMMARY_LEAD);
 // A headline that is a link cannot hold the buttons: its acronyms are explained in the summary.
 const explain = glossarist(locale, slug);
+/** "ARNm", in the name of the topic: said in a line, once, before the news. */
+const [named] = story ? [] : explain(name, { lang: nameLang }).filter((p) => typeof p !== 'string');
 const said = {
   story: explain(story ?? ''),
   headline: story || toldHref ? [headline] : explain(headline, { lang }),
-  lead: story ? [] : explain(lead, { lang: summaryLang }),
-  rest: story ? [] : explain(rest, { lang: summaryLang }),
+  // One idea at a time: 81 words in a block took a reader two goes.
+  lead: story ? [] : paragraphs(lead, SUMMARY_PARAGRAPH).map((p) => explain(p, { lang: summaryLang })),
+  rest: story ? [] : paragraphs(rest).map((p) => explain(p, { lang: summaryLang })),
 };
 ---
 <div class="topic-opening" id="top">
   <div class="topic-now">
+    {w.onlyEnglish && <p class="topic-only-english" role="status" data-only-english data-pagefind-ignore hidden>{w.onlyEnglish} <a href="#top" hreflang="en" hidden>{w.onlyEnglishBack}</a></p>}
     <p class="topic-state" data-state={state}>
       <span class="topic-domain">{domain}</span>
       <span class="topic-status" title={stateNote}>{w.state[state]}</span>
       <FreshnessBadge lastUpdated={meta.lastUpdated} locale={locale} staleHours={overdueHours(reviewDays)} closed={state === 'closed' || state === 'archived'} client:load />
     </p>
     <h1 class="topic-name" lang={nameLang}>{name}</h1>
+    {named && typeof named !== 'string' && <p class="topic-means"><strong>{named.text}</strong>: {named.name && `${named.name.replace(/\.$/, "")}. `}{named.note}</p>}
+    {own && <p class="topic-own">{w.ownOpening} · <time datetime={own.day}>{rowDay(own.day, locale, new Date())}</time></p>}
     {story ? <Fragment><p class="topic-story"><GlossedText parts={said.story} /></p><GlossNotes parts={said.story} /></Fragment> : (
       <p class="topic-headline en-mark" lang={lang} data-event-id={told?.id}>
         {toldHref ? <a href={toldHref}>{headline}</a> : <GlossedText parts={said.headline} />}
@@ -79,14 +89,19 @@ const said = {
     <GlossNotes parts={said.headline} />
     {!story && lead && (
       <div class="topic-summary" lang={summaryLang}>
-        <p class="en-mark" lang={summaryLang}><GlossedText parts={said.lead} /></p>
-        <GlossNotes parts={said.lead} />
-        {rest && <details class="topic-more"><summary lang={summaryLang ? locale : undefined}>{w.readMore}</summary><p><GlossedText parts={said.rest} /></p><GlossNotes parts={said.rest} /></details>}
+        {said.lead.map((p, i) => <p class:list={{ 'en-mark': i === said.lead.length - 1 }} lang={summaryLang}><GlossedText parts={p} /></p>)}
+        <GlossNotes parts={said.lead.flat()} />
+        {rest && <details class="topic-more"><summary lang={summaryLang ? locale : undefined}>{w.readMore}</summary>{said.rest.map((p) => <p><GlossedText parts={p} /></p>)}<GlossNotes parts={said.rest.flat()} /></details>}
       </div>
+    )}
+    {own && (
+      <details class="topic-more topic-english"><summary>{w.inEnglish}</summary>
+        <div lang="en"><p><strong>{plain(meta.heroHeadline)}</strong></p>{summaryWaits && paragraphs(plain(meta.heroSubtitle ?? '')).map((p) => <p>{p}</p>)}</div>
+      </details>
     )}
     <div class="topic-follow"><FollowButton slug={slug} name={name} nameLang={nameLang} locale={locale} from="topic" hint /> <ShareButton url={new URL(Astro.url.pathname, Astro.site ?? 'https://watchboard.dev').href} title={name} locale={locale} /></div>
     <p class="topic-provenance"><ProvenanceBadge provenance={story ? STORY_PROVENANCE : meta.provenance} locale={locale} /></p>
-    <p class="topic-about">{NOT_LEGAL_ADVICE.has(slug) && <Fragment>{t('topic.notLegal', locale)} </Fragment>}<a class="en-mark" href={`${basePath}${locale === 'es' ? 'es/' : ''}${slug}/about/`} hreflang={locale === 'fr' || locale === 'pt' ? 'en' : undefined}>{w.about}</a></p>
+    <p class="topic-about">{NOT_LEGAL_ADVICE.has(slug) && <Fragment>{t('topic.notLegal', locale)} <a class="en-mark" href={`${basePath}${locale === 'es' ? 'es/' : ''}${slug}/about/#legal-help`} hreflang={locale === 'fr' || locale === 'pt' ? 'en' : undefined}>{t('topic.legalHelp', locale)}</a> · </Fragment>}<a class="en-mark" href={`${basePath}${locale === 'es' ? 'es/' : ''}${slug}/about/`} hreflang={locale === 'fr' || locale === 'pt' ? 'en' : undefined}>{w.about}</a></p>
   </div>
   <div class="topic-changed">
     <slot />
@@ -139,8 +154,16 @@ const said = {
   .topic-headline a { color: inherit; text-decoration: underline; text-decoration-color: var(--border-light); text-underline-offset: 4px; }
   .topic-headline a:hover { text-decoration-color: currentColor; }
   .topic-story { max-width: var(--measure); margin: 0; font-size: 1.1875rem; line-height: 1.6; color: var(--text-primary); text-wrap: pretty; }
-  .topic-summary { max-width: var(--measure); font-size: 1.0625rem; line-height: 1.65; color: var(--text-secondary); }
+  .topic-only-english { margin: 0 0 1rem; padding: 0.7rem 1rem; border: 1px solid var(--border-light); border-radius: var(--radius-panel); font-size: 1rem; line-height: 1.5; }
+  .topic-only-english[hidden], .topic-only-english a[hidden] { display: none; }
+  .topic-only-english a { color: inherit; }
+  .topic-means { max-width: var(--measure); margin: 0 0 0.9rem; font-size: 1rem; line-height: 1.5; color: var(--text-secondary); }
+  .topic-means strong { font-weight: 600; color: var(--text-primary); }
+  .topic-own { margin: 0 0 0.25rem; font-size: 0.875rem; color: var(--text-secondary); }
+  .topic-english div { max-width: var(--measure); font-size: 1rem; line-height: 1.6; color: var(--text-secondary); }
+  .topic-summary { max-width: var(--measure); font-size: 1.0625rem; line-height: 1.65; color: var(--text-primary); }
   .topic-summary p { margin: 0; }
+  .topic-summary p + p { margin-top: 0.6rem; }
   .topic-summary details p { margin-top: 0.6rem; }
   .topic-follow { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 1.1rem 0 0; }
   .topic-provenance { margin: 1rem 0 0; font-size: 0.875rem; color: var(--text-secondary); }

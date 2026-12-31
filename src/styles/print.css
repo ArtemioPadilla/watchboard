@@ -15,6 +15,7 @@
     --fill-hover: transparent;
     --border: silver;
     --border-light: silver;
+    --pill-border: silver;
     --text-primary: black;
     --text-secondary: darkslategray;
     --text-muted: darkslategray;
@@ -34,7 +35,7 @@
   [data-frame] { --topic-accent: saddlebrown !important; }
 
   .no-print, .sh, .skip-link, .tooltip, .feedback-fab, .push-bell-btn, .topic-bar, #sec-map,
-  .chap, .embed-trigger, dialog, video, iframe, .site-footer .sf-in, .topic-alerts, .follow, .topic-globe-link { display: none !important; }
+  section:has(.print-chapters) .chap, .chap-map, .chap-toggle, .chap-turn, .chap-more, .embed-trigger, dialog, video, iframe, .site-footer .sf-in, .topic-alerts, .follow, .topic-globe-link { display: none !important; }
 
   .print-only { display: block; margin: 16pt 16px 0; font-size: var(--size-note); overflow-wrap: anywhere; }
   details > summary { list-style: none; }
@@ -42,6 +43,9 @@
   .topic-more > summary, .dates-more > summary { display: none; }
   h1, h2, h3 { break-after: avoid; }
   li, tr, figure, .fig-card, .claim-card { break-inside: avoid; }
+  /* Without its events written out, the names of the chapters are still on the page. */
+  .chap-nav ol { display: block !important; }
+  .chap-nav button { border: 0; padding: 0; color: black; }
   .print-chapters ul { list-style: none; margin: 0 0 10pt; padding: 0; }
   .print-chapters li { margin: 0 0 3pt; font-size: var(--size-control); }
   .print-chapters h3 { margin: 12pt 0 4pt; }

@@ -31,3 +31,16 @@ export const tollNewestFirst = <T extends { category: string }>(rows: readonly T
 /** By the year in the question; without one, an answer that argues about years BCE is about them. */
 export const claimsNewestFirst = <T extends { question: string; sideA: { text: string }; sideB: { text: string }; resolution: string }>(rows: readonly T[]): T[] =>
   byYear(rows, (r) => latestYear(r.question) ?? (ANCIENT.test(`${r.sideA.text} ${r.sideB.text} ${r.resolution}`) ? -1 : latestYear(r.resolution)));
+
+const OFFICE = /^(?:(?:Acting|Interim|Transitional) )?(?:Co-)?(?:President|Prime Minister|Chancellor|King|Queen|Emir|Sultan|Supreme Leader|Crown Prince)\b/;
+/**
+ * Who governs the country today, before everybody else: Nicaragua's page
+ * showed the Pope, Rubio and two dead men, and its two presidents were behind
+ * "Show 21 more". Read from the English role; `country` is its English name.
+ */
+export function rulersFirst<T extends { role: string }>(rows: readonly T[], country: string | undefined): T[] {
+  if (!country) return [...rows];
+  const of = new RegExp(`\\b(?:of|du|de) (?:the )?${country.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?!['\u2019\\p{L}])`, 'u');
+  const rules = (r: T): boolean => OFFICE.test(r.role) && of.test(r.role) && !/\b(?:former|ex-|until|d\.|deposed|ousted)/i.test(r.role) && (latestYear(r.role) ?? NOW) === NOW;
+  return [...rows.filter(rules), ...rows.filter((r) => !rules(r))];
+}

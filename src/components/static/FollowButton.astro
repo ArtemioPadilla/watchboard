@@ -9,7 +9,7 @@ interface Props {
   name: string;
   nameLang?: string;
   locale: Locale;
-  from: 'topic' | 'event' | 'edition' | 'name';
+  from: 'topic' | 'event' | 'edition' | 'name' | 'list';
   /** Say, once pressed, what following does and offer alerts. */
   hint?: boolean;
 }
@@ -34,7 +34,7 @@ const w = FOLLOW_TEXT[locale];
   .follow-btn {
     min-height: 32px;
     padding: 0.25rem 0.9rem;
-    border: 1px solid var(--border-light);
+    border: 1px solid var(--pill-border);
     border-radius: 999px;
     background: transparent;
     color: var(--text-primary);

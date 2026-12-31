@@ -38,9 +38,17 @@ export function withoutRepeats(events: readonly FlatEvent[]): FlatEvent[] {
   return events.filter((ev) => !dropped.has(ev));
 }
 
+/**
+ * The ids `withoutRepeats` keeps of the English events, for the pages in other
+ * languages: read by their translated titles two tellings of a fact looked
+ * different, each language listed another 20 and a story of last week came up
+ * as new to whoever changed language (31 Dec 2026).
+ */
+export const keptOf = (english: readonly FlatEvent[]): Set<string> => new Set(withoutRepeats(english).map((e) => e.id));
+
 /** The newest `limit` events, newest first (a stable sort, by `resolvedDate` descending). */
-export function selectLatestEvents(events: readonly FlatEvent[], limit = LATEST_EVENTS_LIMIT): FlatEvent[] {
-  return withoutRepeats(events)
+export function selectLatestEvents(events: readonly FlatEvent[], limit = LATEST_EVENTS_LIMIT, kept?: ReadonlySet<string>): FlatEvent[] {
+  return (kept ? events.filter((e) => kept.has(e.id)) : withoutRepeats(events))
     .sort((a, b) => b.resolvedDate.localeCompare(a.resolvedDate))
     .slice(0, limit);
 }

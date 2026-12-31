@@ -93,6 +93,8 @@
   --font-section: 600 var(--size-headline)/1.2 var(--font-title);
   /* The outline of what you write in: 3:1 against the page (WCAG 1.4.11). */
   --field-border: #8b8fa2;
+  /* The outline of what is pressed: 3.6:1 on the page, or a pill reads as loose text. */
+  --pill-border: #666b80;
   --bg-primary: #0a0b0e;
   --bg-secondary: #12141a;
   --bg-card: #181b23;
@@ -415,7 +417,7 @@ body::before {
   min-width: 32px;
   min-height: 32px;
   padding: 0.2rem 0.85rem;
-  border: 1px solid var(--border-light);
+  border: 1px solid var(--pill-border);
   border-radius: var(--radius-pill);
   background: transparent;
   color: var(--text-primary);

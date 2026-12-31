@@ -13,12 +13,15 @@ export function daysLate(edition: string, now: Date): number {
   return Math.max(0, Math.round((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - Date.parse(`${edition}T00:00:00Z`)) / 86_400_000)) || 0;
 }
 
-/** When today's edition is up, in the reader's own clock; `null` once that hour has passed. */
+/**
+ * When today's edition is up, in the reader's own clock; `null` once that hour
+ * has passed. Today is the reader's: at 6 p.m. in Mexico it is tomorrow in UTC,
+ * and the note promised for "6:10 a.m." an edition twelve hours late.
+ */
 export function publishTime(utc: string, now: Date): Date | null {
   const [h, m] = utc.split(':').map(Number);
-  const at = new Date(now);
-  at.setUTCHours(h, m + PUBLISH_DELAY_MIN, 0, 0);
-  return at > now ? at : null;
+  const at = new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate(), h, m + PUBLISH_DELAY_MIN));
+  return at > now && at.toDateString() === now.toDateString() ? at : null;
 }
 
 export interface StaleWords { soon: string; late: string; since: string }

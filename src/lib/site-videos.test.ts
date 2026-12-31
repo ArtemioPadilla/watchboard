@@ -2,6 +2,7 @@ import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { playOneAtATime } from './site-videos-client';
 import { duration, SITE_VIDEO_DIR, VIDEO_FILE, videoOfTopic, videosIn, videosOfEdition, videoStem, videoTitle, type SiteVideo } from './site-videos';
 import { loadSiteVideos } from './site-videos-node';
 
@@ -27,6 +28,16 @@ describe('which video goes where', () => {
     expect(videoOfTopic(ALL, 'gaza-war', 'en')?.format).toBe('deepdive');
     expect(videoOfTopic(ALL, 'mexico', 'en')?.date).toBe('2026-12-23');
     expect(videoOfTopic(ALL, 'gaza-war', 'es')).toBeUndefined();
+  });
+  it('not a brief that only mentions it: its cover is of another story', () => {
+    expect(videoOfTopic([video('brief', '2026-12-29', 'es', 'cuba-crises', 'iran-conflict')], 'iran-conflict', 'es')).toBeUndefined();
+  });
+  it('starting one stops the others', () => {
+    let hear: (e: unknown) => void = () => {};
+    const made = [0, 1].map(() => ({ pause: vi.fn() }));
+    playOneAtATime({ addEventListener: (_: string, f: typeof hear) => { hear = f; }, querySelectorAll: () => made } as unknown as Document);
+    hear({ target: made[1] });
+    expect(made.map((v) => v.pause.mock.calls.length)).toEqual([1, 0]);
   });
   it('says its length and its name', () => {
     expect(duration(51.3)).toBe('0:51');

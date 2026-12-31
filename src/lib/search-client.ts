@@ -5,8 +5,9 @@
  */
 import type { Locale } from '../i18n/translations';
 import { fold, meant, queryWords, rank } from './match';
-import { excerptParts, FACETS, findPages, newestFirst, pageKind, readState, shownPage, stateUrl, type Chosen, type Hit, type SearchIndex, type SearchSort } from './search';
-import { cards, loadTopicNames, topicHref, topicLabel, vocabulary, type Card, type EntityNames, type TopicNames } from './topic-names';
+import { topicsNow } from './follow-client';
+import { excerptParts, FACETS, findPages, newestFirst, pageKind, readState, saysIt, shownPage, stateUrl, type Chosen, type Hit, type SearchIndex, type SearchSort } from './search';
+import { cards, loadTopicNames, namedIn, topicHref, topicLabel, vocabulary, type Card, type EntityNames, type TopicNames } from './topic-names';
 
 const PAGE = 10;
 /** Between the last key and the search. */
@@ -36,11 +37,15 @@ export async function installSearch(doc: Document, win: Window): Promise<void> {
 
   const day = (iso: string): string => new Date(`${iso}T12:00:00Z`).toLocaleDateString(locale === 'es' ? 'es-MX' : locale === 'pt' ? 'pt-BR' : locale, { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 
+  let rowsMade = 0;
   const row = (kind: string, title: string, href: string, text: readonly { text: string; found?: true }[] = []): HTMLLIElement => {
     const li = doc.createElement('li');
     const small = doc.createElement('small');
     small.textContent = kind;
+    small.id = `sr-kind-${++rowsMade}`;
     const a = doc.createElement('a');
+    // Two topics tell a story with one title: a list of links read aloud said it twice and not whose each was.
+    a.setAttribute('aria-describedby', small.id);
     a.href = href;
     a.textContent = title;
     const h = doc.createElement('h2');
@@ -59,6 +64,21 @@ export async function installSearch(doc: Document, win: Window): Promise<void> {
     return li;
   };
   const cardRow = (c: Card): HTMLLIElement => row(say[c.kind] ?? say.page, c.icon ? `${c.icon} ${c.name}` : c.name, c.href);
+  /** What each topic on top says today, once it is known: who asks for the dead in Gaza sees the last thing told of it. */
+  const tellToday = (rows: readonly { card: Card; li: HTMLElement }[]) => {
+    if (!rows.some((r) => r.card.kind === 'topic')) return;
+    void topicsNow(base).then((all) => {
+      for (const { card, li } of rows) {
+        const t = card.kind === 'topic' ? all.find((x) => x.slug === card.id) : undefined;
+        const own = t && (locale === 'es' ? t.headlineEs : locale === 'fr' ? t.headlineFr : locale === 'pt' ? t.headlinePt : undefined);
+        const text = own ?? t?.headline;
+        if (!t || !text || !li.isConnected) continue;
+        const p = Object.assign(doc.createElement('p'), { textContent: `${day(t.day)}. ${text}` });
+        if (!own && locale !== 'en') p.lang = 'en';
+        li.append(p);
+      }
+    }).catch(() => { /* the names are enough */ });
+  };
   const topicCard = (t: TopicNames): Card => ({ kind: 'topic', id: t.slug, name: topicLabel(t, locale), href: topicHref(t.slug, locale, base), icon: t.icon });
 
   const chosen = (): Chosen => Object.fromEntries(selects.filter((s) => s.value).map((s) => [s.name, s.value]));
@@ -90,8 +110,13 @@ export async function installSearch(doc: Document, win: Window): Promise<void> {
     if (mine !== turn) return;
     const asked = queryWords(state.q).length > 0;
     const filtered = Object.keys(state.chosen).length > 0;
-    const top = asked && !filtered ? cards(state.q, topics, entities, locale, base) : [];
+    const whole = asked && !filtered ? cards(state.q, topics, entities, locale, base) : [];
+    const parts = asked && !filtered && !whole.length ? namedIn(state.q, topics, entities, locale, base) : [];
+    const top: Card[] = whole.length ? whole : parts;
+    const told = (made: readonly HTMLElement[]) => { tellToday(made.map((li, i) => ({ card: top[i], li }))); return made; };
     let rows: Hit[] = [];
+    let insideHits: ReadonlySet<string> = new Set();
+    let insideQuery = '';
     let total = top.length;
     let better: string | undefined;
 
@@ -99,7 +124,7 @@ export async function installSearch(doc: Document, win: Window): Promise<void> {
       // No index (it is made when the site is built): the names still answer.
       at('closed').hidden = false;
       const rest = (asked ? rank(topics, state.q, (t) => t).map((x) => x.item) : topics).filter((t) => !top.some((c) => c.id === t.slug));
-      list.replaceChildren(...[...top, ...rest.map(topicCard)].map(cardRow));
+      list.replaceChildren(...told(top.map(cardRow)), ...rest.map(topicCard).map(cardRow));
       total = list.childElementCount;
     } else if (!asked && !filtered) {
       list.replaceChildren();
@@ -111,9 +136,18 @@ export async function installSearch(doc: Document, win: Window): Promise<void> {
       const named = top.find((c) => c.kind !== 'topic');
       const spelt = named === top[0] ? entities.find((e) => e.id === named?.id)?.names.slice(0, 4) ?? [] : [];
       const byName = Object.fromEntries(selects.filter((s) => s.value).map((s) => [s.dataset.filter!, s.value]));
-      const found = await findPages(pages, state.q, byName, spelt.filter((n) => fold(n) !== fold(state.q)));
+      // What the topic itself says of the rest of the words goes first: "Chicago" inside ICE.
+      const inside = parts.find((c) => c.kind === 'topic' && c.rest);
+      const facet = selects.find((s) => s.name === 'tracker')?.dataset.filter;
+      const [found, own] = await Promise.all([
+        findPages(pages, state.q, byName, spelt.filter((n) => fold(n) !== fold(state.q))),
+        inside && facet ? findPages(pages, inside.rest, { [facet]: inside.name }) : undefined,
+      ]);
       if (mine !== turn) return;
-      rows = found.hits;
+      const first = new Set(own?.hits.map((h) => h.id));
+      rows = [...(own?.hits ?? []), ...found.hits.filter((h) => !first.has(h.id))];
+      insideHits = first;
+      insideQuery = inside?.rest ?? '';
       if (sort === 'newest' && rows.length) {
         const dated = await Promise.all(rows.map(async (h) => {
           const d = await h.data();
@@ -124,23 +158,31 @@ export async function installSearch(doc: Document, win: Window): Promise<void> {
       }
       total = Math.max(total, rows.length);
       if (found.unknown.length && !top.length) better = meant(state.q, found.unknown, [...vocabulary([...topics, ...entities]), ...found.near]);
-      list.replaceChildren(...top.map(cardRow));
+      list.replaceChildren(...told(top.map(cardRow)));
       fill(found.values);
     }
 
-    count.textContent = !asked && !filtered ? ''
-      : total ? (total === 1 ? say.one : say.many).replace('{n}', total.toLocaleString(locale))
-        : filtered ? say.noneFilters : say.none.replace('{q}', state.q.trim());
+    const tellCount = () => {
+      count.textContent = !asked && !filtered ? ''
+        : total ? (total === 1 ? say.one : say.many).replace('{n}', total.toLocaleString(locale))
+          : filtered ? say.noneFilters : say.none.replace('{q}', state.q.trim());
+    };
+    tellCount();
     meantBox.hidden = !better;
     meantBox.querySelector('button')!.textContent = better ?? '';
 
     const slugs = new Set(topics.map((t) => t.slug));
     const shown = new Set(top.map((c) => c.href));
     let next = 0;
-    const page = async (focus: boolean): Promise<void> => {
-      const data = await Promise.all(rows.slice(next, next + PAGE).map((h) => h.data()));
+    // The other spellings of a name have none of the words typed.
+    const spelled = top.length > 0 && whole.some((c) => c.kind !== 'topic');
+    const page = async (focus: boolean, had = 0): Promise<void> => {
+      const batch = rows.slice(next, next + PAGE);
+      const all = await Promise.all(batch.map((h) => h.data()));
       if (mine !== turn) return;
       next += PAGE;
+      const data = all.filter((d, i) => spelled || !asked || saysIt(insideHits.has(batch[i].id) ? insideQuery : state.q, d));
+      if (data.length < all.length) { total = Math.max(top.length, total - (all.length - data.length)); tellCount(); }
       const fresh = data.filter((d) => !shown.has(d.url)).map((d) => {
         const k = pageKind(d.url, base, slugs);
         const p = shownPage(d, k);
@@ -155,6 +197,8 @@ export async function installSearch(doc: Document, win: Window): Promise<void> {
       list.append(...fresh);
       more.hidden = next >= rows.length;
       if (focus) fresh[0]?.querySelector('a')?.focus();
+      // A whole page left out is no page.
+      if (had + fresh.length < PAGE / 2 && next < rows.length) await page(focus && !fresh.length, had + fresh.length);
     };
     more.onclick = () => void page(true);
     more.hidden = true;

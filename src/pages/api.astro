@@ -29,11 +29,13 @@ const basePath = base.endsWith('/') ? base : `${base}/`;
           <pre class="api-code"><code>{apiBase}</code></pre>
           <p>
             All endpoints return JSON with <code>Content-Type: application/json</code> and CORS enabled
-            (<code>Access-Control-Allow-Origin: *</code>). Responses are cached for 1 hour with
-            stale-while-revalidate for 24 hours.
+            (<code>Access-Control-Allow-Origin: *</code>). Responses are cached for 10 minutes. An address that
+            does not exist answers 404 with a page in HTML, not JSON: look at the status before you parse. Only plain
+            <code>GET</code> requests work: a header of your own makes the browser ask first (<code>OPTIONS</code>), and that
+            answers 405.
           </p>
           <p data-ai-label>
-            Every file starts with a <code>disclaimer</code> object: the text is an AI-generated summary from
+            Every file starts with <code>generated</code>, when it was made, and a <code>disclaimer</code> object: the text is an AI-generated summary from
             cited sources (<code>generatedBy: "ai"</code>), with links to the
             <a href={`${basePath}methodology/`}>methodology</a> and the <a href={`${basePath}corrections/`}>corrections log</a>.
             Please carry the label when you republish the text.
@@ -62,7 +64,7 @@ const basePath = base.endsWith('/') ? base : `${base}/`;
                 <li><code>  .status</code> — <code>active</code>, or <code>archived</code>: kept as it was, no longer updated</li>
                 <li><code>  .paused</code> — true when an active topic has had no news for weeks and is not being updated; <code>.pausedSince</code> and <code>.pausedReason</code> say why</li>
                 <li><code>  .lastUpdated</code> — last data update timestamp</li>
-                <li><code>  .dayCount</code> — days since topic start date</li>
+                <li><code>  .dayCount</code> — days since the topic's <code>startDate</code>, which may not be the day the story began: say from when you count</li>
                 <li><code>  .breaking</code> — true if topic has breaking news</li>
               </ul>
             </details>
@@ -116,7 +118,8 @@ const basePath = base.endsWith('/') ? base : `${base}/`;
               <summary>Response fields</summary>
               <ul>
                 <li><code>kpis[].label</code>, <code>.value</code> — the figure, as text</li>
-                <li><code>  .lastUpdated</code> — the day this figure was last checked</li>
+                <li><code>  .dataDate</code> — the day or month the figure is of, when its source says one; <code>null</code> otherwise</li>
+                <li><code>  .lastUpdated</code> — the day this figure was last checked, which is not the day it is of</li>
                 <li><code>  .source</code> — who gives it</li>
                 <li><code>  .contested</code> — true when sources disagree; <code>.contestNote</code> says how</li>
                 <li><code>  .delta</code>, <code>.deltaDetail</code>, <code>.trend</code> — how it changed, when known</li>
@@ -140,6 +143,7 @@ const basePath = base.endsWith('/') ? base : `${base}/`;
                 <li><code>  .when</code> — the date as the topic writes it ("March 1916")</li>
                 <li><code>  .status</code> — <code>"unverified"</code> for an event below our <a href={`${basePath}methodology/`}>sourcing bar</a>, the same mark its page shows; absent otherwise</li>
                 <li><code>  .confidence</code>, <code>.confidenceReason</code> — how sure the update was and why, when recorded</li>
+                <li><code>  .eventUrl</code> — its page, to link it; absent when its date is not a day</li>
                 <li><code>  .sources[]</code> — name, url and tier</li>
                 <li><code>  .type</code>, <code>.typeId</code> — free text, and its id in our vocabulary</li>
               </ul>
@@ -199,8 +203,8 @@ cd watchboard/mcp && ${MCP_COMMANDS}`}</code></pre>
           <ul>
             <li>No rate limits — it's static files on a CDN</li>
             <li>Data refreshes with every site deploy (usually 1–4 times daily)</li>
-            <li>Responses include <code>Cache-Control: public, max-age=3600</code></li>
-            <li>Use <code>generated</code> timestamp in responses to check freshness</li>
+            <li>Responses include <code>Cache-Control: max-age=600</code></li>
+            <li>Use the <code>generated</code> timestamp of each file to check freshness</li>
           </ul>
         </section>
 

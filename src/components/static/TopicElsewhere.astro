@@ -10,8 +10,8 @@ import { topicName } from '../../lib/local-text';
 import { explorerPagePath } from '../../lib/ontology/explorer-view';
 import { fold, rowDay, SECTION_ANCHOR, TOPIC_TEXT } from '../../lib/topic-view';
 
-interface Props { rows: ElsewhereRow[]; title: string; name: string; subject: string; locale: Locale; basePath: string; names: ReadonlyMap<string, string> }
-const { rows, title, name, subject, locale, basePath, names } = Astro.props;
+interface Props { rows: ElsewhereRow[]; title: string; name: string; subject: string; locale: Locale; basePath: string; names: ReadonlyMap<string, string>; /** It has the last days of the country's own topics too. */ home?: boolean }
+const { rows, title, name, subject, locale, basePath, names, home = false } = Astro.props;
 const { first, rest } = fold(rows, ELSEWHERE_SHOWN);
 const now = new Date();
 const called = (slug: string) => topicName(slug, names.get(slug) ?? slug, locale);
@@ -19,7 +19,7 @@ const and = new Intl.ListFormat(locale === 'es' ? 'es-MX' : locale);
 ---
 <section class="topic-section topic-elsewhere" id={SECTION_ANCHOR.elsewhere} data-testid="topic-elsewhere">
   <h2>{title}</h2>
-  <p class="te-lede">{tf('topic.elsewhereLede', locale, { name, days: ELSEWHERE_DAYS })}</p>
+  <p class="te-lede">{tf(home ? 'topic.elsewhereLedeHome' : 'topic.elsewhereLede', locale, { name, days: ELSEWHERE_DAYS })}</p>
   {[first, rest].filter((g) => g.length > 0).map((group, i) => {
     const list = (
       <ol>

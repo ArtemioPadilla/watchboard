@@ -294,6 +294,7 @@ const en = {
   'tour.mobile.dive.body': 'Tap any story to open the full topic.',
 
   'topic.elsewhereLede': 'What other topics have told of {name} in the last {days} days, with its name in the headline.',
+  'topic.elsewhereLedeHome': 'What other topics have told of {name}: with its name in the headline, in the last {days} days; and everything of the last week in the topics about its public life.',
   'topic.elsewhereAll': 'See everything that names it in the network',
   // Site menu (site-menu.ts)
   'menu.label': 'Site',
@@ -814,6 +815,7 @@ const en = {
   'homeEd.topics': 'The latest from the busiest topics',
   'homeEd.why': 'Why it matters',
   'topic.notLegal': 'We are not the government, and this is not legal advice.',
+  'topic.legalHelp': 'Where to find legal help',
   'homeEd.all': 'Read the full edition',
   'homeEd.allTopics': 'See every topic',
   'homeEd.map': 'Go to the map of {count} topics',
@@ -883,7 +885,6 @@ const en = {
   'entity.filterOne': '{n} name',
   'entity.filterMany': '{n} names',
   'entity.showRest': 'Show the other {count}',
-  'people.today': 'Who is in the news today',
   'people.edition': 'Who is in this edition',
   'people.all': 'Every name',
   'lang.switcher': 'Language',
@@ -1212,6 +1213,7 @@ const es: TranslationKeys = {
   'tour.mobile.dive.body': 'Toca cualquier historia para abrir el tema completo.',
 
   'topic.elsewhereLede': 'Lo que otros temas han contado de {name} en los últimos {days} días, con su nombre en el titular.',
+  'topic.elsewhereLedeHome': 'Lo que otros temas han contado de {name}: con su nombre en el titular, en los últimos {days} días; y todo lo de la última semana en los temas sobre su vida pública.',
   'topic.elsewhereAll': 'Ver en la red todo lo que lo nombra',
   // Site menu (site-menu.ts)
   'menu.label': 'Sitio',
@@ -1724,6 +1726,7 @@ const es: TranslationKeys = {
   'homeEd.topics': 'Lo último de los temas más activos',
   'homeEd.why': 'Por qué importa',
   'topic.notLegal': 'No somos el gobierno y esto no es asesoría legal.',
+  'topic.legalHelp': 'Dónde buscar ayuda legal',
   'homeEd.all': 'Leer la edición completa',
   'homeEd.allTopics': 'Ver todos los temas',
   'homeEd.map': 'Ir al mapa de {count} temas',
@@ -1793,7 +1796,6 @@ const es: TranslationKeys = {
   'entity.filterOne': '{n} nombre',
   'entity.filterMany': '{n} nombres',
   'entity.showRest': 'Ver los otros {count}',
-  'people.today': 'Quién aparece hoy',
   'people.edition': 'Quién aparece en esta edición',
   'people.all': 'Todos los nombres',
   'lang.switcher': 'Idioma',
@@ -2122,6 +2124,7 @@ const fr: TranslationKeys = {
   'tour.mobile.dive.body': 'Touchez n\'importe quelle story pour ouvrir le sujet complet.',
 
   'topic.elsewhereLede': 'Ce que d’autres sujets ont dit de {name} ces {days} derniers jours, avec son nom dans le titre.',
+  'topic.elsewhereLedeHome': 'Ce que d’autres sujets ont dit de {name} : avec son nom dans le titre, ces {days} derniers jours ; et tout ce que ses sujets de vie publique ont raconté cette semaine.',
   'topic.elsewhereAll': 'Voir dans le réseau tout ce qui le nomme',
   // Site menu (site-menu.ts)
   'menu.label': 'Site',
@@ -2634,6 +2637,7 @@ const fr: TranslationKeys = {
   'homeEd.topics': 'Les dernières nouvelles des sujets les plus actifs',
   'homeEd.why': 'Pourquoi c’est important',
   'topic.notLegal': 'Nous ne sommes pas le gouvernement et ceci n’est pas un conseil juridique.',
+  'topic.legalHelp': 'Où trouver une aide juridique',
   'homeEd.all': 'Lire l’édition complète (en anglais)',
   'homeEd.allTopics': 'Voir tous les sujets',
   'homeEd.map': 'Aller à la carte de {count} sujets',
@@ -2703,7 +2707,6 @@ const fr: TranslationKeys = {
   'entity.filterOne': '{n} nom',
   'entity.filterMany': '{n} noms',
   'entity.showRest': 'Afficher les {count} autres',
-  'people.today': 'Qui est dans l’actualité aujourd’hui',
   'people.edition': 'Qui figure dans cette édition',
   'people.all': 'Tous les noms',
   'lang.switcher': 'Langue',
@@ -3032,6 +3035,7 @@ const pt: TranslationKeys = {
   'tour.mobile.dive.body': 'Toque em qualquer história para abrir o tema completo.',
 
   'topic.elsewhereLede': 'O que outros temas contaram de {name} nos últimos {days} dias, com o nome no título.',
+  'topic.elsewhereLedeHome': 'O que outros temas contaram de {name}: com o nome no título, nos últimos {days} dias; e tudo da última semana nos temas sobre a sua vida pública.',
   'topic.elsewhereAll': 'Ver na rede tudo o que o nomeia',
   // Site menu (site-menu.ts)
   'menu.label': 'Site',
@@ -3544,6 +3548,7 @@ const pt: TranslationKeys = {
   'homeEd.topics': 'O mais recente dos temas mais ativos',
   'homeEd.why': 'Por que importa',
   'topic.notLegal': 'Não somos o governo e isto não é aconselhamento jurídico.',
+  'topic.legalHelp': 'Onde buscar ajuda jurídica',
   'homeEd.all': 'Ler a edição completa (em inglês)',
   'homeEd.allTopics': 'Ver todos os temas',
   'homeEd.map': 'Ir ao mapa de {count} temas',
@@ -3613,7 +3618,6 @@ const pt: TranslationKeys = {
   'entity.filterOne': '{n} nome',
   'entity.filterMany': '{n} nomes',
   'entity.showRest': 'Ver os outros {count}',
-  'people.today': 'Quem está nas notícias hoje',
   'people.edition': 'Quem aparece nesta edição',
   'people.all': 'Todos os nomes',
   'lang.switcher': 'Idioma',

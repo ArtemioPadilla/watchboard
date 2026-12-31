@@ -52,7 +52,8 @@ function memoryFigure(text: string, locale: Locale): string | undefined {
 export function localValue(text: string, locale: Locale | undefined): Said {
   if (!locale || locale === 'en' || !text) return { text };
   // "2,874" has no word to translate, and is still written another way.
-  if (isIdentityString(text)) return { text: locale === 'es' ? text : figureOf(text, locale) ?? text };
+  // Beside "19.90 MXN" a bare "$" is pesos to who reads in Mexico.
+  if (isIdentityString(text)) return { text: locale === 'es' ? text.replace(/\$(?=\d)/g, 'US$') : figureOf(text, locale) ?? text };
   const own = memoryFigure(text, locale) ?? figureOf(text, locale);
   if (own !== undefined) return { text: own };
   // "+1,299 ha" says the same everywhere; "Blockade reinstated" does not.

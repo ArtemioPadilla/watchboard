@@ -54,7 +54,7 @@ test('"More" opens and closes with the keyboard and a press outside, and leads t
   await page.keyboard.press('Enter');
   await expect(panel).toBeVisible();
   await page.keyboard.press('Tab');
-  await expect(panel.locator('a').first()).toBeFocused();
+  await expect(panel.locator('a:visible').first()).toBeFocused();
   await page.keyboard.press('Escape');
   await expect(panel).toBeHidden();
   await expect(more).toBeFocused();

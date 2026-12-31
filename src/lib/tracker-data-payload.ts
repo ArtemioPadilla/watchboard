@@ -14,6 +14,7 @@ import type { Locale } from '../i18n/translations';
 import { flattenTimelineEvents, type FlatEvent } from './timeline-utils';
 import type { EnglishFallback } from './fallback-lang';
 import type { EventPlaceRecord } from './event-places-view';
+import { apiDisclaimer, type ApiDisclaimer } from './ai-disclosure';
 import type { MapAlsoIn } from './also-in';
 
 export interface TrackerDataPayload {
@@ -22,6 +23,8 @@ export interface TrackerDataPayload {
   timeline: TrackerData['timeline'];
   kpis: TrackerData['kpis'];
   meta: TrackerData['meta'];
+  /** What these texts are and their terms, as in every file of /api/v1. */
+  disclaimer?: ApiDisclaimer;
   /**
    * Recent events placed on the map from their titles (event-places.ts):
    * live trackers only, from the English data in every locale.
@@ -74,6 +77,7 @@ export function buildTrackerDataPayload(
     ? data.timeline.map((era) => ({ ...era, events: era.events.map((ev) => (spanishPages.has(ev.id) ? { ...ev, esPage: true as const } : ev)) }))
     : data.timeline;
   const payload: TrackerDataPayload = {
+    disclaimer: apiDisclaimer(),
     mapPoints: data.mapPoints,
     mapLines: data.mapLines,
     timeline,

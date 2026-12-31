@@ -143,5 +143,12 @@ describe('the note that the edition is not of today', () => {
   it('gives an hour only while it is ahead', () => {
     expect(publishTime('11:43', new Date('2026-12-23T08:00:00Z'))?.toISOString()).toBe('2026-12-23T12:10:00.000Z');
     expect(publishTime('11:43', new Date('2026-12-23T15:00:00Z'))).toBeNull();
+    // The reader's day, not UTC's: six in the evening in Mexico is already tomorrow there.
+    const zone = process.env.TZ;
+    process.env.TZ = 'America/Mexico_City';
+    try {
+      expect(publishTime('11:43', new Date('2027-01-01T00:14:00Z'))).toBeNull();
+      expect(publishTime('11:43', new Date('2027-01-01T10:00:00Z'))?.toISOString()).toBe('2027-01-01T12:10:00.000Z');
+    } finally { if (zone === undefined) delete process.env.TZ; else process.env.TZ = zone; }
   });
 });

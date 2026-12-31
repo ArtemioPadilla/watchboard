@@ -6,11 +6,12 @@
  */
 import type { Locale } from '../i18n/translations';
 import { effectiveTier } from './event-verification';
+import { titleWords } from './latest-events';
 import { outletName } from './outlet-name';
 import type { UpcomingItem } from './schemas';
 
 /** Rows a topic's page shows before the rest is folded. */
-export const TOPIC_DATES_SHOWN = 4;
+export const TOPIC_DATES_SHOWN = 5;
 /** How far ahead the edition's own list looks, and how many it holds. */
 export const EDITION_DATES_DAYS = 14;
 export const EDITION_DATES_MAX = 14;
@@ -79,6 +80,8 @@ export interface DateRow {
   href?: string;
   /** Its topic, where the list mixes several. */
   topic?: { name: string; href: string };
+  /** The other topics that wait for the same thing, told once. */
+  also?: { name: string; href: string }[];
   source?: { name: string; url: string; tier: number };
   tentative?: boolean;
   calendar?: string;
@@ -96,31 +99,49 @@ export function dateRow(slug: string, r: UpcomingItem, o: { locale: Locale; base
   };
 }
 
-/** Dates of every topic and of the edition in one list by day; a date the edition tells itself (same topic, same day) lends it its calendar file. */
+/** Two dates of one day that are the same thing in other words ("the New Year truce", "a second holiday truce, for New Year"): half the words of the shorter one. Read in English. */
+function sameDate(a: ReadonlySet<string>, b: ReadonlySet<string>): boolean {
+  const shared = [...a].filter((w) => b.has(w)).length;
+  if (shared && shared === a.size && shared === b.size) return true;
+  return shared >= 3 && shared / Math.min(a.size, b.size) >= 0.5;
+}
+
+/**
+ * Dates of every topic and of the edition in one list by day; a date the
+ * edition tells itself lends it its calendar file. What several topics tell in
+ * their own words is one row that names them: the New Year truce was in the
+ * list four times and read as four truces (30 Dec 2026). `english`: the
+ * English text, when the row's is another.
+ */
 export function editionDates(
-  next: readonly { day: string; text: { text: string; lang?: 'en' }; href: string; topic: { slug: string; name: string; href: string } }[],
-  ahead: readonly { slug: string; row: DateRow }[],
+  next: readonly { day: string; text: { text: string; lang?: 'en' }; href: string; topic: { slug: string; name: string; href: string }; english?: string }[],
+  ahead: readonly { slug: string; row: DateRow; english?: string; until?: string }[],
   o: { locale: Locale; today: string },
 ): DateRow[] {
-  // One date can belong to several topics (a truce, to both sides): it is told once.
-  const key = (r: DateRow) => `${r.day}|${r.text}`;
-  const told = new Set<string>();
-  const own = next.filter((n) => n.day >= o.today).map((n): DateRow => {
-    const known = ahead.find((a) => a.slug === n.topic.slug && a.row.day === n.day)?.row;
-    if (known) told.add(key(known));
-    return {
-      ...known, day: n.day, when: known?.when ?? whenLabel({ date: n.day }, o.locale, o.today),
-      text: n.text.text, lang: n.text.lang, href: n.href, topic: { name: n.topic.name, href: n.topic.href },
-    };
-  });
-  const others: DateRow[] = [];
-  for (const { row } of [...ahead].sort((a, b) => a.row.day.localeCompare(b.row.day))) {
-    if (told.has(key(row)) || own.length + others.length >= EDITION_DATES_MAX) continue;
-    told.add(key(row));
-    others.push(row);
+  interface Told { day: string; /** The days it ends on, as each topic counts them. */ ends: string[]; words: Set<string>[]; row: DateRow; slugs: string[]; topics: NonNullable<DateRow['topic']>[] }
+  const told: Told[] = [];
+  const list = [...ahead].sort((a, b) => a.row.day.localeCompare(b.row.day)).map((a) => ({ ...a, words: titleWords(a.english ?? a.row.text) }));
+  for (const n of next.filter((x) => x.day >= o.today)) {
+    const own = titleWords(n.english ?? n.text.text);
+    const mine = list.filter((a) => a.slug === n.topic.slug && a.row.day === n.day);
+    const known = mine.find((a) => sameDate(a.words, own)) ?? mine[0];
+    const topic = { name: n.topic.name, href: n.topic.href };
+    told.push({
+      day: n.day, ends: [known?.until ?? n.day], slugs: [n.topic.slug], topics: [topic], words: [own, ...(known ? [known.words] : [])],
+      row: { ...known?.row, day: n.day, when: known?.row.when ?? whenLabel({ date: n.day }, o.locale, o.today), text: n.text.text, lang: n.text.lang, href: n.href, topic },
+    });
+  }
+  for (const { slug, row, words, until = row.day } of list) {
+    // One topic counts a truce from the night before and another from its first day: they end together.
+    const same = told.find((t) => (t.day === row.day || t.ends.includes(until)) && t.words.some((w) => sameDate(w, words)));
+    if (same) {
+      same.words.push(words);
+      same.ends.push(until);
+      if (!same.slugs.includes(slug)) { same.slugs.push(slug); if (row.topic) same.topics.push(row.topic); }
+    } else if (told.length < EDITION_DATES_MAX) told.push({ day: row.day, ends: [until], slugs: [slug], topics: row.topic ? [row.topic] : [], words: [words], row });
   }
   // The edition's own came first and unexplained: 28 Dec, 31 Dec, 1 Jan in sight, and today's truce folded under them.
-  return [...own, ...others].sort((a, b) => a.day.localeCompare(b.day));
+  return told.map((t) => ({ ...t.row, ...(t.topics.length > 1 ? { also: t.topics.slice(1) } : {}) })).sort((a, b) => a.day.localeCompare(b.day));
 }
 
 const icsText = (s: string): string => s.replace(/\\/g, '\\\\').replace(/\r?\n/g, '\\n').replace(/([,;])/g, '\\$1');

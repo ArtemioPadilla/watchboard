@@ -101,8 +101,10 @@ describe('404 page', () => {
 
   it('has its menu, its words and its search in the four languages, English in sight', async () => {
     const html = await container.renderToString(NotFound, { request: new Request(`${SITE}/404/`) });
-    for (const [l, today, search] of [['en', '/today/', '/search/'], ['es', '/es/hoy/', '/es/search/'], ['fr', '/today/', '/fr/search/'], ['pt', '/today/', '/pt/search/']]) {
+    for (const [l, today, search] of [['en', '/today/', '/search/'], ['es', '/es/hoy/', '/es/search/'], ['fr', '/fr/', '/fr/search/'], ['pt', '/pt/', '/pt/search/']]) {
       const [menu, words] = html.split(`data-missing-lang="${l}"`).slice(1);
+      // Its button opens its own panel, not the first one of the page.
+      expect(menu, l).toContain(`popovertarget="site-more-${l}"`);
       expect(menu.slice(0, 5000), l).toContain(`href="${today}"`);
       expect(words.slice(0, 1500), l).toContain(`action="${search}"`);
       expect(/^[^>]*\bhidden/.test(menu), l).toBe(l !== 'en');

@@ -5,7 +5,7 @@
  * has them. On a phone the row scrolls; there was a menu button that opened a
  * list of seven words in capitals. topic-client.ts marks the section in view.
  */
-import type { Locale } from '../../i18n/translations';
+import { t, type Locale } from '../../i18n/translations';
 import type { PageFrame } from '../../lib/page-frame';
 import { SECTION_ANCHOR, TOPIC_TEXT, type SectionName, type TopicSection } from '../../lib/topic-view';
 
@@ -14,10 +14,12 @@ interface Props {
   nameLang?: string;
   sections: { id: TopicSection; name: SectionName }[];
   frame: PageFrame;
+  /** The search page: the site's menu is up to twenty screens above. */
+  search: string;
   locale: Locale;
 }
 
-const { name, nameLang, sections, frame, locale } = Astro.props;
+const { name, nameLang, sections, frame, search, locale } = Astro.props;
 const w = TOPIC_TEXT[locale];
 ---
 <nav class="topic-bar" aria-label={w.sections} data-topic-bar data-frame={frame}>
@@ -26,6 +28,7 @@ const w = TOPIC_TEXT[locale];
     <ul>
       {sections.map((s) => <li><a href={`#${SECTION_ANCHOR[s.id]}`} lang={s.name.lang}>{s.name.label}</a></li>)}
     </ul>
+    <a class="tb-search" href={search} aria-label={t('menu.search', locale)} title={t('menu.search', locale)}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><line x1="21" y1="21" x2="16.5" y2="16.5" /></svg></a>
   </div>
 </nav>
 
@@ -71,6 +74,10 @@ const w = TOPIC_TEXT[locale];
     padding-right: 48px;
     mask-image: linear-gradient(to right, var(--text-primary) calc(100% - 48px), transparent);
   }
+  /* And on the left once it has moved: "In other topics" was cut to "ics" beside the topic's name. */
+  ul[data-moved] { mask-image: linear-gradient(to right, transparent, var(--text-primary) 40px, var(--text-primary) calc(100% - 48px), transparent); }
+  .tb-search { display: flex; flex: none; align-items: center; justify-content: center; width: 44px; height: 44px; margin-right: -12px; color: var(--text-secondary); }
+  .tb-search:hover { color: var(--text-primary); }
   ul::-webkit-scrollbar { display: none; }
   li a {
     display: flex;

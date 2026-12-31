@@ -4,10 +4,10 @@ import { describe, expect, it } from 'vitest';
 import { footerMenu, menuItemOf, moreMenu, siteMenu } from './site-menu';
 
 describe('the site menu', () => {
-  it('Spanish goes to the Spanish pages; French and Portuguese keep their own home, map and search', () => {
+  it('Spanish goes to the Spanish pages; French and Portuguese keep their own home, topics, map and search', () => {
     expect(siteMenu('es').items.map((i) => i.href)).toEqual(['/es/hoy/', '/es/temas/', '/es/mapa/', '/es/graph/', '/es/search/']);
     expect(siteMenu('en').items.map((i) => i.href)).toEqual(['/today/', '/topics/', '/map/', '/graph/', '/search/']);
-    expect(siteMenu('fr').items.map((i) => i.href)).toEqual(['/today/', '/topics/', '/fr/carte/', '/graph/', '/fr/search/']);
+    expect(siteMenu('fr').items.map((i) => i.href)).toEqual(['/fr/', '/fr/sujets/', '/fr/carte/', '/graph/', '/fr/search/']);
     expect(siteMenu('pt', '/wb').home).toBe('/wb/pt/');
   });
 
@@ -16,7 +16,9 @@ describe('the site menu', () => {
     expect(menuItemOf('/today/archive/', '/')).toBe('today');
     expect(menuItemOf('/es/temas/', '/')).toBe('topics');
     expect(menuItemOf('/es/graph/', '/')).toBe('graph');
-    expect(menuItemOf('/fr/', '/')).toBeUndefined();
+    expect(menuItemOf('/es/', '/')).toBeUndefined();
+    expect(menuItemOf('/fr/', '/')).toBe('today');
+    expect(menuItemOf('/pt/temas/', '/')).toBe('topics');
     expect(menuItemOf('/wb/search/', '/wb/')).toBe('search');
     expect(menuItemOf('/gaza-war/', '/')).toBeUndefined();
   });

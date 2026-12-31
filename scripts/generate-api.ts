@@ -30,7 +30,7 @@ import {
   rmSync,
 } from 'fs';
 import { computeActivity, countKpiDeltas, type ActivityIndex } from '../src/lib/activity-index.js';
-import { withCheckedDay } from '../src/lib/figure-date.js';
+import { dataDate, withCheckedDay } from '../src/lib/figure-date.js';
 import { deriveKpis, deriveMeta } from '../src/lib/day-count.js';
 import { kpisInOrder } from '../src/lib/figures.js';
 import { topicOpen } from '../src/lib/page-frame.js';
@@ -54,11 +54,13 @@ function readJSON(path: string): any {
 const DISCLAIMER = apiDisclaimer();
 
 /** Writes one API file, with the AI disclaimer as its first key. */
+/** When these files were made: in every one of them, for who has only that one. */
+const GENERATED = new Date().toISOString();
 function writeOut(relPath: string, data: Record<string, unknown>, compact = false): void {
   const full = join(OUTPUT_DIR, relPath);
   const dir = dirname(full);
   mkdirSync(dir, { recursive: true });
-  writeFileSync(full, JSON.stringify({ disclaimer: DISCLAIMER, ...data }, null, compact ? undefined : 2) + '\n');
+  writeFileSync(full, JSON.stringify({ disclaimer: DISCLAIMER, generated: GENERATED, ...data }, null, compact ? undefined : 2) + '\n');
 }
 
 interface TrackerConfig {
@@ -244,11 +246,11 @@ async function generate(): Promise<void> {
     const kpis = Array.isArray(storedKpis)
       ? withCheckedDay(kpisInOrder(deriveKpis(storedKpis as KpiItem[], config, buildNow), buildNow, topicOpen(config, buildNow.toISOString().slice(0, 10))), buildNow.toISOString().slice(0, 10))
         // Said, not left out: a figure without a page is one nobody can check from here.
-        .map((k) => ({ ...k, sourceUrl: k.sourceUrl ?? null }))
+        .map((k) => ({ ...k, sourceUrl: k.sourceUrl ?? null, dataDate: k.dayCounter ? null : dataDate(k.source, k.lastUpdated) }))
       : storedKpis;
     const digests: DigestEntry[] = safeReadJSON(join(dataDir, 'digests.json'));
     const timeline = loadTimeline(slug, config.eraLabel);
-    const allEvents = apiEvents(timeline, buildNow.toISOString().slice(0, 10));
+    const allEvents = apiEvents(timeline, buildNow.toISOString().slice(0, 10), slug);
     // The activity index counts days; an event known by its month has none.
     const datedEvents = allEvents.filter((e): e is typeof e & { date: string } => !!e.date && !e.dateEnd);
 

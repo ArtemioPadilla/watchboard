@@ -76,7 +76,7 @@ describe('paths and locales', () => {
 describe('pages in English and Spanish', () => {
   it('every page with a Spanish file is declared, and every declared one has it', () => {
     const files = fs.readdirSync(path.resolve('src/pages/es'));
-    const own = new Set(['index', '[tracker]', 'entity', 'mapa', 'search']); // every locale, or their own rule
+    const own = new Set(['index', '[tracker]', 'entity', 'mapa', 'temas', 'search']); // every locale, or their own rule
     const pages = files.map((f) => f.replace(/\.astro$/, '')).filter((f) => !own.has(f));
     expect(pages.map((f) => splitLocale(`/es/${f}/`).path.split('/')[1]).sort()).toEqual([...EN_ES_SEGMENTS].sort());
   });
@@ -86,12 +86,17 @@ describe('pages in English and Spanish', () => {
   });
 
   it('each points at the other', () => {
-    const { canonical, alternates } = pageSeoLinks({ siteUrl: SITE, basePath: '/', pathname: '/es/temas/', localizedSlugs: IDX.localizedSlugs });
-    expect(canonical).toBe('https://watchboard.dev/es/temas/');
+    const { canonical, alternates } = pageSeoLinks({ siteUrl: SITE, basePath: '/', pathname: '/es/privacidad/', localizedSlugs: IDX.localizedSlugs });
+    expect(canonical).toBe('https://watchboard.dev/es/privacidad/');
     expect(alternates.map((a) => [a.hreflang, a.href])).toEqual([
-      ['en', 'https://watchboard.dev/topics/'], ['es', 'https://watchboard.dev/es/temas/'], ['x-default', 'https://watchboard.dev/topics/'],
+      ['en', 'https://watchboard.dev/privacy/'], ['es', 'https://watchboard.dev/es/privacidad/'], ['x-default', 'https://watchboard.dev/privacy/'],
     ]);
   });
+});
+
+it('the list of topics exists in the four languages', () => {
+  const { alternates } = pageSeoLinks({ siteUrl: SITE, basePath: '/', pathname: '/fr/sujets/', localizedSlugs: IDX.localizedSlugs });
+  expect(alternates.map((a) => a.href.replace(SITE, ''))).toEqual(['/topics/', '/es/temas/', '/fr/sujets/', '/pt/temas/', '/topics/']);
 });
 
 describe('canonical and hreflang (F-03)', () => {

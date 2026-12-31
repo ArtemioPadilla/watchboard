@@ -6,6 +6,7 @@
  */
 import { chapterFromHash } from './chapters';
 import { isMapAddress } from './home-client';
+import { ENGLISH_ONLY_HASH } from './only-english';
 import { parseSeen, SEEN_KEY, visitTopic, type Visit } from './last-visit';
 import { scrollWithin } from './scroll-within';
 import { SECTION_ANCHOR } from './topic-view';
@@ -156,7 +157,19 @@ export function markFresh(doc: Document, win: Window, rows = '.topic-opening [da
   }
 }
 
+/** Sent here from a page of the topic that is only in English: say it, with the way back, and leave the address clean. */
+function sayOnlyEnglish(doc: Document, win: Window): void {
+  if (win.location.hash !== ENGLISH_ONLY_HASH) return;
+  const note = doc.querySelector<HTMLElement>('[data-only-english]');
+  win.history.replaceState(win.history.state, '', win.location.pathname + win.location.search);
+  if (!note) return;
+  const back = note.querySelector('a');
+  if (back && doc.referrer.startsWith(`${win.location.origin}/`)) { back.href = doc.referrer; back.hidden = false; }
+  note.hidden = false;
+}
+
 export function installTopicPage(doc: Document, win: Window): void {
+  sayOnlyEnglish(doc, win);
   markFresh(doc, win);
   // One arrival at a time: Back to another section while the first is still settling pulled between the two.
   let settled = () => {};
@@ -178,6 +191,17 @@ export function installTopicPage(doc: Document, win: Window): void {
   const bar = doc.querySelector<HTMLElement>('[data-topic-bar]');
   if (!bar) return;
   const links = new Map([...bar.querySelectorAll<HTMLAnchorElement>('a[href^="#sec-"]')].map((a) => [a.hash.slice(1), a]));
+  // Going about the page is not going to another: Back from a news story took thirteen presses, one per section touched.
+  for (const a of bar.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')) {
+    a.addEventListener('click', (e) => {
+      if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      win.location.replace(a.hash);
+    });
+  }
+  const row = bar.querySelector('ul');
+  const moved = () => row?.toggleAttribute('data-moved', row.scrollLeft > 4);
+  row?.addEventListener('scroll', moved, { passive: true });
   // The bar has them in the order of the page.
   const sections = [...links.keys()].map((id) => doc.getElementById(id)).filter((e): e is HTMLElement => !!e);
   let shown: string | null = null;

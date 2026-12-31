@@ -10,6 +10,7 @@ import { loadTrackerData } from '../../lib/data';
 import { localText, topicName } from '../../lib/local-text';
 import { metaEnglish, NO_FALLBACK } from '../../lib/fallback-lang';
 import { topicStory } from '../../lib/topic-stories';
+import { glossarist } from '../../lib/glossary';
 import { splitLead } from '../../lib/topic-view';
 import { longDay } from '../../lib/event-view';
 import { pageHref, REPO_URL } from '../../lib/site-menu';
@@ -35,6 +36,8 @@ const about = () => {
 };
 /** Where to go is said where readers may have a case of their own: under oil prices it was noise. */
 const legal = !!config.legalNote;
+/** "ARNm" in its name, which nothing here explained. */
+const named = glossarist(locale, config.slug)(name).filter((p) => typeof p !== 'string');
 const what = about() as { text: string; lang?: string };
 ---
 <BaseLayout title={es ? `Acerca de ${name}` : `About ${config.shortName}`} description={what.lang ? undefined : what.text} trackerSlug={config.slug} locale={locale}>
@@ -42,6 +45,7 @@ const what = about() as { text: string; lang?: string };
     <article class="reading-page">
     <h1>{es ? 'Acerca de' : 'About'} {name}</h1>
     <p class="reading-lead en-mark" lang={what.lang}>{what.text}</p>
+    {named.map((p) => typeof p !== 'string' && <p><strong>{p.text}</strong>: {p.name && `${p.name.replace(/\.$/, "")}. `}{p.note}</p>)}
     <p><a href={`${home}${config.slug}/`}>{es ? 'Ver el tema' : 'See the topic'}</a></p>
 
     <h2>{es ? 'Qué abarca' : 'What it covers'}</h2>
@@ -72,6 +76,17 @@ const what = about() as { text: string; lang?: string };
         <li><strong>It is not free of errors.</strong> Information may be incomplete, delayed or wrong, and comes with no warranty. What we corrected is in the <a href={at('/corrections/')}>corrections log</a>.</li>
         <li><strong>It does not take sides.</strong> Where the parties give different accounts, both are shown.</li>
       </ul>
+    )}
+
+    {config.slug === 'ice-history' && (
+      <Fragment>
+        <h2 id="legal-help">{es ? 'Dónde buscar ayuda legal en EE. UU.' : 'Where to find legal help in the US'}</h2>
+        <ul>
+          <li><a href="https://www.justice.gov/eoir/list-pro-bono-legal-service-providers">{es ? 'Lista de abogados y organizaciones que atienden gratis' : 'List of lawyers and organisations that take cases for free'}</a>{es ? ', por corte de inmigración, del Departamento de Justicia de EE. UU. (en inglés).' : ', by immigration court, from the US Department of Justice.'}</li>
+          <li><a href="https://www.immigrationadvocates.org/nonprofit/legaldirectory/">{es ? 'Directorio nacional de ayuda legal en inmigración' : 'National Immigration Legal Services Directory'}</a>{es ? ': solo organizaciones sin fines de lucro, gratis o de bajo costo, por estado, condado o centro de detención.' : ': only nonprofits, free or low-cost, by state, county or detention facility.'}</li>
+          <li><a href="https://locator.ice.gov/odls/">{es ? 'Localizador de detenidos' : 'Online Detainee Locator System'}</a>{es ? ', el buscador oficial del ICE.' : ', the official search of ICE.'}</li>
+        </ul>
+      </Fragment>
     )}
 
     {config.slug === 'artemis-2' && (

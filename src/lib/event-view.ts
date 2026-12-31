@@ -15,7 +15,8 @@ import { tierName } from './tier-utils';
 import { outletName } from './outlet-name';
 import type { Source, TimelineEvent } from './schemas';
 import { effectiveTier, READ_FAILURE, sourceOrigin, sourceOrigins } from './event-verification';
-import { classifySource, isAggregatorHost, hostOf, speaksForItself, stateAgencyOf } from './source-tiers';
+import { classifySource, isAggregatorHost, hostOf, speaksForItself } from './source-tiers';
+import { stateOutlet } from './state-outlet';
 import { splitSentences } from './digest-text';
 import { STATIC_MAP_SIZE, viewFor, type StaticMapInput } from './tracker-static-map';
 import { encodeViewState } from './view-state';
@@ -36,7 +37,6 @@ export const EVENT_TEXT = {
     unverified: 'Unverified', unverifiedTitle: 'High-impact event without a tier 1-2 source or two independent sources',
     confidence: { high: 'high confidence', medium: 'medium confidence', low: 'low confidence' } as Record<string, string>,
     outlet: 'another outlet', institution: 'research body or NGO',
-    state: (c: string) => `state outlet (${c})`, stateFunded: (c: string) => `outlet funded by the government of ${c}`,
     covered: (n: number) => (n === 1 ? 'One other outlet reported the same story' : `${n} other outlets reported the same story`), coveredLink: 'see how each told it',
   },
   es: {
@@ -52,7 +52,6 @@ export const EVENT_TEXT = {
     unverified: 'Sin verificar', unverifiedTitle: 'Evento de alto impacto sin una fuente de nivel 1-2 ni dos fuentes independientes',
     confidence: { high: 'confianza alta', medium: 'confianza media', low: 'confianza baja' } as Record<string, string>,
     outlet: 'otro medio', institution: 'centro de estudios u ONG',
-    state: (c: string) => `medio del Estado (${c})`, stateFunded: (c: string) => `medio financiado por el gobierno (${c})`,
     covered: (n: number) => (n === 1 ? 'Otro medio contó la misma historia' : `Otros ${n} medios contaron la misma historia`), coveredLink: 'ver cómo la contó cada uno',
   },
 } as const;
@@ -99,11 +98,8 @@ export function sourcing(all: readonly ViewSource[], locale: EventLocale, text =
 /** What a source is, in words: tier 3 is "another outlet" unless the table lists it as a research body or an NGO. */
 export function sourceWord(source: ViewSource, locale: EventLocale): string {
   const t = EVENT_TEXT[locale];
-  const state = stateAgencyOf(source);
-  if (state) {
-    const country = new Intl.DisplayNames([locale === 'es' ? 'es-MX' : 'en-US'], { type: 'region' }).of(state.country) ?? state.country;
-    return state.funded ? t.stateFunded(country) : t.state(country);
-  }
+  const state = stateOutlet(source, locale);
+  if (state) return state;
   const tier = effectiveTier(source);
   // Tier 3 is "another outlet or institution": the table knows which of the two.
   return tier !== 3 ? tierName(tier, locale) : classifySource(source).kind === 'institutional' ? t.institution : t.outlet;
@@ -118,6 +114,10 @@ export function otherOutlets(items: readonly { name: string; url: string | null;
     .map((i) => sourceOrigin(i.via ? { name: `${i.name} (via Google News)`, url: i.url } : i) ?? i.name)
     .filter((o) => !cited.has(o))).size;
 }
+
+/** How many outlets told it, the cited ones and the rest: one number for the edition and for the event's page. */
+export const carriedBy = (items: readonly { name: string; url: string | null; via?: string }[], sources: readonly ViewSource[]): number =>
+  new Set(sources.map((s) => sourceOrigin(s) ?? s.name)).size + otherOutlets(items, sources);
 
 /** The publishers among some sources. `text` is what the event says: a state outlet on its own government is that government speaking, not a publisher more. */
 function byPublisher(sources: readonly ViewSource[], locale: EventLocale, text: string): Sourcing {

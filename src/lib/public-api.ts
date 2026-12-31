@@ -13,6 +13,7 @@ import { dateSpan } from './chapters';
 import { eventPermalink } from './event-slug';
 import { resolveTypeId } from './ontology/event-types';
 import type { TimelineEvent } from './schemas';
+import { resolveEventDate } from './timeline-utils';
 
 export interface ApiEvent {
   id: string;
@@ -30,17 +31,20 @@ export interface ApiEvent {
   status?: string;
   confidence?: string;
   confidenceReason?: string;
+  /** Its page, when its date is a day. */
+  eventUrl?: string;
   sources: Array<TimelineEvent['sources'][number] & { linked: boolean }>;
 }
 
 type RawEvent = Pick<TimelineEvent, 'id' | 'year' | 'title' | 'type' | 'detail' | 'sources'> &
   Partial<Pick<TimelineEvent, 'status' | 'confidence' | 'confidenceReason'>>;
 
-/** Every event of a topic, newest first; the ones without a usable date go last. */
-export function apiEvents(timeline: readonly { events: readonly RawEvent[] }[], today: string): ApiEvent[] {
+/** Every event of a topic, newest first; the ones without a usable date go last. `slug`: the topic, for the address of each one's page. */
+export function apiEvents(timeline: readonly { events: readonly RawEvent[] }[], today: string, slug?: string): ApiEvent[] {
   const out: ApiEvent[] = [];
   for (const era of timeline) {
     for (const ev of era.events) {
+      const day = slug ? resolveEventDate(String(ev.year ?? '')) : null;
       const span = dateSpan(String(ev.year ?? ''), today);
       out.push({
         id: ev.id,
@@ -54,6 +58,7 @@ export function apiEvents(timeline: readonly { events: readonly RawEvent[] }[], 
         ...(ev.status ? { status: ev.status } : {}),
         ...(ev.confidence ? { confidence: ev.confidence } : {}),
         ...(ev.confidenceReason ? { confidenceReason: ev.confidenceReason } : {}),
+        ...(day ? { eventUrl: `https://watchboard.dev${eventPermalink(slug!, day, ev.id)}` } : {}),
         // `linked: false`: a name with no page recorded.
         sources: (ev.sources ?? []).map((s) => ({ ...s, linked: !!s.url })),
       });

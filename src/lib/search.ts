@@ -8,7 +8,7 @@
  * asked for by itself, in quotes, which only finds the word (in any of its
  * endings), and a query with a word nobody uses has no results.
  */
-import { fold, said } from './match';
+import { fold, queryWords, said, words } from './match';
 import type { FacetKey } from './search-facets';
 
 export const FACETS: readonly FacetKey[] = ['topic', 'type', 'entity', 'tracker', 'period'];
@@ -45,7 +45,7 @@ export function newestFirst<T extends { day?: string }>(rows: readonly T[]): T[]
   }).map((x) => x.row);
 }
 
-export interface PageData { url: string; excerpt: string; meta: { title?: string }; sub_results?: { title: string; url: string; excerpt: string }[] }
+export interface PageData { url: string; excerpt: string; /** All its text. */ content?: string; meta: { title?: string }; sub_results?: { title: string; url: string; excerpt: string }[] }
 export interface Hit { id: string; score: number; data: () => Promise<PageData> }
 type Counts = Record<string, Record<string, number>>;
 export interface SearchIndex {
@@ -100,6 +100,24 @@ export function excerptParts(html: string): { text: string; found?: true }[] {
   return html.split(/(<mark>.*?<\/mark>)/).filter(Boolean).map((p) => (p.startsWith('<mark>') ? { text: plain(p), found: true as const } : { text: plain(p) }));
 }
 
+/** The beginning two forms of a word share: "muertos" and "muerte", "deportados" and "deportación"; not "cáncer" and "canciller". */
+function sameWord(asked: string, found: string): boolean {
+  if (asked.startsWith(found) && asked.length - found.length <= 2) return true;
+  const need = asked.length <= 4 ? asked.length - (asked.length === 4 ? 1 : 0) : asked.length <= 6 ? asked.length - 1 : asked.length - 3;
+  return found.startsWith(asked.slice(0, need));
+}
+
+/**
+ * Whether a page says every word asked for, or a form of it. The index cuts
+ * words to a stem: "cáncer" is "canc" to it, and the first news of a search
+ * for it was a call between two "cancilleres" (31 Dec 2026).
+ */
+export function saysIt(query: string, d: Pick<PageData, 'content' | 'excerpt' | 'meta'>): boolean {
+  if (!d.content) return true;
+  const has = [...new Set(words(`${d.meta.title ?? ''} ${d.content}`))];
+  return queryWords(query).every((w) => has.some((x) => sameWord(w, x)));
+}
+
 export interface PageKind { kind: 'topic' | 'event' | 'entity' | 'edition' | 'page'; topic?: string; day?: string }
 
 /** What an address is of: `/es/gaza-war/events/2026-12-19-x/` → an event of gaza-war, of that day. */
@@ -117,5 +135,8 @@ export function pageKind(url: string, base: string, topics: ReadonlySet<string>)
 /** An edition holds five stories: the result is the one that says it, not the day. */
 export function shownPage(d: PageData, kind: PageKind): { title: string; url: string; excerpt: string } {
   const story = kind.kind === 'edition' ? d.sub_results?.find((s) => s.url.includes('#') && s.excerpt.includes('<mark>')) : undefined;
-  return story ?? { title: d.meta.title ?? d.url, url: d.url, excerpt: d.excerpt };
+  if (story) return story;
+  // A figure of the economy has its own place, often in a fold: "Bitcoin" opened the page of markets on the Fed.
+  const card = kind.kind === 'topic' ? d.sub_results?.find((s) => s.url.includes('#sec-econ-') && marked(s.excerpt).some((m) => words(s.title).includes(fold(m)))) : undefined;
+  return card ? { ...card, title: `${d.meta.title ?? ''}: ${card.title}`.replace(/^: /, '') } : { title: d.meta.title ?? d.url, url: d.url, excerpt: d.excerpt };
 }
