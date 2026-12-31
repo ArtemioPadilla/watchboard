@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-31T19:49:19.086Z",
+  "updatedAt": "2026-12-31T21:49:20.659Z",
   "actions": [
     {
       "at": "2026-12-21T00:50:21.352Z",
@@ -97,16 +97,6 @@
     }
   ],
   "failures": {
-    "51438183725": {
-      "runId": 51438183725,
-      "at": "2026-12-23T21:07:34Z",
-      "job": "notify",
-      "step": "Fail job if a post failed",
-      "error": "A tracker update post was rejected, has an unknown outcome, or the script crashed — see 'Post hourly tracker updates' and the private ops chat. Every attempted post is in telegram-sent.json, so a re-run does not re-post it.",
-      "signature": "telegram-notify.yml|notify|Fail job if a post failed|A tracker update post was rejected, has an unknown outcome, or the script crashed — see 'Post hourly tracker updates' and the private ops chat. Every attempted post is in telegram-sent.json, so a re-r",
-      "transient": false,
-      "doNotRerun": false
-    },
     "51732281093": {
       "runId": 51732281093,
       "at": "2026-12-25T05:32:12Z",
