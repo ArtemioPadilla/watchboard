@@ -38,22 +38,22 @@
   },
   {
     "id": "inflation-rate",
-    "label": "Inflación anual (nov 2026)",
-    "value": "91%",
+    "label": "Inflación punto a punto (al 21 dic 2026)",
+    "value": "94.9%",
     "color": "red",
-    "source": "Statistical Center of Iran via Latin Times (Dec 4, 2026)",
+    "source": "Trend News Agency (Dec 29, 2026)",
     "contested": true,
     "contestNote": "Las estimaciones varían según el método: antes, en 2026, el promedio oficial de 12 meses rondaba 54% y la tasa punto a punto 84-88%. Solo la de los alimentos llegó a 128% en agosto.",
-    "delta": "Up from 88.7% in October; Statistical Centre annual 80%, Central Bank 85.8% headline / 74.5% annual (Nov)",
+    "delta": "Up 3.9 points from 91% in the month to Nov 21",
     "deltaDetail": {
-      "value": 2.3,
+      "value": 3.9,
       "direction": "up",
-      "period": "since Oct 2026"
+      "period": "since Nov 2026"
     },
     "deltaNote": "La proyección anual de 68.9% del FMI parece ahora conservadora, dadas tasas persistentemente superiores a 84% en medio de la suspensión de exportaciones desde la isla de Kharg y el bloqueo naval.",
     "trend": "up",
-    "lastUpdated": "2026-12-19",
-    "sourceUrl": "https://www.latintimes.com/iran-inflation-food-prices-rial-slides-602162"
+    "lastUpdated": "2026-12-31",
+    "sourceUrl": "https://www.trend.az/iran/4262686.html"
   },
   {
     "id": "rial-exchange-rate-2026",
@@ -70,7 +70,7 @@
     },
     "deltaNote": "La tasa previa al conflicto era de ~580,000 IRR/USD. Funcionarios del régimen han reconocido el impacto devastador del bloqueo en el comercio; los precios de los bienes básicos han subido más de 400% desde que comenzó el conflicto.",
     "trend": "down",
-    "lastUpdated": "2026-12-19",
+    "lastUpdated": "2026-12-31",
     "sourceUrl": "https://www.aljazeera.com/economy/2026/11/29/irans-currency-hits-new-grim-milestone-of-3-million-rials-to-the-dollar"
   },
   {
@@ -121,15 +121,15 @@
   },
   {
     "id": "executions-2025-2026",
-    "label": "Ejecuciones en 2026 (hasta el 10 sep)",
-    "value": "549+",
+    "label": "Ejecuciones en 2026 (conteo preliminar de HRA)",
+    "value": "1,303+",
     "color": "red",
-    "source": "Iran Human Rights (Oslo) / Human Rights Watch / NCRI (Sep 25, 2026)",
-    "contested": false,
-    "contestNote": "El total real es mayor, porque el Estado oculta ejecuciones y no avisa a las familias. HRW y el Centro Abdorrahman Boroumand documentaron al menos 59 hombres ejecutados por cargos políticos entre marzo y agosto de 2026.",
-    "delta": "NCRI documented 78 executions Aug 23-Sep 22 (incl. 6 women, 9 Baluch citizens); student Najmeh Amini, 23, was sentenced to death Sep 16 after 8 months' detention in Mashhad following denial of a lawyer of her choosing",
-    "deltaNote": "El informe “Architects of Atrocities” de Amnistía Internacional del 16 de septiembre nombró a 87 funcionarios responsables de crímenes de lesa humanidad en la represión de 2022 y concluyó que la represión de 2025-2026 tiene las “mismas características”, pero a una escala aún mayor. El poder judicial comenzó a demoler la prisión de Gohardasht (Karaj) el 13 de septiembre, parte de un patrón más amplio de destrucción de pruebas en centros de detención y sitios de fosas comunes.",
-    "trend": "up",
-    "lastUpdated": "2026-09-25"
+    "source": "Human Rights Activists in Iran, via Iran International (Dec 25, 2026)",
+    "contested": true,
+    "contestNote": "HRA cuenta al menos 1,303 ejecuciones. Hengaw, que solo cuenta los casos que verificó, reporta al menos 790. Los medios estatales anunciaron solo una pequeña parte.",
+    "deltaNote": "HRA afirma que el total es 32.2% menor que en el mismo periodo de 2025 y el segundo más alto que ha registrado desde 2016.",
+    "trend": "down",
+    "lastUpdated": "2026-12-31",
+    "sourceUrl": "https://www.iranintl.com/en/202612251706"
   }
 ]

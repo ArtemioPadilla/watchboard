@@ -1,0 +1,97 @@
+[
+  {
+    "id": "kpi-days-of-insurgency",
+    "label": "Días desde el primer ataque",
+    "value": "3,374",
+    "color": "amber",
+    "source": "Calendar count from Oct 5, 2017",
+    "contested": false,
+    "dayCounter": {"from": "startDate", "mode": "daysSince"},
+    "lastUpdated": "2026-12-31T06:00:00Z"
+  },
+  {
+    "id": "kpi-conflict-deaths",
+    "label": "Muertes desde 2017 (ACLED, al 14 jun 2026)",
+    "value": "6,632",
+    "color": "red",
+    "source": "ACLED",
+    "sourceUrl": "https://acleddata.com/update/mozambique-conflict-monitor-update-17-june-2026",
+    "contested": true,
+    "contestNote": "Cuenta las muertes reportadas por violencia política en Cabo Delgado desde el 1 de octubre de 2017. Es anterior a las ofensivas posteriores de 2026 y excluye Niassa y Nampula.",
+    "lastUpdated": "2026-12-31T06:00:00Z",
+    "static": true
+  },
+  {
+    "id": "kpi-civilian-deaths",
+    "label": "Civiles muertos desde 2017 (al 14 jun 2026)",
+    "value": "2,772",
+    "color": "red",
+    "source": "ACLED",
+    "sourceUrl": "https://acleddata.com/update/mozambique-conflict-monitor-update-17-june-2026",
+    "contested": true,
+    "contestNote": "Solo víctimas mortales civiles reportadas en Cabo Delgado. Es probable que las muertes en zonas remotas estén subregistradas.",
+    "lastUpdated": "2026-12-31T06:00:00Z",
+    "static": true
+  },
+  {
+    "id": "kpi-idps",
+    "label": "Desplazados internos (OCHA, oct 2026)",
+    "value": "~664,000",
+    "color": "red",
+    "source": "OCHA",
+    "sourceUrl": "https://reliefweb.int/report/mozambique/mozambique-humanitarian-snapshot-october-2026-engpt",
+    "contested": false,
+    "lastUpdated": "2026-12-31T06:00:00Z"
+  },
+  {
+    "id": "kpi-new-displacement",
+    "label": "Nuevos desplazados, 24 nov – 11 dic 2026",
+    "value": "67,792",
+    "color": "red",
+    "source": "Norwegian Refugee Council",
+    "sourceUrl": "https://www.nrc.no/news/2026/Northern-Mozambique-people-flee-escalating-violence",
+    "contested": false,
+    "lastUpdated": "2026-12-31T06:00:00Z"
+  },
+  {
+    "id": "kpi-resettlement-centres",
+    "label": "Aún en centros de reasentamiento de Cabo Delgado",
+    "value": "~147,000",
+    "color": "amber",
+    "source": "Rio Times, citing INGD (Dec 10, 2026)",
+    "sourceUrl": "https://www.riotimesonline.com/mozambique-147000-displaced-remain-resettlement-centres-cabo-delgado",
+    "contested": false,
+    "lastUpdated": "2026-12-31T06:00:00Z"
+  },
+  {
+    "id": "kpi-hnrp-funding",
+    "label": "Plan humanitario 2026 financiado",
+    "value": "46.7%",
+    "color": "amber",
+    "source": "UN OCHA Financial Tracking Service",
+    "sourceUrl": "https://fts.unocha.org/plans/1506/summary",
+    "contested": false,
+    "delta": "US$249.8m of US$534.3m",
+    "lastUpdated": "2026-12-31T06:00:00Z"
+  },
+  {
+    "id": "kpi-ism-fighters",
+    "label": "Combatientes insurgentes estimados (ONU, mediados de 2026)",
+    "value": "400–500",
+    "color": "red",
+    "source": "AIM via AllAfrica, citing UN monitors",
+    "contested": true,
+    "contestNote": "El informe anterior del equipo de monitoreo de la ONU estimaba entre 250 y 350. No publica cómo se calcula el rango.",
+    "lastUpdated": "2026-12-31T06:00:00Z"
+  },
+  {
+    "id": "kpi-rwandan-force",
+    "label": "Tropas ruandesas desplegadas, más policías",
+    "value": "~5,000",
+    "color": "blue",
+    "source": "IntoRwanda, quoting President Kagame",
+    "sourceUrl": "https://intorwanda.com/article/rwanda-kagame-says-mozambique-mission-is-not-sustainable-without-proper-funding/",
+    "contested": false,
+    "lastUpdated": "2026-12-31T06:00:00Z"
+  }
+]

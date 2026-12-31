@@ -2,9 +2,9 @@
   {
     "id": "explosion-heard-riyadh-aerial-threat-alert-dec-31",
     "year": "Dec 31, 2026",
-    "title": "Se escucha una explosión en Riad tras una alerta de amenaza aérea",
+    "title": "La coalición liderada por Arabia Saudita afirma que destruyó un misil hutí lanzado contra Riad",
     "type": "attack",
-    "detail": "Una explosión se escuchó en la capital saudita el jueves 31 de diciembre, informó un periodista de AFP, después de que las autoridades emitieran brevemente una alerta de amenaza aérea. Residentes cercanos a la torre Al Majdoul, que los hutíes de Yemen habían amenazado con atacar, recibieron alertas en sus teléfonos para que permanecieran en interiores o en un lugar seguro. El periodista, a unos 6 km, no vio humo ni daños graves aparentes. Reuters informó de nuevos ataques hutíes contra Riad y señaló que los precios del petróleo subieron más de 2%.",
+    "detail": "La coalición dijo el jueves 31 de diciembre que destruyó un misil balístico hutí lanzado hacia la región de Riad. No hubo reportes inmediatos de daños ni víctimas. Los hutíes habían instado a desalojar la torre Al Majdoul, y las autoridades sauditas emitieron una alerta de peligro minutos después, que levantaron tras unos 10 minutos. Un periodista de la AFP escuchó una explosión en la capital. Los residentes cercanos a la torre recibieron alertas telefónicas que les pedían permanecer en un lugar seguro. El periodista, a unos 6 km, no vio humo ni daños graves aparentes. Reuters informó que los precios del petróleo subieron más de 2%.",
     "whyItMatters": "El estallido ocurrió después de que los hutíes pidieran a la gente evacuar la torre Al Majdoul, uno de los rascacielos más conocidos de Riad, al que calificaron de objetivo.",
     "sources": [
       {
@@ -19,6 +19,13 @@
         "tier": 2,
         "url": "https://www.reuters.com/business/energy/oil-prices-rise-more-than-2-after-fresh-houthi-strikes-riyadh-2026-12-31/",
         "pole": "western"
+      },
+      {
+        "name": "The Express Tribune",
+        "tier": 2,
+        "url": "https://tribune.com.pk/story/2648266/yemens-houthis-threaten-riyadh-commercial-tower-as-saudi-arabia-intercepts-missile",
+        "pole": "eastern",
+        "publishedAt": "2026-12-31T07:01:48Z"
       }
     ],
     "media": [
@@ -36,7 +43,52 @@
     ],
     "confidence": "high",
     "eventConfidence": "verified",
-    "confidenceReason": "An AFP journalist heard the explosion, as carried by The Hindu; Reuters reports fresh Houthi strikes on Riyadh. Neither full article could be opened, so the post text, link summaries and the start of The Hindu article were used. The text read gives no Saudi account of damage or casualties and does not say what exploded or where.",
-    "lastUpdated": "2026-12-31T04:40:42Z"
+    "confidenceReason": "The interception is the coalition's own account, reported by The Express Tribune (Reuters/Anadolu copy). An AFP journalist heard the explosion, as carried by The Hindu; Reuters reports fresh Houthi strikes on Riyadh. The full Reuters and Hindu articles could not be opened. No source read says outright that the explosion was the interception.",
+    "lastUpdated": "2026-12-31T07:55:46Z"
+  },
+  {
+    "id": "coalition-says-houthis-laying-naval-mines-red-sea-dec-31",
+    "year": "Dec 31, 2026",
+    "title": "La coalición liderada por Arabia Saudita afirma que los hutíes empezaron a sembrar minas navales en el sur del mar Rojo",
+    "type": "threat",
+    "detail": "La coalición dijo el jueves 31 de diciembre que los hutíes de Yemen han empezado a desplegar minas navales a la deriva, que amenazan la navegación comercial y las cadenas globales de suministro.",
+    "whyItMatters": "A principios de esta semana, un centro administrado por los hutíes pidió evacuar siete puertos sauditas del mar Rojo y advirtió que los barcos que ignoren esto podrían ser atacados.",
+    "sources": [
+      {
+        "name": "Reuters",
+        "tier": 2,
+        "url": "https://www.reuters.com/world/middle-east/saudi-led-coalition-says-yemens-houthis-have-begun-laying-naval-mines-southern-2026-12-31/",
+        "pole": "western"
+      }
+    ],
+    "confidence": "medium",
+    "eventConfidence": "official_claim",
+    "confidenceReason": "The coalition's own account, reported by Reuters and not independently verified. The Reuters article page could not be opened, so Reuters' own post and link summary were used.",
+    "lastUpdated": "2026-12-31T14:25:19Z",
+    "status": "unverified",
+    "media": []
+  },
+  {
+    "id": "yemen-army-claims-142-houthi-fighters-killed-taiz-dec-31",
+    "year": "Dec 31, 2026",
+    "title": "El ejército de Yemen asegura que 142 combatientes hutíes murieron en Taiz",
+    "type": "battle",
+    "detail": "La cifra es una afirmación del propio ejército, reportada el 31 de diciembre.",
+    "whyItMatters": "Taiz ha estado en el centro de los combates más recientes: el 30 de diciembre, los bombardeos allí dejaron 2 muertos y 60 heridos, según una oficina local.",
+    "sources": [
+      {
+        "name": "The Diplomatic Insight (via Google News)",
+        "tier": 3,
+        "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPNjJqcEhRd0ZkWGM3X1p0b1ZiZUtzRzZxcF9EVFp6WkZvZlJkN2NvbzlTVlZZdzludnB6THA2ZVZvMFJrSTctdDNGMElLMlZPUTNrYUFDdlBmSGU1TUsyZ3k3V3VBNkg4NUNfOXVZeFZWYlVic2JOSkpUd3Z6ejR2THFJNm85S1Btd1VQekh0UmJFNXpEcV9TdjJxQ3FsbGRyV2NEeg?oc=5",
+        "pole": "eastern",
+        "publishedAt": "2026-12-31T13:40:32Z"
+      }
+    ],
+    "status": "unverified",
+    "confidence": "low",
+    "eventConfidence": "unverified",
+    "confidenceReason": "Only the headline of one unlisted outlet, reached through Google News, was available; the article could not be opened. It does not give the day or period of the fighting. A second independent source or a tier 1-2 source is missing.",
+    "lastUpdated": "2026-12-31T14:25:19Z",
+    "media": []
   }
 ]

@@ -226,6 +226,20 @@
         "url": "https://www.arabnews.pk/world/russia-used-north-korean-ballistic-missiles-to-attack-ukraine-zelensky-says-3011494",
         "pole": "middle_eastern",
         "publishedAt": "2026-12-30T13:56:25Z"
+      },
+      {
+        "name": "RTE",
+        "tier": 2,
+        "url": "https://www.rte.ie/news/ukraine/2026/1230/1604305-ukraine-russia/",
+        "pole": "western",
+        "publishedAt": "2026-12-30T09:29:29Z"
+      },
+      {
+        "name": "Latin Times (via Google News)",
+        "tier": 3,
+        "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOYnkweVJJeE1nSmRhcENxUFVNejAtS2dqMVJvZkdsa2JxNS1lOVJLR0FkdWozMk9GX0xRY1NoNjZMdHRaS09yLW54aTRpSnR2UmRlcVdsV1EwLUs5Sk9QbHh5Z0hlTl9laUN6aTZUVEZQM3dGYlNwOXp3ekdkcXhzMHdXSm9SZ3c4eC1SNUVZaw?oc=5",
+        "pole": "western",
+        "publishedAt": "2026-12-31T15:20:08Z"
       }
     ],
     "media": [
@@ -244,11 +258,10 @@
     "weaponTypes": [
       "ballistic"
     ],
-    "status": "unverified",
-    "confidence": "low",
-    "eventConfidence": "unverified",
-    "confidenceReason": "Only one tier 3 outlet (arabnews.pk) was read for this statement; a tier 1-2 source or a second independent outlet is missing.",
-    "lastUpdated": "2026-12-30T14:11:10Z"
+    "confidence": "medium",
+    "eventConfidence": "official_claim",
+    "confidenceReason": "Zelensky's statement, reported by RTE and Arab News Pakistan. Only the headline of the Latin Times item was read. The claim about the missiles' origin is not independently confirmed.",
+    "lastUpdated": "2026-12-31T17:41:49Z"
   },
   {
     "id": "russia-ukraine-swap-350-prisoners-each-belarus-dec-30-2026",
@@ -285,20 +298,33 @@
         "url": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&at_campaign=rss",
         "pole": "western",
         "publishedAt": "2026-12-30T21:03:27Z"
+      },
+      {
+        "name": "Kyiv Independent",
+        "tier": 2,
+        "url": "https://kyivindependent.com/ukraine-returns-350-pows-from-russian-captivity-in-2nd-stage-of-new-years-exchange/",
+        "pole": "western",
+        "publishedAt": "2026-12-31T10:27:42Z"
+      },
+      {
+        "name": "Associated Press",
+        "tier": 2,
+        "url": "https://apnews.com/article/russia-ukraine-war-ceasefire-prisoner-exchange-bd174b4676c52a669054ea42af13f14a",
+        "pole": "western"
       }
     ],
     "confidence": "high",
     "eventConfidence": "official_claim",
     "confidenceReason": "The 350 figure is Russia's Defense Ministry's, carried by CBS News, RTE and AP; BBC reports 700 men swapped in the first phase.",
-    "lastUpdated": "2026-12-30T23:58:57Z",
+    "lastUpdated": "2026-12-31T14:27:12.153Z",
     "media": []
   },
   {
     "id": "ukrainian-strike-lgov-kursk-kills-ten-dec-30-2026",
     "year": "Dec 30, 2026",
-    "title": "El saldo del ataque ucraniano contra la ciudad rusa de Lgov sube a 18 muertos, dice el gobernador",
+    "title": "La cifra de muertos por el ataque ucraniano contra la ciudad rusa de Lgov sube a 23, según el gobernador",
     "type": "conflict.assault",
-    "detail": "El gobernador Alexander Khinshtein dijo la noche del miércoles 30 de diciembre que el ataque contra la ciudad de la región de Kursk mató a 18 personas e hirió a 40; antes había reportado 10 y luego 15. Fueron alcanzadas una tienda de comestibles, una estación de autobuses y dos instalaciones policiales. Una niña de cuatro años y su madre murieron mientras hacían compras, al igual que tres empleados de la tienda. Seis personas, en su mayoría policías, fueron halladas muertas bajo los escombros de una comisaría, entre ellas el jefe de la policía local. Cinco edificios de departamentos y una casa particular resultaron dañados. La vocera del Ministerio de Relaciones Exteriores de Rusia, Maria Zakharova, acusó a Kiev de intentar socavar la tregua de Año Nuevo. Ucrania no ha hecho comentarios públicos.",
+    "detail": "El gobernador Alexander Khinshtein dijo que el ataque del 30 de diciembre contra la ciudad de la región de Kursk mató a 23 personas e hirió a 39; a última hora de ese día había reportado 18 muertos. Entre los muertos hay una niña de cuatro años y su madre, tres empleados de una tienda de abarrotes y el jefe de la policía local. Una comisaría quedó parcialmente destruida. También resultaron dañadas tiendas, una farmacia, cinco edificios de departamentos y una instalación de energía. Meduza lo califica como el ataque más mortífero contra una ciudad rusa en tres años. La vocera del Ministerio de Relaciones Exteriores ruso, Maria Zakharova, acusó a Kiev de buscar socavar la tregua de Año Nuevo. Ucrania no ha hecho comentarios.",
     "whyItMatters": "Las muertes en la región fronteriza rusa de Kursk ocurrieron horas antes de que entrara en vigor una tregua de Año Nuevo entre los dos países.",
     "sources": [
       {
@@ -334,6 +360,13 @@
         "url": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&at_campaign=rss",
         "pole": "western",
         "publishedAt": "2026-12-30T21:03:27Z"
+      },
+      {
+        "name": "Meduza",
+        "tier": 2,
+        "url": "https://meduza.io/en/feature/2026/12/31/moscow-and-kyiv-begin-new-year-s-truce-a-day-after-ukrainian-strike-kills-23-in-russian-city",
+        "pole": "western",
+        "publishedAt": "2026-12-31T16:34:09Z"
       }
     ],
     "weaponTypes": [
@@ -341,8 +374,8 @@
     ],
     "confidence": "medium",
     "eventConfidence": "official_claim",
-    "confidenceReason": "Casualty figures come from the Kursk regional governor, relayed by the Kyiv Independent and BBC; the Kyiv Independent could not verify them and Ukraine had not commented.",
-    "lastUpdated": "2026-12-30T23:58:57Z",
+    "confidenceReason": "Casualty figures come from the Kursk regional governor; the latest (23 dead, 39 wounded) is relayed by Meduza. Ukraine had not commented.",
+    "lastUpdated": "2026-12-31T17:41:49Z",
     "media": [
       {
         "type": "image",
@@ -479,7 +512,7 @@
     "year": "Dec 30, 2026",
     "title": "La tregua de Año Nuevo entre Rusia y Ucrania entra en vigor",
     "type": "conflict.ceasefire",
-    "detail": "La pausa de 48 horas comenzó a las 21:00 GMT del miércoles 30 de diciembre y está previsto que dure hasta la tarde del 1 de enero, informa la BBC. Se produjo tras ataques mortales de ambos bandos y ofensivas rusas contra la infraestructura energética de Ucrania. Es la segunda de tres pausas previstas durante Navidad y Año Nuevo. La primera, el 24 y 25 de diciembre, se respetó en gran medida, sin violaciones graves, según la BBC.",
+    "detail": "La pausa de 48 horas comenzó a las 11:01 p. m., hora de Kiev, del miércoles 30 de diciembre, y está previsto que dure hasta la noche del 1 de enero. El Comando Europeo de EE. UU. dijo esa noche que estaba en vigor y que EE. UU. sigue facilitando un mecanismo de monitoreo. Se produjo tras ataques mortíferos de ambos bandos y ataques rusos contra la infraestructura energética de Ucrania. Es la segunda de tres treguas navideñas negociadas por EE. UU. La primera, el 24 y 25 de diciembre, se mantuvo en general sin violaciones graves, según la BBC.",
     "whyItMatters": "La pausa es temporal: Rusia ha dicho que no aceptará un cese al fuego permanente sin acuerdos.",
     "sources": [
       {
@@ -488,6 +521,13 @@
         "url": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&at_campaign=rss",
         "pole": "western",
         "publishedAt": "2026-12-30T21:03:27Z"
+      },
+      {
+        "name": "Kyiv Independent",
+        "tier": 2,
+        "url": "https://kyivindependent.com/us-monitors-new-year-ceasefire-as-2nd-russia-ukraine-holiday-truce-underway/",
+        "pole": "western",
+        "publishedAt": "2026-12-31T05:46:13Z"
       }
     ],
     "media": [
@@ -505,7 +545,7 @@
     ],
     "confidence": "high",
     "eventConfidence": "verified",
-    "confidenceReason": "BBC reporting that the truce took effect.",
-    "lastUpdated": "2026-12-30T23:58:57Z"
+    "confidenceReason": "BBC and Kyiv Independent reporting that the truce took effect, the latter quoting US European Command.",
+    "lastUpdated": "2026-12-31T07:55:53Z"
   }
 ]

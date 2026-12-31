@@ -9,7 +9,7 @@
     "delta": "+0.3°C vs wk centered Oct 14",
     "deltaNote": "La lectura más alta en el archivo semanal de la NOAA, que comienza en 1981; las dos semanas anteriores marcaron lo mismo. La elección del índice importa: las series de índice relativo (p. ej., CPC) marcan valores más bajos para la misma semana.",
     "trend": "up",
-    "lastUpdated": "2026-12-28",
+    "lastUpdated": "2026-12-31",
     "deltaDetail": {
       "value": 0.3,
       "direction": "up",
@@ -42,7 +42,7 @@
       "period": "since Oct 8"
     },
     "trend": "down",
-    "lastUpdated": "2026-12-28",
+    "lastUpdated": "2026-12-31",
     "sourceUrl": "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml"
   },
   {
@@ -104,18 +104,18 @@
   {
     "id": "cocoa-price-kpi",
     "label": "Precio del cacao",
-    "value": "$5,674/tonne",
+    "value": "$5,179/tonne",
     "color": "red",
-    "source": "Trading Economics (Dec 28, 2026)",
+    "source": "Trading Economics (Dec 31, 2026)",
     "contested": false,
-    "delta": "-$26/tonne since Dec 25",
+    "delta": "-$495/tonne since Dec 28",
     "deltaDetail": {
-      "value": -26,
+      "value": -495,
       "direction": "down",
-      "period": "since Dec 25"
+      "period": "since Dec 28"
     },
     "trend": "down",
-    "lastUpdated": "2026-12-28"
+    "lastUpdated": "2026-12-31"
   },
   {
     "id": "wmo-el-nino-persistence-probability",
@@ -164,17 +164,17 @@
   {
     "id": "singapore-psi-unhealthy",
     "label": "PSI de 24 h de Singapur (región central)",
-    "value": "38 (Good)",
+    "value": "35 (Good)",
     "color": "amber",
-    "source": "NEA, via data.gov.sg (Dec 30, 2026)",
+    "source": "NEA, via data.gov.sg (Dec 31, 2026)",
     "contested": false,
-    "delta": "-67 vs Sep 4 reading",
-    "deltaNote": "PSI de 24 horas de la NEA para la región central a las 4 p. m., hora de Singapur, del 30 de diciembre; las lecturas de 0 a 50 están en el rango “Bueno”. La lectura de 105 del 4 de septiembre estaba en el rango “Insalubre”.",
+    "delta": "-70 vs Sep 4 reading",
+    "deltaNote": "PSI de 24 horas de la NEA para la región central a las 4 p. m., hora de Singapur, del 31 de diciembre; las lecturas de 0 a 50 están en la categoría “Buena”. La lectura de 105 del 4 de septiembre estaba en la categoría “Insalubre”.",
     "trend": "down",
-    "lastUpdated": "2026-12-30",
-    "sourceUrl": "https://api-open.data.gov.sg/v2/real-time/api/psi?date=2026-12-30T16:00:00",
+    "lastUpdated": "2026-12-31",
+    "sourceUrl": "https://api-open.data.gov.sg/v2/real-time/api/psi?date=2026-12-31T16:00:00",
     "deltaDetail": {
-      "value": -67,
+      "value": -70,
       "direction": "down",
       "period": "since Sep 4"
     }

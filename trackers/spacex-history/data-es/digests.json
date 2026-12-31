@@ -1,6 +1,26 @@
 [
   {
     "date": "2026-12-31",
+    "title": "Actualización del tema Historia de SpaceX — 31 dic 2026",
+    "summary": "Musk dijo el 30 de diciembre que se restableció el acceso de SpaceX a la IA de Anthropic tras una disputa por usar Claude para entrenar a Grok. The Wall Street Journal informa que el Kremlin advirtió a Musk que los satélites Starlink podrían convertirse en objetivos; Moscú niega haberlo presionado. Está previsto que Musk testifique ante un comité de la Cámara de Representantes el 9 de febrero, y las acciones de SpaceX cerraron en 151.00 dólares el 30 de diciembre. Un lanzamiento del 26 de diciembre desde California cerró el año de Falcon 9 de la empresa con 133 vuelos según el conteo de KeepTrack.",
+    "sectionsUpdated": [
+      "events",
+      "kpis",
+      "map-points",
+      "claims",
+      "upcoming",
+      "coverage",
+      "meta"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-31T14:11:35Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
+    "date": "2026-12-31",
     "title": "Última hora: Elon Musk dijo que se restableció el acceso de SpaceX a Anthropic tras una disputa, informó Bloomberg el 30 de diciembre de 2026.",
     "summary": "Elon Musk dijo que se restableció el acceso de SpaceX a Anthropic tras una disputa, informó Bloomberg el 30 de diciembre de 2026.",
     "summaryEs": "Elon Musk dijo que el acceso de SpaceX a Anthropic se restableció tras una disputa, informó Bloomberg el 30 de diciembre de 2026.",
@@ -57,6 +77,20 @@
       "model": "claude",
       "generatedAt": "2026-12-29T17:12:54.591Z",
       "pipeline": "hourly-scan"
+    }
+  },
+  {
+    "date": "2026-12-26",
+    "title": "Actualización del tema Historia de SpaceX — sáb 26 dic 2026",
+    "summary": "Un Falcon 9 despegó de la Base de la Fuerza Espacial Vandenberg a las 2:28 p. m.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-31T14:47:07.033Z",
+      "pipeline": "ensure-digests"
     }
   },
   {
