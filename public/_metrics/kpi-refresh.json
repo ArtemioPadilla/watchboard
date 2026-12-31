@@ -1,22 +1,18 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-31T04:57:14.555Z",
+  "updatedAt": "2026-12-31T18:19:25.707Z",
   "trackers": {
     "ethiopia-conflict": {
-      "lastAttempt": "2026-12-24T08:37:23.548Z",
+      "lastAttempt": "2026-12-31T18:19:25.707Z",
       "notFound": [
-        "amhara-constituencies-cancelled",
-        "amhara-drone-strikes-march",
-        "amhara-woredas-fighting-election-week",
-        "election-voters-disenfranchised",
-        "fano-attack-rate-increase",
-        "tia-council-suspension-duration"
+        "acled-drone-strikes-2026-tigray"
       ],
-      "checked": 10,
-      "found": 4,
-      "searches": 5,
-      "fetches": 3,
+      "checked": 1,
+      "found": 0,
+      "searches": 9,
+      "fetches": 7,
       "notFoundStreak": {
+        "acled-drone-strikes-2026-tigray": 1,
         "amhara-constituencies-cancelled": 1,
         "amhara-drone-strikes-march": 1,
         "amhara-woredas-fighting-election-week": 1,
@@ -76,32 +72,25 @@
       }
     },
     "cuba-crises": {
-      "lastAttempt": "2026-12-24T08:37:23.548Z",
+      "lastAttempt": "2026-12-31T18:19:25.707Z",
       "notFound": [
-        "bay-of-pigs-prisoners",
         "cuban-doctors-abroad",
         "cuban-emigration-total",
-        "embargo-cost-to-cuba",
-        "infant-mortality-rate-2026",
         "international-hotel-chains-2026",
-        "internet-penetration",
-        "literacy-rate",
-        "nationwide-blackouts-2026"
+        "internet-penetration"
       ],
-      "checked": 10,
-      "found": 1,
-      "searches": 10,
-      "fetches": 2,
+      "checked": 6,
+      "found": 2,
+      "searches": 25,
+      "fetches": 32,
       "notFoundStreak": {
         "bay-of-pigs-prisoners": 2,
-        "cuban-doctors-abroad": 2,
-        "cuban-emigration-total": 1,
+        "cuban-doctors-abroad": 3,
+        "cuban-emigration-total": 2,
         "embargo-cost-to-cuba": 2,
         "gdp-decline-special-period": 1,
-        "infant-mortality-rate-2026": 1,
-        "international-hotel-chains-2026": 1,
-        "internet-penetration": 2,
-        "literacy-rate": 2,
+        "international-hotel-chains-2026": 2,
+        "internet-penetration": 3,
         "mariel-boatlift-emigrants": 1,
         "missile-crisis-days": 1,
         "nationwide-blackouts-2026": 1,
@@ -564,12 +553,19 @@
       }
     },
     "drc-conflict": {
-      "lastAttempt": "2026-12-19T08:35:11.585Z",
+      "lastAttempt": "2026-12-31T18:19:25.707Z",
       "notFound": [
-        "kpi-doha-framework-target",
-        "kpi-rubaya-status",
         "kpi-total-killed-since-2025"
-      ]
+      ],
+      "checked": 1,
+      "found": 0,
+      "searches": 8,
+      "fetches": 3,
+      "notFoundStreak": {
+        "kpi-doha-framework-target": 1,
+        "kpi-rubaya-status": 1,
+        "kpi-total-killed-since-2025": 2
+      }
     },
     "ukraine-war": {
       "lastAttempt": "2026-12-24T08:37:23.548Z",
@@ -1173,12 +1169,22 @@
       "notFound": 1,
       "rejected": 0,
       "mismatches": 0
+    },
+    {
+      "at": "2026-12-31T18:19:25.707Z",
+      "trackers": 3,
+      "checked": 8,
+      "changed": 1,
+      "verified": 1,
+      "notFound": 6,
+      "rejected": 0,
+      "mismatches": 0
     }
   ],
   "adaptive": {
     "count": 8,
     "changedAt": "2026-12-21T08:34:28.890Z",
-    "reason": "share 16 % is under 50 %",
+    "reason": "share 15 % is under 50 %",
     "ran": 3
   }
 }
