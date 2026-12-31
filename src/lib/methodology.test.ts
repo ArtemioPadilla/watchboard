@@ -10,6 +10,7 @@ import {
   correctionIssueUrl,
   reuseRequestIssueUrl,
   tierRows,
+  TIER_RULE_ES,
 } from './methodology';
 import { HIGH_THRESHOLD } from './keyword-match';
 import { MOMENTUM_MIN_SOURCES } from '../../scripts/lib/alert-worthiness';
@@ -24,6 +25,13 @@ describe('methodology page data', () => {
     expect(rows[1].listed).toContain('Reuters');
     expect(rows[3].listed).toContain('news.google.com');
     expect(rows[0].listed.some((h) => h === '*.gov')).toBe(true);
+  });
+
+  it('the Spanish rules name the outlets and bodies the English ones do', () => {
+    for (const tier of [1, 2, 3, 4] as const) {
+      const names = (s: string) => (s.match(/\(([^)]*)\)/)?.[1] ?? '').replace('Amnesty', 'Amnistía').replace(/[.…]+$/, '');
+      expect(names(TIER_RULE_ES[tier])).toBe(names(TIER_SCALE[tier]));
+    }
   });
 
   it('uses the thresholds the light scan uses', () => {

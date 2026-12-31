@@ -10,7 +10,7 @@
  */
 import { tierName } from '../../lib/tier-utils';
 import TierPill from './TierPill.astro';
-import { PIPELINE_NUMBERS, REPO_URL, correctionIssueUrl, tierRows } from '../../lib/methodology';
+import { PIPELINE_NUMBERS, REPO_URL, correctionIssueUrl, tierRows, TIER_RULE_ES } from '../../lib/methodology';
 import { coverageMethodNumbers } from '../../lib/coverage/coverage-node';
 import { MATCH_RULES } from '../../lib/coverage/cluster';
 import { MIN_OUTLETS, MIN_RATED_OUTLETS } from '../../lib/coverage/perspectives';
@@ -204,8 +204,7 @@ const cov = coverageMethodNumbers();
     {es ? (
       <p>
         Cada fuente lleva un nivel del 1 al 4. El nivel no lo elige el modelo: lo fija una tabla en el código, por
-        dominio, y una fuente nunca puede declarar un nivel mejor que el que la tabla le permite. La regla de cada nivel
-        se cita tal como está en el código (en inglés).
+        dominio, y una fuente nunca puede declarar un nivel mejor que el que la tabla le permite.
       </p>
     ) : (
       <p>
@@ -222,7 +221,7 @@ const cov = coverageMethodNumbers();
           {rows.map((r) => (
             <tr data-tier={r.tier}>
               <td><TierPill tier={r.tier} locale={locale} /> {tierName(r.tier, locale)}</td>
-              <td lang="en">{r.rule}</td>
+              <td>{es ? TIER_RULE_ES[r.tier] : r.rule}</td>
               <td class="method-listed">
                 {r.listed.join(', ')}
                 {r.listedCount > r.listed.length && (es ? ` … (${r.listedCount} en total)` : ` … (${r.listedCount} in all)`)}
@@ -491,6 +490,12 @@ const cov = coverageMethodNumbers();
   .method-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
   .method-table th, .method-table td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
   .method-table th { color: var(--text-secondary); font-size: 0.75rem; }
+  @media (max-width: 560px) {
+    .method-tiers thead { display: none; }
+    .method-tiers, .method-tiers tbody, .method-tiers tr, .method-tiers td { display: block; }
+    .method-tiers td { border-bottom: 0; overflow-wrap: anywhere; }
+    .method-tiers tr { border-bottom: 1px solid var(--border); }
+  }
   .method-listed { font-size: 0.8125rem; color: var(--text-muted); }
   .method-code-ref { font-family: var(--font-code); font-size: 0.75rem !important; }
 </style>

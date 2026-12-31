@@ -37,6 +37,14 @@ export interface TierRow {
   listedCount: number;
 }
 
+/** TIER_SCALE as the Spanish page says it. The table in English is the rule; a change there has to come here. */
+export const TIER_RULE_ES: Readonly<Record<Tier, string>> = {
+  1: 'Oficial: un gobierno, un ejército, un tribunal, un banco central, una agencia de la ONU u otro organismo entre gobiernos que habla por sí mismo, en su propio dominio.',
+  2: 'Medio grande: una redacción que cuenta la noticia ella misma (Reuters, AP, BBC, Al Jazeera, Le Monde…). Un medio nunca es nivel 1, cite a quien cite.',
+  3: 'Otros medios e instituciones: sitios de noticias que la tabla no lista, centros de estudio, ONG, grupos de investigación y universidades (CSIS, ISW, HRW, Amnistía…).',
+  4: 'Sin verificar: agregadores (Google News, Yahoo, MSN, AllAfrica…), redes sociales, wikis, blogs y todo lo que no dice de quién es.',
+};
+
 /** One row per tier, rule and lists taken from the table itself. */
 export function tierRows(sample = 12): TierRow[] {
   const official = [...OFFICIAL_HOST_SUFFIXES.map((s) => `*${s.startsWith('.') ? s : `.${s}`}`), ...OFFICIAL_HOSTS];

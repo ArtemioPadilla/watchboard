@@ -53,8 +53,8 @@ interface Props extends EventPageProps { locale?: EventLocale }
 
 const { config, event, adjacentEvents, allEvents = [], ogCutoff, alsoIn: alsoInEntries = [], story = { before: [], after: [] }, storyline, place, why, locale = 'en' } = Astro.props;
 const w = EVENT_TEXT[locale];
-// What the files keep in English only: captions and the note on the sources.
-const english = locale === 'en' ? undefined : 'en';
+// A photo's caption shows in the page's language or not at all: the credit stays. One without a photo is the only text there is.
+const caption = (m: { caption?: string; image?: string }) => { const said = m.caption ? localText(m.caption, locale) : undefined; return said?.lang && m.image ? undefined : said; };
 const graph = pageGraph();
 const keyActors = eventActors(graph, config.slug, event.id, locale);
 const offices = keyActors.flatMap((a) => officesHeld(a.id, event.resolvedDate, locale).map((o) => ({ ...o, name: a.label })));
@@ -271,12 +271,12 @@ const pageDescription = eventMetaDescription(event.detail);
                 <figure class="media-item">
                   {item.image && item.type !== 'video' ? (
                     <a href={item.url} target="_blank" rel="noopener noreferrer">
-                      <img src={item.image} alt={item.caption || event.title} loading="lazy" width="600" height="338" referrerpolicy="no-referrer" />
+                      <img src={item.image} alt={caption(item)?.text ?? event.title} loading="lazy" width="600" height="338" referrerpolicy="no-referrer" />
                     </a>
                   ) : item.type === 'video' ? (
                     item.image ? (
                       <a href={item.url} target="_blank" rel="noopener noreferrer" class="video-poster">
-                        <img src={item.image} alt={item.caption || event.title} loading="lazy" referrerpolicy="no-referrer" />
+                        <img src={item.image} alt={caption(item)?.text ?? event.title} loading="lazy" referrerpolicy="no-referrer" />
                         <span class="video-poster-play" aria-hidden="true">&#9654;</span>
                       </a>
                     ) : (
@@ -289,8 +289,8 @@ const pageDescription = eventMetaDescription(event.detail);
                       <span class="article-icon" aria-hidden="true">&#128196;</span><span>{w.read}</span>
                     </a>
                   )}
-                  {(item.caption || (item.image && photoCredit(item))) && (
-                    <figcaption>{item.caption && <span lang={english}>{item.caption} </span>}{photoCredit(item) && <cite>{item.image ? `${t('site.photo', locale)}: ` : ''}{photoCredit(item)}</cite>}</figcaption>
+                  {(caption(item) || (item.image && photoCredit(item))) && (
+                    <figcaption>{caption(item) && <span lang={caption(item)!.lang}>{caption(item)!.text} </span>}{photoCredit(item) && <cite>{item.image ? `${t('site.photo', locale)}: ` : ''}{photoCredit(item)}</cite>}</figcaption>
                   )}
                 </figure>
               ))}

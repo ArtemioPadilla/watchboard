@@ -22,6 +22,11 @@ const deps = (over: Partial<EditionDeps> = {}): EditionDeps => ({
 });
 
 describe('editionView', () => {
+  it('a Spanish story goes without its "why it matters" when nobody wrote it in Spanish', () => {
+    const e = { ...edition(), stories: [story(1, { why: { en: 'Because.' } })] };
+    expect(editionView(e, 'en', deps()).stories[0].why?.text).toBe('Because.');
+    expect(editionView(e, 'es', deps()).stories[0].why).toBeUndefined();
+  });
   it('English headlines open the event, Spanish ones the topic in Spanish with the event beside it', () => {
     const en = editionView(edition(), 'en', deps());
     const es = editionView(edition(), 'es', deps());

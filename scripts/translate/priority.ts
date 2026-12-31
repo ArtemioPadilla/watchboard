@@ -24,11 +24,12 @@
  *   3. digests — digest entries dated in the last `RECENT_DIGEST_DAYS` (14)
  *   4. backlog — everything else: event partitions of the last
  *                `MONTH_EVENT_DAYS` (30) days first (small files, the next
- *                thing the timeline shows; spending this part of the budget
- *                on one tracker's timeline.json instead completes ~10 files a
- *                run rather than ~380, simulated 2026-12-19), then the
- *                previous order (timeline, claims and political, the other
- *                files, older partitions newest first, older digest entries)
+ *                thing the timeline shows), then the rest of each topic's
+ *                page, whole topics in order of readers: what is disputed, who
+ *                is who, its history, its map (until 30 Dec 2026 every topic's
+ *                history went before any topic's disputes, and readers of the
+ *                most read pages found 60 % of the text in English); then the
+ *                other files, older partitions newest first, older digests
  *
  * Within a tier, trackers go by audience (owner decision L1, "Spanish and
  * LatAm first" for the website): Mexico, then Latin America, then the rest.
@@ -67,12 +68,14 @@ export const TIER_LABELS: Record<number, string> = {
 /** Order inside the backlog: the previous tiers, kept so the backlog drains as before. */
 export const BACKLOG_GROUPS = {
   monthEvents: 0,
-  timeline: 1,
-  claimsPolitical: 2,
-  otherFiles: 3,
-  olderEvents: 4,
-  olderDigests: 5,
+  topicPage: 1,
+  otherFiles: 2,
+  olderEvents: 3,
+  olderDigests: 4,
 } as const;
+
+/** The rest of a topic's page, in the order it is read. */
+const TOPIC_PAGE = ['claims.json', 'political.json', 'timeline.json', 'map-points.json', 'casualties.json', 'econ.json'];
 
 /** The virtual files of page-words.ts: a topic's own names, and the figures it writes in words. */
 export const NAMES_FILE = 'tracker.json';
@@ -147,8 +150,7 @@ export function priorityOf(file: PriorityFile, rootIndex: number, now: number): 
     const entry = Array.isArray(file.data) && rootIndex >= 0 ? file.data[rootIndex] : undefined;
     return isRecentDigest(entry, now) ? { tier: TIERS.recentDigests, group: 0, sub: rootIndex } : { tier: TIERS.backlog, group: BACKLOG_GROUPS.olderDigests, sub: rootIndex };
   }
-  if (rel === 'timeline.json') return { tier: TIERS.backlog, group: BACKLOG_GROUPS.timeline, sub: 0 };
-  if (rel === 'claims.json' || rel === 'political.json') return { tier: TIERS.backlog, group: BACKLOG_GROUPS.claimsPolitical, sub: 0 };
+  if (TOPIC_PAGE.includes(rel)) return { tier: TIERS.backlog, group: BACKLOG_GROUPS.topicPage, sub: TOPIC_PAGE.indexOf(rel) };
   return { tier: TIERS.backlog, group: BACKLOG_GROUPS.otherFiles, sub: 0 };
 }
 
