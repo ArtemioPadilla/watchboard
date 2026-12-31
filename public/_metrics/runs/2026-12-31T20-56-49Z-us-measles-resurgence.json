@@ -1,0 +1,27 @@
+{
+  "timestamp": "2026-12-31T20:56:49Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "us-measles-resurgence"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "sourceFetch": [
+    {
+      "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxOc0VUaXY1d1M2c3ZmQ0V0bnJ4TldhelhSbDJtTzBncVY5Ylg2ZjI3ZFAyOU5hQktqVEhKcXNyMHNZMlNDSGxYdVBLZllwcFY3MUhCM1VmQkdXbVBzMFk2UE9PZ2t6ZjVYdXZoVHBkVFRBS0VXNE5jcmM4TGtHZEMtVW5PekhTenBPcEEwZ3UxVnRZRENJT19SSlYxY3kyQ1FfWUhsVTRPSVYzSEhnQV8yTWIxSjVlYm9iU0VOVk9Ca1k2alhKT0JwaVdsQk5LNlRvanpyX21MTWhfUDF5RnVweg?oc=5",
+      "kind": "aggregator",
+      "ok": false
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPZ3NONEREbFdTYWNvbGtuN1hiNk9LUUl2SnBvM08zYkdpMTdZdzRTcEdiamtUeEIxWERvcXBNOTBTSDUza3dZaFpoNU1PWUgyWk95c2dRc2M4ak9CRXlvLXl1NmU0a01jSGZ0Qk5BTGpRdEVNSXZPY3duVzBpbWp6cjJLSjByLXJ0b045VkhPUzNNYVRvUy1qa3ZRc0dMb3ZPRnNIa3hVRlRoOGwtT0swR210V2ZLRzRv0gHMAUFVX3lxTE9ZTHBqY2drSUhZeHFGQmdiQlhqU3JqYUNMODg1dXRiTjl4RkhGb0tCSmwzRktCTXFCZGVieFFkaGItS01MT2hpb0VPb05DQkdLTFljdk1zUDdWU2xRcWNDUUFDbHRfd0lBdXJSOG4wSW1DNVFGZVdjYlY2a3BFbmhHZTRuUUZUWG5vMkZWSndNeENCUGRHWFlYTEYyRTdISVFNOTAwX1JIcmZBRzY3QnN1NHpqeHEzWlNac3lJd0ZwMU9xNFhmeDl5Vl9nWA?oc=5",
+      "kind": "aggregator",
+      "ok": false
+    }
+  ]
+}
