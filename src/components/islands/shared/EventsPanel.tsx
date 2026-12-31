@@ -36,6 +36,8 @@ interface Props {
   /** Events with a map point of the same id: opening one selects it (audit F1). */
   locatableIds?: ReadonlySet<string>;
   onLocate?: (eventId: string) => void;
+  /** Some categories are off: they left the map, and the list says it still has every event. */
+  someHidden?: boolean;
 }
 
 const POLE_LABELS: Record<string, string> = {
@@ -45,7 +47,7 @@ const POLE_LABELS: Record<string, string> = {
   international: 'I',
 };
 
-export default function EventsPanel({ events, window: win, isOpen, onToggle, variant, activeEventId, locatableIds, onLocate }: Props) {
+export default function EventsPanel({ events, window: win, isOpen, onToggle, variant, activeEventId, locatableIds, onLocate, someHidden = false }: Props) {
   const p = variant;
   const locale = useLocale();
   const uid = useId();
@@ -136,6 +138,7 @@ export default function EventsPanel({ events, window: win, isOpen, onToggle, var
       </div>
 
       <div className="map-events-list">
+        {someHidden && list.total > 0 && <p className="map-events-note">{t('map.listUnfiltered', locale)}</p>}
         {list.total === 0 ? (
           <div className="map-events-empty">{t('globe.noEvents', locale)}</div>
         ) : (
@@ -185,7 +188,7 @@ export default function EventsPanel({ events, window: win, isOpen, onToggle, var
                           aria-controls={isExpanded ? detailId : undefined}
                           onClick={() => toggleCard(ev)}
                         >
-                          {ev.title}
+                          <span className="en-mark" lang={ev.lang}>{ev.title}</span>
                         </button>
                       </h4>
                       {ev.weaponTypes && ev.weaponTypes.length > 0 && (
@@ -206,7 +209,8 @@ export default function EventsPanel({ events, window: win, isOpen, onToggle, var
 
                     {isExpanded && (
                       <div id={detailId} className="map-event-detail">
-                        {paragraphs(ev.detail).map((p, i) => <p key={i} className="map-event-body">{p}</p>)}
+                        {paragraphs(ev.detail).map((p, i) => <p key={i} className="map-event-body" lang={ev.lang}>{p}</p>)}
+                        {onLocate && !locatableIds?.has(ev.id) && <p className="map-events-note">{t('map.eventNoPlace', locale)}</p>}
 
                         <div className="map-event-sources">
                           {ev.sources.map((src, i) => (

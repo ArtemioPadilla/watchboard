@@ -1,9 +1,16 @@
 import { describe, expect, it } from 'vitest';
-import { globeOffered, globePlaceCount, MIN_GLOBE_PLACES } from './globe-offer';
+import { globeAddress, globeOffered, globePlaceCount, MIN_GLOBE_PLACES } from './globe-offer';
 import { loadTrackerConfig } from './tracker-registry';
 import { loadTrackerData } from './data';
 
 const places = (n: number) => Array.from({ length: n }, (_, i) => ({ id: `p${i}` }));
+
+describe('globeAddress', () => {
+  it('takes the dates, the item and the filters of the map, and not its camera', () => {
+    expect(globeAddress('/x/globe/', '?lat=25&lon=54&zoom=6&layers=&from=2026-12-01&sel=p.mines&hide=a%2Cb&utm_source=y')).toBe('/x/globe/?from=2026-12-01&sel=p.mines&hide=a%2Cb');
+    expect(globeAddress('/x/globe/', '')).toBe('/x/globe/');
+  });
+});
 
 describe('globeOffered', () => {
   it('needs the globe enabled', () => {

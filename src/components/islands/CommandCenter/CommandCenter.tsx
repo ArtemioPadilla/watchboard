@@ -158,7 +158,7 @@ function CommandCenterInner({
   });
   const [showHelp, setShowHelp] = useState(false);
   const [showAlerts, setShowAlerts] = useState(false);
-  const dossierTrackers = useMemo(() => trackers.map(t => ({ slug: t.slug, name: t.name, country: t.country, geoPath: t.geoPath, region: t.region, lastUpdated: t.lastUpdated })), [trackers]);
+  const dossierTrackers = useMemo(() => trackers.map(t => ({ slug: t.slug, name: locale === 'en' ? t.name : t.shortName, country: t.country, geoPath: t.geoPath, region: t.region, lastUpdated: t.lastUpdated })), [trackers, locale]);
   const dossier = useDossier(dossierTrackers);
   // Count for the nav button; the panel re-uses the same cached file.
   const alertsFeed = useAlerts(true);
@@ -215,6 +215,8 @@ function CommandCenterInner({
   const [mobileTab, setMobileTab] = useState<'live' | 'trackers'>('live');
   /** The story under the globe on a phone, marked on it. */
   const [storySlug, setStorySlug] = useState<string | null>(null);
+  /** ❚❚ under the globe stops the globe too. */
+  const [storiesPlaying, setStoriesPlaying] = useState(true);
   /** The phone's list was open when the topic was chosen: closing the card goes back to it. */
   const backToList = useRef(false);
 
@@ -650,6 +652,7 @@ function CommandCenterInner({
             onToggleRadioLayer={handleToggleRadioLayer}
             onRetryRadioLayer={handleRetryRadioLayer}
             onUserInteract={handleGlobeInteract}
+            resting={isMobile && !storiesPlaying}
           />
         </Suspense>
         {!isMobile && (
@@ -706,6 +709,7 @@ function CommandCenterInner({
           selected={activeTracker ? trackers.find((x) => x.slug === activeTracker) : undefined}
           onClose={() => handleSelect(null)}
           onTrackerChange={handleStoryTrackerChange}
+          onPlayingChange={setStoriesPlaying}
           enabled={isMobile && mobileTab === 'live'}
           locale={locale}
         />

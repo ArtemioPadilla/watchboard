@@ -491,6 +491,8 @@ body::before {
   font: 600 var(--size-note)/1 var(--font-text);
   cursor: pointer;
 }
+/* From before these dates: a thinner, broken ring, and its number as plain to read. */
+.map-cluster.is-past { border: 1px dashed color-mix(in srgb, var(--cluster-color, var(--accent-blue)) 60%, var(--border-light)); color: var(--text-secondary); font-weight: 400; }
 .leaflet-marker-icon.map-cluster-icon:focus-visible { outline: none; }
 .leaflet-marker-icon.map-cluster-icon:focus-visible .map-cluster { outline: 2px solid var(--text-primary); outline-offset: 2px; }
 .map-offmap-chip {
@@ -537,6 +539,9 @@ body::before {
 .map-controls-overlay > * { pointer-events: auto; flex-shrink: 0; }
 /* The dossier takes this corner while it is open. */
 .map-container:has(.map-dossier) .map-controls-overlay { visibility: hidden; }
+
+/* With the layers open they have the whole column: under the filters two rows of them showed. */
+.map-controls-overlay:has(> .map-layers-panel) > :not(.map-layers-panel, .map-sheet-head) { display: none; }
 
 /* One group per category family (map-style.ts groupByFamily): the gap
    between groups is the legend's grouping on the 2D map. */
@@ -605,6 +610,8 @@ body::before {
   padding: 0.15rem 0.45rem;
   box-shadow: none;
 }
+
+.dark-tooltip.leaflet-tooltip.is-past { color: var(--text-secondary); font-weight: 400; }
 
 .dark-tooltip.leaflet-tooltip::before {
   display: none;
@@ -719,6 +726,8 @@ body::before {
 .map-events-title:focus { outline: none; }
 .map-events-title:focus-visible { outline: 1px solid var(--accent-blue); outline-offset: 2px; }
 
+.map-events-note { margin: 0 2px 8px; font-size: var(--size-note); line-height: 1.4; color: var(--text-secondary); }
+.map-event-detail .map-events-note { margin: 8px 0 0; }
 .map-events-date {
   font-size: var(--size-note);
   color: var(--text-secondary);
@@ -764,20 +773,21 @@ body::before {
   border-radius: 2px;
 }
 
-.map-events-close {
-  background: none;
-  border: none;
-  color: var(--text-muted);
-  cursor: pointer;
-  font-size: var(--size-title);
-  line-height: 1;
+/* One × for every panel over a map, as big as a finger; its margin keeps the head's height. */
+.map-events-close, .map-layers-close, .sel-card-close, .dossier-close, .radio-card-close {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  margin: -8px -8px -8px 0;
   padding: 0;
-  transition: color 0.15s;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--text-secondary);
+  font: 400 var(--size-title)/1 var(--font-text);
+  cursor: pointer;
 }
-
-.map-events-close:hover {
-  color: var(--text-primary);
-}
+:is(.map-events-close, .map-layers-close, .sel-card-close, .dossier-close, .radio-card-close):is(:hover, :focus-visible) { background: var(--fill-hover); color: var(--text-primary); }
 
 .map-events-list {
   overflow-y: auto;
@@ -971,8 +981,7 @@ body::before {
   max-width: calc(100% - 20px);
   display: flex;
   flex-direction: column;
-  /* Shrinks to the room left in the column, which ends above the time bar;
-  its list scrolls. */ flex: 0 1 auto;
+  /* No taller than the column, which ends above the time bar; its list scrolls. */ flex: 0 1 auto;
   min-height: 96px;
   animation: mapPanelSlideIn 0.2s ease;
 }
@@ -987,21 +996,6 @@ body::before {
 
 .map-layers-title {
   font: 600 var(--size-title)/1.25 var(--font-title);
-  color: var(--text-primary);
-}
-
-.map-layers-close {
-  background: none;
-  border: none;
-  color: var(--text-muted);
-  cursor: pointer;
-  font-size: var(--size-body);
-  line-height: 1;
-  padding: 0;
-  transition: color 0.15s;
-}
-
-.map-layers-close:hover {
   color: var(--text-primary);
 }
 
@@ -1852,17 +1846,6 @@ body::before {
   font: 600 var(--size-title)/1.25 var(--font-title);
   flex: 1;
 }
-.dossier-close {
-  min-width: 28px;
-  min-height: 28px;
-  border: none;
-  background: none;
-  color: var(--text-secondary);
-  font-size: var(--size-title);
-  line-height: 1;
-  cursor: pointer;
-}
-.dossier-close:hover { color: var(--text-primary); }
 .dossier-body {
   padding: 10px 12px;
   display: grid;
@@ -1931,19 +1914,12 @@ body::before {
 
 .radio-card-close {
   position: absolute;
-  top: 8px; right: 10px;
-  background: none; border: none;
-  color: var(--text-muted);
-  cursor: pointer;
-  font-size: var(--size-title);
-  line-height: 1;
-  transition: color 0.15s;
+  top: 8px; right: 8px;
 }
-.radio-card-close:hover { color: var(--text-primary); }
 
 .radio-card-title {
   font: 600 var(--size-title)/1.25 var(--font-title);
-  margin: 0 1.25rem 0.35rem 0;
+  margin: 0 2rem 0.35rem 0;
 }
 
 .radio-card-meta {
@@ -2115,7 +2091,7 @@ body::before {
 /* Phones: the two switches are 44 px and stand one under the other, below the bar. */
 @media (max-width: 767px) {
   .cc-globe .globe-lights-toggle,
-  .cc-globe .globe-radio-toggle { top: 48px; width: 44px; height: 44px; z-index: 60; }
+  .cc-globe .globe-radio-toggle { top: 48px; min-width: 44px; height: 44px; padding-inline: 0.7rem; z-index: 60; }
   .cc-globe .globe-radio-toggle { top: 100px; }
   /* At the foot of a globe this small, clear of what is on it. */
   .cc-globe .cc-radio-layer-status { inset: auto 10px 8px auto; max-width: calc(100% - 20px); z-index: 60; }

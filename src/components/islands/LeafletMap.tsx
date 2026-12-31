@@ -92,10 +92,21 @@ interface Props {
   onMap?: (map: L.Map) => void;
   /** On a touch screen one finger scrolls the page past the map and two move it. */
   pageScroll?: boolean;
+  /** What the map is and how many places it has in these dates, for who reaches it with a key. */
+  name?: string;
+}
+
+const quiet = new WeakSet<L.Map>();
+/** A move of ours, not of the reader: full screen and back still frames the places again (SizeWatcher). */
+export function moveQuietly(map: L.Map, act: () => void): void {
+  quiet.add(map);
+  try { act(); } finally { quiet.delete(map); }
 }
 
 /** Opacity factor of what is not selected while something is. */
 const DIMMED = 0.3;
+/** The same for a group: its number can still be read. */
+const DIMMED_GROUP = 0.6;
 
 /** Points closer than this on screen are one marker with a count (plan F3). */
 /** Height of a one-line tooltip label, padding included. */
@@ -112,15 +123,15 @@ const PLACE_NAMES_URL = 'https://server.arcgisonline.com/ArcGIS/rest/services/Ca
 const clusterSize = clusterMarkerSize;
 
 const clusterIcons = new Map<string, L.DivIcon>();
-/** One icon object per count and colour: a new one would make Leaflet rebuild the element, and drop its name. */
-function clusterIcon(count: number, color: string): L.DivIcon {
-  const key = `${count}|${color}`;
+/** One icon object per look: a new one would make Leaflet rebuild the element, and drop its name. */
+function clusterIcon(count: number, color: string, past: boolean): L.DivIcon {
+  const key = `${count}|${color}|${past}`;
   let icon = clusterIcons.get(key);
   if (!icon) {
     const size = clusterSize(count);
     icon = L.divIcon({
       className: 'map-cluster-icon',
-      html: `<span class="map-cluster" style="--cluster-color:${color};width:${size}px;height:${size}px">${count}</span>`,
+      html: `<span class="map-cluster${past ? ' is-past' : ''}" style="--cluster-color:${color};width:${size}px;height:${size}px">${count}</span>`,
       iconSize: [size, size],
       iconAnchor: [size / 2, size / 2],
     });
@@ -349,19 +360,20 @@ function GroundClickReporter({ onGroundClick }: { onGroundClick?: (lat: number, 
     };
     map.on('contextmenu', handler);
     // Keyboard path (A11Y-02): right-click and long-press have no keyboard
-    // equivalent, so Enter on the focused map (Leaflet makes the container
+    // equivalent, so Shift+Enter on the focused map (Leaflet makes the container
     // focusable; arrows pan, +/- zoom) opens the dossier for the map centre.
+    // Enter alone did, and opened it for who only asked where they were.
     // Only when the container itself has focus — Enter on a marker or a
     // popup button keeps its own meaning.
     const container = map.getContainer();
     const onKey = (e: KeyboardEvent) => {
-      if (e.key !== 'Enter' || e.target !== container) return;
+      if (e.key !== 'Enter' || !e.shiftKey || e.target !== container) return;
       e.preventDefault();
       const c = map.getCenter();
       onGroundClick(c.lat, c.lng);
     };
     container.addEventListener('keydown', onKey);
-    container.setAttribute('aria-keyshortcuts', 'Enter');
+    container.setAttribute('aria-keyshortcuts', 'Shift+Enter');
     return () => {
       map.off('contextmenu', handler);
       container.removeEventListener('keydown', onKey);
@@ -484,6 +496,17 @@ function PlainCredit() {
   return null;
 }
 
+/** The focusable container's name: without one a reader heard every number of the map in a row. */
+function MapName({ name }: { name: string }) {
+  const map = useMap();
+  useEffect(() => {
+    const el = map.getContainer();
+    el.setAttribute('role', 'region');
+    el.setAttribute('aria-label', name);
+  }, [map, name]);
+  return null;
+}
+
 /** Hands the Leaflet map to the owner once (the compare view syncs two maps). */
 function MapReady({ onMap }: { onMap: (map: L.Map) => void }) {
   const map = useMap();
@@ -519,7 +542,7 @@ function SizeWatcher({ bounds, refit }: { bounds?: L.LatLngBounds; refit: boolea
     let ours = false;
     let frame = 0;
     const byUs = (act: () => void) => { ours = true; act(); ours = false; };
-    const onMove = () => { if (!ours) moved.current = true; };
+    const onMove = () => { if (!ours && !quiet.has(map)) moved.current = true; };
     const fit = () => {
       if (container.clientWidth === 0 || container.clientHeight === 0) return;
       fitted.current = true;
@@ -632,7 +655,7 @@ export default function LeafletMap({
   flights, terminatorPolygon, currentDate, timeWindow, aging = false, isPlaying,
   events, showFactCards, mapCenter, mapBounds, initialView, onViewChange, onGroundClick, geoLayers,
   onBackgroundClick, selectedPointIds, selectedLineId, selectionLabel, focus,
-  features = profileFeatures('neutral'), onSelectStack, passive = false, story = false, onMap, pageScroll = false,
+  features = profileFeatures('neutral'), onSelectStack, passive = false, story = false, onMap, pageScroll = false, name,
 }: Props) {
   const locale = useLocale();
   const center: LatLngExpression = mapCenter ? [mapCenter.lat, mapCenter.lon] : [29, 49];
@@ -711,18 +734,19 @@ export default function LeafletMap({
     const always = new Set<string>();
     const add = (pt: MapPoint, offset: number, text = shortLabel(pt.label)) => {
       const w = worldPx(pt.lat, pt.lon, zoom);
-      cands.push({ id: pt.id, x: w.x, y: w.y, w: estimateLabelWidth(text), h: LABEL_HEIGHT_PX, priority: labelPriority(pt, newest), offset });
+      cands.push({ id: pt.id, x: w.x, y: w.y, w: estimateLabelWidth(text), h: LABEL_HEIGHT_PX, priority: labelPriority(pt, newest) + (inWindow(pt) ? IN_WINDOW_PRIORITY : 0), offset });
     };
     if (ringPoint) {
       add(ringPoint, 14, clipLabel(selectionLabel ?? ringPoint.label, SELECTED_LABEL_MAX_CHARS));
       always.add(ringPoint.id);
     }
-    // Only what is inside the time window is named.
     for (const pt of basePoints) if (!selectedPointIds?.has(pt.id)) add(pt, 14);
     for (const pt of frontPoints) if (showPermanentLabel(pt) && inWindow(pt) && !selectedPointIds?.has(pt.id)) add(pt, 10);
     for (const c of clusters) {
       const lead = c.members[0];
-      if (showPermanentLabel(lead) && inWindow(lead) && !selectedPointIds?.has(lead.id)) add(lead, countOf(c) > 1 ? 13 : 8);
+      // A city from before these dates has its name where there is room left: the
+      // map of Sudan named the capitals round it and none of its own.
+      if (showPermanentLabel(lead) && (inWindow(lead) || !story) && !selectedPointIds?.has(lead.id)) add(lead, countOf(c) > 1 ? 13 : 8);
     }
     // A name never covers another marker of the window (audit F5).
     const obstacles: Obstacle[] = [];
@@ -757,7 +781,7 @@ export default function LeafletMap({
   const above = (pt: MapPoint) => (selectedPointIds?.has(pt.id) ? 40_000 : inWindow(pt) ? 20_000 : 0) + (4 - pt.tier) * 2_000;
   /** A marker's name: always drawn when it fits, else on hover. */
   const tag = (pt: MapPoint, gap: number) => (
-    <Tooltip key={isLabelled(pt.id) ? 'label' : 'hover'} permanent={isLabelled(pt.id)} direction="top" offset={[0, -gap]} className="dark-tooltip">
+    <Tooltip key={isLabelled(pt.id) ? 'label' : 'hover'} permanent={isLabelled(pt.id)} direction="top" offset={[0, -gap]} className={isLabelled(pt.id) && !inWindow(pt) ? 'dark-tooltip is-past' : 'dark-tooltip'}>
       {tooltipText(pt)}
     </Tooltip>
   );
@@ -810,6 +834,7 @@ export default function LeafletMap({
         <>
           <ScrollZoomGuard on={pageScroll} />
           <PlainCredit />
+          {name && <MapName name={name} />}
           <TouchPanGuard on={pageScroll} />
           <MarkerKeyboardNav />
           <ViewReporter onViewChange={onViewChange} />
@@ -1017,9 +1042,10 @@ export default function LeafletMap({
           <Marker
             key={`cl-${c.id}-${c.members.length}-${counted.length}`}
             position={[c.lat, c.lon]}
-            icon={clusterIcon(counted.length, catIndex.resolve(pt.cat).color)}
+            icon={clusterIcon(counted.length, catIndex.resolve(pt.cat).color, !inWindow(pt))}
             title={name}
-            opacity={selected ? 1 : dim(false) * Math.max(...c.members.map(timeOf))}
+            // A number has to be read: what is from before these dates is quieter by its look (`is-past`).
+            opacity={hasSelection && !selected ? DIMMED_GROUP : 1}
             zIndexOffset={above(pt)}
             keyboard={false}
             eventHandlers={{ click: open, add: nameMarker(name, locale) }}

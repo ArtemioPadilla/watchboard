@@ -9,6 +9,7 @@ import type { APIRoute } from 'astro';
 import { loadAllTrackers } from '../../lib/tracker-registry';
 import { loadTrackerData } from '../../lib/data';
 import { hasSpanishPage } from '../../lib/event-link';
+import { topicName } from '../../lib/local-text';
 import { flattenTimelineEvents } from '../../lib/timeline-utils';
 
 const MAX_POINTS_PER_TRACKER = 20;
@@ -17,7 +18,7 @@ export const GET: APIRoute = async () => {
   const trackers = loadAllTrackers().filter((t) => t.status !== 'draft');
   const out = {
     generated: new Date().toISOString(),
-    trackers: [] as Array<{ slug: string; name: string; country?: string; geoPath?: string[]; region?: string; lastUpdated?: string; mapCenter?: { lon: number; lat: number } }>,
+    trackers: [] as Array<{ slug: string; name: string; own: Record<'es' | 'fr' | 'pt', string>; country?: string; geoPath?: string[]; region?: string; lastUpdated?: string; mapCenter?: { lon: number; lat: number } }>,
     points: [] as Array<{ slug: string; id: string; label: string; date: string; lat: number; lon: number; eventDate?: string; es?: true }>,
   };
   for (const t of trackers) {
@@ -25,6 +26,7 @@ export const GET: APIRoute = async () => {
     out.trackers.push({
       slug: t.slug,
       name: t.name,
+      own: { es: topicName(t.slug, t.shortName, 'es'), fr: topicName(t.slug, t.shortName, 'fr'), pt: topicName(t.slug, t.shortName, 'pt') },
       ...(t.country ? { country: t.country } : {}),
       ...(t.geoPath ? { geoPath: t.geoPath } : {}),
       ...(t.region ? { region: t.region } : {}),

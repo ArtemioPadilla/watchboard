@@ -11,7 +11,10 @@
 import type { Locale } from '../i18n/translations';
 import { dataDate } from './kpi-freshness';
 
-/** Longest figure a chip shows; the whole value is in the tooltip. */
+/** How many chips have room for their whole label beside the globe's title; the rest are behind "+N". */
+export const kpiChipsThatFit = (width: number): number => Math.max(1, Math.min(4, Math.floor(width / 640)));
+
+/** Longest value a chip shows whole; past it, whole words. The rest is in the tooltip. */
 export const KPI_CHIP_VALUE_MAX = 14;
 
 export interface KpiChipInput {
@@ -24,13 +27,14 @@ export interface KpiChipInput {
 /**
  * The figure before any parenthesis or dash ("23 (Pentagon tally…)" → "23",
  * "~7,039+ — HRANA" → "~7,039+"), cut at a word with "…" past
- * KPI_CHIP_VALUE_MAX.
+ * KPI_CHIP_VALUE_MAX. A figure is never cut: "525,000–625,0…" is another one.
  */
 export function kpiChipValue(value: string, max = KPI_CHIP_VALUE_MAX): string {
   let v = value.split(/\s+\(|\s+[—–]\s+/)[0].trim() || value.trim();
   if (v.length <= max) return v;
   const cut = v.slice(0, max - 1);
   const space = cut.lastIndexOf(' ');
+  if (space <= max / 2 && /\d/.test(cut)) return v;
   v = space > max / 2 ? cut.slice(0, space) : cut;
   return `${v.replace(/[\s,;:-]+$/, '')}…`;
 }

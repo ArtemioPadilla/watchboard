@@ -9,6 +9,7 @@
  * reader. No dot covers another: they step aside, just enough (`spread`). A
  * line can be pressed too: it is the news that name both ends.
  */
+import { traceKind } from '../../../lib/ontology/kind-shape';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent } from 'react';
 import { placeNames, spread, type Kind, type NameBox, type Network, type NetNode, type Point, type Region } from '../../../lib/ontology/network';
 import type { Activity } from '../../../lib/ontology/activity';
@@ -59,6 +60,8 @@ const DOUBLE_MS = 380;
 interface Tie { a: NetNode; b: NetNode; s: number; n: number }
 /** Room for what the drawing says, over it. */
 export const told = (w: number): NameBox => ({ ref: '', x: 0, y: 0, w: Math.min(330, w * 0.78), h: 66 });
+/** Room for the key, under the drawing. */
+export const keyed = (w: number, h: number): NameBox => ({ ref: '', x: 0, y: h - (w < 460 ? 52 : 32), w: Math.min(430, w), h: 52 });
 /** Lines of a few days: past these they are a grey cloud. */
 const TIES_AT_MOST = 130;
 /** A name with no news in the days shown: there, and no more. */
@@ -292,21 +295,18 @@ export default function GraphMap({ net, shown, places, hidden, activity, grew = 
       const quiet = sizes && !now.current.has(n.ref);
       ctx.globalAlpha = quiet ? 0.45 : near && !near.has(n.ref) ? 0.22 : 1;
       ctx.fillStyle = quiet ? soft : colour[n.kind];
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, radius(n), 0, 7);
+      traceKind(ctx, n.kind, p.x, p.y, radius(n));
       ctx.fill();
       if (activity && !quiet && radius(n) > 4 && (n.k === 't' || n.topic)) {
         ctx.strokeStyle = ink;
         ctx.lineWidth = 1.3;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, radius(n) + 2, 0, 7);
+        traceKind(ctx, n.kind, p.x, p.y, radius(n) + 2);
         ctx.stroke();
       }
       if (n.ref === selected || picked.includes(n.ref)) {
         ctx.strokeStyle = ink;
         ctx.lineWidth = n.ref === selected ? 3 : 1.5;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, radius(n) + 3, 0, 7);
+        traceKind(ctx, n.kind, p.x, p.y, radius(n) + 3);
         ctx.stroke();
       }
     }
@@ -322,7 +322,7 @@ export default function GraphMap({ net, shown, places, hidden, activity, grew = 
     ctx.font = type(false);
     const items = candidates.map((n) => ({ ref: n.ref, wide: ctx.measureText(labelIn(n, locale)).width + 4, ...spots.get(n.ref)!, r: radius(n) + 1 }));
     const dots = inView.filter((n) => (!near || near.has(n.ref)) && (!sizes || radius(n) > 9)).map((n) => ({ ref: n.ref, ...spots.get(n.ref)!, r: radius(n) * 0.8 }));
-    const names = placeNames(items, { w, h }, new Set([hover, selected, ...(tie ?? [])].filter((r): r is string => !!r)), [told(w), ...(near ? [] : regionBoxes.map((r) => r.box))], dots);
+    const names = placeNames(items, { w, h }, new Set([hover, selected, ...(tie ?? [])].filter((r): r is string => !!r)), [told(w), keyed(w, h), ...(near ? [] : regionBoxes.map((r) => r.box))], dots);
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     for (const [ref, b] of names) {

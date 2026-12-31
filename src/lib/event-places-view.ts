@@ -42,14 +42,14 @@ export function withEventPlaces<C extends { id: string; label: string; color: st
   locale: Locale,
 ): { points: MapPoint[]; categories: (C | { id: string; label: string; color: string })[] } {
   if (!places?.length) return { points: [...points], categories: [...categories] };
-  const titles = new Map(events.map((e) => [e.id, e.title]));
+  const named = new Map(events.map((e) => [e.id, e]));
   const extra: PlacedPoint[] = [];
   for (const p of places) {
-    const title = titles.get(p.id);
+    const { title, lang } = named.get(p.id) ?? {};
     if (!title) continue;
     extra.push({
       id: p.id, lat: p.lat, lon: p.lon, cat: p.cat ?? EVENT_PLACE_CATEGORY, label: title,
-      sub: tf('map.eventPlaceNote', locale, { place: p.place }), tier: p.tier, date: p.date, approx: true,
+      sub: tf('map.eventPlaceNote', locale, { place: p.place }), tier: p.tier, date: p.date, approx: true, ...(lang ? { en: 1 as const } : {}),
     });
   }
   if (!extra.length) return { points: [...points], categories: [...categories] };

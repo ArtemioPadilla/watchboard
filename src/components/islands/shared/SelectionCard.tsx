@@ -18,10 +18,10 @@ import { useContext, useEffect, useId, useRef, type ReactNode } from 'react';
 import type { MapLine, MapPoint } from '../../../lib/schemas';
 import type { FlatEvent } from '../../../lib/timeline-utils';
 import { buildCategoryIndex, formatLatLon, type MapCategoryDef } from '../../../lib/map-style';
-import { eventHrefFor, type MapSelection } from '../../../lib/map-selection';
+import { eventHrefFor, holderUndated, sourcesOf, type MapSelection } from '../../../lib/map-selection';
 import { weaponLabel, strikeStatusLabel } from '../map-helpers';
 import { t, tf } from '../../../i18n/translations';
-import { fallbackTextLang, nameLang } from '../../../lib/text-lang';
+import { englishText, type InEnglish } from '../../../lib/map-english';
 import { formatDate, formatPlaceDate } from '../../../lib/timeline-bar-utils';
 import { isAncient } from '../../../lib/time-window';
 import { useLocale } from '../../../i18n/useLocale';
@@ -29,6 +29,7 @@ import { alsoInHref, alsoInTitle, alsoInTrackerName } from '../../../lib/also-in
 import { spanishBase } from '../../../lib/event-slug';
 import { AlsoInContext } from './AlsoInContext';
 import CategoryMark from './CategoryMark';
+import { isApprox } from '../../../lib/event-places-view';
 import { countSpot } from '../../../lib/map-declutter';
 import { timeState, type TimeWindow } from '../../../lib/time-window';
 import './selection-card.css';
@@ -96,8 +97,12 @@ export default function SelectionCard({
   const alsoHeadingId = useId();
   const also = alsoInIndex?.[point?.id ?? line?.id ?? ''];
   // The map's words are translated one by one (data.ts): the rest is English and says so.
-  const name = (text: string | undefined) => (text ? nameLang(text, locale) : undefined);
-  const prose = (text: string | undefined) => fallbackTextLang(text, locale, true);
+  /** `lang` and class of a text of the point or line, with the class it has anyway. */
+  const said = (part: 'name' | 'note', text: string | undefined, className?: string, item: InEnglish<MapPoint | MapLine> | undefined = point ?? line) => {
+    const { lang, className: mark } = englishText(item, part, text, locale);
+    return { lang, className: [className, mark].filter(Boolean).join(' ') || undefined };
+  };
+  const sources = sourcesOf(point?.id ?? line?.id ?? '', events);
   const sure = (c: string) => (c === 'high' || c === 'medium' || c === 'low' ? t(`confidence.${c}`, locale) : c);
   // A page in English opened from one that is not: say so in the link.
   const langOf = (to: string | undefined) => (locale === 'en' || !to || to.startsWith(spanishBase(base)) ? undefined : 'en');
@@ -120,13 +125,14 @@ export default function SelectionCard({
 
       {point && (
         <>
-          <h3 className="sel-card-title" ref={titleRef} lang={name(point.label)}>{point.label}</h3>
-          {point.sub && <p className="sel-card-body" lang={prose(point.sub)}>{point.sub}</p>}
+          <h3 ref={titleRef} {...said('name', point.label, 'sel-card-title')}>{point.label}</h3>
+          {point.sub && <p {...said('note', point.sub, 'sel-card-body')}>{point.sub}</p>}
           <div className="sel-card-meta">
             <TierPill tier={point.tier} locale={locale} name />
             {date && <span>{formatPlaceDate(date, locale)}</span>}
             <span>{formatLatLon(point.lat, point.lon)}</span>
           </div>
+          {date && holderUndated(point, points) && <p className="sel-card-asof">{tf('selection.holderUndated', locale, { date: formatPlaceDate(date, locale) })}</p>}
           {point.asOf && (
             <p className="sel-card-asof">
               {tf('selection.asOf', locale, { date: formatDate(point.asOf.date, locale) })}{' · '}
@@ -138,21 +144,27 @@ export default function SelectionCard({
 
       {line && (
         <>
-          <h3 className="sel-card-title" ref={titleRef} lang={name(line.label)}>{line.label}</h3>
+          <h3 ref={titleRef} {...said('name', line.label, 'sel-card-title')}>{line.label}</h3>
           <dl className="sel-card-facts">
             <dt>{t('map.time', locale)}</dt><dd>{formatPlaceDate(line.date, locale)}{line.time ? ` · ${line.time} UTC` : ''}</dd>
             {line.weaponType && <><dt>{t('selection.weapon', locale)}</dt><dd>{weaponLabel(line.weaponType, locale)}</dd></>}
-            {line.platform && <><dt>{t('map.platform', locale)}</dt><dd lang={name(line.platform)}>{line.platform}</dd></>}
+            {line.platform && <><dt>{t('map.platform', locale)}</dt><dd {...said('name', line.platform)}>{line.platform}</dd></>}
             {(line.launched != null || line.intercepted != null) && (
               <><dt>{t('map.launched', locale)} / {t('map.intercepted', locale)}</dt><dd>{line.launched ?? '—'} / {line.intercepted ?? '—'}</dd></>
             )}
             {line.status && <><dt>{t('map.status', locale)}</dt><dd>{strikeStatusLabel(line.status, locale)}</dd></>}
-            {line.damage && <><dt>{t('map.damage', locale)}</dt><dd lang={name(line.damage)}>{line.damage}</dd></>}
-            {line.casualties && <><dt>{t('map.casualties', locale)}</dt><dd lang={name(line.casualties)}>{line.casualties}</dd></>}
+            {line.damage && <><dt>{t('map.damage', locale)}</dt><dd {...said('name', line.damage)}>{line.damage}</dd></>}
+            {line.casualties && <><dt>{t('map.casualties', locale)}</dt><dd {...said('name', line.casualties)}>{line.casualties}</dd></>}
             {line.confidence && <><dt>{t('selection.confidence', locale)}</dt><dd>{sure(line.confidence)}</dd></>}
           </dl>
-          {line.notes && <p className="sel-card-body"><strong>{t('selection.notes', locale)}:</strong> <span lang={prose(line.notes)}>{line.notes}</span></p>}
+          {line.notes && <p className="sel-card-body"><strong>{t('selection.notes', locale)}:</strong> <span {...said('note', line.notes)}>{line.notes}</span></p>}
         </>
+      )}
+
+      {sources.length > 0 && (
+        <p className="sel-card-asof" data-testid="selection-sources">
+          {t('selection.sources', locale)}: {sources.map((s, i) => <span key={s.url}>{i > 0 && ', '}<a href={s.url} target="_blank" rel="noopener noreferrer">{s.name}</a></span>)}
+        </p>
       )}
 
       {other && (
@@ -174,11 +186,19 @@ export default function SelectionCard({
               <ul className="sel-card-list">
                 {items.map(p => {
                   const c = index.resolve(p.cat);
+                  const sub = isApprox(p) ? undefined : p.sub;
+                  const [name, note] = [said('name', p.label, undefined, p), said('note', sub, undefined, p)];
+                  // One "(in English)" a row, on the line that is never cut.
+                  const above = name.lang && (name.className ?? note.className);
                   return (
                     <li key={p.id}>
                       <button type="button" onClick={() => onPick({ kind: 'point', id: p.id })}>
                         <CategoryMark family={c.family} color={c.color} />
-                        <span className="sel-card-list-label" lang={name(p.label)}>{p.label}</span>
+                        <span className="sel-card-list-label">
+                          <span lang={name.lang} className={above}>{p.label}</span>
+                          {/* Four places with nearly one name: what happened in each. */}
+                          {sub && <small lang={note.lang} className={above ? undefined : note.className}>{sub}</small>}
+                        </span>
                         {!isAncient(p.date) && <span className="sel-card-list-date">{formatPlaceDate(p.date, locale)}</span>}
                       </button>
                     </li>
@@ -230,7 +250,7 @@ export default function SelectionCard({
             {isolated ? t('selection.showAll', locale) : t('selection.isolate', locale)}
           </button>
         )}
-        {href && <a className="sel-card-link" href={href}>{t('selection.openEvent', locale)} →</a>}
+        {href && <a className="sel-card-link en-mark" href={href} hrefLang={langOf(href)}>{t('selection.openEvent', locale)} →</a>}
       </div>
     </aside>
   );

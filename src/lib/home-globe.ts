@@ -220,3 +220,9 @@ export function mostRecentPoints<T extends DatedPoint>(points: readonly T[], n: 
     .slice(0, n)
     .map(x => x.p);
 }
+
+/** Farther than this from the topic that leads a marker, a group is not "near" its country. */
+const NEAR_KM = 1200;
+
+/** Whether a group is round its leader: 28 topics "near Ukraine" had Gaza, Iraq and Germany among them. */
+export const isNear = (lead: GeoItem, members: readonly GeoItem[]): boolean => members.every((m) => haversineKm(lead, m) <= NEAR_KM);

@@ -13,7 +13,8 @@ import {
 import 'cesium/Build/Cesium/Widgets/widgets.css';
 import type { CesiumComponentRef } from 'resium';
 import type { MapPoint, MapLine, KpiItem, Meta } from '../../../lib/schemas';
-import { kpiChipDate, kpiChipDetail, kpiChipValue } from '../../../lib/kpi-chip';
+import { kpiChipDate, kpiChipDetail, kpiChipsThatFit, kpiChipValue } from '../../../lib/kpi-chip';
+import { flightWindow } from '../../../lib/mission-window';
 import type { FlatEvent } from '../../../lib/timeline-utils';
 import { buildCategoryIndex, filterCategories } from '../../../lib/map-style';
 import { createCRTStage, createNVGStage, createThermalStage, createBloomStage, createPanopticStage, type VisualMode } from './cesium-shaders';
@@ -55,7 +56,7 @@ import { MIN_TOUR_STEPS, replaySteps, replayWindow, type ReplayStep } from '../.
 import { useSelectionHalo } from './useSelectionHalo';
 import {
   type MapSelection, selectionForClick, selectionToParam, selectionFromParam,
-  reconcileSelection, isolate, selectionAnchor, selectedPointIds, selectionDate,
+  reconcileSelection, withSelection, isolate, selectionAnchor, selectedPointIds, selectionDate,
 } from '../../../lib/map-selection';
 import RadioStationCard from '../shared/RadioStationCard';
 import { isRadioStationProperties, type RadioStationProperties } from '../../../lib/radio-station';
@@ -232,6 +233,7 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
 
   // ── KPI strip compact ──
   const [showAllKpis, setShowAllKpis] = useState(false);
+  const [kpiRoom, setKpiRoom] = useState(() => kpiChipsThatFit(window.innerWidth));
   const locale = useLocale();
   const filterCats = useMemo(
     () => filterCategories(categories, usedCatIds, t('map.otherCategory', locale)),
@@ -259,7 +261,7 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
   // ── Mobile detection ──
   const [isMobile, setIsMobile] = useState(false);
   useEffect(() => {
-    const check = () => setIsMobile(window.innerWidth <= 768);
+    const check = () => { setIsMobile(window.innerWidth <= 768); setKpiRoom(kpiChipsThatFit(window.innerWidth)); };
     check();
     window.addEventListener('resize', check);
     return () => window.removeEventListener('resize', check);
@@ -290,11 +292,14 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
   );
   // A shared line opens with its day at the end of the window.
   const urlLine = selection?.kind === 'line' ? lines.find(l => l.id === selection.id) : undefined;
+  const flight = useMemo(() => missionTrajectory && flightWindow(missionTrajectory, TODAY), [missionTrajectory]);
   const [timeWindow, setTimeWindow] = useState<TimeWindow>(() => {
     const opening = defaultWindow(spans.period, live, itemDates);
     const { date, from } = urlViewRef.current;
     const linked = date ?? from;
     if (linked) return windowFromParams({ date, from }, rangeForDay(spans, linked), opening);
+    // A mission that is over opens on its flight: on today it drew the craft where it came down in April, as if it still flew.
+    if (flight && inSpans(spans, flight.end)) return flight;
     if (urlLine && inSpans(spans, urlLine.date) && urlLine.date < opening.end) return windowEndingOn(opening, urlLine.date, rangeForDay(spans, urlLine.date));
     return opening;
   });
@@ -316,7 +321,7 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
   // Continuous simulation time (ms since epoch): satellites, the terminator,
   // the mission. It follows the wall clock while a live tracker shows today.
   const followNowRef = useRef(live && currentDate >= TODAY);
-  const simTimeRef = useRef<number>(followNowRef.current ? Date.now() : dateToMs(currentDate));
+  const simTimeRef = useRef<number>(followNowRef.current ? Date.now() : flight?.end === currentDate ? Date.parse(missionTrajectory!.splashdownTime) : dateToMs(currentDate));
   const rafIdRef = useRef<number>(0);
   const lastFrameRef = useRef<number>(0);
   const lastDateUpdateRef = useRef<number>(0); // throttle the window at high speeds
@@ -439,14 +444,18 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
       if (!prev && isMission) {
         // A mission restarts from the beginning once past the end.
         const maxMs = dateToMs(dateRange.max) + 86400000;
-        if (simTimeRef.current >= maxMs) {
+        if (flight && currentDateRef.current === flight.end && simTimeRef.current >= Date.parse(missionTrajectory!.splashdownTime)) {
+          // Opened on its landing: played, the flight goes from the launch.
+          simTimeRef.current = Date.parse(missionTrajectory!.launchTime);
+          setTimeWindow({ start: flight.start, end: flight.start });
+        } else if (simTimeRef.current >= maxMs) {
           simTimeRef.current = dateToMs(dateRange.min);
           setTimeWindow({ start: dateRange.min, end: dateRange.min });
         }
       }
       return !prev;
     });
-  }, [dateRange, isMission, endReplayForReader]);
+  }, [dateRange, isMission, endReplayForReader, flight, missionTrajectory]);
 
   /** LIVE: the same window, ending today, on the wall clock. */
   const goLive = useCallback(() => {
@@ -500,6 +509,11 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
 
   // ── Filtering ──
   const toggleFilter = (cat: string) => {
+    // Turned off, it takes the selection with it, as on the 2D map.
+    if (activeFilters.has(cat)) {
+      const stays = (it: { cat: string }) => catIndex.resolve(it.cat).filterId !== cat;
+      setSelection(prev => reconcileSelection(prev, points.filter(stays), lines.filter(stays)));
+    }
     setActiveFilters(prev => {
       const next = new Set(prev);
       if (next.has(cat)) next.delete(cat);
@@ -521,26 +535,23 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
     }
   }, [startOrbit, stopOrbit]);
 
-  const filteredPoints = useMemo(
-    () => points.filter(p => activeFilters.has(catIndex.resolve(p.cat).filterId) && (p.base || p.date <= currentDate)),
-    [points, activeFilters, currentDate, catIndex],
-  );
-
   // The window's lines and the ghosts just before it (time-window.ts
   // lineTimeFactor). Its last day goes to useMissiles (drawn, and flown in
   // the conflict profile); the days before are static arcs (useConflictData).
-  const visibleLines = useMemo(
-    () => lines.filter(l => activeFilters.has(catIndex.resolve(l.cat).filterId) && lineTimeFactor(l.date, timeWindow) > 0),
-    [lines, activeFilters, timeWindow, catIndex],
+  const datedPoints = useMemo(() => points.filter(p => p.base || p.date <= currentDate), [points, currentDate]);
+  const datedLines = useMemo(() => lines.filter(l => lineTimeFactor(l.date, timeWindow) > 0), [lines, timeWindow]);
+  const { points: filteredPoints, lines: visibleLines } = useMemo(
+    () => withSelection(selection, datedPoints, datedLines, cat => activeFilters.has(catIndex.resolve(cat).filterId)),
+    [selection, datedPoints, datedLines, activeFilters, catIndex],
   );
   const pastLines = useMemo(() => visibleLines.filter(l => l.date < currentDate), [visibleLines, currentDate]);
   const currentLines = useMemo(() => visibleLines.filter(l => l.date === currentDate), [visibleLines, currentDate]);
 
-  // A selection that left the visible set (filter, date) is dropped; a pile
-  // shrinks. "Only this" ends with the selection.
+  // A selection the dates left out is dropped; a pile shrinks. "Only this"
+  // ends with the selection.
   useEffect(() => {
-    setSelection(prev => reconcileSelection(prev, filteredPoints, visibleLines));
-  }, [filteredPoints, visibleLines]);
+    setSelection(prev => reconcileSelection(prev, datedPoints, datedLines));
+  }, [datedPoints, datedLines]);
   useEffect(() => { if (!selection) setIsolated(false); }, [selection]);
   const isolatedView = useMemo(
     () => (isolated && selection ? isolate(selection, filteredPoints, visibleLines) : null),
@@ -796,6 +807,13 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
     const at = selectionAnchor(selection, points, lines) ?? genericSel?.position ?? null;
     if (at) flyToPosition({ lon: at.lon, lat: at.lat, alt: 600_000, duration: 1.2 });
   }, [selection, genericSel, points, lines, flyToPosition]);
+  // Come from the 2D map with an item chosen: the globe goes to it.
+  const arrived = useRef(false);
+  useEffect(() => {
+    if (!cesiumViewer || arrived.current) return;
+    arrived.current = true;
+    if (urlViewRef.current.sel && urlViewRef.current.lat === undefined) centreSelection();
+  }, [cesiumViewer, centreSelection]);
   const showSelectionOnTimeline = useCallback((date: string) => {
     setIsPlaying(false);
     handleDateChange(date);
@@ -1201,7 +1219,7 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
           <div className={`globe-kpi-strip${showAllKpis ? ' expanded' : ''}`}>
             {/* One line per KPI: the figure and its label; the whole value,
                 the change and the date are in the tooltip (kpi-chip.ts). */}
-            {kpis.slice(0, showAllKpis ? kpis.length : 4).map(k => {
+            {kpis.slice(0, showAllKpis ? kpis.length : kpiRoom).map(k => {
               const detail = kpiChipDetail(k);
               const dated = kpiChipDate(k, new Date(), locale);
               return (
@@ -1213,15 +1231,15 @@ function CesiumGlobeInner({ points, lines, kpis, meta, events = [], cameraPreset
                 </div>
               );
             })}
-            {kpis.length > 4 && (
+            {kpis.length > kpiRoom && (
               <button
                 type="button"
                 className="wb-pill wb-pill--over"
                 onClick={() => setShowAllKpis(p => !p)}
                 aria-expanded={showAllKpis}
-                aria-label={showAllKpis ? t('a11y.fewerIndicators', locale) : `+${kpis.length - 4} ${t('a11y.moreIndicators', locale)}`}
+                aria-label={showAllKpis ? t('a11y.fewerIndicators', locale) : `+${kpis.length - kpiRoom} ${t('a11y.moreIndicators', locale)}`}
               >
-                {showAllKpis ? '\u2212' : `+${kpis.length - 4}`}
+                {showAllKpis ? '\u2212' : `+${kpis.length - kpiRoom}`}
               </button>
             )}
           </div>

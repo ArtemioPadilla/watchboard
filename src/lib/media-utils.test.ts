@@ -42,6 +42,8 @@ describe('thumbnailProblem', () => {
   // logos stood in for 20 of the 136 homepage photos on 2026-12-20.
   it('rejects Bluesky avatars and site logos as event photos', () => {
     expect(thumbnailProblem('https://cdn.bsky.app/img/avatar_thumbnail/plain/did:plc:abc/bafkrei@jpeg')).toBe('logo');
+    // Reuters' emblem as the card of an article without a picture (Hormuz, 31 Dec 2026).
+    expect(thumbnailProblem('https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreig3h3ljdunk2gufzuiba7fwtweogljnahnby5u45okldpjx75xnpi')).toBe('logo');
     expect(thumbnailProblem('https://cdn.bsky.app/img/avatar/plain/did:plc:abc/bafkrei@jpeg')).toBe('logo');
     expect(thumbnailProblem('https://www.nasa.gov/wp-content/uploads/2025/09/cropped-nasa-meatball-1.jpg?w=1080')).toBe('logo');
     expect(thumbnailProblem('https://cdn.allafrica.com/static/images/structure/aa-logo-rgba-no-text-square.png')).toBe('logo');

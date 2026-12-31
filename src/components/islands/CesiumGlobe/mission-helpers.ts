@@ -1,5 +1,7 @@
 import { Cartesian3, Cartographic, JulianDate } from 'cesium';
 import type { MissionPhase } from '../../../lib/schemas';
+import { t, tf, type Locale } from '../../../i18n/translations';
+import { formatDate } from '../../../lib/timeline-bar-utils';
 
 // ── Types ──
 
@@ -103,4 +105,10 @@ export function formatVelocity(kmS: number | null, noData: string): string {
   if (kmS === null) return noData;
   if (kmS < 1) return `${Math.round(kmS * 1000)} m/s`;
   return `${kmS.toFixed(2)} km/s`;
+}
+
+/** Where the mission is, in words: its phase, or the day it ended. */
+export function phaseText(now: TelemetryState, locale: Locale): string {
+  if (!now.currentPhase) return t('globe.preLaunch', locale);
+  return now.overallProgress >= 1 ? tf('globe.missionOver', locale, { date: formatDate(now.currentPhase.end.slice(0, 10), locale) }) : now.currentPhase.label;
 }

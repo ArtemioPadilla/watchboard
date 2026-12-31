@@ -186,6 +186,7 @@ const en = {
   'layers.pendingCandidates': 'Pending candidates',
   'globe.pendingCandidate': 'Unverified candidate',
   'globe.clusterCount': '{n} topics near {place}',
+  'globe.clusterArea': '{n} topics in this area',
   'globe.clusterMore': '+{n} more',
   'layers.nuclearPlants': 'Nuclear plants',
   'layers.submarineCables': 'Submarine cables',
@@ -429,7 +430,7 @@ const en = {
   'globe.categoryFilters': 'Category filters',
   'globe.track': 'Follow it',
   'globe.preLaunch': 'Before launch',
-  'globe.missionOver': 'Mission over',
+  'globe.missionOver': 'The mission ended on {date}',
 
   // Social Command Center
   'social.loadingQueue': 'Loading queue...',
@@ -641,6 +642,12 @@ const en = {
   'selection.notes': 'Notes',
   'selection.announce': 'Selected: {name}',
   'selection.asOf': 'Who holds it, as of {date}',
+  'selection.sources': 'Source',
+  'selection.holderUndated': 'Marked on the map with the date {date}. We have no dated source for who holds it now.',
+  'map.regionLabel': 'Map: {n} marks in these dates. The arrows move it; Shift and Enter say what is at its centre.',
+  'map.listUnfiltered': 'The categories you turned off left the map only: this list has every event.',
+  'map.eventNoPlace': 'This event has no place of its own on the map.',
+  'map.key': 'What each mark is',
   'selection.layerItem': 'Layer item',
 
   // Globe orbit modes
@@ -744,6 +751,8 @@ const en = {
   'cc.latestImage': 'Latest picture of {name}',
   'cc.mapNear': 'Map of {name}',
   'cc.cityLights': 'City lights',
+  'cc.radioWord': 'Radio',
+  'cc.lightsWord': 'Lights',
   'cc.dayN': 'Day {n}',
   'cc.present': 'present',
   'panel.expand': 'Expand {name} panel',
@@ -1108,6 +1117,7 @@ const es: TranslationKeys = {
   'layers.pendingCandidates': 'Candidatos pendientes',
   'globe.pendingCandidate': 'Candidato sin verificar',
   'globe.clusterCount': '{n} temas cerca de {place}',
+  'globe.clusterArea': '{n} temas en esta zona',
   'globe.clusterMore': '+{n} más',
   'layers.nuclearPlants': 'Plantas nucleares',
   'layers.submarineCables': 'Cables submarinos',
@@ -1345,7 +1355,7 @@ const es: TranslationKeys = {
   'globe.categoryFilters': 'Filtros de categoría',
   'globe.track': 'Seguirla',
   'globe.preLaunch': 'Antes del lanzamiento',
-  'globe.missionOver': 'Misión terminada',
+  'globe.missionOver': 'La misión terminó el {date}',
 
   // Social Command Center
   'social.loadingQueue': 'Cargando cola...',
@@ -1552,6 +1562,12 @@ const es: TranslationKeys = {
   'selection.notes': 'Notas',
   'selection.announce': 'Seleccionado: {name}',
   'selection.asOf': 'Quién lo controla, al {date}',
+  'selection.sources': 'Fuente',
+  'selection.holderUndated': 'Marcado en el mapa con fecha {date}. No tenemos una fuente fechada de quién lo tiene ahora.',
+  'map.regionLabel': 'Mapa: {n} marcas en estas fechas. Las flechas lo mueven; Mayús y Enter dicen qué hay en su centro.',
+  'map.listUnfiltered': 'Las categorías que apagaste salen solo del mapa: esta lista tiene todos los hechos.',
+  'map.eventNoPlace': 'Este hecho no tiene un lugar propio en el mapa.',
+  'map.key': 'Qué es cada marca',
   'selection.layerItem': 'Elemento de capa',
 
   // Globe orbit modes
@@ -1655,6 +1671,8 @@ const es: TranslationKeys = {
   'cc.latestImage': 'Imagen más reciente de {name}',
   'cc.mapNear': 'Mapa de {name}',
   'cc.cityLights': 'Luces de las ciudades',
+  'cc.radioWord': 'Radio',
+  'cc.lightsWord': 'Luces',
   'cc.dayN': 'Día {n}',
   'cc.present': 'hoy',
   'panel.expand': 'Abrir el panel: {name}',
@@ -2019,6 +2037,7 @@ const fr: TranslationKeys = {
   'layers.pendingCandidates': 'Candidats en attente',
   'globe.pendingCandidate': 'Candidat non vérifié',
   'globe.clusterCount': '{n} sujets près de {place}',
+  'globe.clusterArea': '{n} sujets dans cette zone',
   'globe.clusterMore': '+{n} de plus',
   'layers.nuclearPlants': 'Centrales nucléaires',
   'layers.submarineCables': 'Câbles sous-marins',
@@ -2256,7 +2275,7 @@ const fr: TranslationKeys = {
   'globe.categoryFilters': 'Filtres de catégorie',
   'globe.track': 'La suivre',
   'globe.preLaunch': 'Avant le lancement',
-  'globe.missionOver': 'Mission terminée',
+  'globe.missionOver': 'La mission s’est terminée le {date}',
 
   // Social Command Center
   'social.loadingQueue': 'Chargement de la file...',
@@ -2463,6 +2482,12 @@ const fr: TranslationKeys = {
   'selection.notes': 'Notes',
   'selection.announce': 'Sélectionné : {name}',
   'selection.asOf': 'Qui le contrôle, au {date}',
+  'selection.sources': 'Source',
+  'selection.holderUndated': 'Placé sur la carte à la date du {date}. Nous n’avons pas de source datée sur qui le tient aujourd’hui.',
+  'map.regionLabel': 'Carte : {n} repères à ces dates. Les flèches la déplacent ; Maj et Entrée disent ce qu’il y a en son centre.',
+  'map.listUnfiltered': 'Les catégories désactivées ne quittent que la carte : cette liste contient tous les événements.',
+  'map.eventNoPlace': 'Cet événement n’a pas de lieu à lui sur la carte.',
+  'map.key': 'Ce que dit chaque repère',
   'selection.layerItem': 'Élément de couche',
 
   // Globe orbit modes
@@ -2566,6 +2591,8 @@ const fr: TranslationKeys = {
   'cc.latestImage': 'Dernière image de {name}',
   'cc.mapNear': 'Carte de {name}',
   'cc.cityLights': 'Lumières des villes',
+  'cc.radioWord': 'Radio',
+  'cc.lightsWord': 'Lumières',
   'cc.dayN': 'Jour {n}',
   'cc.present': 'aujourd’hui',
   'panel.expand': 'Ouvrir le panneau : {name}',
@@ -2930,6 +2957,7 @@ const pt: TranslationKeys = {
   'layers.pendingCandidates': 'Candidatos pendentes',
   'globe.pendingCandidate': 'Candidato não verificado',
   'globe.clusterCount': '{n} temas perto de {place}',
+  'globe.clusterArea': '{n} temas nesta área',
   'globe.clusterMore': '+{n} mais',
   'layers.nuclearPlants': 'Usinas nucleares',
   'layers.submarineCables': 'Cabos submarinos',
@@ -3167,7 +3195,7 @@ const pt: TranslationKeys = {
   'globe.categoryFilters': 'Filtros de categoria',
   'globe.track': 'Segui-la',
   'globe.preLaunch': 'Antes do lançamento',
-  'globe.missionOver': 'Missão encerrada',
+  'globe.missionOver': 'A missão terminou em {date}',
 
   // Social Command Center
   'social.loadingQueue': 'Carregando fila...',
@@ -3374,6 +3402,12 @@ const pt: TranslationKeys = {
   'selection.notes': 'Notas',
   'selection.announce': 'Selecionado: {name}',
   'selection.asOf': 'Quem o controla, em {date}',
+  'selection.sources': 'Fonte',
+  'selection.holderUndated': 'Marcado no mapa com a data {date}. Não temos uma fonte datada de quem o controla agora.',
+  'map.regionLabel': 'Mapa: {n} marcas nestas datas. As setas o movem; Shift e Enter dizem o que há no centro.',
+  'map.listUnfiltered': 'As categorias que você desligou saem só do mapa: esta lista tem todos os fatos.',
+  'map.eventNoPlace': 'Este fato não tem um lugar próprio no mapa.',
+  'map.key': 'O que é cada marca',
   'selection.layerItem': 'Item de camada',
 
   // Globe orbit modes
@@ -3477,6 +3511,8 @@ const pt: TranslationKeys = {
   'cc.latestImage': 'Imagem mais recente de {name}',
   'cc.mapNear': 'Mapa de {name}',
   'cc.cityLights': 'Luzes das cidades',
+  'cc.radioWord': 'Rádio',
+  'cc.lightsWord': 'Luzes',
   'cc.dayN': 'Dia {n}',
   'cc.present': 'hoje',
   'panel.expand': 'Abrir o painel: {name}',

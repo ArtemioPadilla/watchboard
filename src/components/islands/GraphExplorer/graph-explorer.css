@@ -35,7 +35,7 @@
 .gx-starters a { display: flex; flex-direction: column; gap: 2px; min-height: 44px; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--radius-panel); text-decoration: none; }
 .gx-starters a:hover { border-color: var(--text-secondary); }
 
-.gx-hint { position: absolute; left: 16px; bottom: 14px; margin: 0; font-size: var(--size-control); color: var(--text-secondary); pointer-events: none; }
+.gx-hint { position: absolute; left: 16px; bottom: 32px; margin: 0; font-size: var(--size-control); color: var(--text-secondary); pointer-events: none; }
 .gx-h2-next { margin-top: 26px; }
 
 .gx-pick { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -51,6 +51,13 @@
 .gx-place { --gx-kind: var(--accent-green); }
 .gx-t { --gx-kind: var(--accent-blue); }
 .gx-dot { display: block; flex: none; width: 11px; height: 11px; border-radius: 50%; background: var(--gx-kind, var(--text-secondary)); }
+.gx-org .gx-dot { border-radius: 1px; scale: 0.9; }
+.gx-place .gx-dot { border-radius: 50% 50% 50% 0; rotate: -45deg; }
+.gx-t .gx-dot { border-radius: 1px; rotate: 45deg; scale: 0.86; }
+/* What each silhouette is, on the drawing itself. */
+.gx-key { position: absolute; left: 12px; bottom: 8px; display: flex; flex-wrap: wrap; gap: 2px 12px; max-width: calc(100% - 24px); margin: 0; padding: 2px 6px; border-radius: var(--radius-mark); background: color-mix(in srgb, var(--bg-secondary) 78%, transparent); list-style: none; font-size: var(--size-note); color: var(--text-secondary); pointer-events: none; }
+.gx-key li { display: inline-flex; align-items: center; gap: 5px; }
+.gx-key .gx-dot { width: 9px; height: 9px; }
 .gx-net { position: relative; height: 100%; }
 .gx-canvas { position: relative; height: 100%; overflow: hidden; background: var(--bg-secondary); touch-action: none; user-select: none; }
 .gx-net.gx-canvas { display: grid; place-content: center; }
@@ -63,7 +70,7 @@
 .gx-node { position: absolute; left: -14px; top: -14px; width: 28px; height: 28px; margin: 0; padding: 0; border: 0; border-radius: 50%; background: none; font: 400 var(--size-control)/17px var(--font-text); color: var(--text-primary); cursor: pointer; }
 .gx-node[hidden] { display: none; }
 /* The button is 28 px, to be pressed with a finger, whatever the size of its dot. */
-.gx-node .gx-dot { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+.gx-node .gx-dot { position: absolute; left: 50%; top: 50%; translate: -50% -50%; }
 .gx-node.is-end { z-index: 2; font-weight: 700; }
 .gx-node.is-end .gx-dot { outline: 2px solid var(--text-primary); }
 .gx-node.is-dim { opacity: 0.38; }
@@ -166,6 +173,8 @@ a.gx-event-title:hover { text-decoration: underline; }
 .gx-top .gx-search { flex: 0 1 300px; min-width: 0; }
 .gx-top .gx-search-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .gx-top .gx-search-input { min-height: 40px; padding: 6px 14px; border-radius: var(--radius-pill); }
+/* In the panel it pushes what is under it: over it, half of it went behind the days. */
+.gx-side .gx-search-list { position: static; margin-top: 4px; }
 .gx-top .gx-search-list { left: auto; right: 0; top: calc(100% + 6px); width: max(100%, min(340px, 88vw)); }
 .gx-top .gx-search-status { position: absolute; right: 0; top: 100%; min-height: 0; margin: 6px 0 0; padding: 0 10px; background: var(--panel-solid); }
 .gx-filter { position: relative; flex: none; }

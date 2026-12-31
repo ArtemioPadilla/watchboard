@@ -31,10 +31,10 @@ export function filterAndSort(
   // swapped places, and React threw #418 and re-rendered the whole island
   // (reproduced with the client clock 2 h ahead of the server).
   const sorted = sortByRelevance(eligible, followedSlugs, snapshotTime(trackers));
-  // Move already-seen stories to the end (like Instagram)
-  const unseen = sorted.filter((t) => !seenSlugs.has(t.slug));
-  const seen = sorted.filter((t) => seenSlugs.has(t.slug));
-  return [...unseen, ...seen];
+  // What the reader follows first, as in the list; in each part, the ones already seen last.
+  const follows = new Set(followedSlugs);
+  const rank = (t: TrackerCardData) => (follows.has(t.slug) ? 0 : 2) + (seenSlugs.has(t.slug) ? 1 : 0);
+  return [...sorted].sort((a, b) => rank(a) - rank(b));
 }
 
 interface Options {

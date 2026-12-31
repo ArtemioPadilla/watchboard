@@ -5,6 +5,7 @@
  * section being read, and say which events are new to this reader.
  */
 import { chapterFromHash } from './chapters';
+import { globeAddress } from './globe-offer';
 import { isMapAddress } from './home-client';
 import { ENGLISH_ONLY_HASH } from './only-english';
 import { parseSeen, SEEN_KEY, visitTopic, type Visit } from './last-visit';
@@ -183,6 +184,11 @@ export function installTopicPage(doc: Document, win: Window): void {
     if (folded || always || `#${id}` !== hash) el.scrollIntoView({ behavior: 'instant' });
     settle(el);
   };
+  // The map writes its view in the address as it is used: the 3D page opens on the same dates and item.
+  const globe = doc.querySelector<HTMLAnchorElement>('a.topic-globe-link');
+  const plain = globe?.getAttribute('href') ?? '';
+  for (const kind of ['pointerdown', 'click'] as const) globe?.addEventListener(kind, () => globe.setAttribute('href', globeAddress(plain, win.location.search)));
+
   const map = doc.getElementById(SECTION_ANCHOR.map);
   if (win.location.hash) goTo(win.location.hash);
   else if (map && !browserRestores(win) && isMapAddress(win.location)) { map.scrollIntoView({ behavior: 'instant' }); settle(map); }

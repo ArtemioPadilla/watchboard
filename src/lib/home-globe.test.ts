@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {
   altitudeBucket,
+  isNear,
   clusterByDistance,
   clusterRadiusKm,
   kmPerPixel,
@@ -153,5 +154,15 @@ describe('placeCounters', () => {
 
   it('measures the angle from the view centre', () => {
     expect(centralAngleDeg({ lat: 0, lon: 0 }, { lat: 0, lon: 90 })).toBeCloseTo(90, 5);
+  });
+});
+
+describe('isNear', () => {
+  it('is a group round its leader, not one that reaches Gaza from Ukraine', () => {
+    const at = (lat: number, lon: number) => ({ slug: `${lat}`, lat, lon }) as unknown as Parameters<typeof isNear>[0];
+    const [kyiv, moldova, gaza, israel] = [at(50.4, 30.5), at(47, 28.8), at(31.4, 34.3), at(31.8, 35.2)];
+    expect(isNear(kyiv, [kyiv, moldova])).toBe(true);
+    expect(isNear(kyiv, [kyiv, moldova, gaza])).toBe(false);
+    expect(isNear(israel, [israel, gaza])).toBe(true);
   });
 });

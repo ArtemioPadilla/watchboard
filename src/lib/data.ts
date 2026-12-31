@@ -332,14 +332,20 @@ export function loadTrackerData(
   const pointsServed = getServedTrackerData(slug, 'map-points.json', locale);
   const mapPoints = z.array(MapPointSchema).parse(pointsServed.data ?? []);
   // A new point a night turns the whole file back to English: point by point, what the memory holds.
+  const mapText = { labels: [] as string[], notes: [] as string[], lines: [] as string[] };
   if (pointsServed.english && locale) {
     const memory = cachedMemory(locale);
     for (const p of mapPoints) {
-      p.label = lookup(memory, p.label) ?? p.label;
-      if (p.sub) p.sub = lookup(memory, p.sub) ?? p.sub;
+      const [label, sub] = [lookup(memory, p.label), p.sub ? lookup(memory, p.sub) : ''];
+      if (label === undefined) mapText.labels.push(p.id);
+      if (sub === undefined) mapText.notes.push(p.id);
+      p.label = label ?? p.label;
+      if (p.sub) p.sub = sub ?? p.sub;
     }
   }
-  const mapLines = z.array(MapLineSchema).parse(getTrackerData(slug, 'map-lines.json', locale) ?? []);
+  const linesServed = getServedTrackerData(slug, 'map-lines.json', locale);
+  const mapLines = z.array(MapLineSchema).parse(linesServed.data ?? []);
+  if (linesServed.english) mapText.lines.push(...mapLines.map((l) => l.id));
 
   // Warn on future-dated map data (soft guard — does not throw)
   for (const point of mapPoints) {
@@ -410,7 +416,7 @@ export function loadTrackerData(
 
   const baseData: TrackerData = { kpis, timeline, mapPoints, mapLines, strikeTargets, retaliationData, assetsData, casualties, econ, claims, political, meta, digests, missionTrajectory };
   if (locale && locale !== 'en') {
-    baseData.englishFallback = { meta: metaServed.english, kpis: kpisServed.english, eventIds: englishEventIds, eras: englishEras };
+    baseData.englishFallback = { meta: metaServed.english, kpis: kpisServed.english, eventIds: englishEventIds, eras: englishEras, mapText };
     if (Object.keys(sectionFallback).length > 0) baseData.englishFallback.sections = sectionFallback;
     if (Object.keys(ownText).length > 0) baseData.englishFallback.ownText = ownText;
   }

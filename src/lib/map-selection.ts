@@ -75,6 +75,24 @@ export function selectedPointIds(sel: MapSelection | null): Set<string> {
 }
 
 /**
+ * What is drawn of `points` and `lines`: the categories that are on, and the
+ * selection whatever its category. A link with an item of a category that was
+ * off opened without it, and "Only this" left an empty map.
+ */
+export function withSelection(
+  sel: MapSelection | null,
+  points: readonly MapPoint[],
+  lines: readonly MapLine[],
+  isOn: (cat: string) => boolean,
+): { points: MapPoint[]; lines: MapLine[] } {
+  const ids = selectedPointIds(sel);
+  return {
+    points: points.filter(p => isOn(p.cat) || ids.has(p.id)),
+    lines: lines.filter(l => isOn(l.cat) || (sel?.kind === 'line' && sel.id === l.id)),
+  };
+}
+
+/**
  * Keeps a selection valid as data or filters change: an item that left the
  * visible set is dropped, a stack shrinks (to a point when one is left).
  */
@@ -158,6 +176,24 @@ export function selectionDate(
   const id = sel.kind === 'point' ? sel.id : sel.ids[0];
   return points.find(p => p.id === id)?.date ?? null;
 }
+
+/** Most sources the card names; the event's page has them all. */
+const CARD_SOURCES = 2;
+
+/** Who says it: the sources of the event with this item's id that have a page, the best tier first. */
+export function sourcesOf(id: string, events: readonly FlatEvent[]): { name: string; url: string }[] {
+  const seen = new Set<string>();
+  return [...(events.find(e => e.id === id)?.sources ?? [])]
+    .sort((a, b) => a.tier - b.tier)
+    .flatMap(s => (s.url && !seen.has(s.name) && seen.add(s.name) ? [{ name: s.name, url: s.url }] : []))
+    .slice(0, CARD_SOURCES);
+}
+
+/**
+ * A mark of who holds a place, without a dated source (`asOf`) where others of
+ * its category have one: its own date is not the day the place changed hands.
+ */
+export const holderUndated = (pt: MapPoint, points: readonly MapPoint[]): boolean => !pt.base && !pt.asOf && points.filter(p => p.asOf && p.cat === pt.cat).length > 1;
 
 /**
  * The event page of a point or line, when its id is an event's (171 points

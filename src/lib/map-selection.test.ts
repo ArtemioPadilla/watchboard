@@ -4,6 +4,7 @@ import type { FlatEvent } from './timeline-utils';
 import {
   clearOfCard,
   eventHrefFor,
+  holderUndated,
   isolate,
   reconcileSelection,
   selectedPointIds,
@@ -12,10 +13,37 @@ import {
   selectionForClick,
   selectionFromParam,
   selectionToParam,
+  sourcesOf,
   stackAt,
   stackKey,
+  withSelection,
 } from './map-selection';
 import { ViewStateSchema, decodeViewState, encodeViewState } from './view-state';
+
+describe('withSelection', () => {
+  const pts = [{ id: 'a', cat: 'on' }, { id: 'b', cat: 'off' }, { id: 'c', cat: 'off' }] as unknown as MapPoint[];
+  const lns = [{ id: 'l', cat: 'off' }] as unknown as MapLine[];
+  const isOn = (cat: string) => cat === 'on';
+  it('draws the categories that are on, and the selection whatever its category', () => {
+    expect(withSelection(null, pts, lns, isOn).points.map((p) => p.id)).toEqual(['a']);
+    expect(withSelection({ kind: 'point', id: 'b' }, pts, lns, isOn).points.map((p) => p.id)).toEqual(['a', 'b']);
+    expect(withSelection({ kind: 'line', id: 'l' }, pts, lns, isOn).lines.map((l) => l.id)).toEqual(['l']);
+  });
+});
+
+describe('what the card says of its sources', () => {
+  it('names two at most that can be opened, the best tier first', () => {
+    const src = (name: string, tier: number, url?: string) => ({ name, tier, url });
+    const evs = [{ id: 'e', sources: [src('X', 4, 'https://x.com/1'), src('AP', 2, 'https://ap.org/1'), src('AP', 2, 'https://ap.org/2'), src('UN', 1, 'https://un.org/1'), src('no link', 1)] }] as unknown as FlatEvent[];
+    expect(sourcesOf('e', evs)).toEqual([{ name: 'UN', url: 'https://un.org/1' }, { name: 'AP', url: 'https://ap.org/1' }]);
+    expect(sourcesOf('none', evs)).toEqual([]);
+  });
+  it('says when a mark of who holds a place has no dated source, where others of its kind have one', () => {
+    const p = (id: string, cat: string, dated = false) => ({ id, cat, ...(dated ? { asOf: { date: '2026-12-01', name: 'x', url: 'https://x.org', tier: 1 } } : {}) }) as unknown as MapPoint;
+    const pts = [p('a', 'rsf-control', true), p('b', 'rsf-control', true), p('c', 'rsf-control'), p('d', 'strike')];
+    expect(pts.map((x) => holderUndated(x, pts))).toEqual([false, false, true, false]);
+  });
+});
 
 describe('clearOfCard', () => {
   it('leaves a place the card does not cover where it is', () => {
