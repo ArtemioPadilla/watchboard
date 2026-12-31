@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-31T06:21:58.669Z",
+  "updatedAt": "2026-12-31T14:31:43.052Z",
   "trackers": {
     "afghanistan-pakistan-war": {
       "step": 0,
@@ -443,12 +443,12 @@
       "reason": "pulse visit found news"
     },
     "mencho-cjng": {
-      "step": 1,
+      "step": 0,
       "intervalDays": 1,
       "floorDays": 1,
       "ceilingDays": 90,
-      "since": "2026-12-26T14:19:20.578Z",
-      "reason": "quiet visit"
+      "since": "2026-12-31T14:31:43.052Z",
+      "reason": "visit found news"
     },
     "mexico": {
       "step": 0,
@@ -723,12 +723,12 @@
       "reason": "initial (from update-log consecutiveQuietRuns)"
     },
     "southeast-asia-escalation": {
-      "step": 3,
-      "intervalDays": 7,
+      "step": 0,
+      "intervalDays": 1,
       "floorDays": 1,
       "ceilingDays": 30,
-      "since": "2026-12-31T06:21:58.669Z",
-      "reason": "1 event update(s) filed by other pipelines in the last 24 h"
+      "since": "2026-12-31T14:31:43.052Z",
+      "reason": "visit found news"
     },
     "spacex-history": {
       "step": 0,
@@ -932,6 +932,24 @@
     }
   },
   "changes": [
+    {
+      "at": "2026-12-31T14:31:43.052Z",
+      "slug": "mencho-cjng",
+      "fromDays": 1,
+      "toDays": 1,
+      "fromStep": 1,
+      "toStep": 0,
+      "reason": "visit found news"
+    },
+    {
+      "at": "2026-12-31T14:31:43.052Z",
+      "slug": "southeast-asia-escalation",
+      "fromDays": 7,
+      "toDays": 1,
+      "fromStep": 3,
+      "toStep": 0,
+      "reason": "visit found news"
+    },
     {
       "at": "2026-12-31T06:21:58.669Z",
       "slug": "chile-allende-pinochet",
