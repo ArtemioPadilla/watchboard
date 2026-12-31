@@ -7,7 +7,7 @@
     "source": "Al Jazeera, aid workers' estimate (Dec 20, 2026)",
     "sourceUrl": "https://www.aljazeera.com/news/2026/12/20/drone-attack-in-sudan-kills-13-civilians-rights-group-says",
     "contested": true,
-    "contestNote": "Estimación de trabajadores humanitarios sobre las personas muertas desde abril de 2023; no hay un conteo consensuado. Algunas estimaciones llegan hasta 400,000, mientras que la Misión de Determinación de los Hechos de la ONU ha documentado al menos 59,000 muertes.",
+    "contestNote": "Cálculo de trabajadores humanitarios de las personas muertas desde abril de 2023; no hay una cuenta aceptada por todos. Algunas estimaciones llegan a 400,000, mientras que el servicio de noticias de la ONU hablaba en julio de 2026 de al menos 59,000.",
     "trend": "up",
     "lastUpdated": "2026-12-30"
   },
@@ -37,19 +37,18 @@
   },
   {
     "id": "food-insecure",
-    "label": "En inseguridad alimentaria aguda",
+    "label": "Con inseguridad alimentaria aguda (feb–may 2026, última cuenta nacional)",
     "value": "19.5 million",
     "color": "red",
     "source": "WFP/FAO/UNICEF, 15 May 2026",
     "contested": false,
     "contestNote": "Casi 19.5 millones de personas, dos de cada cinco, están en la Fase 3 de la CIF o peor: unos 14 millones en crisis, más de 5 millones en emergencia y casi 135,000 en catástrofe. Este análisis no encontró zonas en hambruna en ese momento y sí 14 en riesgo.",
-    "trend": "up",
     "lastUpdated": "2026-12-25",
     "sourceUrl": "https://www.wfp.org/news/joint-news-release-wfpfaounicef-risk-famine-persists-nearly-195-million-people-face-acute-food"
   },
   {
     "id": "famine-risk",
-    "label": "Ante la inanición (CIF 5)",
+    "label": "En riesgo de morir de hambre, fase 5 de la CIF (feb–may 2026, última cuenta nacional)",
     "value": "~135,000",
     "color": "red",
     "source": "WFP/FAO/UNICEF, 15 May 2026",
@@ -166,16 +165,16 @@
   },
   {
     "id": "civilian-drone-deaths-q1-2026",
-    "label": "Civiles muertos por drones (ene–abr 2026)",
-    "value": "880+",
+    "label": "Civiles muertos por drones (ene–oct 2026)",
+    "value": "1,630+",
     "color": "red",
-    "source": "OHCHR / UN Human Rights Chief Türk, May 11, 2026",
+    "source": "UN human rights office, via Al Jazeera, Dec 30, 2026",
     "contested": false,
-    "contestNote": "Cuenta de la oficina de derechos humanos de la ONU, publicada el 11 de mayo; hubo además más de 770 heridos. Los drones causaron más de 80% de las muertes de civiles por el conflicto.",
+    "contestNote": "De más de 2,230 muertes de civiles que la ONU confirmó de enero a octubre, 73% fueron por drones. La ONU dice que el total real es probablemente mayor.",
     "trend": "up",
-    "lastUpdated": "2026-05-21T14:25:00.000Z",
+    "lastUpdated": "2026-12-31",
     "static": true,
-    "sourceUrl": "https://www.ohchr.org/en/press-releases/2026/05/turk-issues-high-alert-widening-sudan-conflict-amid-increased-use-drones"
+    "sourceUrl": "https://www.aljazeera.com/news/2026/12/30/sudans-year-of-war-in-numbers-drones-displacement-and-hunger"
   },
   {
     "id": "famine-zones-active",
