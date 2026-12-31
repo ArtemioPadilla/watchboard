@@ -1,0 +1,39 @@
+{
+  "timestamp": "2026-12-31T04:42:19Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "cuba-crises"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPUVpwZV9vWEJYcjRBcEhCaW5FX19xd0RHckFRRXcxQl83NHFLdFRvZF8xNnc3NUJ6d1FmZkZsSDRtdENnOGlhMndvaTlmSVFHUk5kTlZkdUZ5Qi1kRWY1ZVZHR0dGTWdKbkhQNUJCcnFkdk9GRDZVX3AtazlYYmc1YkYzTmtCUHU5bm53dXRlMWc3b1NPa0EzREk0TWs3cnptU0lVMU9INE4yRFBaeThaVFhNc3FmR3Qw0gG-AUFVX3lxTE5henJLREVfRnBlbHpfZjV3azloOEd4R2dudE1HQ1h0Y2JJcGZaMUgyWXE5clNVSDJxWmN0QWQ2SXJGZEliWHRTTDNEeXF4bTRWRGdoMTJWRXU0SnE3T29QN2dPQndmd2l0VVRPM2RxZ1BfXzlzNC1jbWExUFNpaTZDVWFRa2hGT1ZWZ2duaXRKb0kzcmZIZDhhZlZhMTgzYUN0REpiMzZTNTFCdFVEMVJBNWlralBlcEV3bGMxOEE?oc=5",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://bsky.app/profile/thehindu.com/post/3n5wfbk7xgf25",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
