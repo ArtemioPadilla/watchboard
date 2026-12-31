@@ -16,14 +16,16 @@
   {
     "id": "homicide-rate",
     "label": "Homicide Rate (per 100k)",
-    "value": "17.5",
+    "value": "22.6",
     "color": "amber",
-    "source": "SNSP / INEGI; García Harfuch security balance, H1 2026 report; Sheinbaum Second Government Report, September 1, 2026",
+    "source": "INEGI final 2025 death-registry count (Publimetro, Nov 10, 2026)",
     "contested": true,
-    "contestNote": "Official figure. Critics say disappearances are still rising, and independent analysts warn that some homicides may be reclassified. PAN and PRI dispute the government's account of security.",
-    "delta": "-51% in daily average homicides since Sept 2024 (~44 fewer deaths/day), per Sept 1 Second Government Report",
+    "contestNote": "INEGI counts deaths registered in 2025. The government's preliminary SESNSP rate, based on investigation files, was 12.9 for 2026 as of September. Critics say disappearances are rising, and analysts warn some homicides may be reclassified.",
+    "delta": "-3.2 per 100k in 2025 vs. 2024 (INEGI final counts)",
+    "deltaDetail": {"value": -3.2, "direction": "down", "period": "since 2024"},
     "trend": "down",
-    "lastUpdated": "2026-09-01T16:00:00Z"
+    "lastUpdated": "2026-12-31",
+    "sourceUrl": "https://www.publimetro.com.mx/nacional/2026/11/10/homicidios-sinaloa-2025-inegi-aumento/"
   },
   {
     "id": "total-homicides-2025",
@@ -147,12 +149,13 @@
   {
     "id": "fentanyl-seizure-decline",
     "label": "US Fentanyl Seizures Decline",
-    "value": "-53%",
+    "value": "-66%",
     "color": "green",
-    "source": "DEA / CBP, Jan–Jun 2025 vs. 2024",
+    "source": "Mexico SRE and FGR release on bilateral security group (Dec 7, 2026)",
     "contested": true,
-    "contestNote": "Experts debate cause: enforcement success vs. demand shift; cartels maintaining production capacity",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "contestNote": "More than 66%, comparing October 2026 with October 2024 at the U.S. southern border. Nationwide CBP fiscal-year totals fell less, from 12,000 pounds in FY2025 to 11,200 in FY2026. Experts debate whether enforcement or demand explains the drop.",
+    "lastUpdated": "2026-12-31",
+    "sourceUrl": "https://www.gob.mx/sre/prensa/mexico-and-the-united-states-hold-second-session-of-the-bilateral-security-implementation-group"
   },
   {
     "id": "minimum-wage-monthly",

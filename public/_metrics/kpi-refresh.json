@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-31T00:14:44.640Z",
+  "updatedAt": "2026-12-31T01:09:31.420Z",
   "trackers": {
     "ethiopia-conflict": {
       "lastAttempt": "2026-12-24T08:37:23.548Z",
@@ -131,17 +131,26 @@
       }
     },
     "india-pakistan-conflict": {
-      "lastAttempt": "2026-12-16T08:36:51.633Z",
+      "lastAttempt": "2026-12-31T01:09:31.420Z",
       "notFound": [
-        "bilateral-trade-2023",
-        "displaced-1947-partition",
-        "jk-active-militants-2026",
-        "kargil-soldiers-killed-india",
         "kashmir-insurgency-deaths-since-1989",
-        "loc-incidents-2020",
-        "loc-length-km",
-        "siachen-elevation"
-      ]
+        "loc-ceasefire-violations-2024"
+      ],
+      "checked": 2,
+      "found": 0,
+      "searches": 11,
+      "fetches": 8,
+      "notFoundStreak": {
+        "bilateral-trade-2023": 1,
+        "displaced-1947-partition": 1,
+        "jk-active-militants-2026": 1,
+        "kargil-soldiers-killed-india": 1,
+        "kashmir-insurgency-deaths-since-1989": 2,
+        "loc-ceasefire-violations-2024": 1,
+        "loc-incidents-2020": 1,
+        "loc-length-km": 1,
+        "siachen-elevation": 1
+      }
     },
     "mx-political-history": {
       "lastAttempt": "2026-12-31T00:00:03.393Z",
@@ -178,13 +187,17 @@
       }
     },
     "sheinbaum-presidency": {
-      "lastAttempt": "2026-12-17T08:36:03.306Z",
-      "notFound": [
-        "approval-rating",
-        "fentanyl-seizure-decline",
-        "international-tourist-arrivals-h1-2026",
-        "total-homicides-2025"
-      ]
+      "lastAttempt": "2026-12-31T01:09:31.420Z",
+      "notFound": [],
+      "checked": 2,
+      "found": 2,
+      "searches": 14,
+      "fetches": 17,
+      "notFoundStreak": {
+        "approval-rating": 1,
+        "international-tourist-arrivals-h1-2026": 1,
+        "total-homicides-2025": 1
+      }
     },
     "southeast-asia-escalation": {
       "lastAttempt": "2026-12-28T08:43:32.663Z",
@@ -433,17 +446,26 @@
       }
     },
     "ecuador-narco-conflict": {
-      "lastAttempt": "2026-12-19T08:35:11.585Z",
+      "lastAttempt": "2026-12-31T01:09:31.420Z",
       "notFound": [
-        "cocaine-seized-posorja-2024",
-        "emergency-calls-jul-aug-2026",
-        "extrajudicial-killing-complaints",
-        "homicides-2024-rate",
-        "homicides-jan-jul-2026",
-        "journalist-attacks-2024",
-        "litoral-penitentiary-overcrowding",
-        "tourism-decline-2024"
-      ]
+        "gdo-membership-2026",
+        "litoral-penitentiary-overcrowding"
+      ],
+      "checked": 2,
+      "found": 0,
+      "searches": 15,
+      "fetches": 8,
+      "notFoundStreak": {
+        "cocaine-seized-posorja-2024": 1,
+        "emergency-calls-jul-aug-2026": 1,
+        "extrajudicial-killing-complaints": 1,
+        "gdo-membership-2026": 1,
+        "homicides-2024-rate": 1,
+        "homicides-jan-jul-2026": 1,
+        "journalist-attacks-2024": 1,
+        "litoral-penitentiary-overcrowding": 2,
+        "tourism-decline-2024": 1
+      }
     },
     "hormuz-food-security-crisis": {
       "lastAttempt": "2026-12-30T08:44:43.294Z",
@@ -464,18 +486,21 @@
       }
     },
     "libya-conflict": {
-      "lastAttempt": "2026-12-19T08:35:11.585Z",
-      "notFound": [
-        "crete-crossings-2026",
-        "dinar-devaluation",
-        "election-deadline",
-        "informal-import-ban",
-        "italy-arrivals-h1",
-        "oil-production-bpd",
-        "tripoli-depot-strike-sep3",
-        "zawiya-drone-strikes",
-        "zawiya-surman-deaths"
-      ]
+      "lastAttempt": "2026-12-31T01:09:31.420Z",
+      "notFound": [],
+      "checked": 3,
+      "found": 3,
+      "searches": 15,
+      "fetches": 12,
+      "notFoundStreak": {
+        "crete-crossings-2026": 1,
+        "dinar-devaluation": 1,
+        "election-deadline": 1,
+        "informal-import-ban": 1,
+        "italy-arrivals-h1": 1,
+        "oil-production-bpd": 1,
+        "zawiya-surman-deaths": 1
+      }
     },
     "moldova-transnistria": {
       "lastAttempt": "2026-12-31T00:14:44.640Z",
@@ -581,20 +606,18 @@
       }
     },
     "bts": {
-      "lastAttempt": "2026-12-21T08:38:49.774Z",
+      "lastAttempt": "2026-12-31T01:09:31.420Z",
       "notFound": [
         "global-album-sales",
-        "guinness-records",
-        "love-yourself-tour-gross",
-        "un-speeches"
+        "guinness-records"
       ],
-      "checked": 10,
-      "found": 6,
-      "searches": 9,
-      "fetches": 8,
+      "checked": 3,
+      "found": 1,
+      "searches": 14,
+      "fetches": 10,
       "notFoundStreak": {
-        "global-album-sales": 1,
-        "guinness-records": 1,
+        "global-album-sales": 2,
+        "guinness-records": 2,
         "love-yourself-tour-gross": 1,
         "un-speeches": 1
       }
@@ -760,24 +783,15 @@
       }
     },
     "venezuela": {
-      "lastAttempt": "2026-12-22T08:36:56.764Z",
-      "notFound": [
-        "diaspora-total",
-        "earthquake-death-toll",
-        "inflation-peak",
-        "oil-production",
-        "remittances"
-      ],
-      "checked": 7,
-      "found": 2,
-      "searches": 8,
-      "fetches": 6,
+      "lastAttempt": "2026-12-31T01:09:31.420Z",
+      "notFound": [],
+      "checked": 3,
+      "found": 3,
+      "searches": 12,
+      "fetches": 15,
       "notFoundStreak": {
-        "diaspora-total": 1,
         "earthquake-death-toll": 1,
-        "inflation-peak": 1,
-        "oil-production": 1,
-        "remittances": 1
+        "inflation-peak": 1
       }
     },
     "nato-airspace-incursions": {
@@ -990,6 +1004,30 @@
       "searches": 13,
       "fetches": 9,
       "notFoundStreak": {}
+    },
+    "us-cyclosporiasis-outbreak": {
+      "lastAttempt": "2026-12-31T01:09:31.420Z",
+      "notFound": [
+        "kpi-states-still-publishing",
+        "kpi-total-reported-combined"
+      ],
+      "checked": 2,
+      "found": 0,
+      "searches": 5,
+      "fetches": 5,
+      "notFoundStreak": {
+        "kpi-states-still-publishing": 1,
+        "kpi-total-reported-combined": 1
+      }
+    },
+    "us-measles-resurgence": {
+      "lastAttempt": "2026-12-31T01:09:31.420Z",
+      "notFound": [],
+      "checked": 2,
+      "found": 2,
+      "searches": 2,
+      "fetches": 2,
+      "notFoundStreak": {}
     }
   },
   "runs": [
@@ -1122,12 +1160,22 @@
       "notFound": 5,
       "rejected": 0,
       "mismatches": 0
+    },
+    {
+      "at": "2026-12-31T01:09:31.420Z",
+      "trackers": 8,
+      "checked": 19,
+      "changed": 4,
+      "verified": 7,
+      "notFound": 8,
+      "rejected": 0,
+      "mismatches": 0
     }
   ],
   "adaptive": {
     "count": 8,
     "changedAt": "2026-12-21T08:34:28.890Z",
-    "reason": "share 21 % is under 50 %",
+    "reason": "share 18 % is under 50 %",
     "ran": 8
   }
 }
