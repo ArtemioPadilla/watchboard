@@ -142,7 +142,8 @@ export function editionView(e: Edition, locale: EditionLocale, deps: EditionDeps
       href: page ?? dashboard(s.tracker),
       title: { text: own === 'es' ? s.title.es! : s.title.en, ...lang, ...(es ? {} : localOf(s.title)) },
       text: { text: own === 'es' ? s.text.es! : s.text.en, ...lang },
-      ...(s.why ? { why: piece(s.why, locale) } : {}),
+      // A Spanish edition goes without the box rather than with an English one.
+      ...(s.why && !(es && own === 'es' && !s.why.es) ? { why: piece(s.why, locale) } : {}),
       tracker: { slug: s.tracker, name: info?.name ?? s.tracker, ...(info?.icon ? { icon: info.icon } : {}), href: dashboard(s.tracker) },
       day: s.day,
       ...(image ? { image } : {}),

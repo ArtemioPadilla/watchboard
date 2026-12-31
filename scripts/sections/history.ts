@@ -20,8 +20,12 @@ import { aboutLabel, figuresIn, sharedWords, usablePage } from '../lib/figure-li
 import { appendProp, parseLocated, prop, replaceValue, spliceOrStringify, type TextEdit } from '../lib/json-splice.js';
 import type { Fetcher } from '../settle-evidence.js';
 
-/** Facts a night, and how many one session looks for. */
-export const HISTORY_PER_RUN = 60;
+/**
+ * Facts a night, and how many one session looks for. 60 until 2026-12-30: 35 a
+ * night kept their page, for an end in April. Seven sessions without CLAUDE.md
+ * should cost about what four did with it.
+ */
+export const HISTORY_PER_RUN = 105;
 export const HISTORY_PER_SESSION = 15;
 /** One topic does not take the whole night. */
 export const HISTORY_PER_TOPIC = 15;

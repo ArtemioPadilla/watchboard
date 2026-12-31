@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Source, TimelineEra } from '../../src/lib/schemas';
-import { batches, checkFact, historyProgress, judgeHistory, pickHistory, unlinkedFacts, withPage, writeSources, type Fact } from './history';
+import { HISTORY_PER_RUN, batches, checkFact, historyProgress, judgeHistory, pickHistory, unlinkedFacts, withPage, writeSources, type Fact } from './history';
 
 const fact = (over: Partial<Fact> = {}): Fact => ({ tracker: 'mencho-cjng', id: 'nacho', year: 'Jul 29, 2010', title: 'Nacho Coronel Killed — Sinaloa Loses Jalisco Foothold', detail: 'The army killed Ignacio "Nacho" Coronel in Zapopan.', sources: [{ name: 'Reuters', tier: 2 }], ...over });
 const PAGE = 'On July 29, 2010 soldiers killed drug lord Ignacio "Nacho" Coronel in a raid in Zapopan. The Sinaloa cartel lost its man in Jalisco.';
@@ -25,12 +25,12 @@ describe('pickHistory', () => {
   const now = new Date('2026-12-24T04:40:00Z');
   const many = (slug: string, n: number) => Array.from({ length: n }, (_, i) => fact({ tracker: slug, id: `${slug}-${i}`, title: i === n - 1 ? 'Bombing of a theatre' : 'A law is signed' }));
   it('goes by what is read, the gravest first, and no topic takes the night', () => {
-    const topics = new Map([['quiet', many('quiet', 80)], ['read', many('read', 40)]]);
+    const topics = new Map([['quiet', many('quiet', 140)], ['read', many('read', 40)]]);
     const picked = pickHistory(topics, {}, new Map([['read', 9]]), now);
     expect(picked[0]).toEqual({ tracker: 'read', id: 'read-39' });
     expect(picked.filter((p) => p.tracker === 'read')).toHaveLength(15);
     expect(batches(picked).map((b) => b.length)).toEqual([15, 15]);
-    expect(pickHistory(topics, {}, new Map(), now, { only: 'quiet' })).toHaveLength(60);
+    expect(pickHistory(topics, {}, new Map(), now, { only: 'quiet' })).toHaveLength(HISTORY_PER_RUN);
   });
   it('waits 45 days for one that was not found', () => {
     const topics = new Map([['t', many('t', 2)]]);

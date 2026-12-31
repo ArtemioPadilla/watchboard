@@ -1,0 +1,89 @@
+name: Old details
+
+# Takes out of the news written before 20 Dec 2026 the sentences whose figures,
+# records or quotations none of the pages they cite prints
+# (scripts/settle-old-details.ts, rules in scripts/lib/old-details.ts). A sample
+# of 70 read by hand on 30 Dec had 14 wrong, nearly all in those texts. No
+# model and no quota: it reads pages. Some 13,000 texts wait, 800 a day; what
+# was read is in scripts/state/old-details.json, which only this job writes.
+# When nothing is left it finds nothing to do, and can be deleted.
+#
+# 11:23 UTC: after the sections and KPI refreshes, before the nightly.
+on:
+  schedule:
+    - cron: '23 11 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: old-details
+  cancel-in-progress: false
+
+jobs:
+  settle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+
+      - name: Setup Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Read the pages and take out what they do not say
+        run: npx tsx scripts/settle-old-details.ts --limit 800 --budget-seconds 1500 --report "$RUNNER_TEMP/old-details.json" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Keep the list of what was taken out
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: old-details
+          path: ${{ runner.temp }}/old-details.json
+          retention-days: 90
+          if-no-files-found: ignore
+
+      - name: Check what the deploy checks
+        run: npm run validate-data
+
+      - name: Check what changed
+        id: changes
+        run: |
+          stray=$(git status --porcelain=v1 -uall | cut -c4- | grep -vE '^(trackers/[a-z0-9-]+/data/(events/[0-9-]+|timeline)\.json|scripts/state/old-details\.json)$' || true)
+          if [ -n "$stray" ]; then
+            echo "::error::the job changed files it does not own:"
+            echo "$stray"
+            exit 1
+          fi
+          if [ -n "$(git status --porcelain=v1)" ]; then echo "changed=true" >> "$GITHUB_OUTPUT"; else echo "changed=false" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Commit and push
+        if: steps.changes.outputs.changed == 'true'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # push-state.sh alerts the PRIVATE ops chat on a final push failure;
+          # TELEGRAM_CHANNEL_ID is passed only so it can refuse the public one.
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+          PUSH_STATE_HINT: "The trimmed texts did not reach main; tomorrow reads the same ones again."
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A trackers scripts/state/old-details.json
+          if git diff --cached --quiet; then
+            echo "::error::the changed files were not staged"
+            exit 1
+          fi
+          git commit -m "chore(data): old texts, less what their pages do not say $(date -u +%Y-%m-%d)"
+          git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${{ github.repository }}.git"
+          bash scripts/ci/push-state.sh old-details 5
