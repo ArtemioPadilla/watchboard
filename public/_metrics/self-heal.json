@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-31T08:49:43.561Z",
+  "updatedAt": "2026-12-31T15:48:41.897Z",
   "actions": [
     {
       "at": "2026-12-21T00:50:21.352Z",
@@ -100,16 +100,6 @@
       "signature": "telegram-notify.yml|notify|Fail job if a post failed|A tracker update post was rejected, has an unknown outcome, or the script crashed — see 'Post hourly tracker updates' and the private ops chat. Every attempted post is in telegram-sent.json, so a re-r",
       "transient": false,
       "doNotRerun": false
-    },
-    "51352232950": {
-      "runId": 51352232950,
-      "at": "2026-12-23T15:27:20Z",
-      "job": "finalize",
-      "step": "Validate media URLs",
-      "error": "the job ran out of its time limit (45m0s)",
-      "signature": "update-data.yml|finalize|Validate media URLs|the job ran out of its time limit (NmNs)",
-      "transient": false,
-      "doNotRerun": true
     },
     "51732281093": {
       "runId": 51732281093,
