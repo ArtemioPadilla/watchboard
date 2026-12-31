@@ -241,7 +241,8 @@
         "sources": [
           {"name": "UNRWA", "tier": 1, "url": "", "pole": "international"},
           {"name": "US State Department", "tier": 1, "url": "", "pole": "western"},
-          {"name": "BBC", "tier": 2, "url": "", "pole": "western"}
+          {"name": "BBC", "tier": 2, "url": "", "pole": "western"},
+          {"name":"NBC News","tier":2,"url":"https://www.nbcnews.com/news/world/us-uk-8-countries-pausing-funding-unrwa-allegations-12-employees-part-rcna136030"}
         ],
         "lastUpdated": "2026-03-20T00:00:00Z"
       },
@@ -279,7 +280,7 @@
         "type": "diplomatic",
         "detail": "The UN Security Council passes Resolution 2728, calling for an immediate ceasefire in Gaza for the remainder of Ramadan, release of all hostages, and increased humanitarian access. The United States abstains rather than vetoing, a significant shift from its previous position. Israel criticizes the US abstention and briefly cancels a visit by Israeli officials to Washington. Israel says it does not consider itself bound by the resolution.",
         "sources": [
-          {"name": "UN Security Council", "tier": 1, "url": "", "pole": "international"},
+          {"name": "UN Security Council", "tier": 1, "url": "https://news.un.org/en/story/2024/03/1147931", "pole": "international"},
           {"name": "Reuters", "tier": 2, "url": "", "pole": "western"}
         ],
         "lastUpdated": "2026-03-20T00:00:00Z"
@@ -292,7 +293,7 @@
         "detail": "The ICJ issues additional provisional measures, ordering Israel to ensure unimpeded access for humanitarian aid to Gaza and to enable the unhindered provision of urgently needed basic services and humanitarian assistance. The court notes the famine risk described by UN agencies and warns that Gaza faces 'an imminent catastrophic humanitarian disaster.' Israel disputes the characterization.",
         "sources": [
           {"name": "ICJ", "tier": 1, "url": "", "pole": "international"},
-          {"name": "UN OCHA", "tier": 1, "url": "", "pole": "international"}
+          {"name": "UN OCHA", "tier": 1, "url": "https://news.un.org/en/story/2024/03/1148096", "pole": "international"}
         ],
         "lastUpdated": "2026-03-20T00:00:00Z"
       }
@@ -309,7 +310,7 @@
         "detail": "Israeli forces launch a ground operation in Rafah, at the southernmost tip of Gaza, where over 1.4 million displaced Palestinians had sheltered. The operation begins with the seizure of the Palestinian side of the Rafah border crossing with Egypt, cutting off a major entry point for humanitarian aid. The US, EU, and other allies had explicitly warned against a major Rafah operation without civilian protection plans.",
         "sources": [
           {"name": "IDF Spokesperson", "tier": 1, "url": "", "pole": "western"},
-          {"name": "Al Jazeera", "tier": 2, "url": "", "pole": "middle_eastern"},
+          {"name": "Al Jazeera", "tier": 2, "url": "https://www.aljazeera.com/news/2024/5/7/israel-seizes-gazas-vital-rafah-border-crossing", "pole": "middle_eastern"},
           {"name": "Reuters", "tier": 2, "url": "", "pole": "western"}
         ],
         "lastUpdated": "2026-03-20T00:00:00Z"
@@ -323,7 +324,7 @@
         "sources": [
           {"name": "ICJ", "tier": 1, "url": "", "pole": "international"},
           {"name": "Reuters", "tier": 2, "url": "", "pole": "western"},
-          {"name": "Al Jazeera", "tier": 2, "url": "", "pole": "middle_eastern"}
+          {"name": "Al Jazeera", "tier": 2, "url": "https://www.aljazeera.com/news/2024/5/24/icj-orders-israel-to-halt-its-offensive-on-rafah-gaza-in-new-ruling", "pole": "middle_eastern"}
         ],
         "lastUpdated": "2026-03-20T00:00:00Z"
       },
@@ -336,7 +337,7 @@
         "sources": [
           {"name": "ICC", "tier": 1, "url": "", "pole": "international"},
           {"name": "Reuters", "tier": 2, "url": "", "pole": "western"},
-          {"name": "Al Jazeera", "tier": 2, "url": "", "pole": "middle_eastern"}
+          {"name": "Al Jazeera", "tier": 2, "url": "https://www.aljazeera.com/news/2024/5/20/icc-prosecutor-seeks-arrest-warrants-for-netanyahu-hamas-officials", "pole": "middle_eastern"}
         ],
         "lastUpdated": "2026-03-20T00:00:00Z"
       },
@@ -373,7 +374,7 @@
         "type": "ceasefire",
         "detail": "The UN Security Council votes 14-0 (with Russia abstaining) to adopt a resolution endorsing President Biden's three-phase ceasefire proposal. Phase 1 calls for an immediate six-week ceasefire, withdrawal from populated areas, and release of some hostages including the elderly and sick. Phase 2 would end the war permanently. Phase 3 would begin multi-year Gaza reconstruction. Hamas calls it a promising framework but seeks guarantees of permanent ceasefire before agreeing.",
         "sources": [
-          {"name": "UN Security Council", "tier": 1, "url": "", "pole": "international"},
+          {"name": "UN Security Council", "tier": 1, "url": "https://news.un.org/en/story/2024/06/1150886", "pole": "international"},
           {"name": "US State Department", "tier": 1, "url": "", "pole": "western"},
           {"name": "Reuters", "tier": 2, "url": "", "pole": "western"}
         ],
@@ -433,7 +434,7 @@
         "sources": [
           {"name": "ICC", "tier": 1, "url": "", "pole": "international"},
           {"name": "Reuters", "tier": 2, "url": "", "pole": "western"},
-          {"name": "Al Jazeera", "tier": 2, "url": "", "pole": "middle_eastern"}
+          {"name": "Al Jazeera", "tier": 2, "url": "https://www.aljazeera.com/news/2024/11/21/what-are-the-icc-countries-where-netanyahu-and-gallant-may-face-arrest", "pole": "middle_eastern"}
         ],
         "lastUpdated": "2026-03-20T00:00:00Z"
       },
@@ -474,7 +475,8 @@
         "sources": [
           {"name": "US State Department", "tier": 1, "url": "", "pole": "western"},
           {"name": "Reuters", "tier": 2, "url": "", "pole": "western"},
-          {"name": "Al Jazeera", "tier": 2, "url": "", "pole": "middle_eastern"}
+          {"name": "Al Jazeera", "tier": 2, "url": "", "pole": "middle_eastern"},
+          {"name":"PBS","tier":2,"url":"https://www.pbs.org/newshour/world/what-to-know-about-the-israeli-hezbollah-cease-fire-deal"}
         ],
         "lastUpdated": "2026-03-20T00:00:00Z"
       },
@@ -520,7 +522,8 @@
           {"name": "Qatar Foreign Ministry", "tier": 1, "url": "", "pole": "middle_eastern"},
           {"name": "Israeli PM Office", "tier": 1, "url": "", "pole": "western"},
           {"name": "Reuters", "tier": 2, "url": "", "pole": "western"},
-          {"name": "Al Jazeera", "tier": 2, "url": "", "pole": "middle_eastern"}
+          {"name": "Al Jazeera", "tier": 2, "url": "", "pole": "middle_eastern"},
+          {"name":"Khaleej Times","tier":3,"url":"https://www.khaleejtimes.com/world/mena/israel-to-free-over-1890-palestinians-in-first-phase-of-gaza-truce-says-egypt"}
         ],
         "lastUpdated": "2026-03-20T00:00:00Z"
       },
