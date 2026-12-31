@@ -133,6 +133,14 @@ export interface CounterCandidate {
 /** The drawn square of a counter (.cc-cluster-count) and a pixel of rounding on each side. */
 const COUNTER_BOX_PX = 26;
 
+/** A button drawn over the globe, in the globe's own pixels. */
+export interface ControlBox { left: number; top: number; right: number; bottom: number }
+/** The counter stands beside its marker (`left: 16px` in .cc-cluster-count), centred on its height. */
+const COUNTER_LEFT_PX = 16;
+/** A number behind "Lights" can be neither read nor pressed whole. */
+const underControl = (c: CounterCandidate, b: ControlBox): boolean =>
+  c.x + COUNTER_LEFT_PX - 1 < b.right && c.x + COUNTER_LEFT_PX - 1 + COUNTER_BOX_PX > b.left && c.y - COUNTER_BOX_PX / 2 < b.bottom && c.y + COUNTER_BOX_PX / 2 > b.top;
+
 const apart = (a: CounterCandidate, b: CounterCandidate, minPx: number): boolean => {
   const dx = Math.abs(a.x - b.x);
   const dy = Math.abs(a.y - b.y);
@@ -151,9 +159,9 @@ const apart = (a: CounterCandidate, b: CounterCandidate, minPx: number): boolean
  * diagonal leave two 24 px squares a pixel over each other, so the squares
  * are kept apart too.
  */
-export function placeCounters(cands: readonly CounterCandidate[], minPx: number = CLUSTER_MIN_PX): Set<string> {
+export function placeCounters(cands: readonly CounterCandidate[], minPx: number = CLUSTER_MIN_PX, controls: readonly ControlBox[] = []): Set<string> {
   const order = cands
-    .filter(c => c.facing)
+    .filter(c => c.facing && !controls.some(b => underControl(c, b)))
     .sort((a, b) => b.weight - a.weight);
   const placed: CounterCandidate[] = [];
   for (const c of order) {

@@ -581,7 +581,12 @@ const GlobePanel = forwardRef<GlobePanelHandle, Props>(function GlobePanel({
         facing: centralAngleDeg(centre, { lat, lon }) < COUNTER_LIMB_DEG,
       };
     });
-    const shown = placeCounters(cands);
+    const at = root.getBoundingClientRect();
+    const controls = Array.from((root.parentElement ?? root).querySelectorAll<HTMLElement>('.wb-pill--over')).map((el) => {
+      const r = el.getBoundingClientRect();
+      return { left: r.left - at.left, top: r.top - at.top, right: r.right - at.left, bottom: r.bottom - at.top };
+    });
+    const shown = placeCounters(cands, undefined, controls);
     wraps.forEach((el, i) => el.classList.toggle('cc-cluster--crowded', !shown.has(cands[i].id)));
   }
 
