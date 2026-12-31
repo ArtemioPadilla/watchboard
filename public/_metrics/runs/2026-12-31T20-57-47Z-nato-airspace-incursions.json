@@ -1,0 +1,32 @@
+{
+  "timestamp": "2026-12-31T20:57:47Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "nato-airspace-incursions"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPOUNqQ0tCbXp1NVlhQnFHaHUxQk0tT3RPNGdOdkhOemFqWG95UXNWaW5YR1NwdDk4UzFva0xjdTZzWlBwa2p1YkhhdUVGdWw5eExmeEtxbWpMWEo2WVZ3VTRxZEpfMUdJVXZhX25iZ3EteDhxVVdEWV9XT0hKYmY2eUtrMnRtUVl4NTRN?oc=5",
+      "kind": "aggregator",
+      "ok": true
+    }
+  ]
+}
