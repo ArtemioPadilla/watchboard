@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-31T15:48:41.897Z",
+  "updatedAt": "2026-12-31T18:35:15.554Z",
   "actions": [
     {
       "at": "2026-12-21T00:50:21.352Z",
@@ -51,7 +51,12 @@
       "outcome": "ok"
     }
   ],
-  "problems": {},
+  "problems": {
+    "wf:translate-data.yml": {
+      "since": "2026-12-31T18:35:15.554Z",
+      "detail": "translations (translate-data.yml) failing: 1 failed run in a row at \"Commit and push\": resolve-rebase-conflicts: no policy for conflicted path i18n/memory/es.json — aborting"
+    }
+  },
   "resolved": [
     {
       "key": "wf:video-formats.yml",
@@ -478,6 +483,16 @@
       "step": "Check what the deploy checks",
       "error": "fails the figure check of the deploy: Confirmed deaths of the 2026 Bundibugyo Ebola outbreak: \"7,066\" here and \"7,184\" in ebola-outbreak/kpis/kpi-deaths-2026 (npx tsx scripts/settle-figures.ts gives both the newest)",
       "signature": "hourly-scan.yml|act (update, ebola-outbreak, {\"tracker\":\"ebola-outbreak\",\"events\":[{\"summary\":\"The Democratic Rep...|Check what the deploy checks|fails the figure check of the deploy: Confirmed deaths of the N Bundibugyo Ebola outbreak: \"N,N\" here and \"N,N\" in ebola-outbreak/kpis/kpi-deaths-N (npx tsx scripts/settle-figures.ts gives both the ne",
+      "transient": false,
+      "doNotRerun": false
+    },
+    "53014737958": {
+      "runId": 53014737958,
+      "at": "2026-12-31T18:34:54Z",
+      "job": "translate",
+      "step": "Commit and push",
+      "error": "resolve-rebase-conflicts: no policy for conflicted path i18n/memory/es.json — aborting",
+      "signature": "translate-data.yml|translate|Commit and push|resolve-rebase-conflicts: no policy for conflicted path iNn/memory/es.json — aborting",
       "transient": false,
       "doNotRerun": false
     }
