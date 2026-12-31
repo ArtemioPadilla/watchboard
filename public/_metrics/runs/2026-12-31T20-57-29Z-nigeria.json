@@ -1,0 +1,32 @@
+{
+  "timestamp": "2026-12-31T20:57:29Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "nigeria"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOOGJ6ZHFlQk41endnLTE0NEVrRGh3MTFfYWQ1SHQ5eU9zc3UwNVFlZDFUQVZoSjU0NXF6dXJlU1VaV3hDSm1GRUVoQWRkNzRqNHJQQ3BHdXQwdTh4V0pzLUhVbWg5bE5kMl9uYlZoc3d3ODAzWldHb1F5YWdLSUtzWUw2V3QxM05XRC1SSWhoWDlLT25RUVcxbFBWZWhIaExObWJR?oc=5",
+      "kind": "aggregator",
+      "ok": true
+    }
+  ]
+}
