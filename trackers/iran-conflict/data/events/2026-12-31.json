@@ -130,5 +130,73 @@
     "confidence": "high",
     "eventConfidence": "official_claim",
     "confidenceReason": "On-record remarks by Iran's foreign minister, carried by the BBC and The Hindu. The security source's warning is unnamed and rests on CNN's post."
+  },
+  {
+    "id": "israel-security-cabinet-meets-risk-new-iran-strikes-2026-12-31",
+    "year": "Dec 31, 2026",
+    "title": "Israel's security cabinet meets on the risk of new strikes on Iran",
+    "type": "conflict.mobilize",
+    "detail": "Ministers convened on Thursday with Israel on high alert for a possible US attack on Iran or a preemptive Iranian strike, Haaretz reports. Iran has vowed an \"unlimited\" response to any attack. President Trump told Axios he has not yet decided whether to resume the fighting. Defense Minister Liberman said home front guidelines were unchanged, according to The Times of Israel.",
+    "whyItMatters": "Trump met his security team on Dec 30 about possible new strikes, and Iran's foreign minister has warned a new US attack would endanger the whole region.",
+    "sources": [
+      {
+        "name": "The Times of Israel",
+        "tier": 2,
+        "url": "https://www.timesofisrael.com/liveblog-december-31-2026/",
+        "pole": "middle_eastern"
+      },
+      {
+        "name": "Haaretz",
+        "tier": 2,
+        "url": "https://www.haaretz.com/us-news/2026-12-31/ty-article/israels-cabinet-meets-as-iran-vows-unlimited-response-to-any-strike/000001a2-cd52-d295-a7ef-dfdba2b60000",
+        "pole": "middle_eastern",
+        "publishedAt": "2026-12-31T19:58:43Z"
+      },
+      {
+        "name": "Bloomberg (via Google News)",
+        "tier": 2,
+        "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQVGhwMnJfT1g5T0d3b3RhVHBkekg0ZnhUNnI0dDN0UnR5VzJSUFFtX1F4c0RYcDMxZ080a2k0SVNVQ2tBcTc5SUFHSVhUbHlYYmVwRWRGX05DN0F4WmhaVm5pVDM5ZmdRbGxQRE1VTGwzTFdyaVQ1YW1oNmpDallDRURPS2NjYy1XdWxEWmRhZHltaGlWVkRaLV9YV2s0ckJNd20yWERIRWh2ZVptVjh3M1BZWkFtZw?oc=5",
+        "pole": "western",
+        "publishedAt": "2026-12-31T16:44:35Z"
+      }
+    ],
+    "confidence": "high",
+    "eventConfidence": "unverified",
+    "confidenceReason": "The Times of Israel's live page headlines the cabinet meeting and carries the home front remarks. The Haaretz page returned HTTP 403, so only its headline and feed summary were read; Bloomberg is a headline via Google News.",
+    "status": "unverified",
+    "media": []
+  },
+  {
+    "id": "pentagon-figures-11-us-troops-killed-hostile-action-2026-12-31",
+    "year": "Dec 31, 2026",
+    "title": "Pentagon figures show 11 US troops killed in hostile action in 2026, all tied to the Iran war",
+    "type": "humanitarian.crisis",
+    "detail": "That is more than double the number of the previous four years combined, The Washington Post reported on Dec 31, 2026, citing the Pentagon figures.",
+    "whyItMatters": "The figure covers only hostile action; the Pentagon's wider count of 25 service members dead also includes deaths outside combat.",
+    "sources": [
+      {
+        "name": "The Washington Post",
+        "tier": 2,
+        "url": "https://www.washingtonpost.com/world/2026/12/31/more-us-troops-died-hostile-action-this-year-than-double-last-four-combined/",
+        "pole": "western"
+      }
+    ],
+    "media": [
+      {
+        "type": "image",
+        "url": "https://www.washingtonpost.com/world/2026/12/31/more-us-troops-died-hostile-action-this-year-than-double-last-four-combined/",
+        "thumbnail": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:k5nskatzhyxersjilvtnz4lh/bafkreib7rez4rikn5jutlenngmcpwwsfpqhueu7cxtrzwapgt5lkjkiclu",
+        "caption": "US hostile-action deaths in 2026",
+        "source": "The Washington Post",
+        "width": 1000,
+        "height": 667,
+        "format": "webp",
+        "bytes": 123002
+      }
+    ],
+    "confidence": "high",
+    "eventConfidence": "unverified",
+    "confidenceReason": "The Washington Post's own post and link card, citing Pentagon figures. The full article returned HTTP 403.",
+    "status": "unverified"
   }
 ]
