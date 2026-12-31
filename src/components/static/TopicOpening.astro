@@ -20,7 +20,7 @@ import { overdueHours } from '../../lib/ago';
 import { glossarist } from '../../lib/glossary';
 import { STORY_PROVENANCE } from '../../lib/topic-stories';
 import { paragraphs } from '../../lib/paragraphs';
-import { plain, rowDay, splitLead, SUMMARY_LEAD, SUMMARY_PARAGRAPH, TOPIC_TEXT } from '../../lib/topic-view';
+import { plain, rowDay, SECTION_ANCHOR, splitLead, SUMMARY_LEAD, SUMMARY_PARAGRAPH, TOPIC_TEXT } from '../../lib/topic-view';
 
 interface Props {
   slug: string;
@@ -47,9 +47,11 @@ interface Props {
   fallback?: Pick<EnglishFallback, 'meta' | 'ownText'>;
   /** How many days it usually takes to be reviewed; the badge warns only well past that. */
   reviewDays?: number;
+  /** The day of newer news of this name in other topics (elsewhere.ts `fresherElsewhere`). */
+  fresher?: string;
 }
 
-const { slug, name, nameLang, meta, story, told, toldHref, own, locale, basePath, domain, state, stateNote, fallback = NO_FALLBACK, reviewDays } = Astro.props;
+const { slug, name, nameLang, meta, story, told, toldHref, own, locale, basePath, domain, state, stateNote, fallback = NO_FALLBACK, reviewDays, fresher } = Astro.props;
 /** Topics people open looking for what to do about their own case. */
 const NOT_LEGAL_ADVICE = new Set(['ice-history']);
 const w = TOPIC_TEXT[locale];
@@ -78,6 +80,7 @@ const said = {
       <span class="topic-status" title={stateNote}>{w.state[state]}</span>
       <FreshnessBadge lastUpdated={meta.lastUpdated} locale={locale} staleHours={overdueHours(reviewDays)} closed={state === 'closed' || state === 'archived'} client:load />
     </p>
+    {fresher && <p class="topic-fresher"><a href={`#${SECTION_ANCHOR.elsewhere}`}>{w.fresher} · <time datetime={fresher}>{rowDay(fresher, locale, new Date())}</time></a></p>}
     <h1 class="topic-name" lang={nameLang}>{name}</h1>
     {named && typeof named !== 'string' && <p class="topic-means"><strong>{named.text}</strong>: {named.name && `${named.name.replace(/\.$/, "")}. `}{named.note}</p>}
     {own && <p class="topic-own">{w.ownOpening} · <time datetime={own.day}>{rowDay(own.day, locale, new Date())}</time></p>}
@@ -159,6 +162,8 @@ const said = {
   .topic-only-english a { color: inherit; }
   .topic-means { max-width: var(--measure); margin: 0 0 0.9rem; font-size: 1rem; line-height: 1.5; color: var(--text-secondary); }
   .topic-means strong { font-weight: 600; color: var(--text-primary); }
+  .topic-fresher { margin: 0; font-size: 0.9375rem; }
+  .topic-fresher a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text-primary); text-underline-offset: 3px; }
   .topic-own { margin: 0 0 0.25rem; font-size: 0.875rem; color: var(--text-secondary); }
   .topic-english div { max-width: var(--measure); font-size: 1rem; line-height: 1.6; color: var(--text-secondary); }
   .topic-summary { max-width: var(--measure); font-size: 1.0625rem; line-height: 1.65; color: var(--text-primary); }

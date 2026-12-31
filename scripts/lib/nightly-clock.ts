@@ -15,6 +15,7 @@
  */
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { nothingDone } from '../metrics/metrics-index';
 
 const RUN_FILE = /^(\d{4}-\d{2}-\d{2})T(\d{2})-(\d{2})-(\d{2})Z\.json$/;
 
@@ -31,7 +32,7 @@ export function nightlyRunsBySlug(runsDir: string): Map<string, string> {
     } catch {
       continue;
     }
-    if (run?.pipeline !== 'nightly' || !Array.isArray(run.trackersResolved)) continue;
+    if (run?.pipeline !== 'nightly' || !Array.isArray(run.trackersResolved) || nothingDone(run)) continue;
     const at = `${m[1]}T${m[2]}:${m[3]}:${m[4]}Z`;
     for (const slug of run.trackersResolved) if (typeof slug === 'string') out.set(slug, at);
   }

@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { existsSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { elsewhere, ELSEWHERE_MAX, namesIt, type ElsewhereEvent } from './elsewhere';
+import { elsewhere, ELSEWHERE_MAX, fresherElsewhere, namesIt, type ElsewhereEvent } from './elsewhere';
 import { movedEventRedirects, subjectRedirects } from './subjects-node';
 
 const ev = (tracker: string, date: string, title: string, more: Partial<ElsewhereEvent> = {}): ElsewhereEvent => ({ tracker, id: `${tracker}-${title.slice(0, 12)}`, date, title, tier: 2, ...more });
@@ -75,4 +75,11 @@ it('a merged event sends its old address to one that exists, and is gone itself'
   }
   const map = movedEventRedirects(process.cwd());
   expect(Object.keys(map).every((k) => !k.endsWith('/')) && Object.values(map).every((v) => v.endsWith('/'))).toBe(true);
+});
+
+it('says that other topics have newer news only when the topic is behind', () => {
+  const rows = [{ event: { tracker: 'cdmx', id: 'a', date: '2026-12-30', title: 'x', tier: 2 }, topics: ['cdmx'] }];
+  expect(fresherElsewhere(rows, '2026-12-23T10:00:00Z')).toBe('2026-12-30');
+  expect(fresherElsewhere(rows, '2026-12-29T10:00:00Z')).toBeUndefined();
+  expect(fresherElsewhere([], '2026-12-23')).toBeUndefined();
 });

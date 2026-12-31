@@ -62,7 +62,7 @@ describe('every page has a link that leads to it', () => {
     expect(more[0].links[0].note).toBe('554 fichas con sus noticias');
     expect(more[1].links[0].href).toBeUndefined();
     expect(more[2].links[0]).toMatchObject({ href: '/es/acerca/', label: 'Cómo funciona' });
-    expect(more[2].links[3]).toMatchObject({ href: '/metrics/', hreflang: 'en' });
+    expect(more[2].links[3]).toMatchObject({ href: '/es/estado/' });
     expect(hrefs('es')).not.toContain('/social/');
     expect(existsSync('src/pages/social.astro')).toBe(true);
   });

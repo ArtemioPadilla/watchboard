@@ -286,3 +286,7 @@ the viewport a desktop reader has.**
 
 Verify the artefact, not the exit code. Re-read the file, count the entries,
 load the page, render the frame. A green step is a claim, not evidence.
+
+### A night that did nothing, recorded as a success (26 and 27 Dec 2026)
+
+The weekly quota was spent: 43 sessions ended at once, no file changed, and the untouched files passed validation, so the run went down as `success` and the status page said that all was well. Looking at the validation alone cannot tell "nothing broke" from "nothing happened": `nothingDone` (`scripts/metrics/metrics-index.ts`) reads how much was searched and written.

@@ -49,6 +49,14 @@ export function sentencesOf(detail: string): string[] {
 
 const RECORD = /\b(?:deadliest|largest|biggest|highest|lowest|worst|record(?:-breaking| high| low)?|unprecedented|first[- ]ever|(?:the|its|his|her) first|for the first time|most (?:lethal|intense|significant|severe))\b/i;
 
+/**
+ * Digits nobody has to print: the count of days of a war, which is ours
+ * ("Day 1,555 of Russia's full-scale invasion", "(Day 87 of …)"), and the
+ * name of a weapon or an aircraft (S8000, Tu-142, KN-23, 9M729).
+ */
+const NOT_FIGURES = /\b[Dd]ay \d[\d,]*(?:[–-]\d[\d,]*)?\b|\b\d{0,2}[A-Za-z]*[A-Z][A-Za-z]*-?\d+[A-Za-z]*(?:[/-][A-Z]*\d+[A-Za-z]*)*\b/g;
+const figuresOf = (s: string): string[] => numbersOf(s.replace(NOT_FIGURES, ' '));
+
 const VICTIMS = /\b(?:kill\w*|dead|deaths?|die[ds]?|wound\w*|injur\w*|casualt\w*|fatalit\w*|toll|missing|victims?|bod(?:y|ies))\b/i;
 /** A sentence that leans on the one before it. */
 const LEANS = /^(?:This|That|These|Those|It|They|Both|He|She|Such|The (?:latter|figure|number|total|move|same|result))\b/;
@@ -78,7 +86,7 @@ export function readAgainst(event: OldEvent, pages: readonly string[]): Reading 
   let cut = false;
   sentences.forEach((s, i) => {
     // Days ("May 14", "14 May") are read with the page's other numbers: a day it does not print is as unsupported as a toll.
-    const missing = numbersOf(s).filter((n) => !free(n) && !said(n));
+    const missing = figuresOf(s).filter((n) => !free(n) && !said(n));
     const record = RECORD.exec(s)?.[0];
     const quoted = [...s.matchAll(/(?<=^|[\s(])["“‘']((?:[^"”“]|(?<=\w)['’](?=\w))+?)["”’'](?=$|[\s.,;:)?!])/g)].flatMap((m) => quoteSegments(m[1])).filter((q) => q.split(' ').length >= 3);
     const why = missing.length ? `no page prints ${missing.slice(0, 3).join(', ')}`

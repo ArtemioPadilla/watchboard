@@ -29,6 +29,15 @@ export interface ElsewhereEvent {
 }
 export interface ElsewhereRow { event: ElsewhereEvent; /** Every topic that tells it, the one of `event` first. */ topics: string[] }
 
+/** Days between a topic's own last update and what other topics tell of it from which the page says so at the top. */
+export const FRESHER_BY_DAYS = 2;
+/** The day of the newest thing told elsewhere, when the topic itself is behind: Mexico read "updated 8 days ago" over news of the day before (31 Dec 2026). */
+export function fresherElsewhere(rows: readonly ElsewhereRow[], lastUpdated: string | undefined): string | undefined {
+  const newest = rows.map((r) => r.event.date ?? '').sort().at(-1);
+  const own = lastUpdated?.slice(0, 10);
+  return newest && own && Date.parse(newest) - Date.parse(own) >= FRESHER_BY_DAYS * 864e5 ? newest : undefined;
+}
+
 /** Names of three letters or fewer count as written: "US" is a country, "us" is not. */
 export function namesIt(names: readonly string[]): (title: string) => boolean {
   const usable = [...new Set(names)].filter((n) => n.length >= 2 && /^\p{Lu}/u.test(n)).sort((a, b) => b.length - a.length);
