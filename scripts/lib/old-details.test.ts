@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { numbersOf, PAGE_MIN, readAgainst, sentencesOf } from './old-details';
+import { isSection, numbersOf, PAGE_MIN, readAgainst, sentencesOf } from './old-details';
 import { replaceDetail } from '../settle-old-details';
 
 const page = (s: string) => `${s} ${'the report and the rest of the page that comes with it from the desk '.repeat(40)}`;
-const ev = (detail: string, year = 'Apr 4, 2026') => ({ title: 't', year, detail });
+const ev = (detail: string, year = 'Apr 4, 2026') => ({ title: 'report desk', year, detail });
 
 describe('readAgainst', () => {
   it('takes out what no page prints and nothing else (Somalia, April 2026)', () => {
@@ -46,6 +46,17 @@ describe('readAgainst', () => {
     const p = [page('Russia keeps its conditions, "until its goals are achieved", he said')];
     expect(readAgainst(ev("He spoke. Russia's conditions are known and the city's port is open. He said it lasts 'until its goals are achieved'."), p)!.removed).toEqual([]);
     expect(readAgainst(ev("He spoke. It was the deadliest day since April. WHO said it would 'set back the response by weeks'."), p)!.removed).toHaveLength(2);
+  });
+});
+
+describe('a page that proves nothing', () => {
+  it('a section shows other stories by now', () => {
+    for (const u of ['https://www.ukrinform.net/rubric-ato', 'https://kyivindependent.com/tag/war/', 'https://mod.gov.ua/en/', 'https://www.yesh-din.org/en/']) expect(isSection(u), u).toBe(true);
+    for (const u of ['https://english.wafa.ps/Pages/Details/137855', 'https://www.aljazeera.com/news/2026/4/23/israeli-strike-kills-five', 'https://abcnews.go.com/International/story?id=132415778', 'https://kyivindependent.com/russian-oil-refinery-reportedly-struck/']) expect(isSection(u), u).toBe(false);
+  });
+  it('a page about something else takes nothing out: somebody reads it', () => {
+    const e = { title: 'Drones strike Shostka railway station', year: 'May 30, 2026', detail: 'Drones hit it. It cost 76 million.' };
+    expect(readAgainst(e, [page('grain prices rise in Chicago')])).toEqual({ kept: e.detail, removed: [], ask: 'the pages tell something else' });
   });
 });
 

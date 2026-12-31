@@ -23,10 +23,10 @@ export function subjectRedirects(root: string): Record<string, string> {
 
 /** Two reports of one fact, merged by hand: whoever has the address of the one that went reaches the one that stayed (src/data/moved-events.json). */
 export function movedEventRedirects(root: string): Record<string, string> {
-  const moved = JSON.parse(readFileSync(join(root, 'src/data/moved-events.json'), 'utf8')) as { tracker: string; day: string; from: string; to: string }[];
+  const moved = JSON.parse(readFileSync(join(root, 'src/data/moved-events.json'), 'utf8')) as { tracker: string; day: string; from: string; to: string; /** When its date was wrong too. */ toDay?: string }[];
   return Object.fromEntries(['', '/es'].flatMap((l) => moved.map((m) => [
     eventPermalink(m.tracker, m.day, m.from, `${l}/`).replace(/\/$/, ''),
     // The Spanish page exists only once translated; the English one always does.
-    eventPermalink(m.tracker, m.day, m.to, '/'),
+    eventPermalink(m.tracker, m.toDay ?? m.day, m.to, '/'),
   ])));
 }
