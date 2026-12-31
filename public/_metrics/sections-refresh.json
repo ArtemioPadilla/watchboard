@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-30T04:51:19.417Z",
+  "updatedAt": "2026-12-31T05:05:50.065Z",
   "trackers": {
     "israel-palestine": {
       "lastAttempt": "2026-12-23T04:42:04.857Z",
@@ -149,13 +149,37 @@
         "curves/china-ai-datacenter-energy-advantage-may28-2026": "2026-12-30",
         "curves/smic-smnc-consolidated-capacity-may23-2026": "2026-12-30"
       }
+    },
+    "hormuz-food-security-crisis": {
+      "lastAttempt": "2026-12-31T05:05:50.065Z",
+      "failed": {
+        "curves/hormuz_transit_volume": "2026-12-31",
+        "curves/wheat_futures": "2026-12-31"
+      }
+    },
+    "somalia-conflict": {
+      "lastAttempt": "2026-12-31T05:05:50.065Z",
+      "failed": {
+        "curves/iran-war-shipping-disruption-somalia-2026": "2026-12-31",
+        "curves/humanitarian-funding-gap": "2026-12-31"
+      }
+    },
+    "sudan-conflict": {
+      "lastAttempt": "2026-12-31T05:05:50.065Z",
+      "failed": {
+        "quotes/burhan-saf": "2026-12-31",
+        "curves/currency-devaluation": "2026-12-31",
+        "curves/kenana-infrastructure-damage": "2026-12-31"
+      }
     }
   },
   "heroes": {
     "southeast-asia-escalation": "2026-12-23T04:42:04.857Z",
     "mecca-defense-pact": "2026-12-23T04:42:04.857Z",
     "chernobyl-disaster": "2026-12-24T04:42:27.370Z",
-    "horn-of-africa-drought": "2026-12-28T04:52:47.102Z"
+    "horn-of-africa-drought": "2026-12-28T04:52:47.102Z",
+    "pakistan": "2026-12-31T05:05:50.065Z",
+    "sara-duterte-impeachment": "2026-12-31T05:05:50.065Z"
   },
   "series": [
     {
@@ -207,6 +231,17 @@
       "curves": 13,
       "claimsTotal": 2633,
       "historyUnlinked": 3293,
+      "historyTotal": 7528
+    },
+    {
+      "date": "2026-12-31",
+      "staleHeroes": 6,
+      "longSubtitles": 0,
+      "quotes": 89,
+      "claims": 135,
+      "curves": 13,
+      "claimsTotal": 2635,
+      "historyUnlinked": 3236,
       "historyTotal": 7528
     }
   ],
@@ -285,7 +320,12 @@
       "first-agrarian-reform": "2026-12-30",
       "oil-refinery-nationalization": "2026-12-30",
       "us-trade-embargo-begins": "2026-12-30",
-      "full-us-embargo": "2026-12-30"
+      "full-us-embargo": "2026-12-30",
+      "excomm-formation": "2026-12-31",
+      "quarantine-line-confrontation": "2026-12-31",
+      "prisoner-ransom-released": "2026-12-31",
+      "padilla-affair": "2026-12-31",
+      "nonaligned-movement-chair": "2026-12-31"
     },
     "gaza-war": {
       "hamas-attack-oct7": "2026-12-30",
@@ -296,13 +336,72 @@
       "jabalia-refugee-camp-strike": "2026-12-30",
       "icj-provisional-measures-jan2024": "2026-12-30",
       "flour-convoy-massacre": "2026-12-30",
-      "nuseirat-massacre": "2026-12-30"
+      "nuseirat-massacre": "2026-12-30",
+      "nasrallah-killed-sept2024": "2026-12-31",
+      "un-security-council-veto-oct2023": "2026-12-31",
+      "shifa-hospital-battle": "2026-12-31",
+      "first-ceasefire-deal-nov2023": "2026-12-31",
+      "gaza-city-encirclement": "2026-12-31"
+    },
+    "haiti-collapse": {
+      "first-mss-casualty": "2026-12-31",
+      "eighth-jan-2025-over-8100-killed": "2026-12-31",
+      "varreux-blockade-lifted-2021": "2026-12-31",
+      "haiti-protests-henry-2022": "2026-12-31",
+      "displacement-160k-2022": "2026-12-31",
+      "airport-assault-closure": "2026-12-31"
+    },
+    "sinaloa-fragmentation": {
+      "post-arrest-tension": "2026-12-31",
+      "costa-rica-narco-messages": "2026-12-31",
+      "culiacan-bloodbath-september": "2026-12-31",
+      "el-palmito-evacuation": "2026-12-31",
+      "third-military-region-commander-replaced": "2026-12-31",
+      "claudia-sheinbaum-security-policy": "2026-12-31",
+      "record-fentanyl-bust-december-2024": "2026-12-31",
+      "el-guano-defects": "2026-12-31",
+      "chapo-isidro-vitache-joins": "2026-12-31",
+      "el-espinal-fighting-jan-2025": "2026-12-31",
+      "cjng-alliance-emerges": "2026-12-31"
+    },
+    "china-tech-revolution": {
+      "zte-april-death-sentence": "2026-12-31",
+      "internet-plus-strategy": "2026-12-31",
+      "china-national-ai-plan-draft": "2026-12-31",
+      "alibaba-cloud-global": "2026-12-31",
+      "china-national-intelligence-law": "2026-12-31",
+      "zte-iran-sanctions-plea": "2026-12-31",
+      "baidu-apollo-launch": "2026-12-31",
+      "zte-deal-restored": "2026-12-31",
+      "firrma-signed": "2026-12-31"
+    },
+    "iran-conflict": {
+      "iran_iraq_war": "2026-12-31",
+      "soleimani_killed_2020": "2026-12-31",
+      "twelve_day_war_2025": "2026-12-31",
+      "jcpoa_2015": "2026-12-31",
+      "first_iran_israel_exchange": "2026-12-31",
+      "second_exchange_2024": "2026-12-31"
+    },
+    "spacex-history": {
+      "mcgregor-test-site": "2026-12-31",
+      "falcon9-design-complete": "2026-12-31",
+      "crs2-success": "2026-12-31",
+      "crs3-solar-array-deploy": "2026-12-31",
+      "crs6-droneship-attempt": "2026-12-31",
+      "jason3-first-lz-droneship-video": "2026-12-31",
+      "ses9-droneship-close": "2026-12-31",
+      "crs8-first-droneship-landing": "2026-12-31",
+      "bulgarias-first-reduced-interval": "2026-12-31"
+    },
+    "syria": {
+      "mongols-sack-aleppo": "2026-12-31"
     }
   },
   "historyProgress": {
     "total": 7528,
-    "unlinked": 3293,
-    "perDay": 35.5,
-    "done": "2027-04-02"
+    "unlinked": 3236,
+    "perDay": 42.7,
+    "done": "2027-03-17"
   }
 }
