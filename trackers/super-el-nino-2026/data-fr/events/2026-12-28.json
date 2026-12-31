@@ -31,10 +31,10 @@
   {
     "id": "california-san-francisco-coast-flood-alerts-dec-28-2026",
     "year": "Dec 28, 2026",
-    "title": "Des alertes aux inondations couvrent San Francisco et une grande partie du littoral californien avant une forte tempête",
+    "title": "Des tempêtes provoquent des crues soudaines en Californie et une alerte au blizzard dans la Sierra Nevada",
     "type": "disaster.hazard",
-    "detail": "Une série de tempêtes liées à El Niño a commencé à frapper la Californie le 29 décembre, faisant planer la menace de jours de pluie, d'inondations et de coulées de boue, a rapporté le Los Angeles Times. La veille, Bloomberg avait signalé des alertes sur de vastes portions d'un littoral déjà éprouvé par des vagues violentes et des marées en crue liées à El Niño.",
-    "whyItMatters": "La tempête est attendue sur une côte déjà éprouvée par les vagues d'El Niño, quelques jours après l'extension par la Californie de l'état d'urgence aux comtés de San Diego et d'Imperial.",
+    "detail": "Une série de tempêtes liées à des rivières atmosphériques, sur quatre jours, provoque des crues soudaines en Californie, a rapporté FOX Weather le 30 décembre. Le National Weather Service a émis la première alerte au blizzard pour la Sierra Nevada depuis février 2024, avec jusqu'à 12 pieds de neige prévus en montagne. Le parc national de Yosemite a annoncé qu'il fermait aux visiteurs ce matin-là. Des avis d'évacuation visent les zones brûlées du comté de Los Angeles jusqu'au matin du 2 janvier 2027, ainsi que des parties du comté de Ventura. Les tempêtes ont commencé le 29 décembre, a rapporté le Los Angeles Times. Bloomberg avait signalé la veille des alertes sur une grande partie de la côte.",
+    "whyItMatters": "Les tempêtes frappent une côte déjà éprouvée par les vagues liées à El Niño, quelques jours après que la Californie a étendu son état d'urgence pour tempête aux comtés de San Diego et d'Imperial.",
     "sources": [
       {
         "name": "Bloomberg",
@@ -48,6 +48,13 @@
         "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPRDNCU29YRXljTTVncENneldSMEI4LTdGUnluREVfYXp1WHUwQm4zaXVEU1B5S0xaelpYeGFqNFluRnE4RVB5OHYxYnRCZld0elpvdkgwVGlmS0ZRUEJmZnhyMnpNTDhic3NxSkJHS0ZVbWJLWDVaOTdVS3BjZVh1QUt0OC1GSmdpdUozTG1EbFI1X3pVakhORWxhVWJtOGhYYWVKQ0JuWGR5dw?oc=5",
         "pole": "western",
         "publishedAt": "2026-12-29T17:42:00Z"
+      },
+      {
+        "name": "FOX Weather",
+        "tier": 3,
+        "url": "https://www.foxweather.com/weather-news/atmospheric-river-bombards-california-dangerous-flash-flooding-blizzard-conditions",
+        "pole": "western",
+        "publishedAt": "2026-12-30T12:34:09Z"
       }
     ],
     "media": [
@@ -65,7 +72,7 @@
     ],
     "confidence": "high",
     "eventConfidence": "verified",
-    "confidenceReason": "Bloomberg's own post and its link summary state the alerts and the earlier waves and tides. The start of the storms on Dec 29 comes from the Los Angeles Times headline as carried by Google News; the article was not opened.",
-    "lastUpdated": "2026-12-29T20:25:58Z"
+    "confidenceReason": "Bloomberg's own post and its link summary state the alerts and the earlier waves and tides. The start of the storms on Dec 29 comes from the Los Angeles Times headline as carried by Google News; the article was not opened. The flash flooding, blizzard warning, Yosemite closure and evacuation warnings come from FOX Weather (tier 3).",
+    "lastUpdated": "2026-12-30T17:26:21Z"
   }
 ]

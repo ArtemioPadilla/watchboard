@@ -29,7 +29,7 @@
   },
   {
     "id": "historic-event-probability",
-    "label": "Probabilité d'un événement historique dépassant le record 1950–aujourd'hui",
+    "label": "Probabilité d'un El Niño historique (RONI de +2,5 °C ou plus)",
     "value": "~25% (1 in 4)",
     "color": "red",
     "source": "NOAA Climate Prediction Center (Dec 10, 2026)",
@@ -146,27 +146,38 @@
   {
     "id": "peru-anchovy-job-losses",
     "label": "Emplois projetés perdus dans l'industrie de l'anchois au Pérou (d'ici 2027)",
-    "value": "122,000",
+    "value": "~100,000",
     "color": "red",
-    "source": "Peru National Fisheries Society (SNP), via France 24 (Sep 1, 2026)",
+    "source": "Peru National Fisheries Society (SNP), via RPP (Oct 21, 2026)",
     "contested": false,
-    "delta": "of ~250,000 jobs the sector normally creates",
-    "deltaNote": "La présidente de la SNP, Jessica Luna : « C'est un coup dévastateur pour le secteur. » La part de la pêche dans le PIB du Pérou est tombée à environ 1,1 % en 2026 contre 2,1 % en 2025.",
+    "delta": "-22,000 vs the Sep 1 estimate",
+    "deltaNote": "Projection de la SNP pour 2026 et 2027 : 81 000 emplois cette année, plus 20 000 l'an prochain si la première saison de 2027 glisse à mai ou juin. Le 15 décembre, la présidente de la SNP, Jessica Luna, a déclaré que 81 000 avaient déjà été perdus en 2026. L'estimation du 1er septembre était de 122 000.",
     "trend": "down",
-    "lastUpdated": "2026-09-02T20:15:00.000Z"
+    "lastUpdated": "2026-12-30",
+    "deltaDetail": {
+      "value": -22000,
+      "direction": "down",
+      "period": "since Sep 1"
+    },
+    "sourceUrl": "https://rpp.pe/economia/economia/sociedad-nacional-de-pesqueria-hay-una-pandemia-de-la-pesca-por-el-nino-y-advierte-que-se-perderan-100000-empleos-en-el-sector-noticia-1713739"
   },
   {
     "id": "singapore-psi-unhealthy",
     "label": "PSI sur 24 h de Singapour (région centrale)",
-    "value": "105 (Unhealthy)",
+    "value": "38 (Good)",
     "color": "amber",
-    "source": "NEA, via Mothership (Sep 4, 2026)",
+    "source": "NEA, via data.gov.sg (Dec 30, 2026)",
     "contested": false,
-    "delta": "First 'Unhealthy' reading since October 2023",
-    "deltaNote": "La NEA a activé sa cellule de crise sur la brume et commencé à émettre des avis quotidiens, alors que la fumée transfrontalière de Sumatra et de Kalimantan atteignait Singapour, qui devient le quatrième pays (après l'Indonésie, la Malaisie et les Philippines) touché par la crise régionale de la brume.",
-    "trend": "up",
-    "lastUpdated": "2026-09-04T12:37:00.000Z",
-    "sourceUrl": "https://mothership.sg/2026/09/nea-daily-haze-advisories-sep-2026/"
+    "delta": "-67 vs Sep 4 reading",
+    "deltaNote": "PSI sur 24 heures de la NEA pour la région centrale à 16 h, heure de Singapour, le 30 décembre ; les valeurs de 0 à 50 relèvent de la catégorie « bon ». La valeur de 105 relevée le 4 septembre relevait de la catégorie « mauvais pour la santé ».",
+    "trend": "down",
+    "lastUpdated": "2026-12-30",
+    "sourceUrl": "https://api-open.data.gov.sg/v2/real-time/api/psi?date=2026-12-30T16:00:00",
+    "deltaDetail": {
+      "value": -67,
+      "direction": "down",
+      "period": "since Sep 4"
+    }
   },
   {
     "id": "serian-api-trend",

@@ -65,14 +65,15 @@
   {
     "id": "crispr-research-publications",
     "label": "Publications de recherche sur CRISPR (PubMed)",
-    "value": "45,000+",
+    "value": "74,029",
     "color": "blue",
-    "source": "PubMed / NIH (2026)",
+    "source": "PubMed / NIH search for \"CRISPR\" (Dec 31, 2026)",
     "contested": false,
-    "delta": "+8,000 papers in 2024",
-    "deltaNote": "Croissance exponentielle depuis 2013 ; le domaine s'étend à l'édition de bases, à l'édition prime, à CRISPRi/a",
+    "delta": "11,629 records dated 2026, vs 10,797 dated 2025",
+    "deltaNote": "Compte toutes les notices PubMed correspondant à une recherche sur CRISPR, y compris les revues de littérature et les commentaires. La requête à l'origine du chiffre antérieur de plus de 45 000 n'a pas été conservée ; l'écart entre les deux ne mesure donc pas une croissance.",
     "trend": "up",
-    "lastUpdated": "2026-04-14"
+    "lastUpdated": "2026-12-31",
+    "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/?term=CRISPR"
   },
   {
     "id": "us-sickle-cell-patients",
@@ -114,13 +115,14 @@
   {
     "id": "approved-gene-therapies-count-2026",
     "label": "Thérapies géniques approuvées par la FDA (cumul, à avr. 2026)",
-    "value": "30+",
+    "value": "28",
     "color": "green",
-    "source": "FDA CBER Gene Therapy Approvals List (2026); includes Casgevy, Otarmeni, Lyfgenia, Hemgenix, Zynrelef, and others",
+    "source": "Regulatory Affairs Professionals Society (RAPS), Apr 9, 2026",
     "contested": false,
-    "delta": "+2 in Apr 2026 alone",
-    "deltaNote": "Avril 2026 : la FDA a approuvé Otarmeni (perte auditive) et les résultats de phase 3 HAELO pour lonvo-z apportent une nouvelle approbation au portefeuille à court terme ; Casgevy reste la seule thérapie d'édition du génome CRISPR approuvée",
+    "delta": "28 gene therapies plus 5 cell therapies, 33 in total",
+    "deltaNote": "Décompte au 9 avril 2026, avant l'approbation d'Otarmeni (perte auditive) le 23 avril. Casgevy est la seule thérapie d'édition du génome CRISPR approuvée. La liste combinée des thérapies cellulaires et géniques de la FDA, qui inclut des produits à base de sang de cordon, comptait 56 entrées au 22 décembre 2026.",
     "trend": "up",
-    "lastUpdated": "2026-04-29"
+    "lastUpdated": "2026-12-31",
+    "sourceUrl": "https://www.raps.org/resource/expert-fda-industry-still-wary-of-enrolling-patients-in-early-cell-and-gene-therapy-trials.html"
   }
 ]

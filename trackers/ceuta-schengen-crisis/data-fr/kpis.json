@@ -61,7 +61,8 @@
     "contested": false,
     "contestNote": "Transférées vers deux nouveaux centres d'accueil temporaires, Loma Margarita et El Embolsamiento (capacité initiale combinée de 1 800 places), lors de l'évacuation par la police du campement de la plage d'El Trampolín. La ministre des Migrations Elma Saiz indique que la capacité pourrait monter à environ 4 000 places grâce à quatre sites supplémentaires.",
     "trend": "up",
-    "lastUpdated": "2026-08-24T14:00:00Z"
+    "lastUpdated": "2026-12-30",
+    "sourceUrl": "https://www.euronews.com/video/2026/08/21/spain-moves-hundreds-of-migrants-from-ceuta-beach-to-temporary-shelters"
   },
   {
     "id": "unaccompanied_minors_identified",
@@ -92,13 +93,14 @@
   {
     "id": "eu_states_border_controls",
     "label": "États de l'UE imposant des contrôles aux frontières avec l'Espagne",
-    "value": "7",
+    "value": "2 states",
     "color": "amber",
-    "source": "2026 Ceuta migrant crisis — Wikipedia",
+    "source": "European Commission border-control register (Dec 30, 2026)",
     "contested": false,
-    "contestNote": "L'Italie, la France, la Finlande, l'Autriche, la Suède, le Danemark et la Tchéquie avaient chacun rétabli ou annoncé des contrôles aux frontières liés à la crise.",
-    "trend": "stable",
-    "lastUpdated": "2026-08-20T12:00:00Z"
+    "contestNote": "Compte les contrôles actuels visant les voyages depuis l'Espagne : ceux de la France (au motif de la menace djihadiste) et de la Suède (qui invoque Ceuta parmi d'autres raisons). L'Autriche invoque aussi Ceuta mais contrôle d'autres frontières. Les contrôles de l'Italie sur l'Espagne ont pris fin le 23 octobre.",
+    "trend": "down",
+    "lastUpdated": "2026-12-30",
+    "sourceUrl": "https://home-affairs.ec.europa.eu/policies/schengen/schengen-area/temporary-reintroduction-border-control_en"
   },
   {
     "id": "schengen_suspension_deadline",
@@ -116,25 +118,26 @@
     "label": "Publications de discours de haine recensées (fenêtre de passage du 30-31 juil.)",
     "value": "9,590",
     "color": "amber",
-    "source": "OBERAXE via Euronews (Aug 25)",
+    "source": "OBERAXE via Infobae (Aug 25)",
     "contested": false,
     "contestNote": "Enregistrés sur les seuls deux jours du passage massif ; s'inscrit dans un bond plus large à 57 406 contenus haineux en juillet, contre 40 800 en juin. 48 % des publications associent migration et criminalité et 40 % déshumanisent des groupes ciblés.",
     "trend": "up",
-    "lastUpdated": "2026-08-25T00:00:00Z",
-    "sourceUrl": "https://www.euronews.com/my-europe/2026/08/25/ceuta-migration-sparks-nearly-9600-hate-posts-on-social-media"
+    "lastUpdated": "2026-12-30",
+    "sourceUrl": "https://www.infobae.com/america/agencias/2026/08/25/la-entrada-masiva-de-julio-en-ceuta-genero-casi-9600-mensajes-de-odio-en-redes-en-48-horas-segun-oberaxe/"
   },
   {
     "id": "reception_places_expansion",
     "label": "Nouvelles places d'accueil d'urgence approuvées",
-    "value": "~6,000 activated / 10,000 target",
+    "value": "Up to 8,000 places",
     "color": "blue",
-    "source": "PM Sánchez, 'El Intermedio' interview via El Español (Sep 14)",
+    "source": "La Moncloa, government final report (Dec 21, 2026)",
     "contested": false,
-    "contestNote": "La capacité est passée de 1 800 (1er septembre) à environ 4 300 à 4 500 places les 13 et 14 septembre ; le 14 septembre, Sánchez a relevé l'objectif à près de 10 000 places, dont environ 6 000 attendues d'ici la fin de la semaine.",
-    "delta": "+4,000 (target)",
-    "deltaDetail": { "value": 4000, "direction": "up", "period": "since Sep 13" },
+    "contestNote": "Capacité d'accueil maximale de l'État dans 12 installations après la déclaration d'intérêt pour la sécurité nationale, contre 500 places habituelles au CETI. Le réseau est en cours de démantèlement ; 3 572 personnes occupaient des places le 20 décembre.",
+    "delta": "+2,000 places",
+    "deltaDetail": { "value": 2000, "direction": "up", "period": "since Sep 14" },
     "trend": "up",
-    "lastUpdated": "2026-09-16T20:00:00Z"
+    "lastUpdated": "2026-12-30",
+    "sourceUrl": "https://www.lamoncloa.gob.es/serviciosdeprensa/notasprensa/politica-territorial-memoria-democratica/Paginas/2026/211226-interes-seguridad-nacional-ceuta.aspx"
   },
   {
     "id": "voluntary_returns_program_aug10",
@@ -155,11 +158,12 @@
     "label": "Pertes des entreprises de Ceuta (au 11 août)",
     "value": "€30M+",
     "color": "amber",
-    "source": "Tourism & Society TT / FTNnews",
+    "source": "Ceuta business leaders, via esdiario (Aug 11)",
     "contested": false,
     "contestNote": "Comprend environ 10,2 M€ rien que pour les festivités patronales annulées, ainsi qu'environ 90 % d'annulations de réservations touristiques en août.",
     "trend": "up",
-    "lastUpdated": "2026-08-20T12:00:00Z"
+    "lastUpdated": "2026-12-30",
+    "sourceUrl": "https://www.esdiario.com/economia/260811/195244/son-30-millones-euros-han-perdido-empresarios-ceuties-crisis-migratoria.html"
   },
   {
     "id": "emergency_economic_package",
@@ -176,27 +180,28 @@
   {
     "id": "eu_emergency_migration_funds_requested",
     "label": "Fonds d'urgence de l'UE pour les migrations demandés par l'Espagne",
-    "value": "€32M",
+    "value": "€114.7M",
     "color": "blue",
-    "source": "Spanish government via Euronews / Libertad Digital (Aug 24)",
+    "source": "La Moncloa (Sep 9, 2026)",
     "contested": false,
-    "contestNote": "Demandé au FAMI (Fonds « Asile, migration et intégration ») et à l'IGFV (Instrument de gestion des frontières et des visas) de l'UE pour contribuer à couvrir les coûts d'accueil, de triage et de gestion des frontières de Ceuta. Bruxelles a confirmé le 4 septembre l'envoi d'une mission technique à Ceuta afin de transformer la demande en mesures concrètes, à la suite d'un entretien Marlaska-Brunner faisant état de « progrès importants ».",
+    "contestNote": "Total demandé par l'Espagne et accordé par la Commission européenne le 9 septembre : 82,7 millions d'euros du fonds pour l'asile et la migration et 32 millions d'euros de l'instrument frontières. Des informations antérieures évoquaient environ 32 millions d'euros.",
     "trend": "up",
-    "lastUpdated": "2026-09-06T16:59:50Z"
+    "lastUpdated": "2026-12-30",
+    "sourceUrl": "https://www.lamoncloa.gob.es/serviciosdeprensa/notasprensa/exteriores/Paginas/2026/090926-reunion-ue-ceuta-melilla.aspx?qfr=42"
   },
   {
     "id": "port_reception_tents_capacity",
     "label": "Nouvelle capacité d'accueil portuaire (tentes)",
-    "value": "1,700 capacity / 3,000+ transferred in",
+    "value": "0 places (port camp dismantled)",
     "color": "red",
-    "source": "The Objective / COPE / El Español (Sep 17-18)",
-    "contested": true,
-    "contestNote": "Le campement sur le quai Poniente du port a ouvert le 18 septembre avec environ 1 700 places, mais plus de 3 000 personnes y ont été transférées depuis les campements de plage. Le conseil de l'Autorité portuaire de Ceuta s'y était lui-même opposé.",
-    "delta": "+700 capacity (confirmed)",
-    "deltaDetail": { "value": 700, "direction": "up", "period": "since Sep 5" },
-    "trend": "up",
-    "lastUpdated": "2026-09-18T20:00:00Z",
-    "sourceUrl": "https://www.elespanol.com/espana/politica/20260918/ultima-hora-politica-directo-caos-tension-traslado-migrantes-playas-trampolin-benitez-campamento-puerto-ceuta/1003744387957_10.html"
+    "source": "La Moncloa, government final report (Dec 21, 2026)",
+    "contested": false,
+    "contestNote": "Places dans le camp de tentes sur le quai Poniente du port, ouvert le 18 septembre avec environ 1 700 places et évacué à partir du 8 novembre. Le gouvernement indique que les parcelles portuaires ont été restituées à l'autorité portuaire.",
+    "delta": "-1,700 places",
+    "deltaDetail": { "value": -1700, "direction": "down", "period": "since Sep 18" },
+    "trend": "down",
+    "lastUpdated": "2026-12-30",
+    "sourceUrl": "https://www.lamoncloa.gob.es/serviciosdeprensa/notasprensa/politica-territorial-memoria-democratica/Paginas/2026/211226-interes-seguridad-nacional-ceuta.aspx"
   },
   {
     "id": "land_arrivals_2026_yoy",
@@ -207,7 +212,7 @@
     "contested": false,
     "contestNote": "En hausse de 102,3 % par rapport à la même période de 2025, en excluant expressément les quelque 72 000 personnes du passage massif des 30-31 juillet, que le ministère a reporté d'enregistrer dans l'attente de l'achèvement du tri.",
     "trend": "up",
-    "lastUpdated": "2026-09-06T16:59:50Z",
+    "lastUpdated": "2026-12-30",
     "sourceUrl": "https://www.moncloa.com/2026/09/03/llegadas-migrantes-ceuta-2026-interior-3425191/"
   },
   {
@@ -215,20 +220,22 @@
     "label": "Approbation de la gestion de la crise de Ceuta par Sánchez",
     "value": "14.2% positive (40dB, Sep 7)",
     "color": "red",
-    "source": "40dB poll for El País / Cadena SER (Sep 7)",
+    "source": "40dB poll for El País / Cadena SER, via Mundiario (Sep 7)",
     "contested": false,
     "contestNote": "Les deux tiers des 2 000 personnes interrogées ont jugé la réponse du gouvernement trop lente ; les intentions de vote combinées PP+Vox ont atteint 50,2 % dans le même sondage, la première fois que le bloc potentiel de droite dépasse 50 % sous cette législature.",
     "trend": "down",
-    "lastUpdated": "2026-09-14T18:30:00Z"
+    "lastUpdated": "2026-12-30",
+    "sourceUrl": "https://www.mundiario.com/articulo/politica/90-espanoles-senala-marruecos-crisis-ceuta-sanchez-recibe-duro-suspenso/20260907123502439717.html"
   },
   {
     "id": "public_blame_attribution_divergence",
     "label": "Espagnols qui mettent en cause le Maroc (40dB / CIS)",
     "value": "~90% / 38.1%",
     "color": "amber",
-    "source": "40dB poll (Sep 7) vs. Spain's state-run CIS poll under José Félix Tezanos (Sep 14)",
+    "source": "40dB via Infobae (Sep 7) vs. Spain's state-run CIS poll via El Español (Sep 14)",
     "contested": true,
     "contestNote": "Le sondage indépendant 40dB pour El País et la Cadena SER (7 septembre) a constaté qu'environ neuf Espagnols sur dix mettent en cause le Maroc. L'institut officiel espagnol CIS a trouvé 38,1 %, derrière les 49,1 % qui mettaient en cause les États-Unis ; des critiques attribuent l'écart à la formulation de la question par le CIS.",
-    "lastUpdated": "2026-09-14T18:30:00Z"
+    "lastUpdated": "2026-12-30",
+    "sourceUrl": "https://www.infobae.com/espana/2026/09/07/los-espanoles-culpan-a-marruecos-y-suspenden-al-gobierno-por-la-crisis-en-ceuta-vox-y-la-guardia-civil-los-mejor-valorados/"
   }
 ]

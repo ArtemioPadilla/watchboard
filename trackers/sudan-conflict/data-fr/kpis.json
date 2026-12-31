@@ -2,13 +2,14 @@
   {
     "id": "total-deaths",
     "label": "Décès estimés",
-    "value": "150,000+",
+    "value": "200,000+",
     "color": "red",
-    "source": "US Special Envoy / UN estimates",
+    "source": "Al Jazeera, aid workers' estimate (Dec 20, 2026)",
+    "sourceUrl": "https://www.aljazeera.com/news/2026/12/20/drone-attack-in-sudan-kills-13-civilians-rights-group-says",
     "contested": true,
-    "contestNote": "Les estimations vont de plus de 40 000 (ONU) à 400 000 (estimation de l'envoyé américain) ; 90 % des décès à Khartoum ne sont pas enregistrés. Un rapport de la mission d'établissement des faits du Conseil des droits de l'homme de l'ONU (3 septembre 2026) a par ailleurs documenté au moins 59 000 morts liées au conflit, à titre de plancher corroboré, ainsi que des éléments sur des réseaux transnationaux alimentant la guerre.",
+    "contestNote": "Estimation par des travailleurs humanitaires du nombre de personnes tuées depuis avril 2023 ; il n'existe pas de décompte consensuel. Certaines estimations vont jusqu'à 400 000, tandis que la mission d'établissement des faits de l'UN a documenté au moins 59 000 morts.",
     "trend": "up",
-    "lastUpdated": "2026-09-03T00:00:00.000Z"
+    "lastUpdated": "2026-12-30"
   },
   {
     "id": "displaced-total",
@@ -17,7 +18,7 @@
     "color": "red",
     "source": "IOM Displacement Tracking Matrix, Dec 21, 2026 (The Rio Times)",
     "contested": false,
-    "lastUpdated": "2026-12-25",
+    "lastUpdated": "2026-12-30",
     "sourceUrl": "https://www.riotimesonline.com/sudan-displaced-8-7-million-iom-snapshot-december-2026/",
     "delta": "5.51 million more have gone back home",
     "deltaNote": "Comptés entre le 28 octobre et le 26 novembre 2026. Les 14 millions souvent cités ajoutent les réfugiés et les personnes revenues depuis."
@@ -29,7 +30,7 @@
     "color": "blue",
     "source": "IOM Displacement Tracking Matrix, Dec 21, 2026 (The Rio Times)",
     "contested": false,
-    "lastUpdated": "2026-12-25",
+    "lastUpdated": "2026-12-30",
     "sourceUrl": "https://www.riotimesonline.com/sudan-displaced-8-7-million-iom-snapshot-december-2026/",
     "delta": "+2% in a month",
     "trend": "up"
@@ -60,12 +61,14 @@
   {
     "id": "children-displaced",
     "label": "Enfants déplacés",
-    "value": "6 million+",
+    "value": "~5 million",
     "color": "amber",
-    "source": "UNICEF 2024",
+    "source": "UNICEF Sudan emergency page, mid-2026 figure (updated Aug 3, 2026)",
+    "sourceUrl": "https://www.unicef.org/emergencies/emergency-response-sudan",
     "contested": false,
-    "trend": "up",
-    "lastUpdated": "2026-03-22T06:00:00.000Z"
+    "contestNote": "Chiffre de l'UNICEF concernant les enfants parmi les quelque 15 millions de personnes déplacées à la mi-2026. Son appel de décembre 2026 indique que plus de la moitié des plus de 8,6 millions de personnes encore déplacées à l'intérieur du Soudan sont des enfants.",
+    "trend": "down",
+    "lastUpdated": "2026-12-30"
   },
   {
     "id": "children-out-of-school",
@@ -144,11 +147,12 @@
     "label": "Cas de violences sexuelles (signalés)",
     "value": "3,396+",
     "color": "red",
-    "source": "MSF Darfur (Jan 2024–Nov 2025) / UN FFM 2024",
+    "source": "MSF report on Darfur, Jan 2024–Nov 2025 (Mar 31, 2026)",
+    "sourceUrl": "https://www.doctorswithoutborders.org/latest/no-safe-place-women-and-girls-darfur",
     "contested": true,
     "contestNote": "MSF a soigné 3 396 survivantes et survivants (97 % de femmes/filles) au Darfour seul de janv. 2024 à nov. 2025 — « seulement une fraction de l'ampleur réelle ». Les combattants des FSR sont systématiquement identifiés comme les auteurs.",
     "trend": "up",
-    "lastUpdated": "2026-03-31T12:00:00.000Z"
+    "lastUpdated": "2026-12-30"
   },
   {
     "id": "aid-workers-killed",
@@ -189,10 +193,11 @@
     "label": "Personnes disparues enregistrées",
     "value": "11,000+",
     "color": "amber",
-    "source": "ICRC, September 7, 2026",
+    "source": "ICRC figure, Al Jazeera (Nov 29, 2026)",
+    "sourceUrl": "https://aljazeera.com/features/2026/11/29/sudans-disappeared-displacement-and-detainment-tears-families-apart",
     "contested": false,
     "contestNote": "Plus de 9 000 des plus de 11 000 dossiers actifs de personnes disparues ouverts depuis avril 2023, soit une hausse d'environ 40 % sur l'année écoulée. Le CICR a résolu 613 dossiers au S1 2026 et aidé plus de 38 500 familles à renouer le contact. Des informations indiquent que plus de 20 000 corps ont été retrouvés et enterrés à Khartoum sans enregistrement formel.",
     "trend": "up",
-    "lastUpdated": "2026-09-07T15:00:00.000Z"
+    "lastUpdated": "2026-12-30"
   }
 ]

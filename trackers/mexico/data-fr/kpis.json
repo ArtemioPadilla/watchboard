@@ -31,12 +31,12 @@
   {
     "id": "peso-usd-rate",
     "label": "Taux de change peso / USD",
-    "value": "19.90 MXN",
+    "value": "19.93 MXN",
     "color": "amber",
-    "source": "ECB reference rates (via Frankfurter), 2026-12-29",
+    "source": "ECB reference rates (via Frankfurter), 2026-12-30",
     "contested": false,
     "lastUpdated": "2026-12-30",
-    "delta": "-0.3% since Dec 28, +2.0% in 30 days, +9.5% in 90 days"
+    "delta": "+0.2% since Dec 29, +1.2% in 30 days, +9.7% in 90 days"
   },
   {
     "id": "mexico-homicide-decline",
@@ -55,15 +55,21 @@
   {
     "id": "mexico-missing-persons",
     "label": "Personnes disparues enregistrées",
-    "value": "132,828",
+    "value": "130,016",
     "color": "red",
-    "source": "RNPDNO / OHCHR — April 2026",
+    "source": "La Verdad (Dec 18, 2026)",
     "contested": true,
     "contestNote": "Registre gouvernemental. Le total réel est probablement plus élevé en raison du sous-signalement, mais un réexamen de mars 2026 a constaté que 31 % des fiches montraient une activité dans d'autres bases de données, de sorte que ces personnes pourraient être en vie, et que 36 % manquent des données nécessaires pour les rechercher.",
-    "delta": "+4,500 clandestine graves found",
-    "deltaNote": "Plus de 4 500 fosses clandestines contenant plus de 6 200 corps et plus de 4 600 ensembles de restes découverts depuis 2006.",
-    "trend": "up",
-    "lastUpdated": "2026-08-10T00:00:00.000Z"
+    "delta": "−2,812 since April 2026",
+    "deltaNote": "Le gouvernement est encore en train de nettoyer et de mettre à jour le registre ; un chiffre plus bas ne signifie donc pas à lui seul qu'il y a moins de disparus.",
+    "trend": "down",
+    "lastUpdated": "2026-12-31",
+    "deltaDetail": {
+      "value": -2812,
+      "direction": "down",
+      "period": "since April 2026"
+    },
+    "sourceUrl": "https://laverdad.com.mx/2026/12/segob-reporta-20-mil-221-desaparecidos-localizados/"
   },
   {
     "id": "cjng-succession-days",
@@ -137,14 +143,15 @@
   {
     "id": "mexico-impunity-rate",
     "label": "Taux d'impunité criminelle",
-    "value": "97%",
+    "value": "99.23%",
     "color": "red",
-    "source": "CIDAC / Impunity Studies Index — Mexico (2023)",
+    "source": "Proceso, citing México Evalúa (Mar 17, 2026)",
     "contested": true,
-    "contestNote": "97 % des crimes au Mexique ne donnent lieu à aucune condamnation. Le Mexique se classe 60e sur 69 pays à l'Indice mondial d'impunité.",
-    "delta": "Only 1 in 33 crimes result in a conviction",
-    "deltaNote": "L'INEGI a enregistré 29 488 homicides en 2025 et le secrétariat à la Sécurité 23 612 ; moins de 1 500 aboutissent à une condamnation chaque année.",
+    "contestNote": "Estimation par México Evalúa de l'ensemble des crimes non signalés ou non élucidés, à partir des données de 2024. En ne comptant que les crimes signalés, son indice d'impunité est de 89,42 %. Le chiffre n'est pas directement comparable aux estimations antérieures fondées sur d'autres méthodes.",
+    "delta": "89.42% for reported crimes (2024)",
+    "deltaNote": "Environ 93 % des crimes ne sont jamais officiellement signalés au parquet.",
     "trend": "up",
-    "lastUpdated": "2026-04-24T12:00:00.000Z"
+    "lastUpdated": "2026-12-31",
+    "sourceUrl": "https://www.proceso.com.mx/nacional/justicia/2026/3/17/el-9923-de-los-delitos-en-mexico-no-se-denuncian-quedan-impunes-mexico-evalua-370432.html"
   }
 ]

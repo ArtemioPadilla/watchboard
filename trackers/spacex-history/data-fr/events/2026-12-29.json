@@ -4,9 +4,22 @@
     "year": "Dec 29, 2026",
     "title": "SpaceX demande à la FCC d'approuver un réseau Lunarlink de 605 satellites autour de la Lune",
     "type": "technical",
-    "detail": "Le réseau proposé relierait par une connexion à haut débit les opérations sur la Lune et les engins spatiaux circulant entre la Terre et la Lune, selon des informations publiées le 29 décembre. Le projet nécessite une dérogation limitée de la Commission fédérale des communications. Elon Musk a déclaré que les futures villes lunaires auront besoin de services de communication et de GPS.",
+    "detail": "Le réseau proposé relierait la surface de la Lune et les engins spatiaux circulant entre la Terre et la Lune. SpaceX a déposé sa demande auprès de la Federal Communications Commission (FCC) le 28 décembre, selon Bloomberg. Le projet place 288 satellites en orbite lunaire et 317 dans l'espace cislunaire, autour de la Lune et en direction de la Terre. La majeure partie du trafic transiterait par liaisons laser vers les satellites Starlink en orbite terrestre, rapporte The Next Web. Le réseau proposerait aussi du positionnement et de l'imagerie satellitaire. Il nécessite une dérogation limitée de la FCC. Elon Musk a déclaré que les futures villes lunaires auront besoin de services de communication et de GPS.",
     "whyItMatters": "SpaceX, qui exploite déjà le réseau de satellites Starlink autour de la Terre, demande aux régulateurs américains de l'autoriser à en bâtir un autre pour la Lune.",
     "sources": [
+      {
+        "name": "Reuters",
+        "tier": 2,
+        "url": "https://www.reuters.com/business/media-telecom/spacex-seeks-us-approval-lunarlink-moon-network-2026-12-29/",
+        "pole": "western"
+      },
+      {
+        "name": "Tech Times UK",
+        "tier": 3,
+        "url": "https://www.techtimes.co.uk/spacex-lunarlink-605-satellite-moon-network-1811573",
+        "pole": "western",
+        "publishedAt": "2026-12-30T14:33:57Z"
+      },
       {
         "name": "PCMag",
         "tier": 3,
@@ -32,6 +45,17 @@
     "media": [
       {
         "type": "image",
+        "url": "https://www.techtimes.co.uk/spacex-lunarlink-605-satellite-moon-network-1811573",
+        "thumbnail": "https://d.techtimes.co.uk/en/full/1822288/spacex-spacecraft-orbit.jpg",
+        "caption": "SpaceX spacecraft in orbit",
+        "source": "Tech Times UK",
+        "width": 1280,
+        "height": 853,
+        "format": "jpeg",
+        "bytes": 196245
+      },
+      {
+        "type": "image",
         "url": "https://t.me/insiderpaper/46764",
         "thumbnail": "https://cdn4.telesco.pe/file/c5zNCUEJQxdxWt57tbzVgSH3dggiAWFxs5ALbhkTm0xN79Q9Fi3ZjDxzvZm34C0DKMk24pBjNi32hjEHeBkZ4e2L4BpfpbLqNzrA7sRVDYFMY_ftbEOtEvBfcr3kd7XbB1NU4vIINom7KbCsKUDUippFvtJNUp1GIqq8SL35irkymb9KfGAmzLZD8k0ygBoiEc-Q79HKItiWvyrU9_71fg-tZ3ICLsjmWfQpVXdR02xqEcw-BmcDh4YD0TqQfLpfrX1esv8eOe_Ww8oXHnb49MOfXsA99CsHLkghpP5zTa1kRdVqejrb-gkuTAtkXAC-_5Oy-ltIfAVGRXC-8gcs9A.jpg",
         "caption": "SpaceX seeks FCC approval for Lunarlink",
@@ -42,8 +66,8 @@
         "bytes": 8350
       }
     ],
-    "eventConfidence": "unverified",
-    "status": "unverified",
-    "confidenceReason": "The PCMag and The News International pages could not be opened in this run; only their headlines and feed summaries were read. The Insider Paper Telegram post is tier 4. No tier 1-2 page was read."
+    "eventConfidence": "verified",
+    "confidenceReason": "Reuters reported the filing in its own Bluesky post and Tech Times UK gives the constellation details. The Reuters article itself was not opened.",
+    "lastUpdated": "2026-12-30T17:26:22Z"
   }
 ]

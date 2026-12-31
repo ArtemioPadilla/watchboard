@@ -51,13 +51,13 @@
     "label": "Droits de douane sur l'acier (section 232)",
     "value": "50%",
     "color": "amber",
-    "source": "White House Fact Sheet (Apr 2, 2026)",
+    "source": "Euronews (Dec 1, 2026)",
     "contested": false,
     "delta": "Expanded base",
     "deltaNote": "Restructuré pour appliquer un taux forfaitaire de 50 % sur la valeur en douane totale de l'acier, de l'aluminium et du cuivre",
     "trend": "up",
-    "lastUpdated": "2026-04-06T14:00:00Z",
-    "sourceUrl": "https://www.whitehouse.gov/fact-sheets/2026/04/fact-sheet-president-donald-j-trump-strengthens-tariffs-on-steel-aluminum-and-copper-imports/"
+    "lastUpdated": "2026-12-31",
+    "sourceUrl": "https://www.euronews.com/2026/12/01/eu-us-trade-deal-under-pressure-as-steel-tariffs-hit-50-whats-at-stake-for-european-indust"
   },
   {
     "id": "pharma-tariff-max",
@@ -99,13 +99,12 @@
   {
     "id": "oil-price-wti",
     "label": "Prix du pétrole brut WTI",
-    "value": "$86.64",
+    "value": "$80.90",
     "color": "red",
-    "source": "U.S. Energy Information Administration, 2026-12-22",
+    "source": "U.S. Energy Information Administration, 2026-12-29",
     "contested": false,
-    "lastUpdated": "2026-12-24",
-    "delta": "+2.6% since Dec 21, -1.1% in 30 days, +1.7% in 90 days",
-    "sourceUrl": "https://www.eia.gov/todayInEnergy/prices.php"
+    "lastUpdated": "2026-12-30",
+    "delta": "-1.8% since Dec 28, -3.0% in 30 days, -18.9% in 90 days"
   },
   {
     "id": "umich-consumer-sentiment",
@@ -126,15 +125,16 @@
   {
     "id": "iran-ceasefire-us-diplomatic",
     "label": "Conflit avec l'Iran — Situation au Congrès et sur le plan diplomatique",
-    "value": "14th War-Powers Vote Fails, 49–50",
+    "value": "213–208 House war-powers vote",
     "color": "red",
-    "source": "NBC News / NPR (Sep 24, 2026)",
+    "source": "Stars and Stripes (Dec 10, 2026); Iran International (Dec 26, 2026)",
     "contested": true,
-    "contestNote": "Quatre républicains (Paul, Collins, Murkowski, Tillis) ont rompu avec Trump pour soutenir la résolution ; le démocrate Fetterman a voté contre. Trump a déclaré à l'ONU le 22 sept. qu'il pourrait « annihiler » l'Iran, mais a laissé entrevoir un possible accord après les élections de mi-mandat de novembre",
-    "delta": "Resolution rejected 49–50",
-    "deltaNote": "Le 14e vote sur les pouvoirs de guerre depuis le début des bombardements sur l'Iran le 28 février 2026 a échoué le 24 septembre. La mesure est surtout symbolique, sans force juridique.",
-    "trend": "down",
-    "lastUpdated": "2026-09-24T18:00:00Z"
+    "contestNote": "Quatre républicains (Massie, Davidson, Fitzpatrick, Mace) se sont joints aux démocrates. La résolution concurrente n'a pas force de loi, et la Maison-Blanche la juge inconstitutionnelle.",
+    "delta": "Senate rejected it 48–51 on Nov 19",
+    "deltaNote": "La Chambre a adopté le 10 décembre 2026 sa quatrième résolution de l'année sur les pouvoirs de guerre concernant l'Iran. Le Sénat avait rejeté la précédente par 48 voix contre 51 le 19 novembre. Le ministre iranien des Affaires étrangères a déclaré fin décembre qu'aucune négociation sérieuse de cessez-le-feu n'était en cours.",
+    "trend": "stable",
+    "lastUpdated": "2026-12-31",
+    "sourceUrl": "https://www.stripes.com/theaters/us/2026-12-10/house-passes-war-powers-resolution-23724676.html"
   },
   {
     "id": "ice-budget-reconciliation",
@@ -153,13 +153,13 @@
   {
     "id": "us-national-debt",
     "label": "Dette nationale américaine",
-    "value": "$40.91T",
+    "value": "$40.90T",
     "color": "red",
-    "source": "US Treasury, Debt to the Penny, Dec 28, 2026",
+    "source": "US Treasury, Debt to the Penny, Dec 29, 2026",
     "contested": false,
     "trend": "up",
-    "deltaDetail": {"value":0.01,"direction":"up","period":"vs Nov 30, 2026"},
-    "lastUpdated": "2026-12-30",
+    "deltaDetail": {"value":0.05,"direction":"up","period":"vs Dec 1, 2026"},
+    "lastUpdated": "2026-12-31",
     "sourceUrl": "https://fiscaldata.treasury.gov/datasets/debt-to-the-penny/debt-to-the-penny"
   },
   {
@@ -192,7 +192,7 @@
       "direction": "down",
       "period": "vs Oct 2026"
     },
-    "lastUpdated": "2026-12-30",
+    "lastUpdated": "2026-12-31",
     "sourceUrl": "https://fred.stlouisfed.org/series/UNRATE"
   },
   {
@@ -226,7 +226,7 @@
       "direction": "up",
       "period": "vs Sep 2026"
     },
-    "lastUpdated": "2026-12-30",
+    "lastUpdated": "2026-12-31",
     "sourceUrl": "https://fred.stlouisfed.org/series/CPIAUCSL"
   },
   {
@@ -244,14 +244,20 @@
   {
     "id": "us-military-budget-fy2026",
     "label": "Budget de la défense des États-Unis (exercice 2026)",
-    "value": "$895B",
+    "value": "$901B",
     "color": "blue",
-    "source": "DOD / Congress.gov (FY2026 NDAA)",
+    "source": "Fox News, citing Reuters (Dec 18, 2025)",
     "contested": false,
-    "delta": "+3.2% over FY2025",
-    "deltaNote": "La loi d'autorisation de la défense nationale de l'exercice 2026 est fixée à 895 Md$ — la plus élevée de l'histoire des États-Unis ; elle inclut 13 Md$ pour un supplément destiné aux opérations navales à Ormuz ; le DOD sous Hegseth s'est concentré sur la suppression des programmes DEI et d'effectifs civils tout en augmentant les dépenses opérationnelles",
+    "delta": "+$8B over the request",
+    "deltaNote": "La loi d'autorisation de la défense nationale (National Defense Authorization Act) pour l'exercice 2026, signée le 18 décembre 2025, autorise 901 milliards de dollars, soit environ 8 milliards de plus que ce que demandait l'administration. Il s'agit d'une autorisation, et non d'une ouverture de crédits.",
     "trend": "up",
-    "lastUpdated": "2026-04-26T20:00:00Z"
+    "deltaDetail": {
+      "value": 8,
+      "direction": "up",
+      "period": "vs the administration request"
+    },
+    "lastUpdated": "2026-12-31",
+    "sourceUrl": "https://www.foxnews.com/politics/trump-quietly-signs-sweeping-901b-defense-bill-bipartisan-senate-passage"
   },
   {
     "id": "drug-overdose-deaths-2023",

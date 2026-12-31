@@ -2,13 +2,14 @@
   {
     "id": "regions-affected",
     "label": "Régions confrontées à des pénuries de carburant",
-    "value": "78 of 83",
+    "value": "82 of 83",
     "color": "red",
-    "source": "Novaya Gazeta / Wikipedia tracker, Jul 2026",
+    "source": "UA.NEWS, citing Malcontent News (Dec 10, 2026)",
     "contested": true,
-    "contestNote": "Les estimations varient selon la source et la date : Novaya Gazeta comptait 78 régions sur 83 plus les territoires occupés le 2 juil. 2026 ; certains rapports sur le territoire contrôlé par la Russie (y compris les régions occupées) évoquent 88 sur 89.",
+    "contestNote": "Malcontent News a fait état de problèmes d'approvisionnement dans toutes les régions sauf la Tchoukotka, pour laquelle il n'y avait pas de données ; toute pénurie locale est comptée. Les limitations de vente à l'échelle d'une région sont bien moins nombreuses : 7×7 en recensait au moins huit le 7 décembre.",
     "trend": "up",
-    "lastUpdated": "2026-08-20T00:00:00Z"
+    "lastUpdated": "2026-12-30",
+    "sourceUrl": "https://ua.news/en/war-vs-rf/u-rosiyi-fiksuiut-pereboyi-z-postachanniam-palnogo-maizhe-v-usikh-regionakh"
   },
   {
     "id": "population-affected",
@@ -23,13 +24,14 @@
   {
     "id": "refining-capacity-offline",
     "label": "Capacité de raffinage hors service",
-    "value": "20–43%",
+    "value": "Over 50%",
     "color": "amber",
-    "source": "IEA / Ukraine General Staff / Finnish President Stubb, Jul 2026",
+    "source": "IEA December Oil Market Report via Rigzone (Dec 12, 2026)",
     "contested": true,
-    "contestNote": "L'AIE dit « plus de 20 % » ; l'état-major ukrainien revendique 42,74 % ; le président finlandais Alexander Stubb a estimé 40 %. Reuters a constaté séparément que le traitement national global n'a baissé que de 3 à 6 %, les raffineries épargnées compensant en partie.",
+    "contestNote": "Estimation de l'IEA de la capacité de distillation de brut à l'arrêt au 30 novembre. Des sources du secteur ont indiqué à Reuters que le traitement de la première quinzaine de décembre représentait environ la moitié de la capacité nominale.",
     "trend": "up",
-    "lastUpdated": "2026-08-20T00:00:00Z"
+    "lastUpdated": "2026-12-30",
+    "sourceUrl": "https://www.rigzone.com/news/iea_sees_russian_refining_at_decades_low-12-dec-2026-185295-article"
   },
   {
     "id": "gasoline-retail-price",
@@ -134,26 +136,32 @@
   {
     "id": "regions-under-rationing",
     "label": "Régions avec rationnement actif des ventes de carburant",
-    "value": "63 of 85 (+19 localized)",
+    "value": "At least 16 regions",
     "color": "red",
-    "source": "TASS / RBC-Ukraine, Aug 23 2026",
-    "contested": false,
-    "delta": "+4",
-    "deltaNote": "En hausse par rapport à 59 régions le 20 août ; Poutine a reconnu « certains désagréments » le même jour",
+    "source": "Kyiv Post (Dec 2, 2026)",
+    "contested": true,
+    "contestNote": "Le minimum du Kyiv Post inclut les territoires occupés ; 7×7 recensait au moins huit régions le 7 décembre. Les plafonds appliqués à l'ensemble de leur réseau par les grandes chaînes de stations-service vont plus loin, et ces décomptes ne sont pas comparables aux 63 d'août.",
     "trend": "up",
-    "lastUpdated": "2026-08-23T00:00:00Z"
+    "lastUpdated": "2026-12-30",
+    "sourceUrl": "https://www.kyivpost.com/post/91887"
   },
   {
     "id": "moscow-station-availability",
     "label": "Disponibilité des stations-service de la région de Moscou",
-    "value": "~20-23% of stations",
+    "value": "26–34% of stations",
     "color": "red",
-    "source": "Meduza (GdeBenz app data), Aug 18-19 2026",
+    "source": "Benzonavt driver-report tracker (Dec 30, 2026)",
     "contested": false,
-    "delta": "-63pp",
-    "deltaNote": "La région de Moscou est passée de 62 % (6 août) à 23 % (19 août) ; la ville de Moscou de 53 % à environ 20 % sur la même période",
+    "delta": "-31pp",
+    "deltaDetail": {
+      "value": -31,
+      "direction": "down",
+      "period": "since Dec 23 (AI-92)"
+    },
+    "deltaNote": "Ville de Moscou uniquement : l'AI-95 était disponible dans 26 % et l'AI-92 dans 34 % des 767 stations le 30 décembre. L'AI-92 avait atteint 65 % les 22 et 23 décembre.",
     "trend": "down",
-    "lastUpdated": "2026-08-23T00:00:00Z"
+    "lastUpdated": "2026-12-30",
+    "sourceUrl": "https://benzonavt.ru/city/moskva"
   },
   {
     "id": "gasoline-output-vs-demand",
@@ -182,24 +190,30 @@
   {
     "id": "ai92-ai95-station-unavailability",
     "label": "Stations en rupture d'AI-92 / AI-95",
-    "value": "45% / 53% of stations",
+    "value": "69% / 83% of stations",
     "color": "red",
-    "source": "Novaya Gazeta Europe via UA.News, Sep 17 2026",
+    "source": "MEN TODAY, citing Benzonavt data (Dec 30, 2026)",
     "contested": false,
-    "delta": "+12pp / +15pp",
-    "deltaNote": "En hausse par rapport à 33 % (AI-92) / 38 % (AI-95) d'indisponibilité fin août ; les stations avec restrictions de vente sont désormais à 11-12 %, des files d'attente sont signalées dans 20 à 27 % des stations, avec la pire situation à Saint-Pétersbourg/oblast de Léningrad",
+    "delta": "+9pp / +16pp",
+    "deltaDetail": {
+      "value": 16,
+      "direction": "up",
+      "period": "since early Oct 2026 (AI-95)"
+    },
+    "deltaNote": "Benzonavt a relevé l'AI-92 dans 31 % et l'AI-95 dans 17 % des stations en activité le 30 décembre, contre 40 % et 33 % début octobre.",
     "trend": "up",
-    "lastUpdated": "2026-09-17T00:00:00Z"
+    "lastUpdated": "2026-12-30",
+    "sourceUrl": "https://www.mentoday.ru/life/news/30-12-2026/ceny-derjatsya-a-benzina-vse-menshe-chto-proishodit-s-toplivom-v-rossii-v-konce-goda/"
   },
   {
     "id": "moscow-kapotnya-refinery-hit",
     "label": "Carburant de Moscou perdu avec la raffinerie de Kapotnya",
     "value": "40%",
     "color": "red",
-    "source": "Kyiv Post / Ukrainska Pravda / Militarnyi, Sep 20-21 2026",
+    "source": "Kyiv Post (Sep 20, 2026)",
     "contested": false,
     "trend": "up",
-    "lastUpdated": "2026-09-23T00:00:00Z",
+    "lastUpdated": "2026-12-30",
     "sourceUrl": "https://www.kyivpost.com/post/84927"
   }
 ]

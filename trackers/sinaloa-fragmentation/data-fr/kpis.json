@@ -2,31 +2,37 @@
   {
     "id": "total-homicides",
     "label": "Homicides depuis le 9 sept. 2024",
-    "value": "4,428",
+    "value": "4,461",
     "color": "red",
-    "source": "Noroeste, Dec 24, 2026 (count to Dec 23)",
+    "source": "Noroeste, Dec 29, 2026 (count to Dec 28)",
     "contested": true,
-    "contestNote": "Homicides volontaires depuis le 9 septembre 2024, comptés jour par jour par le journal Noroeste, qui recense aussi 4 781 personnes enlevées. Les données officielles du SNSP sont inférieures aux décomptes indépendants.",
+    "contestNote": "Homicides volontaires depuis le 9 septembre 2024, comptabilisés jour par jour par le journal Noroeste, qui recense aussi 4 792 personnes privées de liberté. Les données officielles du SNSP sont inférieures aux décomptes indépendants.",
     "trend": "up",
-    "delta": "+256",
+    "delta": "+33",
     "deltaDetail": {
-      "value": 256,
+      "value": 33,
       "direction": "up",
-      "period": "since Nov 7"
+      "period": "since Dec 23"
     },
-    "lastUpdated": "2026-12-25",
-    "sourceUrl": "https://www.noroeste.com.mx/seguridad/informe-diario-abate-ejercito-a-7-civiles-en-concordia-2-homicidios-y-6-vehiculos-robados-el-miercoles-UX1272938"
+    "lastUpdated": "2026-12-30",
+    "sourceUrl": "https://www.noroeste.com.mx/seguridad/informe-diario-matan-a-5-mujeres-en-un-solo-dia-en-mazatlan-12-homicidios-5-feminicidios-y-14-vehiculos-robados-el-lunes-OC1273339"
   },
   {
     "id": "families-displaced",
     "label": "Familles déplacées",
-    "value": "3,613",
+    "value": "3,619",
     "color": "amber",
-    "source": "SEBIDES, via Tus Buenas Noticias (Dec 15, 2026)",
+    "source": "Sebides secretary, via Noroeste (Dec 29, 2026)",
     "contested": true,
-    "contestNote": "Familles que le secrétariat au bien-être de l'État (Sebides) dit prendre en charge. Aucune date de début n'est indiquée, le décompte peut donc inclure des familles déplacées avant la guerre. Une estimation antérieure de l'Universidad Autónoma de Sinaloa, toutes causes confondues, les situait au-dessus de 9 000.",
-    "lastUpdated": "2026-12-29",
-    "sourceUrl": "https://www.tusbuenasnoticias.com/noticias/sinaloa/2026/12/15/68405-desplazamiento-forzado-en-sinaloa-apoyos-a-familias"
+    "contestNote": "Familles inscrites au registre du secrétariat au bien-être de l'État (Sebides), qui couvre selon son responsable la période de 2012 à aujourd'hui et inclut donc des déplacements antérieurs à la guerre. Une précédente estimation de l'Universidad Autónoma de Sinaloa, toutes causes confondues, les évaluait à plus de 9 000.",
+    "trend": "up",
+    "delta": "+6",
+    "deltaDetail": {
+      "value": 6,
+      "direction": "up",
+      "period": "since Dec 15"
+    },
+    "lastUpdated": "2026-12-30"
   },
   {
     "id": "disappeared-persons",

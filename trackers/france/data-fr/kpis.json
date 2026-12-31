@@ -25,16 +25,16 @@
   },
   {
     "id": "france-public-debt",
-    "label": "Dette publique (% du PIB, 2024)",
-    "value": "113.2%",
+    "label": "Dette publique (% du PIB, 2025)",
+    "value": "115.7%",
     "color": "red",
-    "source": "Eurostat, Oct 21, 2025",
+    "source": "Eurostat, Oct 21, 2026",
     "contested": false,
     "trend": "up",
     "deltaNote": "Troisième plus élevé de l'UE, après la Grèce et l'Italie ; la limite de Maastricht est de 60 %",
-    "lastUpdated": "2026-12-24",
+    "lastUpdated": "2026-12-30",
     "static": true,
-    "sourceUrl": "https://www.ksh.hu/en/first-releases/krm/eurostat_press_release_2025_10_21.pdf"
+    "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10dd_edpt1?format=JSON&lang=EN&geo=FR&na_item=GD&unit=PC_GDP&sector=S13&sinceTimePeriod=2023"
   },
   {
     "id": "france-macron-approval",
@@ -66,7 +66,7 @@
     "source": "IMF World Economic Outlook (DataMapper LUR), 2026 projection",
     "contested": false,
     "trend": "up",
-    "lastUpdated": "2026-12-30",
+    "lastUpdated": "2026-12-31",
     "deltaDetail": {"value":0.7,"direction":"up","period":"vs 2025"},
     "sourceUrl": "https://www.imf.org/external/datamapper/LUR@WEO/FRA"
   },

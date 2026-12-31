@@ -30,13 +30,13 @@
     "label": "Train de soutien aux travailleurs et aux entreprises du Canada",
     "value": "C$7.5B",
     "color": "blue",
-    "source": "BNN Bloomberg",
+    "source": "Department of Finance Canada (Aug 25, 2026)",
     "contested": false,
     "delta": "announced Aug 25, 2026",
     "deltaNote": "Changements d'admissibilité à l'AE (3,5 G$ CA, délai de carence d'une semaine supprimé + 20 semaines supplémentaires pour les travailleurs de longue date), Initiative d'intervention régionale face aux droits de douane (1,5 G$ CA), liquidités de la BDC (500 M$ CA), Fonds canadien de diversification (2 G$ CA).",
     "trend": "up",
-    "lastUpdated": "2026-08-25T15:19:56Z",
-    "sourceUrl": "https://www.bnnbloomberg.ca/tariffs/2026/08/25/ottawa-to-announce-details-of-retaliatory-tariffs-on-us-today/"
+    "lastUpdated": "2026-12-31",
+    "sourceUrl": "https://www.canada.ca/en/department-finance/news/2026/08/canada-announces-targeted-countermeasures-and-substantive-support-for-workers-and-businesses-in-response-to-us-tariffs.html"
   },
   {
     "id": "steel-aluminum-tariff-rate",
@@ -111,25 +111,28 @@
   {
     "id": "us-household-tariff-cost",
     "label": "Coût tarifaire par ménage américain, 2026",
-    "value": "$900–$2,500/yr",
+    "value": "$820–$2,500/yr",
     "color": "amber",
-    "source": "Reason/JEC estimates",
+    "source": "Tax Foundation (Nov 23, 2026); JEC Democrats (Mar 13, 2026)",
     "contested": true,
-    "contestNote": "Les estimations vont de 600-900 $ (analyses proches de l'industrie) à 2 500 $ (démocrates du Joint Economic Committee du Sénat) ; la méthodologie et les droits pris en compte varient fortement.",
-    "trend": "up",
-    "lastUpdated": "2026-08-20T00:00:00Z"
+    "contestNote": "La fourchette basse correspond à la hausse d'impôt moyenne par ménage en 2026 selon la Tax Foundation. La fourchette haute est une projection de mars 2026 des démocrates de la Joint Economic Committee, qui suppose que les recettes douanières restent au niveau de janvier. D'autres organismes avancent des estimations inférieures, comme les 920 dollars par foyer fiscal du Tax Policy Center.",
+    "trend": "down",
+    "lastUpdated": "2026-12-31",
+    "sourceUrl": "https://taxfoundation.org/research/federal-tax/trump-tariffs-trade-war/"
   },
   {
     "id": "canada-trade-war-job-losses",
     "label": "Estimation des pertes d'emplois liées à la guerre commerciale au Canada",
-    "value": "up to 100,000",
+    "value": "up to 185,000",
     "color": "red",
-    "source": "Peacock Tariff Consulting / Oxford Economics via Al Jazeera",
+    "source": "Parliamentary Budget Officer (Oct 20, 2026)",
     "contested": true,
-    "contestNote": "L'estimation de 100 000 emplois du consultant en commerce Ashley Kalyn n'a pas été modélisée de façon indépendante par Statistique Canada ; Tony Stillo d'Oxford Economics estime par ailleurs que la guerre tarifaire retranche environ 0,3 point de pourcentage à la croissance du PIB canadien par rapport à la trajectoire d'avant les droits de douane.",
-    "delta": "cited Aug 28, 2026",
+    "contestNote": "Le chiffre modélisé par le PBO suppose que les mesures commerciales actuelles restent permanentes, avec un pic six trimestres après le choc ; ce n'est pas un décompte des licenciements. L'économiste Trevor Tombe estimait à près de 87 200 les emplois menacés en août, et la consultante Ashley Kalyn à plus de 100 000.",
+    "delta": "+85,000 vs. the Aug 28, 2026 estimate",
+    "deltaDetail": { "value": 85000, "direction": "up", "period": "since Aug 28, 2026" },
     "trend": "up",
-    "lastUpdated": "2026-09-02T19:18:33Z"
+    "lastUpdated": "2026-12-31",
+    "sourceUrl": "https://www.pbo-dpb.ca/en/publications/NT-2627-014-S--economic-fiscal-outlook-assessment-note-economic-impact-recent-canada-us-trade-measures--note-evaluation-perspectives-economiques-financieres-incidence-economique-recentes-mesures-commercia"
   },
   {
     "id": "us-section338-canada-import-bans",

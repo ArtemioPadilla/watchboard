@@ -70,49 +70,55 @@
   {
     "id": "world-largest-grid-battery",
     "label": "Plus grande batterie de réseau au monde",
-    "value": "3 GWh",
+    "value": "10.14 GWh",
     "color": "green",
-    "source": "Vistra Energy — Moss Landing, CA (Phase 3, 2025)",
+    "source": "Adani Green Energy release (Dec 8, 2026): Khavda, India",
+    "sourceUrl": "https://www.adanigreenenergy.com/newsroom/media-releases/adani-green-energy-crosses-10-gwh-battery-storage-at-khavda-a-global-first",
     "contested": false,
-    "delta": "↑ from ~2 GWh (2024)",
-    "deltaNote": "Remplace les centrales de pointe au gaz ; alimente plus de 300 000 foyers pendant 4 heures",
+    "delta": "+3.51 GWh since Sep 2026",
+    "deltaDetail": { "value": 3.51, "direction": "up", "period": "since Sep 2026" },
+    "deltaNote": "Stockage par batteries opérationnel sur un seul site, Khavda au Gujarat, en hausse par rapport aux 6,63 GWh de septembre 2026. Le titre de plus grand au monde est revendiqué par Adani lui-même.",
     "trend": "up",
-    "lastUpdated": "2026-04-14"
+    "lastUpdated": "2026-12-30"
   },
   {
     "id": "ev-max-range-wltp",
     "label": "Plus grande autonomie d'un véhicule électrique de série (WLTP)",
-    "value": "~750 km",
+    "value": "960 km",
     "color": "blue",
-    "source": "Mercedes EQS 450+ / WLTP 2024 certification",
+    "source": "Lucid Motors, Air Grand Touring German model page (Dec 30, 2026)",
+    "sourceUrl": "https://lucidmotors.com/de-de/air-grand-touring",
     "contested": true,
-    "contestNote": "L'autonomie WLTP et l'autonomie réelle diffèrent de 20 à 30 % ; l'anxiété liée à l'autonomie reste un frein majeur pour les consommateurs",
+    "contestNote": "Il s'agit de la meilleure homologation WLTP de la Lucid Air Grand Touring ; d'autres configurations descendent jusqu'à 817 km. La Mercedes EQS 450+ actualisée est homologuée jusqu'à 926 km. Le WLTP est un cycle de laboratoire, et l'autonomie en conditions réelles est généralement inférieure.",
     "trend": "up",
-    "lastUpdated": "2026-04-14"
+    "lastUpdated": "2026-12-30"
   },
   {
     "id": "sodium-ion-annual-production",
     "label": "Batteries sodium-ion en commande",
-    "value": "65+ GWh",
+    "value": "70+ GWh",
     "color": "green",
-    "source": "CATL/HyperStrong + CATL/Alfen (Jul 16, 2026); Hina/Cell Reports Physical Science (Jun 21, 2026)",
+    "source": "China EV Home (Dec 10, 2026): CATL's disclosed sodium-ion agreements",
+    "sourceUrl": "https://chinaevhome.com/2026/12/10/catl-ships-first-batch-of-sodium-ion-storage-systems-ahead-of-2027-rollout/",
     "contested": false,
-    "delta": "CATL's first Europe sodium-ion BESS deployment now confirmed (5 GWh, Alfen, from 2027)",
-    "deltaNote": "CATL a signé le 16 juillet 2026 avec l'intégrateur néerlandais Alfen un accord de stockage TENER Sodium de 5 GWh — le premier déploiement prévu de systèmes de stockage sodium-ion en Europe — qui s'ajoute à sa commande intérieure de 60 GWh auprès d'HyperStrong.",
+    "delta": "+5 GWh since Jul 16, 2026",
+    "deltaDetail": { "value": 5, "direction": "up", "period": "since Jul 16, 2026" },
+    "deltaNote": "Compte les accords de CATL avec HyperStrong (60 GWh), Alfen (5), Intilion (3) et Solarpro (2), dont certains sont des protocoles d'accord plutôt que des commandes fermes. Wood Mackenzie a aussi recensé plus de 70 GWh d'accords d'approvisionnement en batteries sodium-ion en novembre 2026.",
     "trend": "up",
-    "lastUpdated": "2026-07-16"
+    "lastUpdated": "2026-12-30"
   },
   {
     "id": "peak-ev-battery-charging-catl-qilin3",
     "label": "Vitesse de recharge de batterie de VE la plus rapide (annoncée)",
-    "value": "10C continuous / 3,000 kW output",
+    "value": "15C peak",
     "color": "blue",
-    "source": "CATL Qilin 3 (3rd-gen) — CATL Tech Day, Apr 21, 2026",
+    "source": "CATL press release via AAP (Apr 21, 2026): Shenxing 3rd-gen battery",
+    "sourceUrl": "https://www.aap.com.au/aapreleases/cision20260421ae39812/",
     "contested": true,
-    "contestNote": "Annonce lors du CATL Tech Day ; la qualification pour les véhicules de série est en cours avec trois constructeurs non nommés pour 2027. Nécessite une infrastructure de bornes d'environ 1 000 kW encore peu déployée. Les vitesses réelles seront limitées par la capacité du réseau de recharge.",
-    "delta": "vs 4C peak (Qilin 2, 2023) — 2.5× improvement",
-    "deltaNote": "La Shenxing de 1re génération de CATL (2024) atteignait 4C ; la Qilin 3 revendique 10C en continu avec une puissance de 3 000 kW — soit environ 400 km récupérés en moins de 5 minutes. Objectif de plus de 1 000 km d'autonomie WLTP sur une plateforme de véhicule haut de gamme. Si cela se concrétise commercialement, la recharge rapide cessera d'être un frein à l'adoption des véhicules électriques.",
+    "contestNote": "Il s'agit d'annonces d'entreprises concernant des packs de batteries, et non d'une recharge testée de façon indépendante sur des voitures de série. L'annonce d'EVE Energy de décembre 2026, faisant état de plus de 100C, est exclue car il s'agit d'une cellule de course.",
+    "delta": "10C equivalent, 15C peak",
+    "deltaNote": "CATL revendique un équivalent de 10C et un pic de 15C pour sa Shenxing de troisième génération, et 10C pour la Qilin 3. Sunwoda a aussi vanté en septembre 2026 une batterie à pic de 15C.",
     "trend": "up",
-    "lastUpdated": "2026-05-21"
+    "lastUpdated": "2026-12-30"
   }
 ]

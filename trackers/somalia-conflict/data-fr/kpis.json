@@ -2,27 +2,39 @@
   {
     "id": "territorial-control",
     "label": "Contrôle territorial d'Al-Shabaab",
-    "value": "~20% of Somalia",
+    "value": "~30% of Somalia",
     "color": "red",
-    "source": "ACLED / SIPRI 2024",
+    "source": "International Institute for Counter-Terrorism (Nov 30, 2026)",
+    "sourceUrl": "https://ict.org.il/al-shabaab-in-somalia-a-situational-overview/",
     "contested": true,
-    "contestNote": "Les Shabaab revendiquent une influence rurale plus large ; la SNA conteste tout chiffre significatif de contrôle",
-    "delta": "Down from ~40% in 2011",
-    "deltaNote": "Malgré ses pertes, le groupe maintient une gouvernance parallèle dans les zones rurales du sud et du centre",
-    "trend": "down",
-    "lastUpdated": "2026-03-20T00:00:00.000Z"
+    "contestNote": "Part estimée du territoire, principalement des zones rurales du sud et du centre. Les estimations varient selon la définition du contrôle.",
+    "delta": "+10 points vs the earlier ~20% estimate",
+    "deltaNote": "L'écart tient à une nouvelle source et à une nouvelle estimation. Il ne s'agit pas d'un gain mesuré de 10 points depuis mars.",
+    "deltaDetail": {
+      "value": 10,
+      "direction": "up",
+      "period": "since Mar 2026"
+    },
+    "trend": "up",
+    "lastUpdated": "2026-12-30"
   },
   {
     "id": "conflict-events-annual",
     "label": "Événements de conflit annuels (ACLED)",
-    "value": "3,400+",
+    "value": "4,676",
     "color": "red",
-    "source": "ACLED 2024 Annual Data",
+    "source": "EUAA (Jun 2026), ACLED data for Apr 2025 to Mar 2026",
+    "sourceUrl": "https://www.euaa.europa.eu/somalia-security-situation/14-recent-overall-security-trends",
     "contested": false,
-    "delta": "+12% vs 2022",
-    "deltaNote": "Hausse due aux offensives de l'armée nationale somalienne/des milices claniques et aux contre-attaques des Shebab",
+    "delta": "+1,276 vs the earlier 2024 figure",
+    "deltaNote": "Compte les combats, les explosions ou violences à distance et les violences contre les civils. La période d'avril à mars diffère de celle du chiffre antérieur de 2024.",
+    "deltaDetail": {
+      "value": 1276,
+      "direction": "up",
+      "period": "since 2024"
+    },
     "trend": "up",
-    "lastUpdated": "2026-03-20T00:00:00.000Z"
+    "lastUpdated": "2026-12-30"
   },
   {
     "id": "idp-population",
@@ -47,7 +59,7 @@
     "delta": "Baidoa famine risk lifted Nov 25; 5.3M projected Crisis+ (from 5.4M)",
     "deltaNote": "La FSNAU a révisé la projection du 23 sept. : un peu moins de personnes en crise ou pire et la conclusion de risque de famine à Baidoa retirée.",
     "trend": "down",
-    "lastUpdated": "2026-12-25",
+    "lastUpdated": "2026-12-30",
     "deltaDetail": {
       "value": -0.1,
       "direction": "down",
@@ -58,13 +70,14 @@
   {
     "id": "shabaab-revenue",
     "label": "Revenus annuels des Shebab",
-    "value": "$200M+",
+    "value": "Up to $200M",
     "color": "red",
-    "source": "UN Monitoring Group 2024 / Africa Center for Strategic Studies",
+    "source": "Hudson Institute (Dec 2, 2026)",
+    "sourceUrl": "https://www.hudson.org/national-security-defense/al-shabaabs-resilience-how-somalias-political-divisions-sustain",
     "contested": true,
-    "contestNote": "Inclut le partage de revenus lié aux Houthis depuis 2024 ; le FGS avance des chiffres plus bas ; charbon de bois, taxation, piraterie et extorsion documentés",
-    "trend": "up",
-    "lastUpdated": "2026-03-20T00:00:00.000Z"
+    "contestNote": "Estimation haute, principalement issue de l'extorsion et du racket. L'International Institute for Counter-Terrorism l'évalue à près de 100 millions de dollars, et le gouvernement somalien à moins de 80 millions de dollars pour 2025. Des observateurs de l'UN ont indiqué en août 2026 que les prélèvements à Mogadiscio avaient diminué.",
+    "trend": "stable",
+    "lastUpdated": "2026-12-30"
   },
   {
     "id": "aussom-troops",
@@ -105,14 +118,21 @@
   {
     "id": "sna-strength",
     "label": "Effectif estimé de l'ANS",
-    "value": "~24,000",
+    "value": "~42,000 active",
     "color": "green",
-    "source": "IISS Military Balance 2024",
+    "source": "World Bank, Somalia Public Finance Review 2026 (Oct 2026)",
+    "sourceUrl": "https://documents1.worldbank.org/curated/en/099102326094041752/txt/P512884-93cea1a5-7363-4a2e-8a68-f289009bc4e3.txt",
     "contested": true,
-    "contestNote": "Problème des soldats fantômes ; les forces réellement aptes au combat sont nettement moins nombreuses ; la fraude sur la solde est endémique",
-    "delta": "Growing with clan militia integration",
+    "contestNote": "Effectifs d'active issus d'une vérification de fin 2025. La solde de l'armée recensait 47 438 personnes et les registres des ressources humaines environ 51 600, dont quelque 9 600 n'étaient ni en activité, ni vérifiées, ni déployables.",
+    "delta": "+18,000 vs the IISS 2024 estimate",
+    "deltaNote": "L'écart tient à une nouvelle source et à une nouvelle méthode de comptage, et non à une croissance mesurée de 18 000.",
+    "deltaDetail": {
+      "value": 18000,
+      "direction": "up",
+      "period": "since 2024"
+    },
     "trend": "up",
-    "lastUpdated": "2026-03-20T00:00:00.000Z"
+    "lastUpdated": "2026-12-30"
   },
   {
     "id": "piracy-hostages-2026",
