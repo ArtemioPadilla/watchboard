@@ -1,0 +1,41 @@
+---
+/** /es/estado/ — whether the site is working, in Spanish and in a minute (status-page.ts). Every chart is on /metrics/, in English. */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { readStatusPage } from '../../lib/status-page-node';
+const s = readStatusPage();
+const base = import.meta.env.BASE_URL;
+const root = base.endsWith('/') ? base : `${base}/`;
+---
+<BaseLayout locale="es" title="Estado del sitio" description="Si Watchboard se está actualizando, qué ha fallado, qué tan al día están sus cifras y cuánta gente lo lee.">
+  <main id="main-content" class="estado">
+    <h1>Estado del sitio</h1>
+    <p class="now" data-ok={String(s.ok)}>{s.headline}</p>
+    <h2 id="dias">Los últimos {s.days.length} días</h2>
+    <ol class="days" aria-labelledby="dias">
+      {s.days.map((d) => <li data-state={d.state} title={d.label}><span aria-hidden="true">{d.state === 'ok' ? '✓' : d.state === 'none' ? '–' : '!'}</span><b aria-hidden="true">{Number(d.date.slice(8))}</b><span class="vh">{d.label}</span></li>)}
+    </ol>
+    <p class="key">✓ sin fallas · ! alguna falla · – sin registro</p>
+    {s.facts.map((f) => <section><h2>{f.title}</h2><p>{f.text}</p></section>)}
+    <p>Si encontraste un dato equivocado, <a href={`${root}es/reportar/`}>avísanos</a>. Lo que ya corregimos está en <a href={`${root}es/corrections/`}>Correcciones</a>.</p>
+    <p><a href={`${root}metrics/`} hreflang="en" class="en-mark">Todas las gráficas y los registros</a></p>
+  </main>
+</BaseLayout>
+
+<style>
+  .estado { max-width: var(--page-width); margin: 0 auto; padding: var(--page-top) var(--page-pad) 4rem; font-size: 1.0625rem; line-height: 1.65; }
+  .estado > * { max-width: var(--measure); }
+  .estado a { color: var(--text-primary); text-underline-offset: 3px; }
+  h1 { font: var(--font-page); margin: 0 0 1rem; }
+  h2 { font-size: 1.125rem; font-weight: 600; margin: 2rem 0 0.35rem; }
+  p { margin: 0 0 0.75rem; color: var(--text-secondary); }
+  .now { font-size: 1.25rem; font-weight: 600; color: var(--text-primary); }
+  .now::before { content: '✓ '; color: var(--accent-green); }
+  .now[data-ok='false']::before { content: '! '; color: var(--accent-amber); }
+  .days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; max-width: 30rem; margin: 0.75rem 0 0.5rem; padding: 0; list-style: none; }
+  .days li { display: flex; flex-direction: column; align-items: center; padding: 6px 0; border: 1px solid var(--border-light); border-radius: 6px; font-size: 0.875rem; line-height: 1.4; }
+  .days b { font-weight: 400; color: var(--text-secondary); }
+  .days [data-state='ok'] span:first-child { color: var(--accent-green); }
+  .days :is([data-state='failed'], [data-state='missing']) span:first-child { color: var(--accent-amber); font-weight: 700; }
+  .key { font-size: 0.875rem; }
+  .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+</style>

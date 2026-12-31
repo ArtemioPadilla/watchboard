@@ -66,6 +66,7 @@ import { loadUpcoming } from '../../lib/upcoming-node';
 import { eventLink, spanishPagesOf } from '../../lib/event-link';
 import DateList from './DateList.astro';
 import TopicElsewhere from './TopicElsewhere.astro';
+import { fresherElsewhere } from '../../lib/elsewhere';
 import { elsewhereOf, shortNames } from '../../lib/elsewhere-node';
 import TopicStorylines from './TopicStorylines.astro';
 import { storylineDeps, storylinesOfTopic } from '../../lib/storylines-node';
@@ -221,7 +222,7 @@ const pageDescription = dashboardDescription({ locale, story, configDescription:
     <TopicOpening
       slug={slug} name={name} nameLang={nameLang} meta={meta} story={story} told={told} toldHref={told && (isEnglish || spanishPages?.has(told.id)) ? eventLink({ tracker: slug, id: told.id, day: told.resolvedDate }, locale, basePath).href : undefined} own={own && { title: own.title, text: own.text, day: own.event.resolvedDate }} locale={locale} basePath={basePath}
       domain={domainName(config.domain, locale)} state={frozenSince ? 'paused' : live ? 'open' : config.status === 'archived' ? 'archived' : 'closed'}
-      stateNote={paused ?? (config.status === 'archived' ? w.archivedNote : undefined)} fallback={fallback} reviewDays={config.ai?.updateIntervalDays}
+      stateNote={paused ?? (config.status === 'archived' ? w.archivedNote : undefined)} fallback={fallback} reviewDays={config.ai?.updateIntervalDays} fresher={fresherElsewhere(toldElsewhere, data.meta.lastUpdated)}
     >
       {contents ? <TopicContents chapters={parts} locale={locale} /> : opening && <TopicLatest slug={slug} rows={latest} locale={locale} title={latestTitle} />}
     </TopicOpening>

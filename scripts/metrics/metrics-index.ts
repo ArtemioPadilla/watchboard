@@ -45,6 +45,18 @@ interface RunLike {
   pipeline?: unknown;
   trackersResolved?: unknown;
   validation?: { errors?: unknown };
+  research?: { trackers?: unknown; medianSearches?: unknown; eventsAdded?: unknown; kpisUpdated?: unknown };
+}
+
+/**
+ * A run that asked for topics and did nothing at all: no search, no event, no
+ * figure. On 26 and 27 Dec 2026 the weekly quota was spent, 43 sessions died
+ * at once, the files they had not touched validated, and both nights went down
+ * as a success.
+ */
+export function nothingDone(run: unknown): boolean {
+  const r = (run as RunLike | null)?.research;
+  return !!r && Number(r.trackers) > 0 && r.medianSearches === 0 && r.eventsAdded === 0 && r.kpisUpdated === 0;
 }
 
 /** The index entry for one run file, or null when the file lacks what an entry needs. */
@@ -56,7 +68,7 @@ export function entryFromRun(file: string, run: unknown): IndexEntry | null {
   return {
     file,
     timestamp: r.timestamp,
-    status: r.status,
+    status: nothingDone(run) ? 'failure' : r.status,
     trackerCount: Array.isArray(r.trackersResolved) ? r.trackersResolved.length : 0,
     errorCount: Array.isArray(r.validation?.errors) ? r.validation!.errors.length : 0,
     pipeline: typeof r.pipeline === 'string' ? r.pipeline : 'nightly',

@@ -2046,6 +2046,9 @@ jobs:
                 ? { ingest: JSON.parse(require('fs').readFileSync('/tmp/ingest-duplicates.json', 'utf8')) }
                 : {}),
             };
+            // Nothing was searched nor written: untouched files validate, and that is no success (metrics-index.ts nothingDone).
+            const did = run.research;
+            if (did && did.trackers > 0 && did.medianSearches === 0 && did.eventsAdded === 0 && did.kpisUpdated === 0) run.status = 'failure';
             require('fs').writeFileSync('public/_metrics/runs/${FILENAME}.json', JSON.stringify(run, null, 2));
             console.log('Wrote metrics run file');
           "

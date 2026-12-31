@@ -137,7 +137,7 @@ describe('canonical and hreflang (F-03)', () => {
     const event = pageSeoLinks({ siteUrl: SITE, basePath: '/', pathname: '/iran-conflict/events/2026-03-01-x/', localizedSlugs: IDX.localizedSlugs });
     expect(event.canonical).toBe('https://watchboard.dev/iran-conflict/events/2026-03-01-x/');
     // A page built in English only
-    expect(hreflangAlternates({ siteUrl: SITE, basePath: '/', path: '/metrics/', localizedSlugs: IDX.localizedSlugs })).toEqual([]);
+    expect(hreflangAlternates({ siteUrl: SITE, basePath: '/', path: '/roadmap/', localizedSlugs: IDX.localizedSlugs })).toEqual([]);
   });
 
   it('an event with a page in Spanish pairs with it; the others stay alone', () => {
