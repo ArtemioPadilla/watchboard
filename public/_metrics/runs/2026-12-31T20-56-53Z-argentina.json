@@ -1,0 +1,23 @@
+{
+  "timestamp": "2026-12-31T20:56:53Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "argentina"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "sourceFetch": [
+    {
+      "url": "https://larepublica.pe:443/mundo/2026/12/31/ola-de-calor-extremo-deja-37-muertos-en-argentina-tras-temperaturas-de-hasta-55-grados-en-jujuy-y-salta-784331",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
