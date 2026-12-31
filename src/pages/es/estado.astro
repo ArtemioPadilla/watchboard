@@ -9,7 +9,8 @@ const root = base.endsWith('/') ? base : `${base}/`;
 <BaseLayout locale="es" title="Estado del sitio" description="Si Watchboard se está actualizando, qué ha fallado, qué tan al día están sus cifras y cuánta gente lo lee.">
   <main id="main-content" class="estado">
     <h1>Estado del sitio</h1>
-    <p class="now" data-ok={String(s.ok)}>{s.headline}</p>
+    <p class="now" data-status data-ok={String(s.ok)} data-night-failed={s.nightFailed ? '' : undefined} role="status">{s.headline}</p>
+    {s.checkedAt && <p class="key">Revisado: <time data-status-at datetime={s.checkedAt}>{s.checkedAt.slice(0, 16).replace('T', ', ')} UTC</time></p>}
     <h2 id="dias">Los últimos {s.days.length} días</h2>
     <ol class="days" aria-labelledby="dias">
       {s.days.map((d) => <li data-state={d.state} title={d.label}><span aria-hidden="true">{d.state === 'ok' ? '✓' : d.state === 'none' ? '–' : '!'}</span><b aria-hidden="true">{Number(d.date.slice(8))}</b><span class="vh">{d.label}</span></li>)}
@@ -20,6 +21,11 @@ const root = base.endsWith('/') ? base : `${base}/`;
     <p><a href={`${root}metrics/`} hreflang="en" class="en-mark">Todas las gráficas y los registros</a></p>
   </main>
 </BaseLayout>
+
+<script>
+  import { refreshStatus } from '../../lib/status-client';
+  void refreshStatus(document);
+</script>
 
 <style>
   .estado { max-width: var(--page-width); margin: 0 auto; padding: var(--page-top) var(--page-pad) 4rem; font-size: 1.0625rem; line-height: 1.65; }
