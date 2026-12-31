@@ -8,7 +8,7 @@ import { dataDate, isOldRow } from '../../lib/kpi-freshness';
 import { localText, localValue } from '../../lib/local-text';
 import { seriesDateLabel } from '../../lib/evidence';
 import { splitFigures } from '../../lib/figures';
-import { rowGroups, SECTION_ANCHOR, sectionName, TOPIC_TEXT, VISIBLE_ROWS, type SectionName } from '../../lib/topic-view';
+import { econAnchor, rowGroups, SECTION_ANCHOR, sectionName, TOPIC_TEXT, VISIBLE_ROWS, type SectionName } from '../../lib/topic-view';
 
 interface Props {
   econ: EconItem[];
@@ -28,7 +28,9 @@ const said = (rows: EconItem[]) => rows.map((e) => ({
   name: localText(e.label, locale, english), figure: localValue(e.value, locale), moved: localValue(e.change, locale),
 }));
 const split = splitFigures(econ, (e) => e.label, now, live);
-const groups = rowGroups({ current: said(split.current), earlier: said(split.earlier) }, VISIBLE_ROWS.economic, TOPIC_TEXT[locale]);
+/** Nothing current: the earlier figures are the section, not a line to press under an empty title. */
+const onlyEarlier = !split.current.length;
+const groups = rowGroups({ current: said(split.current), earlier: said(split.earlier) }, VISIBLE_ROWS.economic, TOPIC_TEXT[locale], (e) => e.name.text);
 ---
 <section class="topic-section" id={SECTION_ANCHOR.economic}>
   <h2 lang={title.lang}>{title.label}</h2>
@@ -41,8 +43,8 @@ const groups = rowGroups({ current: said(split.current), earlier: said(split.ear
           // The curve already names and links who publishes the figure.
           const own = !!svgPoints && e.source.startsWith(e.seriesSource!.name);
           return (
-            <div class="econ-card">
-              <h3 class="econ-label en-mark" lang={e.name.lang}>{e.name.text}</h3>
+            <div class="econ-card" data-source={e.source} data-checked={e.lastUpdated?.slice(0, 10)} data-day={e.series?.at(-1)?.date}>
+              <h3 id={econAnchor(e.id)} class="econ-label en-mark" lang={e.name.lang}>{e.name.text}</h3>
               <div class="econ-value" lang={e.figure.lang}>{e.figure.text}</div>
               {e.moved.text && <div class="econ-change"><span aria-hidden="true">{e.direction === 'up' ? '▲' : '▼'}</span> <span lang={e.moved.lang}>{e.moved.text}</span></div>}
               {svgPoints && (
@@ -63,7 +65,7 @@ const groups = rowGroups({ current: said(split.current), earlier: said(split.ear
         })}
       </div>
     );
-    return summary ? <details class="topic-more"><summary>{summary}</summary>{grid}</details> : grid;
+    return summary ? <details class="topic-more" open={onlyEarlier}><summary>{summary}</summary>{grid}</details> : grid;
   })}
 </section>
 

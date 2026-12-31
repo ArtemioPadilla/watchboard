@@ -3,7 +3,7 @@
  * (entities and trackers, every label and alias in en/es/fr/pt). Arrow keys
  * move through the options, Enter focuses the node, Escape closes the list.
  */
-import { useId, useMemo, useState, type KeyboardEvent } from 'react';
+import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import type { SearchEntry } from '../../../lib/ontology/explorer';
 import { labelIn, labelIsEnglish, searchNodes, type ExplorerLocale, type NodeRef } from '../../../lib/ontology/explorer-view';
 import { xs, type ExplorerStringKey } from '../../../lib/ontology/explorer-i18n';
@@ -38,6 +38,14 @@ export default function SearchBox({ locale, nodes, failed, label = xs('searchLab
   const hits = useMemo(() => (nodes ? searchNodes(nodes, query, locale, 8) : []), [nodes, query, locale]);
   const expanded = open && query.trim().length >= 2;
 
+  // In the panel, its field goes to the top so the names under it are in sight.
+  const box = useRef<HTMLDivElement>(null);
+  const listed = expanded && hits.length > 0;
+  useEffect(() => {
+    const panel = listed ? box.current?.closest<HTMLElement>('.gx-side') : null;
+    if (panel) panel.scrollTop += box.current!.getBoundingClientRect().top - panel.getBoundingClientRect().top - 30;
+  }, [listed]);
+
   const choose = (i: number) => {
     const hit = hits[i];
     if (!hit) return;
@@ -71,7 +79,7 @@ export default function SearchBox({ locale, nodes, failed, label = xs('searchLab
   }
 
   return (
-    <div className="gx-search">
+    <div ref={box} className="gx-search">
       <label className="gx-search-label" htmlFor={`${id}-input`}>{label}</label>
       <input
         id={`${id}-input`}

@@ -14,7 +14,7 @@ export type EditionLocale = 'en' | 'es';
 
 export interface TrackerInfo { name: string; icon?: string }
 /** An event as the site has it now: the day of its page, whether there is one in Spanish too and, when it has one large enough, its picture. */
-export interface EventInfo { day: string; es?: true; /** When its first source came out (published-at.ts). */ published?: string; image?: { src: string; credit?: string } }
+export interface EventInfo { day: string; es?: true; /** When its first source came out (published-at.ts). */ published?: string; /** Outlets that told it, as its page counts them (event-view.ts `carriedBy`). */ outlets?: number; image?: { src: string; credit?: string } }
 
 export interface EditionDeps {
   basePath: string;
@@ -54,7 +54,7 @@ export interface EditionView {
   year: string;
   lede: string;
   stories: StoryView[];
-  next: { day: string; label: string; text: Piece; href: string; topic: { slug: string; name: string; href: string } }[];
+  next: { day: string; label: string; text: Piece; /** In English, to know it from the topics' own dates. */ english: string; href: string; topic: { slug: string; name: string; href: string } }[];
   previous?: { date: string; label: string; href: string };
   newer?: { date: string; label: string; href: string };
   archiveHref: string;
@@ -136,6 +136,9 @@ export function editionView(e: Edition, locale: EditionLocale, deps: EditionDeps
     const image = [s, ...(s.alsoIn ?? [])].map((x) => deps.event(x.tracker, x.eventId)?.image).find(Boolean);
     // Half a story in Spanish is not a Spanish story: title and text change language together.
     const own = es && !(s.title.es && s.text.es) ? 'en' : locale;
+    const live = deps.event(s.tracker, s.eventId)?.outlets;
+    // The count of the morning and the one of the event's page were two; its own sources are never more than it says.
+    const outlets = live ? Math.max(live, s.sources.length) : s.outlets;
     const lang = es && own === 'en' ? { lang: 'en' as const } : {};
     return {
       n: i + 1,
@@ -148,7 +151,7 @@ export function editionView(e: Edition, locale: EditionLocale, deps: EditionDeps
       day: s.day,
       ...(image ? { image } : {}),
       sources: s.sources,
-      outlets: es ? `${s.outlets} medios la publicaron` : `${s.outlets} outlets carried it`,
+      outlets: es ? `${outlets} medios la publicaron` : `${outlets} outlets carried it`,
       ...(deps.event(s.tracker, s.eventId)?.published ? { published: deps.event(s.tracker, s.eventId)!.published } : {}),
       ...(es && !page && englishHref(s.tracker, s.eventId) ? { eventHref: englishHref(s.tracker, s.eventId)! } : {}),
       ...(storyline ? { storyline } : {}),
@@ -179,7 +182,7 @@ export function editionView(e: Edition, locale: EditionLocale, deps: EditionDeps
     year: e.date.slice(0, 4),
     lede,
     stories,
-    next: e.next.map((n) => ({ day: n.day, label: shortDay(n.day, locale), text: piece(n.text, locale), href: eventHref(n.tracker, n.eventId) ?? dashboard(n.tracker), topic: { slug: n.tracker, name: name(n.tracker), href: dashboard(n.tracker) } })),
+    next: e.next.map((n) => ({ day: n.day, label: shortDay(n.day, locale), text: piece(n.text, locale), english: n.text.en, href: eventHref(n.tracker, n.eventId) ?? dashboard(n.tracker), topic: { slug: n.tracker, name: name(n.tracker), href: dashboard(n.tracker) } })),
     ...(previous ? { previous } : {}),
     ...(newer ? { newer } : {}),
     archiveHref: editionArchivePath(locale, base),

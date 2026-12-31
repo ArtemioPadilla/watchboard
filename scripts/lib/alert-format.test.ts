@@ -286,7 +286,7 @@ describe('formatTelegramAlert: headline first, context, tracker, honesty line la
       "<b>🇮🇷 Iran fires missiles at US base in Qatar</b>
 
       Previously on the tracker (Dec 13): Iran warns Gulf states over US bases
-      <a href="https://watchboard.dev/iran-conflict/?utm_source=telegram&amp;utm_medium=alert">Iran Conflict tracker on Watchboard</a>
+      <a href="https://watchboard.dev/iran-conflict/?utm_source=telegram&amp;utm_medium=alert">Iran Conflict tracker on Watchboard: what came before</a>
 
       <i>Automated alert, not yet verified · Reuters (tier 2) · <a href="https://bsky.app/profile/reuters.com/post/3abc">source</a></i>"
     `);
@@ -298,7 +298,7 @@ describe('formatTelegramAlert: headline first, context, tracker, honesty line la
     expect(m.html).toMatchInlineSnapshot(`
       "<b>Sheinbaum anuncia reforma tras la elección judicial</b>
 
-      <a href="https://watchboard.dev/es/sheinbaum-presidency/?utm_source=telegram_es&amp;utm_medium=alert">Tracker de Sheinbaum en Watchboard</a>
+      <a href="https://watchboard.dev/es/sheinbaum-presidency/?utm_source=telegram_es&amp;utm_medium=alert">Tracker de Sheinbaum en Watchboard: lo que venía de antes</a>
 
       <i>Alerta automática, sin verificar · El Universal vía Google News (tier 2) · 2 fuentes · <a href="https://news.google.com/rss/articles/CBMiabc?oc=5">fuente</a></i>"
     `);

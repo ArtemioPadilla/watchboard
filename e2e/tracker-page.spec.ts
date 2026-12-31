@@ -35,7 +35,7 @@ test.describe("A topic's page", () => {
     await page.goto('./iran-conflict/');
     // Scoped to the page: under `astro dev` the dev toolbar adds its own <h1>s.
     await expect(page.locator('main h1')).toBeVisible();
-    for (const block of ['.topic-headline', '.topic-summary > p', '#sec-latest h2']) await expect(page.locator(block)).toHaveText(/\S/);
+    for (const block of ['.topic-headline', '.topic-summary > p', '#sec-latest h2']) await expect(page.locator(block).first()).toHaveText(/\S/);
     const rows = page.locator('#sec-latest [data-event-id]:visible');
     expect(await rows.count()).toBeGreaterThan(2);
     await expect(rows.first().locator('time:not([data-published])')).toHaveText(/\S/);
@@ -113,7 +113,11 @@ test.describe("A topic's page", () => {
     await page.goto('./iran-conflict/', { waitUntil: 'load' });
     const bar = page.locator('.topic-bar');
     const link = bar.locator('a[href="#sec-contested"]');
+    const steps = await page.evaluate(() => history.length);
     await link.click();
+    // Going about a page adds no step to "Back".
+    await expect(page).toHaveURL(/#sec-contested$/);
+    expect(await page.evaluate(() => history.length)).toBe(steps);
     // At its top, not past it: the page grows on the way there, and the animated scroll used to end 500 px further down.
     await expect(link).toHaveAttribute('aria-current', 'true');
     await expect.poll(() => page.evaluate(() => {

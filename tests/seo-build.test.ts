@@ -201,9 +201,12 @@ describe.skipIf(!hasDist)('built site SEO', () => {
   it('a 2026 event page declares datePublished', () => {
     const dir = path.join(DIST, healthy, 'events');
     const recent = fs.readdirSync(dir).filter((d) => d >= SITE_LAUNCH_DAY).slice(-20);
+    const moved = new Set((JSON.parse(fs.readFileSync('src/data/moved-events.json', 'utf8')) as { tracker: string; day: string; from: string }[]).filter((m) => m.tracker === healthy).map((m) => `${m.day}-${m.from}`));
     expect(recent.length).toBeGreaterThan(0);
     for (const d of recent) {
       const html = page(`${healthy}/events/${d}/index.html`);
+      // The old address of an event merged into another (src/data/moved-events.json) only sends the reader on.
+      if (moved.has(d)) { expect(html, d).toContain('http-equiv="refresh"'); continue; }
       expect(html, d).toMatch(/"datePublished":"\d{4}-\d{2}-\d{2}/);
       expect(html, d).toMatch(/<meta property="article:published_time" content="\d{4}-\d{2}-\d{2}/);
     }

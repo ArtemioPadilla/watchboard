@@ -12,21 +12,24 @@ import { OPEN_ALERTS_EVENT, openAlerts } from './open-alerts';
 export type MountPanel = () => Promise<unknown>;
 
 export function installAlertsBell(doc: Document, win: Window, mount: MountPanel): void {
-  const bell = doc.querySelector<HTMLButtonElement>('button[data-alerts-bell]');
-  if (!bell) return;
+  // One per menu: the 404 page has four, and only the hidden first one was drawn.
+  const bells = [...doc.querySelectorAll<HTMLButtonElement>('button[data-alerts-bell]')];
+  if (!bells.length) return;
   const supported = isPushSupported();
   // On an iPhone's Safari the panel explains the Home Screen step.
   if (!supported && !needsHomeScreen()) return;
 
   const draw = () => {
     const on = supported && Notification.permission === 'granted' && getLocalPrefs() !== null;
-    const label = (on ? bell.dataset.on : bell.dataset.off) ?? '';
-    bell.title = label;
-    bell.setAttribute('aria-label', label);
-    bell.toggleAttribute('data-subscribed', on);
+    for (const bell of bells) {
+      const label = (on ? bell.dataset.on : bell.dataset.off) ?? '';
+      bell.title = label;
+      bell.setAttribute('aria-label', label);
+      bell.toggleAttribute('data-subscribed', on);
+    }
   };
   draw();
-  bell.hidden = false;
+  for (const bell of bells) bell.hidden = false;
   win.addEventListener(PUSH_CHANGED_EVENT, draw);
   void keepSubscription();
 
@@ -36,9 +39,11 @@ export function installAlertsBell(doc: Document, win: Window, mount: MountPanel)
   const load = () => {
     panel ??= mount().catch(() => { panel = undefined; });
   };
-  bell.addEventListener('pointerenter', load, { once: true });
-  bell.addEventListener('focus', load, { once: true });
-  bell.addEventListener('click', () => openAlerts());
+  for (const bell of bells) {
+    bell.addEventListener('pointerenter', load, { once: true });
+    bell.addEventListener('focus', load, { once: true });
+    bell.addEventListener('click', () => openAlerts());
+  }
   // "Alerts" in the menu and the footer, shown only where the bell is.
   for (const item of doc.querySelectorAll<HTMLElement>('[data-needs-alerts]')) {
     item.hidden = false;

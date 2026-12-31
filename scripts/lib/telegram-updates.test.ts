@@ -180,7 +180,7 @@ describe('formatRoundupMessage', () => {
     const { text, shown } = formatRoundupMessage(many);
     expect(visibleLength(text)).toBeLessThanOrEqual(MESSAGE_LIMIT);
     expect(shown).toBeLessThan(many.length);
-    expect(text).toContain(`And ${many.length - shown} more on <a href="https://watchboard.dev/today/?utm_source=telegram`);
+    expect(text).toContain(`And ${many.length - shown} more on <a href="https://watchboard.dev/topics/?utm_source=telegram`);
   });
 });
 

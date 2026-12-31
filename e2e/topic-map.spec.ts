@@ -102,10 +102,14 @@ test.describe('a page at 200 % on a laptop', () => {
     await page.locator('.topic-map-tools button').first().click();
     await expect(page.locator('.topic-map .map-layers-toggle')).toHaveCount(0);
     await expect(page.locator('.topic-map .map-layers-panel')).toHaveCount(1);
-    const column = (await page.locator('.topic-map .map-controls-overlay').boundingBox())!;
-    const bar = (await page.locator('.topic-map .utl-bar').boundingBox())!;
-    expect(column.y + column.height).toBeLessThanOrEqual(bar.y);
-    await page.locator('.topic-map .map-layers-close').click();
+    // A sheet over the whole map: beside it, three categories showed at a time.
+    const sheet = (await page.locator('.topic-map .map-controls-overlay').boundingBox())!;
+    const whole = (await page.locator('.topic-map .map-container').boundingBox())!;
+    expect(sheet.height).toBeGreaterThan(whole.height - 3);
+    const close = page.locator('.topic-map .map-layers-close');
+    await expect(close).toBeFocused();
+    expect((await close.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+    await close.click();
     await expect(page.locator('.topic-map .map-controls-overlay')).toBeHidden();
     // No page to scroll behind it: the wheel zooms at once.
     await expect(page).not.toHaveURL(/zoom=/);
@@ -138,6 +142,19 @@ test.describe('on a laptop', () => {
       expect(r.y + r.height).toBeLessThanOrEqual(box.y + box.height);
     }
     expect(await card.locator('.sel-card-body').evaluate((el) => el.scrollHeight - el.clientHeight)).toBeLessThanOrEqual(1);
+  });
+
+  test('a link with an item of a category that is off shows the item, alone too, and its source', async ({ page }) => {
+    await page.addInitScript(TOUR_DONE);
+    await page.goto('./sudan-conflict/?sel=p.port-sudan&hide=saf-control&from=2023-04-11#sec-map', { waitUntil: 'load' });
+    await expect(page.locator('.topic-map .sel-card')).toBeVisible({ timeout: 60_000 });
+    await page.locator('.topic-map .sel-card-actions [aria-pressed]').click();
+    await expect(page.getByTestId('map-empty')).toHaveCount(0);
+    await expect(page).toHaveURL(/sel=p\.port-sudan/);
+    // And the 3D page opens on it.
+    const link = page.locator('a.topic-globe-link');
+    await link.dispatchEvent('pointerdown');
+    await expect(link).toHaveAttribute('href', /\/globe\/\?.*sel=p\.port-sudan/);
   });
 
   test('the window drags by its middle, keeping its length', async ({ page }) => {
@@ -181,6 +198,24 @@ test.describe('on a laptop', () => {
     await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
     await expect(page).not.toHaveURL(/#/);
   });
+});
+
+test('closing the card puts the map back where it was before it moved aside', async ({ browser }) => {
+  const page = await (await browser.newContext({ ...PIXEL_7, viewport: { width: 360, height: 640 } })).newPage();
+  await page.addInitScript(TOUR_DONE);
+  await page.goto('./sudan-conflict/?lat=13&lon=30&zoom=4#sec-map', { waitUntil: 'load' });
+  await expect(page.locator('.topic-map .map-cluster-icon').first()).toBeVisible({ timeout: 60_000 });
+  const before = await pane(page);
+  // The southernmost group: the card opens over it.
+  const at = await page.locator('.topic-map .map-cluster-icon').evaluateAll((els) => els.map((e) => e.getBoundingClientRect().top).reduce((best, y, i, all) => (y > all[best] ? i : best), 0));
+  await page.locator('.topic-map .map-cluster-icon').nth(at).dispatchEvent('click');
+  await expect(page.locator('.topic-map .sel-card')).toBeVisible();
+  await expect.poll(() => pane(page)).not.toBe(before);
+  await page.waitForTimeout(600);
+  await page.locator('.topic-map .sel-card-close').click();
+  await expect.poll(() => pane(page)).toBe(before);
+  await expect(page).not.toHaveURL(/lat=-/);
+  await page.context().close();
 });
 
 test('full screen covers the page, keeps the focus inside and gives it back with Esc', async ({ page }) => {

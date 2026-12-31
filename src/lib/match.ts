@@ -48,6 +48,8 @@ const has = (list: readonly string[], word: string): boolean => list.some((w) =>
 
 /** Said with exactly these words: "fútbol" is the World Cup before it is a federation. */
 const SAID = 72;
+/** The whole name and nothing else. */
+export const WHOLE = 100;
 const NAMED = 40;
 export const CALLED = 30;
 const ABOUT = 10;
@@ -66,12 +68,13 @@ export function score(doc: Doc, query: string): number {
     if (!n.length || !q.every((w) => has(n, w))) continue;
     const own = n.join(' ');
     // The whole name, then the ones that begin so, then the shortest: "Israel" before "Israel and Palestine".
-    best = Math.max(best, own === whole ? 100 : NAMED + (own.startsWith(whole) ? 20 : 0) + Math.round((10 * q.length) / Math.max(q.length, n.length)));
+    best = Math.max(best, own === whole ? WHOLE : NAMED + (own.startsWith(whole) ? 20 : 0) + Math.round((10 * q.length) / Math.max(q.length, n.length)));
   }
   if (best > SAID) return best;
   const named = doc.names.flatMap(queryWords);
   const also = words(doc.also ?? '');
-  if (q.every((w) => also.includes(w))) return SAID;
+  // Of two said with them, the one people think of first: September 11 is 2001 before it is Chile in 1973.
+  if (q.every((w) => also.includes(w))) return SAID + (queryWords(doc.also ?? '').join(' ').startsWith(whole) ? 1 : 0);
   const about = words(doc.about ?? '');
   if (best) return best;
   let least = NAMED;

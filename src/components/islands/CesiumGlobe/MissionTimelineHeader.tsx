@@ -1,7 +1,7 @@
 import { useRef, useEffect, type MutableRefObject } from 'react';
 import { t } from '../../../i18n/translations';
 import { useLocale } from '../../../i18n/useLocale';
-import { formatDistance, formatVelocity, type TelemetryState } from './mission-helpers';
+import { formatDistance, formatVelocity, type TelemetryState, phaseText } from './mission-helpers';
 import type { MissionPhase } from '../../../lib/schemas';
 
 // `MissionPhase` used to be declared again here, as
@@ -30,7 +30,7 @@ export default function MissionTimelineHeader({ telemetryRef, vehicle, phases }:
       if (progressRef.current) {
         progressRef.current.style.width = `${(now.overallProgress ?? 0) * 100}%`;
       }
-      if (phaseRef.current) phaseRef.current.textContent = now.currentPhase?.label ?? t('globe.preLaunch', locale);
+      if (phaseRef.current) phaseRef.current.textContent = phaseText(now, locale);
       if (altRef.current) altRef.current.textContent = formatDistance(now.altitudeKm, noData);
       if (velRef.current) velRef.current.textContent = formatVelocity(now.velocityKmS, noData);
       raf = requestAnimationFrame(update);

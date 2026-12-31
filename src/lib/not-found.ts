@@ -9,7 +9,7 @@
  */
 import { localePrefix, type Locale } from '../i18n/locales';
 import { fromLocalePath, localeOfPath, toLocalePath } from './localized-paths';
-import { rank } from './match';
+import { fold, rank } from './match';
 import { loadTopicNames, topicHref, topicLabel, topicMeant, type TopicNames } from './topic-names';
 
 /** Words a reader would try in Spanish for a page whose address stayed in English: `/es/buscar/` is `/es/search/`. */
@@ -74,6 +74,15 @@ export function topicLike(said: string, topics: readonly TopicNames[]): TopicNam
   return said ? find(better ?? said) : undefined;
 }
 
+/** `/es/ice/`: an address that is a topic's whole name and nothing else is that topic's. Two called the same: neither. */
+export function topicNamed(pathname: string, basePath: string, topics: readonly TopicNames[]): TopicNames | undefined {
+  const segs = pathname.slice(withSlash(basePath).length).split('/').filter(Boolean).filter((s, i) => i > 0 || !/^(es|fr|pt)$/.test(s));
+  if (segs.length !== 1) return undefined;
+  const name = fold(addressWords(pathname, basePath));
+  const own = topics.filter((t) => t.names.some((n) => fold(n) === name));
+  return own.length === 1 ? own[0] : undefined;
+}
+
 export async function installNotFound(doc: Document, win: Window, basePath: string): Promise<void> {
   const { pathname } = win.location;
   const lang = addressLanguage(pathname, basePath) ?? 'en';
@@ -101,7 +110,13 @@ export async function installNotFound(doc: Document, win: Window, basePath: stri
 
   const said = addressWords(pathname, basePath);
   own.querySelector<HTMLInputElement>('input[name=q]')!.value = said;
-  const topic = topicLike(said, await loadTopicNames(withSlash(basePath)));
+  const topics = await loadTopicNames(withSlash(basePath));
+  const named = topicNamed(pathname, basePath, topics);
+  if (named) {
+    const url = topicHref(named.slug, lang, withSlash(basePath));
+    if (url !== pathname && await there(url)) { win.location.replace(url + win.location.search + win.location.hash); return; }
+  }
+  const topic = topicLike(said, topics);
   const offer = own.querySelector<HTMLElement>('[data-missing-topic]');
   const link = offer?.querySelector('a');
   if (!topic || !offer || !link) return;

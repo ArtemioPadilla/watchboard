@@ -61,7 +61,9 @@ export function personKey(name: string): string {
   let k = foldText(name.replace(/\(.*?\)/g, ' ').replace(/(^|\s)['"‘“][^'"’”]+['"’”](?=\s|$)/g, ' ').split(' — ')[0]);
   for (let next = k.replace(TITLES, ''); next !== k; next = k.replace(TITLES, '')) k = next;
   // A name in another script folds to nothing: the text as written tells it apart.
-  return k.replace(/\s(?:jr|sr)$/, '') || name.trim().toLowerCase();
+  // "(1925–1968)" is a person of the past: not the son of the same name who holds an office today.
+  const lived = /\((\d{4})\s*[–-]\s*(\d{4})\)/.exec(name);
+  return `${k.replace(/\s(?:jr|sr)$/, '') || name.trim().toLowerCase()}${lived ? ` ${lived[1]} ${lived[2]}` : ''}`;
 }
 
 export type OfficeRegister = ReadonlyMap<string, OfficeEntry>;

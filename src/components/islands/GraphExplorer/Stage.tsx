@@ -17,6 +17,8 @@ interface Props {
   filtering: number;
   /** What the drawing says, over it. */
   tell?: ReactNode;
+  /** What each silhouette of the drawing is. */
+  kinds?: ReactNode;
   children: ReactNode;
   side: ReactNode;
   time?: ReactNode;
@@ -24,7 +26,7 @@ interface Props {
   view: string;
 }
 
-export default function Stage({ locale, crumbs, search, filters, filtering, tell, children, side, time, view }: Props) {
+export default function Stage({ locale, crumbs, search, filters, filtering, tell, kinds, children, side, time, view }: Props) {
   const [up, setUp] = useState(false);
   const [open, setOpen] = useState(false);
   const panel = useRef<HTMLElement>(null);
@@ -63,8 +65,16 @@ export default function Stage({ locale, crumbs, search, filters, filtering, tell
       <div className="gx-draw">
         {children}
         {tell && <div className="gx-tell">{tell}</div>}
+        {kinds}
       </div>
-      <aside ref={panel} className="gx-side" data-up={up} data-testid="graph-side">
+      <aside
+        ref={panel}
+        className="gx-side"
+        data-up={up}
+        data-testid="graph-side"
+        // To look for a name takes the room of the sheet pulled up.
+        onFocus={(e) => { if ((e.target as HTMLElement).matches('input[type="search"]')) setUp(true); }}
+      >
         <button
           type="button"
           className="gx-grip"

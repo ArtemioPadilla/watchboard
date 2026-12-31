@@ -32,7 +32,7 @@ import { eventArticleDates, eventMetaDescription, eventPageTitle, latestInTracke
 import type { EventPageProps } from '../../lib/event-page-node';
 import { eventRow, stepRow } from '../../lib/event-link';
 import { eventPermalink } from '../../lib/event-slug';
-import { citation, claimKind, dateNote, EVENT_TEXT, longDay, otherOutlets, placeView, shortDay, sourceNote, sourceWord, sourcing, topicPath, type EventLocale } from '../../lib/event-view';
+import { carriedBy, citation, claimKind, dateNote, EVENT_TEXT, longDay, otherOutlets, placeView, shortDay, sourceNote, sourceWord, sourcing, topicPath, type EventLocale } from '../../lib/event-view';
 import { glossarist } from '../../lib/glossary';
 import { jsonLd } from '../../lib/json-ld';
 import { paragraphs } from '../../lib/paragraphs';
@@ -84,6 +84,7 @@ const noteSaid = note.text ? localText(note.text, locale) : undefined;
 const explain = glossarist(locale, config.slug);
 const said = { title: explain(event.title), detail: paragraphs(event.detail).map((p) => explain(p)), why: explain(why ?? '') };
 const others = coverage ? otherOutlets(coverage.items, event.sources) : 0;
+const carried = coverage ? carriedBy(coverage.items, event.sources) : 0;
 const where = placeView(place, config.map ? { center: config.map.center, bounds: config.map.bounds, country: config.country } : undefined, { slug: config.slug, day: event.resolvedDate, locale, basePath });
 // Its own story when a link says so; else what is next to it by date, under
 // a heading that claims no more than that.
@@ -207,7 +208,7 @@ const pageTitle = eventPageTitle(event.title, topic);
 const pageDescription = eventMetaDescription(event.detail);
 ---
 
-<BaseLayout title={pageTitle} description={pageDescription} locale={locale} trackerSlug={config.slug} ogImage={ogImageUrl} ogType="article">
+<BaseLayout title={pageTitle} ogTitle={event.title} description={pageDescription} locale={locale} trackerSlug={config.slug} ogImage={ogImageUrl} ogType="article">
   <Fragment slot="head">
     {/* og:type, og:image, twitter:image and the canonical come from
         BaseLayout: a second one here came after it and crawlers took the
@@ -417,7 +418,7 @@ const pageDescription = eventMetaDescription(event.detail);
 
         <AlsoIn entries={alsoInEntries} locale={locale} basePath={basePath} explore={config.catchAll ? undefined : { href: explorerPagePath(locale, basePath, eventExploreNode(graph.graph, config.slug, event.id)), label: exploreLinkLabel(locale) }} />
 
-        {coverage && <div id="coverage"><StoryCoverage view={coverage} locale={locale} methodologyHref={`${methodology}#story-coverage`} /></div>}
+        {coverage && <div id="coverage"><StoryCoverage view={coverage} total={carried} locale={locale} methodologyHref={`${methodology}#story-coverage`} /></div>}
 
         {/* "More about": the event's actors that have an entity page (ON-10). */}
         {moreAbout.length > 0 && (

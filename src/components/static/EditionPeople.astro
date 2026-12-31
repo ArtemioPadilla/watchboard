@@ -9,25 +9,23 @@ interface Props {
   /** Day of the edition. */
   date: string;
   locale: Locale;
-  /** The latest one: "today". */
-  latest?: boolean;
   /** Names alone, without who they are. */
   compact?: boolean;
 }
 
-const { date, locale, latest = false, compact = false } = Astro.props;
+const { date, locale, compact = false } = Astro.props;
 const base = import.meta.env.BASE_URL || '/';
 const people = editionPeople(loadEditions().find((e) => e.date === date), locale, base);
 ---
 {people.length > 0 && (
   <section class:list={['people', compact && 'is-compact']} aria-labelledby="people-h" data-testid="edition-people">
-    <h2 id="people-h">{t(latest ? 'people.today' : 'people.edition', locale)}</h2>
+    <h2 id="people-h">{t('people.edition', locale)}</h2>
     <ul>
       {people.map((p) => (
-        <li><a href={p.href} class:list={[compact && 'wb-pill']}>{p.name}</a>{!compact && p.description && <span>{p.description}</span>}</li>
+        <li><a href={p.href} class:list={['en-mark', compact && 'wb-pill']}>{p.name}</a>{!compact && p.description && <span>{p.description}</span>}</li>
       ))}
     </ul>
-    <p><a href={entityPath(undefined, locale, base)}>{t('people.all', locale)}</a></p>
+    <p><a class="en-mark" href={entityPath(undefined, locale, base)}>{t('people.all', locale)}</a></p>
   </section>
 )}
 

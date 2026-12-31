@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CHOSEN_KEY, wayBack } from './language-memory';
+import { backTo, CHOSEN_KEY, wayBack } from './language-memory';
 import { readFileSync } from 'node:fs';
 
 describe('the language a reader comes from', () => {
@@ -9,6 +9,11 @@ describe('the language a reader comes from', () => {
     // Pressed "EN" since then.
     expect(wayBack('en', 'en', 'en')).toBeNull();
     expect(wayBack('en', 'fr', 'es')).toBe('fr');
+  });
+
+  it('the way out of the 3D globe is the same topic in that language', () => {
+    expect(backTo('es', '/hormuz-food-security-crisis/', '/')).toBe('/es/hormuz-food-security-crisis/');
+    expect(backTo('fr', '/wb/iran-conflict/', '/wb')).toBe('/wb/fr/iran-conflict/');
   });
 
   it('and to nothing where there is none, or the page is in it', () => {

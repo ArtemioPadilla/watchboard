@@ -71,3 +71,7 @@ export function figureSource(row: { source: string; sourceUrl?: string }): Figur
     ...(site && full && !isPublisherNamed(row.sourceUrl!, full) ? { site } : {}),
   };
 }
+
+const ENGLISH = /\b(?:the|of|and|via|as of|at the end|says?|figures?|counts?|estimates?|ministry|department|bureau|report(?:s|ed)?|update|data|statement|council|survey|release|to|from|in|by|since|through|about)\b/i;
+/** 'en' when a source line says something in English and not only a name and a date: a Spanish voice read "UN's DiCarlo to Security Council" as Spanish. */
+export const sourceLineLang = (text: string): 'en' | undefined => (ENGLISH.test(text) || /'s\b/.test(text) ? 'en' : undefined);

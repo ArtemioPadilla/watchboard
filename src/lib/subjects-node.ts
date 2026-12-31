@@ -5,6 +5,7 @@
  */
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { eventPermalink } from './event-slug';
 
 export function subjectRedirects(root: string): Record<string, string> {
   const dir = join(root, 'trackers');
@@ -18,4 +19,14 @@ export function subjectRedirects(root: string): Record<string, string> {
     out[`/es/entity/${subject}`] = `/es/${slug}/`;
   }
   return out;
+}
+
+/** Two reports of one fact, merged by hand: whoever has the address of the one that went reaches the one that stayed (src/data/moved-events.json). */
+export function movedEventRedirects(root: string): Record<string, string> {
+  const moved = JSON.parse(readFileSync(join(root, 'src/data/moved-events.json'), 'utf8')) as { tracker: string; day: string; from: string; to: string }[];
+  return Object.fromEntries(['', '/es'].flatMap((l) => moved.map((m) => [
+    eventPermalink(m.tracker, m.day, m.from, `${l}/`).replace(/\/$/, ''),
+    // The Spanish page exists only once translated; the English one always does.
+    eventPermalink(m.tracker, m.day, m.to, '/'),
+  ])));
 }

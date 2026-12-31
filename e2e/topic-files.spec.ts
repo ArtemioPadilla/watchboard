@@ -5,7 +5,7 @@ import { expect, test } from '@playwright/test';
 test.describe('a topic to take away', () => {
   test('the figures and the events come as spreadsheets', async ({ page }) => {
     await page.goto('./sudan-conflict/');
-    for (const [kind, first] of [['figures', 'figure,value,change,last_checked'], ['events', 'date,title,detail,type,status']] as const) {
+    for (const [kind, first] of [['figures', 'figure,value,change,data_date,last_checked,source,source_url'], ['events', 'date,title,detail,type,status']] as const) {
       const [file] = await Promise.all([page.waitForEvent('download'), page.locator(`[data-file="${kind}"]`).click()]);
       expect(file.suggestedFilename()).toBe(`watchboard-sudan-conflict-${kind}.csv`);
       const text = readFileSync(await file.path(), 'utf8');

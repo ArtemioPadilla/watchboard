@@ -55,7 +55,10 @@ test.describe('an address that has no page', () => {
   }
 
   test('speaks the language of the address and offers the topic most like it', async ({ page }) => {
+    // The whole name of a topic leads to it; what is only like it is offered.
     await page.goto('./es/ice/');
+    await page.waitForURL(/\/es\/ice-history\/$/);
+    await page.goto('./es/migra-ice/');
     await expect(page).toHaveTitle('Página no encontrada — Watchboard');
     await expect(page.locator('html')).toHaveAttribute('lang', 'es');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Página no encontrada');
@@ -63,6 +66,6 @@ test.describe('an address that has no page', () => {
     await expect(page.locator('.lang-switch:visible a[hreflang="en"]')).toHaveCount(1);
     await expect(page.locator('[data-missing-topic]:visible a')).toHaveAttribute('href', '/es/ice-history/');
     await page.getByRole('main').getByRole('button', { name: 'Buscar' }).click();
-    await page.waitForURL(/\/es\/search\/\?q=ice$/);
+    await page.waitForURL(/\/es\/search\/\?q=migra(\+|%20)ice$/);
   });
 });

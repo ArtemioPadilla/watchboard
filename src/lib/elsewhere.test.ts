@@ -1,7 +1,8 @@
+import { readFileSync } from 'node:fs';
 import { existsSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { elsewhere, ELSEWHERE_MAX, namesIt, type ElsewhereEvent } from './elsewhere';
-import { subjectRedirects } from './subjects-node';
+import { movedEventRedirects, subjectRedirects } from './subjects-node';
 
 const ev = (tracker: string, date: string, title: string, more: Partial<ElsewhereEvent> = {}): ElsewhereEvent => ({ tracker, id: `${tracker}-${title.slice(0, 12)}`, date, title, tier: 2, ...more });
 const named = namesIt(['Israel', 'Israeli', 'il']);
@@ -40,6 +41,16 @@ describe('what other topics say of a name', () => {
     ], own)).toEqual([]);
   });
 
+  it('and, for a country, the last days of its own topics, whatever they name', () => {
+    const others = [
+      ev('jerusalem', '2026-12-28', 'Four dead in a market fire in Haifa'),
+      ev('jerusalem', '2026-12-01', 'Haifa opens a tram'),
+      ev('syria', '2026-12-28', 'Damascus reopens its airport'),
+    ];
+    const rows = elsewhere({ own: [], others, named, since: '2026-11-01', until: '2026-12-29', home: new Set(['jerusalem']), homeSince: '2026-12-22' });
+    expect(rows.map((r) => r.event.title)).toEqual(['Four dead in a market fire in Haifa']);
+  });
+
   it('leaves out the unverified, the old and the undated, and stops at the limit', () => {
     expect(look([ev('a', '2026-10-01', 'Israel then'), ev('b', '2026-12-01', 'Israel maybe', { unverified: true }), { ...ev('c', '', 'Israel some day'), date: null }])).toEqual([]);
     const many = Array.from({ length: 40 }, (_, i) => ev('t', `2026-12-${String((i % 28) + 1).padStart(2, '0')}`, `Israel ${'abcdefghij'[i % 10]}${'klmnopqrst'[Math.floor(i / 4)]}xxxx zzz${i}qqqq vvvv${i}`));
@@ -54,4 +65,14 @@ it('the old address of each name we follow goes to a topic that exists', () => {
   expect(to['/entity/Q96']).toBe('/mexico/');
   expect(to['/es/entity/Q96']).toBe('/es/mexico/');
   for (const slug of new Set(Object.values(to).map((h) => h.split('/').at(-2)!))) expect(existsSync(`trackers/${slug}/tracker.json`), slug).toBe(true);
+});
+
+it('a merged event sends its old address to one that exists, and is gone itself', () => {
+  for (const { tracker, day, from, to } of JSON.parse(readFileSync('src/data/moved-events.json', 'utf8')) as Record<string, string>[]) {
+    const ids = (JSON.parse(readFileSync(`trackers/${tracker}/data/events/${day}.json`, 'utf8')) as { id: string }[]).map((e) => e.id);
+    expect(ids).toContain(to);
+    expect(ids).not.toContain(from);
+  }
+  const map = movedEventRedirects(process.cwd());
+  expect(Object.keys(map).every((k) => !k.endsWith('/')) && Object.values(map).every((v) => v.endsWith('/'))).toBe(true);
 });

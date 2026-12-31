@@ -24,8 +24,8 @@ const ES_PATHS: Pairs = [
 
 const PATHS: Record<string, Pairs> = {
   es: ES_PATHS,
-  fr: [['/map/', '/carte/']],
-  pt: [['/map/', '/mapa/']],
+  fr: [['/map/', '/carte/'], ['/topics/', '/sujets/']],
+  pt: [['/map/', '/mapa/'], ['/topics/', '/temas/']],
 };
 
 function swap(path: string, pairs: readonly (readonly [string, string])[]): string {

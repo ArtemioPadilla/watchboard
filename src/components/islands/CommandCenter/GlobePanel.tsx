@@ -17,6 +17,7 @@ import {
   REFERENCE_VIEW_PX,
   mergePendingPins,
   PENDING_SEVERITY_COLORS,
+  isNear,
 } from '../../../lib/home-globe';
 import type { RadioStationProperties } from '../../../lib/radio-station';
 import { RADIO_STATION_SVG } from '../../../lib/radio-icons';
@@ -86,6 +87,8 @@ interface Props {
   radioLayerStatus?: RadioLayerStatus;
   onToggleRadioLayer?: () => void;
   onRetryRadioLayer?: () => void;
+  /** The reader paused what goes with the globe (a phone's stories): it does not turn. */
+  resting?: boolean;
   /** The visitor dragged, rotated or zoomed the globe (stops the tour, audit F1). */
   onUserInteract?: () => void;
 }
@@ -295,6 +298,7 @@ const GlobePanel = forwardRef<GlobePanelHandle, Props>(function GlobePanel({
   onToggleRadioLayer,
   onRetryRadioLayer,
   onUserInteract,
+  resting = false,
 }, ref) {
   const locale = useLocale();
   const localeRef = useRef(locale);
@@ -510,6 +514,8 @@ const GlobePanel = forwardRef<GlobePanelHandle, Props>(function GlobePanel({
   function groupOf(slugs: string[]): TopicGroup {
     const loc = localeRef.current;
     const lead = inputBySlugRef.current.get(slugs[0]);
+    const members = slugs.flatMap((s) => inputBySlugRef.current.get(s) ?? []);
+    if (lead && !isNear(lead, members)) return { title: tf('globe.clusterArea', loc, { n: slugs.length }), slugs };
     const place = lead?.country && /^[A-Z]{2}$/.test(lead.country) ? new Intl.DisplayNames([loc], { type: 'region' }).of(lead.country) : lead?.name;
     return { title: tf('globe.clusterCount', loc, { n: slugs.length, place: place ?? '' }), slugs };
   }
@@ -575,7 +581,12 @@ const GlobePanel = forwardRef<GlobePanelHandle, Props>(function GlobePanel({
         facing: centralAngleDeg(centre, { lat, lon }) < COUNTER_LIMB_DEG,
       };
     });
-    const shown = placeCounters(cands);
+    const at = root.getBoundingClientRect();
+    const controls = Array.from((root.parentElement ?? root).querySelectorAll<HTMLElement>('.wb-pill--over')).map((el) => {
+      const r = el.getBoundingClientRect();
+      return { left: r.left - at.left, top: r.top - at.top, right: r.right - at.left, bottom: r.bottom - at.top };
+    });
+    const shown = placeCounters(cands, undefined, controls);
     wraps.forEach((el, i) => el.classList.toggle('cc-cluster--crowded', !shown.has(cands[i].id)));
   }
 
@@ -978,6 +989,13 @@ const GlobePanel = forwardRef<GlobePanelHandle, Props>(function GlobePanel({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [still]);
 
+  useEffect(() => {
+    if (!resting) return;
+    rotateRef.current = false;
+    const controls = globeRef.current?.controls();
+    if (controls) controls.autoRotate = false;
+  }, [resting, loading]);
+
   // Toggle city lights texture
   useEffect(() => {
     const globe = globeRef.current;
@@ -1038,7 +1056,7 @@ const GlobePanel = forwardRef<GlobePanelHandle, Props>(function GlobePanel({
       )}
       <div ref={containerRef} className="cc-globe-canvas" style={styles.globeWrap} data-testid="globe-canvas-wrap" />
       <button
-        className="wb-pill wb-pill--icon wb-pill--over globe-lights-toggle"
+        className="wb-pill wb-pill--over globe-lights-toggle"
         onClick={() => setCityLights(prev => !prev)}
         title={`${t('cc.cityLights', locale)} (L)`}
         aria-label={t('cc.cityLights', locale)}
@@ -1048,10 +1066,11 @@ const GlobePanel = forwardRef<GlobePanelHandle, Props>(function GlobePanel({
           <path d="M9 18h6"/><path d="M10 22h4"/>
           <path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/>
         </svg>
+        <span aria-hidden="true">{t('cc.lightsWord', locale)}</span>
       </button>
       {onToggleRadioLayer && (
         <button
-          className="wb-pill wb-pill--icon wb-pill--over globe-radio-toggle"
+          className="wb-pill wb-pill--over globe-radio-toggle"
           data-testid="radio-layer-toggle"
           onClick={onToggleRadioLayer}
           title={`${t('layers.radioStations', locale)}: ${radioLayerOn ? 'ON' : 'OFF'} (R)`}
@@ -1063,6 +1082,7 @@ const GlobePanel = forwardRef<GlobePanelHandle, Props>(function GlobePanel({
             <path d="M16.24 7.76a6 6 0 0 1 0 8.49"/><path d="M7.76 16.24a6 6 0 0 1 0-8.49"/>
             <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M4.93 19.07a10 10 0 0 1 0-14.14"/>
           </svg>
+          <span aria-hidden="true">{t('cc.radioWord', locale)}</span>
         </button>
       )}
       {onToggleRadioLayer && radioLayerOn && (

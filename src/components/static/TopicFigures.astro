@@ -19,7 +19,7 @@ const w = TOPIC_TEXT[locale];
 const say = { text: (text: string) => localText(text, locale, english), value: (text: string) => localValue(text, locale) };
 const split = splitFigures(kpis, (k) => k.label, now, temporal === 'live');
 const views = (rows: KpiItem[]) => figureViews(rows, { now, temporal, locale, say });
-const groups = rowGroups({ current: views(split.current), earlier: views(split.earlier) }, VISIBLE_ROWS.figures, w);
+const groups = rowGroups({ current: views(split.current), earlier: views(split.earlier) }, VISIBLE_ROWS.figures, w, (f) => f.label);
 ---
 <section class="topic-section topic-figures" id={SECTION_ANCHOR.figures}>
   <h2 lang={title.lang}>{title.label}</h2>
@@ -30,6 +30,7 @@ const groups = rowGroups({ current: views(split.current), earlier: views(split.e
           <li class="fig" data-kpi-id={f.id}>
             <span class="fig-label en-mark" lang={f.labelLang}>{f.label}</span>
             <span class={`fig-value fig-${f.size}`} lang={f.valueLang}>{f.value}{f.trend && <span class="fig-trend" aria-hidden="true">{f.trend === 'up' ? ' ▲' : ' ▼'}</span>}</span>
+            {f.caveat && <span class="fig-change" lang={f.caveat.lang}>{f.caveat.text}</span>}
             {f.change && <span class="fig-change" lang={f.changeLang}>{f.change}</span>}
             {f.date && <span class:list={['fig-date', { old: f.old }]} data-kpi-as-of={f.date}>{f.dataDay && `${w.dataOf}: ${f.dataDay} · `}{w.asOf}: {f.date}</span>}
             <span class="fig-source"><FigureSource row={f.source} locale={locale} computed={f.computed} /></span>

@@ -3,7 +3,8 @@
  * from the data the page already serves (/api/data/{slug}.json). Pure.
  */
 import type { FlatEvent } from './timeline-utils';
-import type { KpiItem } from './schemas';
+import { dataDate } from './figure-date';
+import type { EconItem, KpiItem } from './schemas';
 
 /** A plain number may start with a sign ("-0.2%", "+1,300"); anything else that does could be a formula. */
 const NUMBER = /^[+-]?[\d.,]+\s?%?$/;
@@ -24,11 +25,21 @@ export function toCsv(rows: readonly (readonly unknown[])[]): string {
   return `\uFEFF${rows.map((r) => r.map(csvCell).join(',')).join('\r\n')}\r\n`;
 }
 
-export const FIGURE_COLUMNS = ['figure', 'value', 'change', 'last_checked', 'source', 'disputed', 'note'] as const;
+/** `data_date`: the day or month the figure is of; `last_checked`: the day somebody looked. */
+export const FIGURE_COLUMNS = ['figure', 'value', 'change', 'data_date', 'last_checked', 'source', 'source_url', 'disputed', 'note'] as const;
 export const EVENT_COLUMNS = ['date', 'title', 'detail', 'type', 'status', 'sources', 'source_urls', 'best_tier', 'id'] as const;
 
-export function figuresCsv(kpis: readonly KpiItem[]): string {
-  return toCsv([FIGURE_COLUMNS, ...kpis.map((k) => [k.label, k.value, k.delta ?? '', (k.lastUpdated ?? '').slice(0, 10), k.source, k.contested ? 'yes' : 'no', k.contestNote ?? ''])]);
+/** A row of the economy as the file needs it; `dataDate` is the last day of its curve, when it has one. */
+export type CsvEcon = Pick<EconItem, 'label' | 'value' | 'change' | 'source' | 'sourceUrl' | 'lastUpdated'> & { dataDate?: string };
+
+/** The figures of the page: its key figures and its economy. The markets came out without a price (30 Dec 2026). */
+export function figuresCsv(kpis: readonly KpiItem[], econ: readonly CsvEcon[] = []): string {
+  const day = (iso: string | undefined): string => (iso ?? '').slice(0, 10);
+  return toCsv([
+    FIGURE_COLUMNS,
+    ...kpis.map((k) => [k.label, k.value, k.delta ?? '', k.dayCounter ? '' : dataDate(k.source, k.lastUpdated) ?? '', day(k.lastUpdated), k.source, k.sourceUrl ?? '', k.contested ? 'yes' : 'no', k.contestNote ?? '']),
+    ...econ.map((e) => [e.label, e.value, e.change, e.dataDate ?? dataDate(e.source, e.lastUpdated) ?? '', day(e.lastUpdated), e.source, e.sourceUrl ?? '', 'no', '']),
+  ]);
 }
 
 type CsvEvent = Pick<FlatEvent, 'id' | 'year' | 'title' | 'detail' | 'type' | 'sources' | 'status'>;

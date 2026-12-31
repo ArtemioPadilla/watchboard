@@ -10,6 +10,7 @@
  */
 import { readerDigests } from './digest-text';
 import { withCheckedDay } from './figure-date';
+import { atTableTier, effectiveTier } from './event-verification';
 import { kpisInOrder } from './figures';
 import { topicOpen } from './page-frame';
 import { publishedEcon, publishedPolitical } from './evidence';
@@ -275,6 +276,7 @@ function loadTimeline(slug: string, eraLabel?: string, locale?: Locale): {
     if (useLocale && own === undefined) englishEras.push(label);
   }
 
+  for (const era of eras) for (const ev of era.events) atTableTier(ev.sources);
   return { eras, englishEventIds, englishEras };
 }
 
@@ -330,14 +332,20 @@ export function loadTrackerData(
   const pointsServed = getServedTrackerData(slug, 'map-points.json', locale);
   const mapPoints = z.array(MapPointSchema).parse(pointsServed.data ?? []);
   // A new point a night turns the whole file back to English: point by point, what the memory holds.
+  const mapText = { labels: [] as string[], notes: [] as string[], lines: [] as string[] };
   if (pointsServed.english && locale) {
     const memory = cachedMemory(locale);
     for (const p of mapPoints) {
-      p.label = lookup(memory, p.label) ?? p.label;
-      if (p.sub) p.sub = lookup(memory, p.sub) ?? p.sub;
+      const [label, sub] = [lookup(memory, p.label), p.sub ? lookup(memory, p.sub) : ''];
+      if (label === undefined) mapText.labels.push(p.id);
+      if (sub === undefined) mapText.notes.push(p.id);
+      p.label = label ?? p.label;
+      if (p.sub) p.sub = sub ?? p.sub;
     }
   }
-  const mapLines = z.array(MapLineSchema).parse(getTrackerData(slug, 'map-lines.json', locale) ?? []);
+  const linesServed = getServedTrackerData(slug, 'map-lines.json', locale);
+  const mapLines = z.array(MapLineSchema).parse(linesServed.data ?? []);
+  if (linesServed.english) mapText.lines.push(...mapLines.map((l) => l.id));
 
   // Warn on future-dated map data (soft guard — does not throw)
   for (const point of mapPoints) {
@@ -372,8 +380,11 @@ export function loadTrackerData(
   const retaliationData = z.array(StrikeItemSchema).parse(servedSection('retaliation', 'retaliation.json') ?? []);
   const assetsData = z.array(AssetSchema).parse(servedSection('assets', 'assets.json') ?? []);
   const casualties = withCheckedDay(z.array(CasualtyRowSchema).parse(servedSection('casualties', 'casualties.json') ?? []), today);
+  // A row's tier is its page's: three rows read "tier 1 official" over a newspaper, an encyclopedia and a private library.
+  for (const c of casualties) if (c.sourceUrl && typeof c.tier === 'number' && c.tier < 3) c.tier = effectiveTier({ name: c.source, url: c.sourceUrl, tier: c.tier }) as typeof c.tier;
   const econ = withCheckedDay(publishedEcon(z.array(EconItemSchema).parse(servedSection('econ', 'econ.json') ?? [])), today);
   const claims = z.array(ClaimSchema).parse(servedSection('claims', 'claims.json') ?? []);
+  for (const c of claims) if (c.sources) atTableTier(c.sources);
   const political = publishedPolitical(z.array(PolItemSchema).parse(servedSection('political', 'political.json') ?? []));
   const metaServed = getServedTrackerData(slug, 'meta.json', locale);
   const storedMeta = MetaSchema.parse(metaServed.data);
@@ -405,7 +416,7 @@ export function loadTrackerData(
 
   const baseData: TrackerData = { kpis, timeline, mapPoints, mapLines, strikeTargets, retaliationData, assetsData, casualties, econ, claims, political, meta, digests, missionTrajectory };
   if (locale && locale !== 'en') {
-    baseData.englishFallback = { meta: metaServed.english, kpis: kpisServed.english, eventIds: englishEventIds, eras: englishEras };
+    baseData.englishFallback = { meta: metaServed.english, kpis: kpisServed.english, eventIds: englishEventIds, eras: englishEras, mapText };
     if (Object.keys(sectionFallback).length > 0) baseData.englishFallback.sections = sectionFallback;
     if (Object.keys(ownText).length > 0) baseData.englishFallback.ownText = ownText;
   }

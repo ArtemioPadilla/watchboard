@@ -109,6 +109,7 @@ function pickEntity(viewer: CesiumViewer, at: unknown, isTrackerData: (e: Entity
 
 /** Opacity of what is not selected while something is. */
 const DIMMED_ALPHA = 0.3;
+const FAINTEST_GROUP = 0.7;
 
 /** How a point's billboard shrinks with distance (NearFarScalar), and a ship's. */
 const POINT_SCALE = [1e4, 1.5, 5e6, 0.5] as const;
@@ -523,9 +524,10 @@ export function useConflictData(
     priority: pt => priorityRef.current.get(pt.id) ?? 0,
     colorOf: pt => clusterCats.resolve(pt.cat).color,
     alphaOf: members => {
-      if (active) return DIMMED_ALPHA;
+      // A group carries a number: it is never fainter than it can be read.
+      if (active) return FAINTEST_GROUP;
       const win = winStart && winEnd ? { start: winStart, end: winEnd } : null;
-      return win ? Math.max(...members.map(m => pointTimeFactor(m.date, win, m.base, aging))) : 1;
+      return win ? Math.max(FAINTEST_GROUP, ...members.map(m => pointTimeFactor(m.date, win, m.base, aging))) : 1;
     },
     nameOf: (lead, n, earlier) => clusterName?.(lead, n, earlier) ?? `${n} points: ${lead.label}`,
   });

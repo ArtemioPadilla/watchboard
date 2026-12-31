@@ -17,16 +17,9 @@ import { OPEN_ALERTS_EVENT, takePendingAlerts } from '../../lib/open-alerts';
 import { EDITION_ALERT, editionCategoriesOf, editionCategory } from '../../lib/edition-alerts';
 import { isName, loadFollows } from '../../lib/follows';
 import { namesNow } from '../../lib/follow-client';
-import { scrollWithin } from '../../lib/scroll-within';
+import { alertGroups, alertName, type AlertTopic } from '../../lib/alert-groups';
 import type { Locale } from '../../i18n/locales';
 
-interface TrackerInfo {
-  slug: string;
-  shortName: string;
-  nameEs?: string;
-  icon?: string;
-  domain?: string;
-}
 
 type ListState = 'idle' | 'loading' | 'ready' | 'failed';
 type SubscriptionState = 'loading' | 'unsupported' | 'install' | 'denied' | 'unsubscribed' | 'subscribed';
@@ -49,9 +42,9 @@ export default function PushSubscriptionManager({ locale = 'en' }: { locale?: Lo
 
 function PushSubscriptionManagerInner({ locale }: { locale: Locale }) {
   const w = ALERTS_TEXT[locale] ?? ALERTS_TEXT.en;
-  const [trackers, setTrackers] = useState<TrackerInfo[]>([]);
+  const [trackers, setTrackers] = useState<AlertTopic[]>([]);
   /** What the reader follows by its name, with or without alerts. */
-  const [names, setNames] = useState<TrackerInfo[]>([]);
+  const [names, setNames] = useState<AlertTopic[]>([]);
   const asked = useRef(new Set<string>());
   const [list, setList] = useState<ListState>('idle');
   const [state, setState] = useState<SubscriptionState>('loading');
@@ -63,16 +56,14 @@ function PushSubscriptionManagerInner({ locale }: { locale: Locale }) {
   /** The topic (or the edition) the panel was opened for: kept when the saved choice arrives after it. */
   const askedFor = useRef<string | undefined>(undefined);
 
-  // Group trackers by domain
-  const grouped = useMemo(() => {
-    const groups: Record<string, TrackerInfo[]> = {};
-    for (const t of trackers) {
-      const domain = t.domain || 'other';
-      if (!groups[domain]) groups[domain] = [];
-      groups[domain].push(t);
-    }
-    return groups;
-  }, [trackers]);
+  const [query, setQuery] = useState('');
+  // As chosen when the panel opened or its list arrived, not on every press: a chip does not move away from the finger.
+  const first = useMemo(() => {
+    const page = document.querySelector<HTMLElement>('[data-tracker-slug]')?.dataset.trackerSlug;
+    return [...(askedFor.current ? [askedFor.current] : []), ...(page ? [page] : []), ...selectedTrackers, ...loadFollows()];
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isOpen, list, state]);
+  const grouped = useMemo(() => alertGroups(trackers, first, query), [trackers, first, query]);
 
   // Check current subscription status on mount
   useEffect(() => {
@@ -107,7 +98,7 @@ function PushSubscriptionManagerInner({ locale }: { locale: Locale }) {
       const base = import.meta.env.BASE_URL || '/';
       const res = await fetch(`${base.endsWith('/') ? base : `${base}/`}api/push-trackers.json`);
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      setTrackers(await res.json() as TrackerInfo[]);
+      setTrackers(await res.json() as AlertTopic[]);
       setList('ready');
     } catch {
       setList('failed');
@@ -117,6 +108,7 @@ function PushSubscriptionManagerInner({ locale }: { locale: Locale }) {
   /** From the bell, from a topic's "alert me if something urgent happens" or from the end of the edition. */
   const open = useCallback((topic?: string) => {
     setIsOpen(true);
+    setQuery('');
     setError(null);
     askedFor.current = topic;
     if (topic === EDITION_ALERT) setCategories((prev) => (editionCategoriesOf([...prev]).length ? prev : new Set(prev).add(editionCategory(locale))));
@@ -125,18 +117,11 @@ function PushSubscriptionManagerInner({ locale }: { locale: Locale }) {
     // not leave the press without an answer.
     if (state !== 'subscribed') {
       if (topic) setCategories(new Set(topic === EDITION_ALERT ? ['breaking', editionCategory(locale)] : ['breaking']));
-      // Who follows topics most likely wants alerts of those; nothing is sent until they press the button.
-      else setSelectedTrackers((prev) => (prev.size ? prev : new Set(loadFollows())));
+      // Who follows topics most likely wants alerts of those too; nothing is sent until they press the button.
+      if (topic !== EDITION_ALERT) setSelectedTrackers((prev) => (prev.size > (topic ? 1 : 0) ? prev : new Set([...prev, ...loadFollows()])));
     }
     if (state !== 'denied' && !needsHomeScreen() && (list === 'idle' || list === 'failed')) void loadList();
   }, [state, list, loadList, locale]);
-
-  // The topic it was opened for, in sight among a hundred others.
-  useEffect(() => {
-    if (!isOpen || list !== 'ready' || !askedFor.current || askedFor.current === EDITION_ALERT) return;
-    const chip = document.querySelector<HTMLElement>(`.push-tracker-chip[data-slug="${CSS.escape(askedFor.current)}"]`);
-    if (chip) scrollWithin(chip, { behavior: 'instant' });
-  }, [isOpen, list]);
 
   // The bell or another part of the page asks for the panel, even before this code had arrived.
   useEffect(() => {
@@ -276,6 +261,7 @@ function PushSubscriptionManagerInner({ locale }: { locale: Locale }) {
               </div>
             </div>
 
+            {list === 'ready' && <input type="search" className="push-filter" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={w.filter} aria-label={w.filter} autoComplete="off" />}
             <div className="push-tracker-groups" aria-busy={list === 'loading'}>
               {list === 'loading' && <p className="push-denied-msg">{w.loading}</p>}
               {list === 'failed' && (
@@ -283,22 +269,23 @@ function PushSubscriptionManagerInner({ locale }: { locale: Locale }) {
               )}
               {names.length > 0 && (
                 <div className="push-group" data-testid="push-names">
-                  <div className="push-group-label">{w.names}</div>
+                  <h4 className="push-group-label">{w.names}</h4>
                   <div className="push-group-items">
                     {names.map((n) => (
-                      <button key={n.slug} type="button" data-slug={n.slug} aria-pressed={selectedTrackers.has(n.slug)} className="wb-pill push-tracker-chip" onClick={() => toggleTracker(n.slug)}>{(locale === 'es' && n.nameEs) || n.shortName}</button>
+                      <button key={n.slug} type="button" data-slug={n.slug} aria-pressed={selectedTrackers.has(n.slug)} className="wb-pill push-tracker-chip" onClick={() => toggleTracker(n.slug)}>{alertName(n, locale)}</button>
                     ))}
                   </div>
                 </div>
               )}
-              {Object.entries(grouped).map(([domain, items]) => (
-                <div key={domain} className="push-group">
-                  <div className="push-group-label">{w.domains[domain] ?? domain}</div>
+              {list === 'ready' && query.trim() && grouped.length === 0 && <p className="push-denied-msg" role="status">{w.nothing}</p>}
+              {grouped.map(({ id, items }) => (
+                <div key={id} className="push-group" data-group={id}>
+                  <h4 className="push-group-label">{id === 'yours' ? w.yours : id === 'found' ? w.found : w.domains[id] ?? id}</h4>
                   <div className="push-group-items">
                     {items.map((t) => (
                       <button key={t.slug} type="button" data-slug={t.slug} aria-pressed={selectedTrackers.has(t.slug)} className="wb-pill push-tracker-chip" onClick={() => toggleTracker(t.slug)}>
                         {t.icon && <span className="push-tracker-icon" aria-hidden="true">{t.icon}</span>}
-                        {(locale === 'es' && t.nameEs) || t.shortName}
+                        {alertName(t, locale)}
                       </button>
                     ))}
                   </div>

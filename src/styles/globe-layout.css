@@ -91,7 +91,7 @@
   .globe-slot--top-left {
     display: flex !important;
     gap: 6px;
-    z-index: 210;
+    z-index: 199; /* under the sheet, which in a low window reaches it */
     position: fixed;
     top: calc(env(safe-area-inset-top, 0px) + 48px);
     left: 8px;

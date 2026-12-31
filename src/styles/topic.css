@@ -82,8 +82,11 @@ body:has(> .topic-page) { height: auto; min-height: 100dvh; }
 .topic-map-tools .topic-map-narrow { display: none; }
 /* The map's own corner starts under the tools: zoom, then the list of events. */
 .topic-map .leaflet-top.leaflet-right { top: 48px; }
-.topic-map .map-events-toggle, .topic-map .map-events-panel { top: 136px; }
-.topic-map .map-events-panel { max-height: calc(100% - 148px - var(--map-bar-h, 160px)); }
+.topic-map .map-events-toggle { top: 136px; }
+/* The list takes the whole side, over the zoom buttons: it showed one event and a half. */
+.topic-map .map-events-panel { top: 54px; width: min(340px, 45%); height: calc(100% - 66px - var(--map-bar-h, 160px)); max-height: none; }
+/* The categories in a line under the map, where the filters are behind a button. */
+.topic-map-key { display: none; }
 .topic-page .key-actors { padding-top: 1.75rem; }
 .topic-map.is-full {
   position: fixed;
@@ -121,9 +124,47 @@ html.topic-map-full { overflow: hidden; }
   .topic-map .map-offmap-chip { top: 58px; left: 12px; transform: none; }
   /* The filters and the rarer time controls open from their buttons. */
   .topic-map .map-controls-overlay { display: none; }
-  .topic-map.show-layers .map-controls-overlay { display: flex; top: 54px; }
+  /* A sheet over the whole map: in a column over it, three categories showed at a time. */
+  .topic-map.show-layers .map-controls-overlay {
+    display: flex;
+    flex-flow: row wrap;
+    align-content: flex-start;
+    gap: 8px 16px;
+    inset: 0;
+    z-index: 1004;
+    max-width: none;
+    padding: 0 12px 16px;
+    background: var(--panel-solid);
+    pointer-events: auto;
+  }
+  .topic-map.show-layers .topic-map-tools { visibility: hidden; }
+  .topic-map.show-layers .map-controls-overlay > .map-filter-group { display: flex; }
+  .topic-map.show-layers .map-controls-overlay > .map-key-note { display: block; }
+  .topic-map .map-controls-overlay .map-filter { min-height: 44px; }
+  .topic-map .map-controls-overlay .map-key-note { flex-basis: 100%; padding: 0; border: 0; }
+  .map-sheet-head {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    flex: 0 0 calc(100% + 24px);
+    box-sizing: border-box;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 -12px;
+    padding: 10px 20px 10px 12px;
+    border-bottom: 1px solid var(--border);
+    background: var(--panel-solid);
+  }
+  .map-sheet-head h3 { margin: 0; font: 600 var(--size-title)/1.25 var(--font-title); }
   /* One list that scrolls, not a list inside another. */
-  .topic-map.show-layers .map-layers-panel, .topic-map.show-layers .map-layers-list { flex: none; max-width: none; overflow: visible; }
+  .topic-map.show-layers .map-layers-panel { flex: 1 0 100%; max-width: none; border: 0; border-top: 1px solid var(--border); border-radius: 0; animation: none; }
+  .topic-map.show-layers .map-layers-list { flex: none; overflow: visible; }
+  /* The list of events over the time bar, with a strip of the map above it. */
+  .topic-map .map-events-panel { inset: auto 0 0; z-index: 1003; width: auto; height: max(72%, min(100% - 54px, 320px)); border-radius: var(--radius-panel) var(--radius-panel) 0 0; }
+  .topic-map .sel-card--2d { max-height: calc(100% - 66px); }
+  .topic-map-key { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 8px 0 0; padding: 0; list-style: none; font-size: var(--size-note); color: var(--text-secondary); }
+  .topic-map-key li { display: inline-flex; align-items: center; gap: 5px; }
   .topic-map.show-layers .map-offmap-chip, .topic-map.show-layers .map-events-toggle { display: none; }
   .topic-map:not(.show-more) .utl-controls .utl-btn:not(.utl-play),
   .topic-map:not(.show-more) .utl-controls .utl-settings,
@@ -134,8 +175,17 @@ html.topic-map-full { overflow: hidden; }
 /* Fingers pinch; a mouse on a narrow window (a page at 200 %) needs the buttons. */
 @media (max-width: 860px) and (pointer: coarse) {
   .topic-map .leaflet-control-zoom { display: none; }
-  .topic-map .map-events-toggle, .topic-map .map-events-panel { top: 58px; }
-  .topic-map .map-events-panel { max-height: calc(100% - 70px - var(--map-bar-h, 160px)); }
+  .topic-map .map-events-toggle { top: 58px; }
+}
+
+/* A low window (a laptop at 200 %, a phone on its side): the map has what the topic's bar leaves, and time takes two rows. */
+@media (max-height: 480px) {
+  .topic-map:not(.is-full) { height: calc(100svh - 52px); min-height: 240px; }
+  #sec-map { scroll-margin-top: calc(56px - 4.5rem); }
+  .topic-map .utl-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding-block: 6px; }
+  .topic-map .utl-bar > :is(.utl-controls, .utl-presets-row) { margin: 0; }
+  .topic-map .utl-controls { flex: 1 1 auto; }
+  .topic-map .utl-bar > :is(.utl-track-container, .utl-stale) { flex: 1 0 100%; }
 }
 
 /* What this reader has not seen (last-visit.ts writes it). */

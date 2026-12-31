@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { chapterFromHash, chapterHash, chapters, dateSpan, eraBounds, eventWhen, inOrder, splitEra, windowWords, yearLabel } from './chapters';
+import { chapterFromHash, chapterHash, chapters, dateSpan, eraBounds, eventWhen, inOrder, openChapter, splitEra, windowWords, yearLabel } from './chapters';
 import type { TimelineEra } from './schemas';
 
 const TODAY = '2026-12-22';
@@ -130,4 +130,13 @@ describe('a chapter with an English name on another language\'s page', () => {
     expect(when('Rise of Fascism (1933–1938)')).toBe('1933–1938');
     expect(when('The March (Mar 1936)')).toBe('3 mar 1936');
   });
+});
+
+it('opens a story still going on where it is now, and one that ended at its start', () => {
+  const list = [{}, {}, {}, { daily: true as const }];
+  expect(openChapter(list, { live: true })).toBe(2);
+  expect(openChapter(list.slice(0, 3), { live: true })).toBe(2);
+  expect(openChapter(list, { live: true, country: true })).toBe(3);
+  expect(openChapter(list, { live: false })).toBe(0);
+  expect([openChapter([], { live: true }), openChapter([{ daily: true }], { live: true })]).toEqual([0, 0]);
 });

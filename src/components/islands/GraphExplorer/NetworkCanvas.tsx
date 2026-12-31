@@ -8,7 +8,7 @@
  * from node to node. A line can be pressed as well: the news of its two ends.
  */
 import { useMotionPreference } from '../shared/useMotionPreference';
-import { told } from './GraphMap';
+import { keyed, told } from './GraphMap';
 import { leave, spots } from './stage-spots';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
 import { KIND_CLASS, placeNames, spread, type DrawnNode, type Drawing, type Point } from '../../../lib/ontology/network';
@@ -146,7 +146,7 @@ export default function NetworkCanvas({ drawing, layout, ends, selected, way, la
       return { n, ref: n.ref, text, wide: wideOf(text, ends.includes(n.ref), box.current), r: radiusOf(n), x: w / 2 + (p.x * halfW + by.x) * view.k + view.x, y: middle + (p.y * halfH + by.y) * view.k + view.y };
     });
   }, [drawing, at, aside, way, ends, locale, w, h, halfW, halfH, view]); // eslint-disable-line react-hooks/exhaustive-deps
-  const names = useMemo(() => (w ? placeNames(placed, { w, h }, new Set([...ends, ...way]), [told(w)]) : new Map()), [placed, w, h, ends, way]);
+  const names = useMemo(() => (w ? placeNames(placed, { w, h }, new Set([...ends, ...way]), [told(w), keyed(w, h)]) : new Map()), [placed, w, h, ends, way]);
   const spot = new Map(placed.map((p) => [p.ref, p]));
   useEffect(() => {
     if (!walking || !w) return;

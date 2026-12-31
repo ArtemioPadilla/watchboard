@@ -2,7 +2,7 @@ import { useEffect, useRef, type MutableRefObject } from 'react';
 import { t } from '../../../i18n/translations';
 import { useLocale } from '../../../i18n/useLocale';
 import type { TelemetryState } from './mission-helpers';
-import { formatMET } from './mission-helpers';
+import { formatMET, phaseText } from './mission-helpers';
 
 interface Props {
   telemetryRef: MutableRefObject<TelemetryState>;
@@ -19,7 +19,7 @@ export default function MissionIdentity({ telemetryRef, vehicle, onTrackSpacecra
   useEffect(() => {
     const tick = () => {
       const now = telemetryRef.current;
-      if (phaseRef.current) phaseRef.current.textContent = now.currentPhase?.label ?? t('globe.preLaunch', locale);
+      if (phaseRef.current) phaseRef.current.textContent = phaseText(now, locale);
       if (metRef.current) metRef.current.textContent = `MET ${formatMET(now.metSeconds)}`;
       rafRef.current = requestAnimationFrame(tick);
     };

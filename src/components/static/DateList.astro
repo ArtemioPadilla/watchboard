@@ -23,7 +23,7 @@ const { first, rest } = fold(rows, shown);
           <div>
             <p class="dates-what" lang={r.lang}>{r.href ? <a href={r.href}>{r.text}</a> : r.text}{r.tentative && <Fragment> <span class="dates-maybe" lang={locale} title={w.tentativeTitle}>{w.tentative}</span></Fragment>}</p>
             <p class="dates-by">
-              {r.topic && <a href={r.topic.href}>{r.topic.name}</a>}
+              {r.topic && <a href={r.topic.href}>{r.topic.name}</a>}{r.also?.map((a) => <a href={a.href}>{a.name}</a>)}
               {r.source && <span>{w.source}: <a href={r.source.url} target="_blank" rel="noopener noreferrer">{r.source.name}</a> <TierPill tier={r.source.tier} locale={locale} /></span>}
               {r.calendar && <a href={r.calendar} class="dates-save">{w.save}<span class="sr-only" lang={r.lang}>: {r.text}</span></a>}
             </p>

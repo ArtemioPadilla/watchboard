@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { excerptParts, findPages, newestFirst, pageKind, readState, shownPage, stateUrl, type SearchIndex } from './search';
+import { excerptParts, findPages, newestFirst, pageKind, readState, saysIt, shownPage, stateUrl, type SearchIndex } from './search';
 
 /** Pagefind as it is: in quotes only the word; loose, a word it does not know is cut until something starts like it. */
 function index(pages: Record<string, string>): SearchIndex & { asked: (string | null)[] } {
@@ -82,5 +82,22 @@ describe('what the page shows', () => {
     const d = { url: '/es/hoy/2026-12-24/', excerpt: 'x', meta: { title: 'Jueves' }, sub_results: [{ title: 'Jueves', url: '/es/hoy/2026-12-24/', excerpt: '<mark>x</mark>' }, { title: 'Deslave en Perú', url: '/es/hoy/2026-12-24/#story-5', excerpt: '<mark>deslave</mark>' }] };
     expect(shownPage(d, { kind: 'edition' }).title).toBe('Deslave en Perú');
     expect(shownPage(d, { kind: 'page' }).title).toBe('Jueves');
+  });
+
+  it('of a topic, the figure asked for, where the page has it', () => {
+    const d = { url: '/es/markets/', excerpt: 'x', meta: { title: 'Mercados' }, sub_results: [{ title: 'Bitcoin', url: '/es/markets/#sec-econ-bitcoin', excerpt: '<mark>Bitcoin</mark> US$48,029' }] };
+    expect(shownPage(d, { kind: 'topic' })).toMatchObject({ title: 'Mercados: Bitcoin', url: '/es/markets/#sec-econ-bitcoin' });
+    expect(shownPage({ ...d, sub_results: [{ ...d.sub_results[0], excerpt: 'el <mark>oro</mark>' }] }, { kind: 'topic' }).url).toBe('/es/markets/');
+  });
+
+  it('leaves out a page that only has a word cut like the one asked for', () => {
+    const page = (content: string) => ({ content, excerpt: '', meta: { title: '' } });
+    expect(saysIt('cáncer', page('Los cancilleres de Arabia Saudita y Turquía'))).toBe(false);
+    expect(['Cáncer de mama', 'dos cánceres'].map((t) => saysIt('cancer', page(t)))).toEqual([true, true]);
+    expect(saysIt('muertos en Gaza', page('la muerte de un bebé en Gaza'))).toBe(true);
+    expect(saysIt('deportados', page('nuevas deportaciones'))).toBe(true);
+    expect(saysIt('leyes', page('la ley pasó'))).toBe(true);
+    expect(saysIt('ICE Chicago', page('than ICE vehicles'))).toBe(false);
+    expect(saysIt('x', { excerpt: '', meta: {} })).toBe(true);
   });
 });

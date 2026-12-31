@@ -81,6 +81,8 @@ describe('the note on the sources', () => {
     expect(n.unread).toBe('No pudimos abrir una de las páginas citadas: esa parte se basa en su titular o en su resumen.');
   });
   it('has nothing to add when there is no note', () => {
+    expect(sourceNote('Two independent Tier-2 outlets report the ceremonies.', 'en')).toEqual({});
+    expect(sourceNote('Two tier-2 reports; Israel has not confirmed it.', 'en').text).toContain('not confirmed');
     expect(sourceNote(undefined, 'en')).toEqual({});
     expect(sourceNote('Single source', 'en')).toEqual({});
   });

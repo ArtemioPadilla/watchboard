@@ -11,6 +11,7 @@ import { localizedHeadline } from '../../../lib/fallback-lang';
 import { domainGradient } from '../../../lib/domain-gradients';
 import { cardMapUrls, isOsmTile, thumbReferrerPolicy } from '../../../lib/map-tile';
 import { scrollWithin } from '../../../lib/scroll-within';
+import { storiesToTell } from '../../../lib/told-stories';
 import { takeOpenLinkFocus } from './keyboard-open';
 
 interface Props {
@@ -23,6 +24,8 @@ interface Props {
   onClose: () => void;
   /** The topic on the card, for the globe to go to. */
   onTrackerChange?: (slug: string) => void;
+  /** The stories pass or wait: the globe over them does as they do. */
+  onPlayingChange?: (playing: boolean) => void;
   /** False on a computer and in the other tab: the card is in the page's HTML and does nothing. */
   enabled?: boolean;
   locale: Locale;
@@ -36,19 +39,22 @@ const SWIPE_THRESHOLD_PX = 50;
  * piece of news with its own day: first the topic's headline and the summary
  * written with it, then its latest events with a picture.
  */
-export default function MobileStoryCarousel({ trackers, basePath, followedSlugs = [], onToggleFollow, selected, onClose, onTrackerChange, enabled = true, locale }: Props) {
+export default function MobileStoryCarousel({ trackers, basePath, followedSlugs = [], onToggleFollow, selected, onClose, onTrackerChange, onPlayingChange, enabled = true, locale }: Props) {
   const { still } = useMotionPreference();
   // The reader's own choice wins over their system's.
   const [choice, setChoice] = useState<boolean | null>(null);
   const playing = choice ?? !still;
-  const [slidesBySlug, setSlidesBySlug] = useState<Record<string, number>>({});
-  const story = useStoryState({ trackers, followedSlugs, selected, running: enabled && playing, slidesOf: (slug) => slidesBySlug[slug] ?? 1 });
+  useEffect(() => { onPlayingChange?.(playing); }, [playing, onPlayingChange]);
+  // What passes by itself is recent and in the page's language; the topic the reader chose shows all it has.
+  const [slidesBySlug, setSlidesBySlug] = useState<Record<string, { told: number; all: number }>>({});
+  const story = useStoryState({ trackers, followedSlugs, selected, running: enabled && playing, slidesOf: (slug) => 1 + (slidesBySlug[slug]?.[selected ? 'all' : 'told'] ?? 0) });
   const { current, slide } = story;
 
   const { detail } = useTrackerDetail(enabled ? current?.slug : undefined);
+  const told = useMemo(() => (detail && current ? storiesToTell(detail.stories, locale, current.lastUpdated) : []), [detail, current, locale]);
   useEffect(() => {
-    if (detail) setSlidesBySlug((all) => (all[detail.slug] ? all : { ...all, [detail.slug]: 1 + detail.stories.length }));
-  }, [detail]);
+    if (detail) setSlidesBySlug((all) => (all[detail.slug] ? all : { ...all, [detail.slug]: { told: told.length, all: detail.stories.length } }));
+  }, [detail, told]);
   const next = story.eligible[(story.index + 1) % Math.max(1, story.eligible.length)]?.slug;
   useEffect(() => { if (enabled && next) prefetchTrackerDetail(next); }, [enabled, next]);
 
@@ -81,7 +87,7 @@ export default function MobileStoryCarousel({ trackers, basePath, followedSlugs 
     },
   };
 
-  const event = slide > 0 ? detail?.stories[slide - 1] : undefined;
+  const event = slide > 0 ? (selected ? detail?.stories : told)?.[slide - 1] : undefined;
   const words = useMemo(() => {
     if (!current) return null;
     if (event) return { headline: sayIn(locale, event.title)!, text: sayIn(locale, event.detail) };

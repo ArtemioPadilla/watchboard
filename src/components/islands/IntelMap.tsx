@@ -8,7 +8,7 @@ import type { MapCategory } from '../../lib/map-utils';
 import { buildCategoryIndex, filterCategories, groupByFamily, OTHER_CATEGORY_ID } from '../../lib/map-style';
 import {
   type MapSelection, selectionForClick, selectionToParam, selectionFromParam,
-  reconcileSelection, isolate, selectionAnchor, selectedPointIds, selectionDate, clearOfCard,
+  reconcileSelection, isolate, withSelection, selectionAnchor, selectedPointIds, selectionDate, clearOfCard,
 } from '../../lib/map-selection';
 import SelectionCard from './shared/SelectionCard';
 import CategoryMark from './shared/CategoryMark';
@@ -24,7 +24,7 @@ import {
   WINDOW_SPEEDS, type TimeWindow,
 } from '../../lib/time-window';
 import { useWindowPlayback } from './shared/useWindowPlayback';
-import LeafletMap from './LeafletMap';
+import LeafletMap, { moveQuietly } from './LeafletMap';
 import type { ViewBounds } from './LeafletMap';
 import MapCompare from './MapCompare';
 import UnifiedTimelineBar from './UnifiedTimelineBar';
@@ -45,6 +45,7 @@ import { filterByCountry } from '../../lib/radio-icons';
 import { profileFeatures, type MapProfile } from '../../lib/map-profile';
 import { frameForPoints } from '../../lib/map-declutter';
 import { formatSnapshotDate } from './shared/SourceStatusChip';
+import { sameView, type MapView } from '../../lib/map-view';
 
 /** Layer keys accepted in the `layers` URL parameter (ADR-0001). */
 export const MAP_LAYER_KEYS = [
@@ -226,8 +227,13 @@ function IntelMapInner({ points, lines, events, categories, mapCenter, mapBounds
   // Live viewport for the flights bbox (E2.H2: "bbox de map.getBounds()").
   // Kept in state, not a ref, because the bbox is a hook input.
   const [viewBounds, setViewBounds] = useState<ViewBounds | null>(null);
+  /** The view before the map moved aside for the selection's card, and where that left it. */
+  const asideRef = useRef<{ from: MapView; to?: MapView } | null>(null);
   const handleViewChange = useCallback((lat: number, lon: number, zoom: number, bounds?: ViewBounds) => {
-    cameraRef.current = { lat, lon, zoom };
+    // Moved aside for the card: the address keeps the view the reader had.
+    const aside = asideRef.current;
+    if (aside && !aside.to) aside.to = { lat, lon, zoom };
+    cameraRef.current = aside && sameView(aside.to, { lat, lon, zoom }) ? aside.from : { lat, lon, zoom };
     if (bounds) setViewBounds(prev => (prev && prev.latMin === bounds.latMin && prev.latMax === bounds.latMax && prev.lonMin === bounds.lonMin && prev.lonMax === bounds.lonMax) ? prev : bounds);
     if (used.current) viewWriter.write(buildViewState());
   }, [buildViewState, viewWriter]);
@@ -364,6 +370,11 @@ function IntelMapInner({ points, lines, events, categories, mapCenter, mapBounds
   // ── Filtering ──
   const toggleFilter = (cat: string) => {
     trackEvent('map_filter_toggled', { category: cat });
+    // Turned off, it takes the selection with it: the only time a hidden category does.
+    if (activeFilters.has(cat)) {
+      const stays = (it: { cat: string }) => catIndex.resolve(it.cat).filterId !== cat;
+      setSelection(prev => reconcileSelection(prev, points.filter(stays), lines.filter(stays)));
+    }
     setActiveFilters(prev => {
       const next = new Set(prev);
       if (next.has(cat)) next.delete(cat);
@@ -372,26 +383,20 @@ function IntelMapInner({ points, lines, events, categories, mapCenter, mapBounds
     });
   };
 
-  const filteredPoints = useMemo(
-    () =>
-      points.filter(
-        p => activeFilters.has(catIndex.resolve(p.cat).filterId) && (p.base || p.date <= currentDate),
-      ),
-    [points, activeFilters, currentDate, catIndex],
-  );
-
   // The window's lines, and the ones just before it as faint ghosts
   // (LeafletMap, time-window.ts lineTimeFactor).
-  const filteredLines = useMemo(
-    () => lines.filter(l => activeFilters.has(catIndex.resolve(l.cat).filterId) && lineTimeFactor(l.date, timeWindow) > 0),
-    [lines, activeFilters, timeWindow, catIndex],
+  const datedPoints = useMemo(() => points.filter(p => p.base || p.date <= currentDate), [points, currentDate]);
+  const datedLines = useMemo(() => lines.filter(l => lineTimeFactor(l.date, timeWindow) > 0), [lines, timeWindow]);
+  const { points: filteredPoints, lines: filteredLines } = useMemo(
+    () => withSelection(selection, datedPoints, datedLines, cat => activeFilters.has(catIndex.resolve(cat).filterId)),
+    [selection, datedPoints, datedLines, activeFilters, catIndex],
   );
 
-  // A selection that left the visible set (filter, date) is dropped; a pile
-  // shrinks. "Only this" ends with the selection.
+  // A selection the dates left out is dropped; a pile shrinks. "Only this"
+  // ends with the selection.
   useEffect(() => {
-    setSelection(prev => reconcileSelection(prev, filteredPoints, filteredLines));
-  }, [filteredPoints, filteredLines]);
+    setSelection(prev => reconcileSelection(prev, datedPoints, datedLines));
+  }, [datedPoints, datedLines]);
   useEffect(() => { if (!selection) setIsolated(false); }, [selection]);
   const shown = useMemo(
     () => (isolated && selection ? isolate(selection, filteredPoints, filteredLines) : { points: filteredPoints, lines: filteredLines }),
@@ -569,19 +574,33 @@ function IntelMapInner({ points, lines, events, categories, mapCenter, mapBounds
     if (!selection || !baseMap) return;
     const id = setTimeout(() => {
       const at = selectionAnchor(selection, points, lines);
-      const card = rootRef.current?.querySelector('.sel-card')?.getBoundingClientRect();
-      if (!at || !card) return;
       const map = baseMap.getContainer().getBoundingClientRect();
-      const by = clearOfCard(
-        baseMap.latLngToContainerPoint([at.lat, at.lon]),
-        { left: card.left - map.left, right: card.right - map.left, top: card.top - map.top, bottom: card.bottom - map.top },
-        map.width,
-      );
-      if (by) baseMap.panBy(by, { animate: !still });
+      // On a phone the list of events is over the card, and taller.
+      const over = [...(rootRef.current?.querySelectorAll('.sel-card, .map-events-panel') ?? [])].map(el => el.getBoundingClientRect()).sort((a, b) => a.top - b.top);
+      if (!at) return;
+      const spot = baseMap.latLngToContainerPoint([at.lat, at.lon]);
+      const by = over.map(r => clearOfCard(spot, { left: r.left - map.left, right: r.right - map.left, top: r.top - map.top, bottom: r.bottom - map.top }, map.width)).find(Boolean);
+      if (!by) return;
+      const c = baseMap.getCenter();
+      const here = { lat: c.lat, lon: c.lng, zoom: baseMap.getZoom() };
+      const was = asideRef.current;
+      asideRef.current = { from: was && sameView(was.to, here) ? was.from : here };
+      moveQuietly(baseMap, () => baseMap.panBy(by, { animate: !still }));
     }, flying ? 700 : 50);
     return () => clearTimeout(id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selection, focus?.key, baseMap]);
+  // The card closed: back to the view it moved aside, unless the reader has
+  // moved the map since. Sudan was left in a corner and the address said so.
+  useEffect(() => {
+    const aside = asideRef.current;
+    if (selection || !baseMap || !aside) return;
+    asideRef.current = null;
+    const c = baseMap.getCenter();
+    if (sameView(aside.to, { lat: c.lat, lon: c.lng, zoom: baseMap.getZoom() })) {
+      moveQuietly(baseMap, () => baseMap.setView([aside.from.lat, aside.from.lon], aside.from.zoom, { animate: false }));
+    }
+  }, [selection, baseMap]);
   const skipTargetId = `map-end-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
 
   return (
@@ -603,6 +622,7 @@ function IntelMapInner({ points, lines, events, categories, mapCenter, mapBounds
           initialView={urlView.lat !== undefined && urlView.lon !== undefined ? { lat: urlView.lat, lon: urlView.lon, zoom: urlView.zoom ?? 5 } : undefined}
           onViewChange={handleViewChange}
           onGroundClick={handleGroundClick}
+          name={tf('map.regionLabel', locale, { n: onMap.inWindow + onMap.bases })}
           geoLayers={<GeoLayersLeaflet frontline={extraLayers['deepstate-frontline'] ? frontline.data : null} gdacs={extraLayers['gdacs-alerts'] ? gdacs.data : null} statics={staticData} onSelectRadioFeature={setSelectedRadioFeature} />}
           points={shown.points}
           lines={shown.lines}
@@ -666,6 +686,12 @@ function IntelMapInner({ points, lines, events, categories, mapCenter, mapBounds
 
         {/* Overlay: filter controls (top-left) */}
         <div className="map-controls-overlay">
+          {onCloseLayers && (
+            <div className="map-sheet-head">
+              <h3>{t('map.layersToggle', locale)}</h3>
+              <button type="button" className="map-layers-close" onClick={onCloseLayers} aria-label={t('layers.closePanel', locale)} title={t('layers.closePanel', locale)}>&times;</button>
+            </div>
+          )}
           {groupByFamily(filterCats).map(g => (
             <div key={g.family} className="map-filter-group" role="group" aria-label={t(`family.${g.family}`, locale)} title={t(`family.${g.family}`, locale)} data-family={g.family}>
               {g.cats.map(c => (
@@ -697,7 +723,7 @@ function IntelMapInner({ points, lines, events, categories, mapCenter, mapBounds
             hiddenLayers={hiddenLayers}
             extraLayers={extraLayerDefs}
             onToggleExtraLayer={toggleExtraLayer}
-            onClose={onCloseLayers}
+            alwaysOpen={!!onCloseLayers}
           />
         </div>
 
@@ -755,6 +781,7 @@ function IntelMapInner({ points, lines, events, categories, mapCenter, mapBounds
           onToggle={toggleEventsPanel}
           locatableIds={locatableIds}
           onLocate={locateEvent}
+          someHidden={hidden.length > 0}
         />
 
         {selectedRadioFeature && (

@@ -199,6 +199,18 @@ export function chapters(timeline: readonly TimelineEra[], o: { today: string; l
 /** Fewer than this is a list, not a story in parts: it gets no table of contents. */
 export const MIN_CHAPTERS = 3;
 
+/**
+ * The chapter that is open at first. A story still going on opens where it is
+ * now, not in 2009: its last named chapter, because the days being filed are
+ * already at the top of the page ("What changed"). A country opens on those
+ * days; a story that ended, at its start.
+ */
+export function openChapter(list: readonly Pick<Chapter, 'daily'>[], o: { live: boolean; country?: boolean }): number {
+  if (!o.live || !list.length) return 0;
+  const last = list.length - 1;
+  return o.country || !list[last].daily ? last : Math.max(0, last - 1);
+}
+
 const CHAPTER_HASH = /^#?chapter-(\d{1,3})$/;
 
 /** The chapter an address names (`#chapter-3`), from 0; null when it names none of these. */

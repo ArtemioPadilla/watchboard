@@ -39,6 +39,8 @@ export interface CountryFacts {
 export interface DossierTracker {
   slug: string;
   name: string;
+  /** Its name in the other languages of the site. */
+  own?: Partial<Record<string, string>>;
   country?: string;
   geoPath?: string[];
   region?: string;
@@ -380,6 +382,15 @@ export async function buildDossier(
 }
 
 export const _internal = { memoryStore };
+
+/** What the panel is titled in `locale`: the country (Nominatim and Wikidata answer in English) and the city. */
+export function dossierTitle(d: Pick<Dossier, 'place' | 'facts'> | null, locale: string): string | undefined {
+  const { place, facts } = d ?? {};
+  const code = place?.countryCode ?? facts?.code;
+  const own = code && locale !== 'en' ? new Intl.DisplayNames([locale === 'pt' ? 'pt-BR' : locale], { type: 'region', fallback: 'none' }).of(code) : undefined;
+  const country = own ?? place?.country ?? facts?.name;
+  return country && place?.city ? `${country} · ${place.city}` : country;
+}
 
 /** Zoom the tracker map opens at for a nearby point. */
 export const NEARBY_ZOOM = 8;

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { dataDate, newestDay, withCheckedDay } from './figure-date';
-import { figureSource, isPublisherNamed } from './figure-source';
+import { figureSource, sourceLineLang, isPublisherNamed } from './figure-source';
 
 describe('isPublisherNamed', () => {
   it('knows a publisher by its names, its address or its initials', () => {
@@ -44,4 +44,9 @@ describe('the two dates of a figure', () => {
     // A day without a year is often an anniversary; one ahead is a plan.
     for (const s of ['National September 11 Memorial', 'NATO meeting June 18', 'due Dec 30, 2026']) expect(withCheckedDay([row(s)], '2026-12-24')[0].lastUpdated).toBe('2026-09-21');
   });
+});
+
+it('knows a line in English from a name', () => {
+  for (const t of ["UN's DiCarlo to Security Council, via SANA (Dec 2026)", 'DeepState (19.25% at the end of 2025)', 'Ukrainian General Staff figures']) expect(sourceLineLang(t), t).toBe('en');
+  for (const t of ['INEGI', 'Reuters, 24 Dec', 'Banxico']) expect(sourceLineLang(t), t).toBeUndefined();
 });

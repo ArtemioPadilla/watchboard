@@ -10,6 +10,7 @@ import { loadTrackerData } from '../../lib/data';
 import { localText, topicName } from '../../lib/local-text';
 import { metaEnglish, NO_FALLBACK } from '../../lib/fallback-lang';
 import { topicStory } from '../../lib/topic-stories';
+import { glossarist } from '../../lib/glossary';
 import { splitLead } from '../../lib/topic-view';
 import { longDay } from '../../lib/event-view';
 import { pageHref, REPO_URL } from '../../lib/site-menu';
@@ -33,6 +34,10 @@ const about = () => {
   const data = loadTrackerData(config.slug, config.eraLabel, locale);
   return metaEnglish(data.englishFallback ?? NO_FALLBACK, 'summary') ? own : { text: splitLead(data.meta.heroSubtitle ?? '', 420).lead, lang: undefined };
 };
+/** Where to go is said where readers may have a case of their own: under oil prices it was noise. */
+const legal = !!config.legalNote;
+/** "ARNm" in its name, which nothing here explained. */
+const named = glossarist(locale, config.slug)(name).filter((p) => typeof p !== 'string');
 const what = about() as { text: string; lang?: string };
 ---
 <BaseLayout title={es ? `Acerca de ${name}` : `About ${config.shortName}`} description={what.lang ? undefined : what.text} trackerSlug={config.slug} locale={locale}>
@@ -40,6 +45,7 @@ const what = about() as { text: string; lang?: string };
     <article class="reading-page">
     <h1>{es ? 'Acerca de' : 'About'} {name}</h1>
     <p class="reading-lead en-mark" lang={what.lang}>{what.text}</p>
+    {named.map((p) => typeof p !== 'string' && <p><strong>{p.text}</strong>: {p.name && `${p.name.replace(/\.$/, "")}. `}{p.note}</p>)}
     <p><a href={`${home}${config.slug}/`}>{es ? 'Ver el tema' : 'See the topic'}</a></p>
 
     <h2>{es ? 'Qué abarca' : 'What it covers'}</h2>
@@ -57,7 +63,7 @@ const what = about() as { text: string; lang?: string };
     {es ? (
       <ul>
         <li><strong>No somos el gobierno.</strong> Watchboard no representa a ninguna autoridad ni partido. Para un trámite o un dato oficial, ve a la página de la dependencia.</li>
-        <li><strong>No es asesoría legal.</strong> Si esto te afecta a ti o a tu familia, habla con un abogado o con una organización acreditada de ayuda legal.</li>
+        <li><strong>No es asesoría legal.</strong>{legal && ' Si esto te afecta a ti o a tu familia, habla con un abogado o con una organización acreditada de ayuda legal.'}</li>
         <li><strong>No es reportaje propio</strong> ni análisis profesional de inteligencia: es un resumen de fuentes que puedes abrir y comprobar.</li>
         <li><strong>No está libre de errores.</strong> Puede haber datos incompletos, atrasados o equivocados. Los que corregimos están en <a href={at('/corrections/')}>Correcciones</a>.</li>
         <li><strong>No toma partido.</strong> Cuando las partes dan versiones distintas, se muestran las dos.</li>
@@ -65,11 +71,22 @@ const what = about() as { text: string; lang?: string };
     ) : (
       <ul>
         <li><strong>We are not the government.</strong> Watchboard does not represent any authority or party. For a procedure or an official figure, go to the agency's own page.</li>
-        <li><strong>Nothing here constitutes legal advice.</strong> If this affects you or your family, talk to a lawyer or to an accredited legal aid organisation.</li>
+        <li><strong>Nothing here constitutes legal advice.</strong>{legal && ' If this affects you or your family, talk to a lawyer or to an accredited legal aid organisation.'}</li>
         <li><strong>It is not journalistic reporting of our own</strong> or professional intelligence analysis: it is a summary of sources you can open and check.</li>
         <li><strong>It is not free of errors.</strong> Information may be incomplete, delayed or wrong, and comes with no warranty. What we corrected is in the <a href={at('/corrections/')}>corrections log</a>.</li>
         <li><strong>It does not take sides.</strong> Where the parties give different accounts, both are shown.</li>
       </ul>
+    )}
+
+    {config.slug === 'ice-history' && (
+      <Fragment>
+        <h2 id="legal-help">{es ? 'Dónde buscar ayuda legal en EE. UU.' : 'Where to find legal help in the US'}</h2>
+        <ul>
+          <li><a href="https://www.justice.gov/eoir/list-pro-bono-legal-service-providers">{es ? 'Lista de abogados y organizaciones que atienden gratis' : 'List of lawyers and organisations that take cases for free'}</a>{es ? ', por corte de inmigración, del Departamento de Justicia de EE. UU. (en inglés).' : ', by immigration court, from the US Department of Justice.'}</li>
+          <li><a href="https://www.immigrationadvocates.org/nonprofit/legaldirectory/">{es ? 'Directorio nacional de ayuda legal en inmigración' : 'National Immigration Legal Services Directory'}</a>{es ? ': solo organizaciones sin fines de lucro, gratis o de bajo costo, por estado, condado o centro de detención.' : ': only nonprofits, free or low-cost, by state, county or detention facility.'}</li>
+          <li><a href="https://locator.ice.gov/odls/">{es ? 'Localizador de detenidos' : 'Online Detainee Locator System'}</a>{es ? ', el buscador oficial del ICE.' : ', the official search of ICE.'}</li>
+        </ul>
+      </Fragment>
     )}
 
     {config.slug === 'artemis-2' && (

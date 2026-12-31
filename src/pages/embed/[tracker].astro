@@ -56,7 +56,7 @@ try {
 } catch {
   // Tracker may not have data yet — use config defaults
 }
-const card = embedCardTexts(config, kpis);
+const card = embedCardTexts(config, kpis, config.startDate);
 
 // What a reader without JS sees; the script at the end of the body measures it
 // again with the reader's clock. A story that ended is not out of date.
@@ -244,6 +244,8 @@ const localizedDashboard = (l: string) => `${basePath}${l}/${config.slug}/`;
       overflow-wrap: anywhere;
     }
 
+    .is-tight .embed-kpi-name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+    .is-tight { gap: 5px; }
     .embed-checked.is-old { color: var(--amber); }
 
     .embed-checked {
@@ -302,7 +304,7 @@ const localizedDashboard = (l: string) => `${basePath}${l}/${config.slug}/`;
       {config.icon && <span class="embed-icon">{config.icon}</span>}
       <div class="embed-title-group">
         <div class="embed-name" {...card.name.attrs}>{card.name.text}</div>
-        {showsDayCount(dayCount) && <div class="embed-day-count"><span data-i18n data-es="Día" data-fr="Jour" data-pt="Dia">Day</span> {dayCount}</div>}
+        {showsDayCount(dayCount) && <div class="embed-day-count"><span data-i18n data-es="Día" data-fr="Jour" data-pt="Dia">Day</span> {dayCount} <span class="embed-since" {...card.since.attrs}>{card.since.text}</span></div>}
       </div>
       {open && <span class="embed-badge" data-measured={measured} hidden={!fresh}>{EMBED_FRESH_LABEL.en}</span>}
     </div>
@@ -361,7 +363,10 @@ const localizedDashboard = (l: string) => `${basePath}${l}/${config.slug}/`;
       var card=document.querySelector('.embed-card'),rows=document.querySelectorAll('.embed-kpi');
       var fit=function(){
         rows.forEach(function(r){r.hidden=false});
+        card.classList.remove('is-tight');
         for(var i=rows.length-1;i>0&&card.offsetHeight+16>innerHeight;i--)rows[i].hidden=true;
+        // One figure with a long name and still too tall: its days go before its name does.
+        if(card.offsetHeight+16>innerHeight)card.classList.add('is-tight');
       };
       fit();
       addEventListener('resize',fit);

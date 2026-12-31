@@ -6,6 +6,7 @@
  * as inline props. The full build is 25 minutes; this is the same page HTML
  * (BaseLayout included), minus the postbuild CSP/pagefind passes.
  */
+import { keptOf } from '../../src/lib/latest-events';
 import { editionTexts } from '../../src/lib/edition-node';
 import { metaEnglish } from '../../src/lib/fallback-lang';
 import { describe, it, expect, beforeAll, vi } from 'vitest';
@@ -26,7 +27,7 @@ import { eventLink, spanishPagesOf } from '../../src/lib/event-link';
 import { loadTrackerData } from '../../src/lib/data';
 import { localText, topicName } from '../../src/lib/local-text';
 import { flattenTimelineEvents } from '../../src/lib/timeline-utils';
-import { headlineEvent, latestRows, SECTION_ANCHOR, shownTitle, TOPIC_SECTIONS } from '../../src/lib/topic-view';
+import { headlineEvent, latestRows, ownOpening, SECTION_ANCHOR, shownTitle, TOPIC_SECTIONS } from '../../src/lib/topic-view';
 import { FRAME_ORDER } from '../../src/lib/page-frame';
 import { topicStory } from '../../src/lib/topic-stories';
 import { decodeEntities } from '../../src/lib/html-entities';
@@ -166,7 +167,8 @@ describe(`/${SLUG}/ in every locale`, () => {
     const page = async (slug: string) => clean(await container.renderToString(EsPage, { props: { config: loadTrackerConfig(slug) }, params: { tracker: slug }, request: new Request(`${SITE}/es/${slug}/`) }));
     const egypt = await page('egypt');
     expect(/id="sec-upcoming"[\s\S]*?<\/section>/.exec(egypt)![0]).toContain('No tenemos fechas confirmadas');
-    expect(egypt).toContain('href="#sec-upcoming"');
+    // The section says it; the bar does not send anybody there to read that there is nothing.
+    expect(egypt).not.toContain('href="#sec-upcoming"');
   }, 60_000);
 
   it('lists the typed related trackers with their relation, in the page locale (ON-02)', () => {
@@ -347,10 +349,20 @@ describe('English fallback text on localized pages carries lang="en"', () => {
       const page = html.get(locale)!;
       const data = loadTrackerData(SLUG, config().eraLabel, locale === 'en' ? undefined : locale);
       const fb = data.englishFallback ?? { meta: false, kpis: false, eventIds: [], eras: [] };
+      const ids = new Set(fb.eventIds);
+      const events = flattenTimelineEvents(data.timeline);
+      const said = { locale, english: ids, say: (text: string) => localText(text, locale), told: editionTexts(SLUG, locale) };
+      // The same events in every language, chosen in English.
+      const kept = keptOf(flattenTimelineEvents(loadTrackerData(SLUG, config().eraLabel).timeline));
+      const listed = events.filter((e) => kept.has(e.id));
+      const own = locale !== 'en' && metaEnglish(fb, 'headline') ? ownOpening(listed, said) : undefined;
       for (const [open, part] of [[/<p class="topic-headline en-mark"[^>]*>/, 'headline'], [/<div class="topic-summary"[^>]*>/, 'summary']] as const) {
+        // Of an event with only its title translated, the title is what opens the page.
+        if (part === 'summary' && own && !own.text && metaEnglish(fb, 'summary')) continue;
         const tag = block(page, open);
         expect(tag, `${locale} ${open}`).not.toBe('');
-        expect(tag.includes('lang="en"'), `${locale} ${tag}`).toBe(metaEnglish(fb, part));
+        // A headline that waits gives way to the newest event told in the page's language (topic-view.ts `ownOpening`).
+        expect(tag.includes('lang="en"'), `${locale} ${tag}`).toBe(!own && metaEnglish(fb, part));
       }
       const labels = [...clean(page).matchAll(/<span class="fig-label en-mark"( lang="en")?>/g)].map((m) => Boolean(m[1]));
       expect(labels.length).toBe(data.kpis.length);
@@ -358,11 +370,8 @@ describe('English fallback text on localized pages carries lang="en"', () => {
       const english = data.kpis.filter((k) => locale !== 'en' && localText(k.label, locale, fb.kpis).lang === 'en').length;
       expect(labels.filter(Boolean).length, locale).toBe(english);
 
-      const ids = new Set(fb.eventIds);
-      const events = flattenTimelineEvents(data.timeline);
-      const said = { locale, english: ids, say: (text: string) => localText(text, locale), told: editionTexts(SLUG, locale) };
-      const except = headlineEvent(data.meta.heroHeadline, events, (e) => shownTitle(e, said).text)?.id;
-      const rows = latestRows(events, { ...said, slug: SLUG, basePath: '/', except, spanish: spanishPagesOf(SLUG, events) });
+      const except = own?.event.id ?? headlineEvent(data.meta.heroHeadline, listed, (e) => shownTitle(e, said).text)?.id;
+      const rows = latestRows(events, { ...said, slug: SLUG, basePath: '/', except, spanish: spanishPagesOf(SLUG, events), kept });
       const list = block(page, /<section class="topic-latest"[\s\S]*?<\/section>/);
       expect([...list.matchAll(/data-event-id="([^"]+)"/g)].map((m) => m[1]), locale).toEqual(rows.map((r) => r.id));
       expect((list.match(/<span class="tl-row-title en-mark" lang="en">/g) ?? []).length, locale).toBe(rows.filter((r) => r.lang).length);
@@ -390,9 +399,9 @@ describe('English fallback text on localized pages carries lang="en"', () => {
     expect(await figures({ locale: 'es', english: true })).toContain('<span class="fig-label en-mark" lang="en">Víctimas</span>');
     // Value and change are English in every file: said in the page's language where they can be, whole, or marked.
     kpis[0] = { ...kpis[0], value: '1,299 ha', delta: 'A clause nobody has translated' } as (typeof kpis)[0];
-    expect(await figures({ locale: 'es' })).toMatch(/<span class="fig-value fig-l">1,299 ha<\/span>\s*<span class="fig-change" lang="en">A clause nobody has translated</);
+    expect(await figures({ locale: 'es' })).toMatch(/<span class="fig-value fig-l">1,299(?:\u00a0|&nbsp;)ha<\/span>\s*<span class="fig-change" lang="en">A clause nobody has translated</);
     kpis[0] = { ...kpis[0], value: '$145 billion', delta: 'Blockade reinstated' } as (typeof kpis)[0];
-    expect(await figures({ locale: 'es' })).toMatch(/<span class="fig-value[^>]*>US\$145,000 M<\/span>\s*<span class="fig-change">[^<]*[Bb]loqueo/);
+    expect(await figures({ locale: 'es' })).toMatch(/<span class="fig-value[^>]*>US\$145,000(?:\u00a0|&nbsp;)M<\/span>\s*<span class="fig-change">[^<]*[Bb]loqueo/);
     // An English page never marks, whatever it is told.
     expect(await opening({ locale: 'en', fallback: { meta: true } })).not.toMatch(/ lang="en"/);
     expect(await figures({ locale: 'en', english: true })).not.toContain('lang="en"');
@@ -461,7 +470,7 @@ describe('sections of a file served in English: each text in the page language o
   const memory = (locale: string): Record<string, { t: string }> => JSON.parse(readFileSync(`i18n/memory/${locale}.json`, 'utf8')).entries;
   const SECTIONS = [
     { key: 'casualties', texts: (d: Data) => d.casualties.map((c) => c.category), cell: /<th class="cas-category en-mark" role="rowheader" scope="row"( lang="en")?>([^<]*)</g },
-    { key: 'econ', texts: (d: Data) => d.econ.map((e) => e.label), cell: /<h3 class="econ-label en-mark"( lang="en")?>([^<]*)</g },
+    { key: 'econ', texts: (d: Data) => d.econ.map((e) => e.label), cell: /<h3 id="sec-econ-[\w-]+" class="econ-label en-mark"( lang="en")?>([^<]*)</g },
     { key: 'claims', texts: (d: Data) => d.claims.map((c) => c.question), cell: /<span class="claim-question-text en-mark"( lang="en")?>([^<]*)</g },
   ] as const;
 

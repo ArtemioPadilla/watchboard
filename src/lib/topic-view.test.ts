@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { SUPPORTED_LOCALES as LOCALES } from '../i18n/translations';
 import type { KpiItem, Source } from './schemas';
 import type { FlatEvent } from './timeline-utils';
-import { domainName, figureViews, fold, headlineEvent, latestRows, openingBlock, plain, rowDay, SECTION_ANCHOR, sectionName, splitLead, TOPIC_SECTIONS, TOPIC_TEXT, topicSections } from './topic-view';
+import { caveatOf, domainName, figureViews, folded, isNewsChange, ownOpening, fold, headlineEvent, latestRows, openingBlock, plain, rowDay, SECTION_ANCHOR, sectionName, splitLead, TOPIC_SECTIONS, TOPIC_TEXT, topicSections } from './topic-view';
 
 const src = (name: string, url: string, tier: 1 | 2 | 3 | 4 = 2): Source => ({ name, url, tier, pole: 'western' }) as Source;
 const ev = (id: string, day: string, title = id, o: Partial<FlatEvent> = {}): FlatEvent => ({ id, year: day, title, type: 'military', detail: `About ${id}.`, sources: [src('Reuters', 'https://www.reuters.com/a')], resolvedDate: day, ...o }) as FlatEvent;
@@ -177,5 +177,42 @@ describe('fold', () => {
   it('never hides a single row', () => {
     expect(fold([1, 2, 3], 2)).toEqual({ first: [1, 2, 3], rest: [] });
     expect(fold([1, 2, 3, 4], 2)).toEqual({ first: [1, 2], rest: [3, 4] });
+  });
+});
+
+describe('a page whose headline waits for its translation', () => {
+  const say = (text: string) => (text.startsWith('T') ? { text: `pt ${text}` } : { text, lang: 'en' });
+  const o = { locale: 'pt' as const, english: new Set(['a', 'b', 'c']), say };
+  it('opens with the newest event it can tell in its language, whole when it can', () => {
+    const events = [ev('a', '2026-12-30', 'English only'), ev('b', '2026-12-28', 'Title', { detail: 'Text' }), ev('d', '2026-12-20', 'Já traduzido')];
+    expect(ownOpening(events, o)).toEqual({ event: events[1], title: 'pt Title', text: 'pt Text' });
+    expect(ownOpening([events[0], ev('c', '2026-12-28', 'Title', { detail: 'English' })], o)).toEqual({ event: expect.objectContaining({ id: 'c' }), title: 'pt Title' });
+  });
+  it('and not with one of weeks before the news', () => {
+    expect(ownOpening([ev('a', '2026-12-30', 'English only'), ev('d', '2026-12-10', 'Já traduzido')], o)).toBeUndefined();
+    expect(ownOpening([], o)).toBeUndefined();
+  });
+});
+
+describe('what a figure says beside its number', () => {
+  const kpi = (more: Partial<KpiItem>): KpiItem => ({ id: 'k', label: 'K', value: '2', color: 'red', source: 'S', contested: false, lastUpdated: '2026-12-20', trend: 'up', ...more }) as KpiItem;
+  const view = (more: Partial<KpiItem>) => figureViews([kpi(more)], { now: NOW, temporal: 'live', locale: 'en' })[0];
+  it('the news of a day is not its change: it goes to the notes, and its arrow with it', () => {
+    const v = view({ delta: "Sep 10: ICJ concludes hearings on Germany's bid" });
+    expect([v.change, v.trend, v.changeNote?.text]).toEqual([undefined, undefined, "Sep 10: ICJ concludes hearings on Germany's bid"]);
+    expect(isNewsChange('Up from 80+ countries in 2024')).toBe(false);
+    expect(view({ delta: '+4 since Sep 8' })).toMatchObject({ change: '+4 since Sep 8', trend: 'up' });
+  });
+  it('says at once what it includes', () => {
+    const note = 'Includes missing people declared dead by law: 3,915 earlier in December and 541 more.';
+    expect(view({ contested: true, contestNote: note }).caveat?.text).toBe('Includes missing people declared dead by law');
+    expect(caveatOf('Hamas gives another figure.', { text: 'x' })).toBeUndefined();
+  });
+  it('keeps the unit on the line of its number', () => {
+    expect(view({ value: 'US$220,000 M' })).toMatchObject({ value: 'US$220,000\u00a0M', size: 'm' });
+  });
+  it('a fold names what it hides, as far as it fits', () => {
+    expect(folded(['Gold, one ounce (price of the PAXG token)', 'Bitcoin', 'Ether'])).toBe(': Gold, Bitcoin, Ether');
+    expect(folded(['A very long name of a figure that goes on', 'Another one just as long as that'])).toBe(': A very long name of a figure that goes on…');
   });
 });

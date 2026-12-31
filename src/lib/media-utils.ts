@@ -52,6 +52,13 @@ export type ThumbnailProblem =
  */
 const LOGO_FILE = /(?<!watermarks)(?:^|[/_.-])(?:logo|favicon|meatball|placeholder|metatag-image|default-(?:og|share|social)|og-default|share-default)(?:$|[/_.-])/i;
 
+/**
+ * Cards an agency hangs on a post whose article has no picture yet: Reuters'
+ * emblem and its "Breaking news". Bluesky names a picture by its content, so
+ * the same card has the same name in every post (four seen, 22 posts).
+ */
+const EMPTY_CARDS = /\/(?:bafkreidixkznmyfhng7yuxqyis64gjuqnhc5y3a3bb2axmof56sraayejm|bafkreig3h3ljdunk2gufzuiba7fwtweogljnahnby5u45okldpjx75xnpi|bafkreidu6j4iw5jdqk2xc4ywpmknyrkverd2wmrwnupqaodi2blvluz2s4|bafkreier5zjgmmzq4aj7axepsq4m5gyvigwysw2c23yb3px2i45rtlwj5e)(?:@|$)/;
+
 function parseHttpUrl(raw: string): URL | undefined {
   try {
     const u = new URL(raw.trim().replace(/&amp;/g, '&'));
@@ -90,7 +97,7 @@ export function thumbnailProblem(
 ): ThumbnailProblem | undefined {
   const u = parseHttpUrl(thumbnail);
   if (!u) return 'invalid-url';
-  if (u.hostname.toLowerCase() === 'cdn.bsky.app' && /^\/img\/avatar/.test(u.pathname)) return 'logo';
+  if (u.hostname.toLowerCase() === 'cdn.bsky.app' && (/^\/img\/avatar/.test(u.pathname) || EMPTY_CARDS.test(u.pathname))) return 'logo';
   if (LOGO_FILE.test(u.pathname.split('/').pop() ?? '')) return 'logo';
   if (IMAGE_EXTENSION.test(u.pathname)) return undefined;
 

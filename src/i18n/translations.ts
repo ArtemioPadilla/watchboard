@@ -29,7 +29,7 @@ const en = {
   'domain.economy': 'Economy',
   'domain.culture': 'Culture',
   'domain.history': 'History',
-  'domain.tracker': 'Topic',
+  'domain.tracker': 'Other news',
 
   // Declared interests
   'areas.title': 'Areas you follow',
@@ -186,6 +186,7 @@ const en = {
   'layers.pendingCandidates': 'Pending candidates',
   'globe.pendingCandidate': 'Unverified candidate',
   'globe.clusterCount': '{n} topics near {place}',
+  'globe.clusterArea': '{n} topics in this area',
   'globe.clusterMore': '+{n} more',
   'layers.nuclearPlants': 'Nuclear plants',
   'layers.submarineCables': 'Submarine cables',
@@ -294,6 +295,7 @@ const en = {
   'tour.mobile.dive.body': 'Tap any story to open the full topic.',
 
   'topic.elsewhereLede': 'What other topics have told of {name} in the last {days} days, with its name in the headline.',
+  'topic.elsewhereLedeHome': 'What other topics have told of {name}: with its name in the headline, in the last {days} days; and everything of the last week in the topics about its public life.',
   'topic.elsewhereAll': 'See everything that names it in the network',
   // Site menu (site-menu.ts)
   'menu.label': 'Site',
@@ -428,6 +430,7 @@ const en = {
   'globe.categoryFilters': 'Category filters',
   'globe.track': 'Follow it',
   'globe.preLaunch': 'Before launch',
+  'globe.missionOver': 'The mission ended on {date}',
 
   // Social Command Center
   'social.loadingQueue': 'Loading queue...',
@@ -639,6 +642,12 @@ const en = {
   'selection.notes': 'Notes',
   'selection.announce': 'Selected: {name}',
   'selection.asOf': 'Who holds it, as of {date}',
+  'selection.sources': 'Source',
+  'selection.holderUndated': 'Marked on the map with the date {date}. We have no dated source for who holds it now.',
+  'map.regionLabel': 'Map: {n} marks in these dates. The arrows move it; Shift and Enter say what is at its centre.',
+  'map.listUnfiltered': 'The categories you turned off left the map only: this list has every event.',
+  'map.eventNoPlace': 'This event has no place of its own on the map.',
+  'map.key': 'What each mark is',
   'selection.layerItem': 'Layer item',
 
   // Globe orbit modes
@@ -742,6 +751,8 @@ const en = {
   'cc.latestImage': 'Latest picture of {name}',
   'cc.mapNear': 'Map of {name}',
   'cc.cityLights': 'City lights',
+  'cc.radioWord': 'Radio',
+  'cc.lightsWord': 'Lights',
   'cc.dayN': 'Day {n}',
   'cc.present': 'present',
   'panel.expand': 'Expand {name} panel',
@@ -813,6 +824,7 @@ const en = {
   'homeEd.topics': 'The latest from the busiest topics',
   'homeEd.why': 'Why it matters',
   'topic.notLegal': 'We are not the government, and this is not legal advice.',
+  'topic.legalHelp': 'Where to find legal help',
   'homeEd.all': 'Read the full edition',
   'homeEd.allTopics': 'See every topic',
   'homeEd.map': 'Go to the map of {count} topics',
@@ -882,7 +894,6 @@ const en = {
   'entity.filterOne': '{n} name',
   'entity.filterMany': '{n} names',
   'entity.showRest': 'Show the other {count}',
-  'people.today': 'Who is in the news today',
   'people.edition': 'Who is in this edition',
   'people.all': 'Every name',
   'lang.switcher': 'Language',
@@ -955,7 +966,7 @@ const es: TranslationKeys = {
   'domain.economy': 'Economía',
   'domain.culture': 'Cultura',
   'domain.history': 'Historia',
-  'domain.tracker': 'Tema',
+  'domain.tracker': 'Otras noticias',
 
   // Declared interests
   'areas.title': 'Áreas que sigues',
@@ -1106,6 +1117,7 @@ const es: TranslationKeys = {
   'layers.pendingCandidates': 'Candidatos pendientes',
   'globe.pendingCandidate': 'Candidato sin verificar',
   'globe.clusterCount': '{n} temas cerca de {place}',
+  'globe.clusterArea': '{n} temas en esta zona',
   'globe.clusterMore': '+{n} más',
   'layers.nuclearPlants': 'Plantas nucleares',
   'layers.submarineCables': 'Cables submarinos',
@@ -1211,6 +1223,7 @@ const es: TranslationKeys = {
   'tour.mobile.dive.body': 'Toca cualquier historia para abrir el tema completo.',
 
   'topic.elsewhereLede': 'Lo que otros temas han contado de {name} en los últimos {days} días, con su nombre en el titular.',
+  'topic.elsewhereLedeHome': 'Lo que otros temas han contado de {name}: con su nombre en el titular, en los últimos {days} días; y todo lo de la última semana en los temas sobre su vida pública.',
   'topic.elsewhereAll': 'Ver en la red todo lo que lo nombra',
   // Site menu (site-menu.ts)
   'menu.label': 'Sitio',
@@ -1342,6 +1355,7 @@ const es: TranslationKeys = {
   'globe.categoryFilters': 'Filtros de categoría',
   'globe.track': 'Seguirla',
   'globe.preLaunch': 'Antes del lanzamiento',
+  'globe.missionOver': 'La misión terminó el {date}',
 
   // Social Command Center
   'social.loadingQueue': 'Cargando cola...',
@@ -1548,6 +1562,12 @@ const es: TranslationKeys = {
   'selection.notes': 'Notas',
   'selection.announce': 'Seleccionado: {name}',
   'selection.asOf': 'Quién lo controla, al {date}',
+  'selection.sources': 'Fuente',
+  'selection.holderUndated': 'Marcado en el mapa con fecha {date}. No tenemos una fuente fechada de quién lo tiene ahora.',
+  'map.regionLabel': 'Mapa: {n} marcas en estas fechas. Las flechas lo mueven; Mayús y Enter dicen qué hay en su centro.',
+  'map.listUnfiltered': 'Las categorías que apagaste salen solo del mapa: esta lista tiene todos los hechos.',
+  'map.eventNoPlace': 'Este hecho no tiene un lugar propio en el mapa.',
+  'map.key': 'Qué es cada marca',
   'selection.layerItem': 'Elemento de capa',
 
   // Globe orbit modes
@@ -1651,6 +1671,8 @@ const es: TranslationKeys = {
   'cc.latestImage': 'Imagen más reciente de {name}',
   'cc.mapNear': 'Mapa de {name}',
   'cc.cityLights': 'Luces de las ciudades',
+  'cc.radioWord': 'Radio',
+  'cc.lightsWord': 'Luces',
   'cc.dayN': 'Día {n}',
   'cc.present': 'hoy',
   'panel.expand': 'Abrir el panel: {name}',
@@ -1722,6 +1744,7 @@ const es: TranslationKeys = {
   'homeEd.topics': 'Lo último de los temas más activos',
   'homeEd.why': 'Por qué importa',
   'topic.notLegal': 'No somos el gobierno y esto no es asesoría legal.',
+  'topic.legalHelp': 'Dónde buscar ayuda legal',
   'homeEd.all': 'Leer la edición completa',
   'homeEd.allTopics': 'Ver todos los temas',
   'homeEd.map': 'Ir al mapa de {count} temas',
@@ -1791,7 +1814,6 @@ const es: TranslationKeys = {
   'entity.filterOne': '{n} nombre',
   'entity.filterMany': '{n} nombres',
   'entity.showRest': 'Ver los otros {count}',
-  'people.today': 'Quién aparece hoy',
   'people.edition': 'Quién aparece en esta edición',
   'people.all': 'Todos los nombres',
   'lang.switcher': 'Idioma',
@@ -1864,7 +1886,7 @@ const fr: TranslationKeys = {
   'domain.economy': 'Économie',
   'domain.culture': 'Culture',
   'domain.history': 'Histoire',
-  'domain.tracker': 'Dossier',
+  'domain.tracker': 'Autres infos',
 
   // Declared interests
   'areas.title': 'Domaines que vous suivez',
@@ -2015,6 +2037,7 @@ const fr: TranslationKeys = {
   'layers.pendingCandidates': 'Candidats en attente',
   'globe.pendingCandidate': 'Candidat non vérifié',
   'globe.clusterCount': '{n} sujets près de {place}',
+  'globe.clusterArea': '{n} sujets dans cette zone',
   'globe.clusterMore': '+{n} de plus',
   'layers.nuclearPlants': 'Centrales nucléaires',
   'layers.submarineCables': 'Câbles sous-marins',
@@ -2120,6 +2143,7 @@ const fr: TranslationKeys = {
   'tour.mobile.dive.body': 'Touchez n\'importe quelle story pour ouvrir le sujet complet.',
 
   'topic.elsewhereLede': 'Ce que d’autres sujets ont dit de {name} ces {days} derniers jours, avec son nom dans le titre.',
+  'topic.elsewhereLedeHome': 'Ce que d’autres sujets ont dit de {name} : avec son nom dans le titre, ces {days} derniers jours ; et tout ce que ses sujets de vie publique ont raconté cette semaine.',
   'topic.elsewhereAll': 'Voir dans le réseau tout ce qui le nomme',
   // Site menu (site-menu.ts)
   'menu.label': 'Site',
@@ -2251,6 +2275,7 @@ const fr: TranslationKeys = {
   'globe.categoryFilters': 'Filtres de catégorie',
   'globe.track': 'La suivre',
   'globe.preLaunch': 'Avant le lancement',
+  'globe.missionOver': 'La mission s’est terminée le {date}',
 
   // Social Command Center
   'social.loadingQueue': 'Chargement de la file...',
@@ -2457,6 +2482,12 @@ const fr: TranslationKeys = {
   'selection.notes': 'Notes',
   'selection.announce': 'Sélectionné : {name}',
   'selection.asOf': 'Qui le contrôle, au {date}',
+  'selection.sources': 'Source',
+  'selection.holderUndated': 'Placé sur la carte à la date du {date}. Nous n’avons pas de source datée sur qui le tient aujourd’hui.',
+  'map.regionLabel': 'Carte : {n} repères à ces dates. Les flèches la déplacent ; Maj et Entrée disent ce qu’il y a en son centre.',
+  'map.listUnfiltered': 'Les catégories désactivées ne quittent que la carte : cette liste contient tous les événements.',
+  'map.eventNoPlace': 'Cet événement n’a pas de lieu à lui sur la carte.',
+  'map.key': 'Ce que dit chaque repère',
   'selection.layerItem': 'Élément de couche',
 
   // Globe orbit modes
@@ -2560,6 +2591,8 @@ const fr: TranslationKeys = {
   'cc.latestImage': 'Dernière image de {name}',
   'cc.mapNear': 'Carte de {name}',
   'cc.cityLights': 'Lumières des villes',
+  'cc.radioWord': 'Radio',
+  'cc.lightsWord': 'Lumières',
   'cc.dayN': 'Jour {n}',
   'cc.present': 'aujourd’hui',
   'panel.expand': 'Ouvrir le panneau : {name}',
@@ -2631,6 +2664,7 @@ const fr: TranslationKeys = {
   'homeEd.topics': 'Les dernières nouvelles des sujets les plus actifs',
   'homeEd.why': 'Pourquoi c’est important',
   'topic.notLegal': 'Nous ne sommes pas le gouvernement et ceci n’est pas un conseil juridique.',
+  'topic.legalHelp': 'Où trouver une aide juridique',
   'homeEd.all': 'Lire l’édition complète (en anglais)',
   'homeEd.allTopics': 'Voir tous les sujets',
   'homeEd.map': 'Aller à la carte de {count} sujets',
@@ -2700,7 +2734,6 @@ const fr: TranslationKeys = {
   'entity.filterOne': '{n} nom',
   'entity.filterMany': '{n} noms',
   'entity.showRest': 'Afficher les {count} autres',
-  'people.today': 'Qui est dans l’actualité aujourd’hui',
   'people.edition': 'Qui figure dans cette édition',
   'people.all': 'Tous les noms',
   'lang.switcher': 'Langue',
@@ -2773,7 +2806,7 @@ const pt: TranslationKeys = {
   'domain.economy': 'Economia',
   'domain.culture': 'Cultura',
   'domain.history': 'História',
-  'domain.tracker': 'Tema',
+  'domain.tracker': 'Outras notícias',
 
   // Declared interests
   'areas.title': 'Áreas que você segue',
@@ -2924,6 +2957,7 @@ const pt: TranslationKeys = {
   'layers.pendingCandidates': 'Candidatos pendentes',
   'globe.pendingCandidate': 'Candidato não verificado',
   'globe.clusterCount': '{n} temas perto de {place}',
+  'globe.clusterArea': '{n} temas nesta área',
   'globe.clusterMore': '+{n} mais',
   'layers.nuclearPlants': 'Usinas nucleares',
   'layers.submarineCables': 'Cabos submarinos',
@@ -3029,6 +3063,7 @@ const pt: TranslationKeys = {
   'tour.mobile.dive.body': 'Toque em qualquer história para abrir o tema completo.',
 
   'topic.elsewhereLede': 'O que outros temas contaram de {name} nos últimos {days} dias, com o nome no título.',
+  'topic.elsewhereLedeHome': 'O que outros temas contaram de {name}: com o nome no título, nos últimos {days} dias; e tudo da última semana nos temas sobre a sua vida pública.',
   'topic.elsewhereAll': 'Ver na rede tudo o que o nomeia',
   // Site menu (site-menu.ts)
   'menu.label': 'Site',
@@ -3160,6 +3195,7 @@ const pt: TranslationKeys = {
   'globe.categoryFilters': 'Filtros de categoria',
   'globe.track': 'Segui-la',
   'globe.preLaunch': 'Antes do lançamento',
+  'globe.missionOver': 'A missão terminou em {date}',
 
   // Social Command Center
   'social.loadingQueue': 'Carregando fila...',
@@ -3366,6 +3402,12 @@ const pt: TranslationKeys = {
   'selection.notes': 'Notas',
   'selection.announce': 'Selecionado: {name}',
   'selection.asOf': 'Quem o controla, em {date}',
+  'selection.sources': 'Fonte',
+  'selection.holderUndated': 'Marcado no mapa com a data {date}. Não temos uma fonte datada de quem o controla agora.',
+  'map.regionLabel': 'Mapa: {n} marcas nestas datas. As setas o movem; Shift e Enter dizem o que há no centro.',
+  'map.listUnfiltered': 'As categorias que você desligou saem só do mapa: esta lista tem todos os fatos.',
+  'map.eventNoPlace': 'Este fato não tem um lugar próprio no mapa.',
+  'map.key': 'O que é cada marca',
   'selection.layerItem': 'Item de camada',
 
   // Globe orbit modes
@@ -3469,6 +3511,8 @@ const pt: TranslationKeys = {
   'cc.latestImage': 'Imagem mais recente de {name}',
   'cc.mapNear': 'Mapa de {name}',
   'cc.cityLights': 'Luzes das cidades',
+  'cc.radioWord': 'Rádio',
+  'cc.lightsWord': 'Luzes',
   'cc.dayN': 'Dia {n}',
   'cc.present': 'hoje',
   'panel.expand': 'Abrir o painel: {name}',
@@ -3540,6 +3584,7 @@ const pt: TranslationKeys = {
   'homeEd.topics': 'O mais recente dos temas mais ativos',
   'homeEd.why': 'Por que importa',
   'topic.notLegal': 'Não somos o governo e isto não é aconselhamento jurídico.',
+  'topic.legalHelp': 'Onde buscar ajuda jurídica',
   'homeEd.all': 'Ler a edição completa (em inglês)',
   'homeEd.allTopics': 'Ver todos os temas',
   'homeEd.map': 'Ir ao mapa de {count} temas',
@@ -3609,7 +3654,6 @@ const pt: TranslationKeys = {
   'entity.filterOne': '{n} nome',
   'entity.filterMany': '{n} nomes',
   'entity.showRest': 'Ver os outros {count}',
-  'people.today': 'Quem está nas notícias hoje',
   'people.edition': 'Quem aparece nesta edição',
   'people.all': 'Todos os nomes',
   'lang.switcher': 'Idioma',

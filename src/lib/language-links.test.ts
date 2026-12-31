@@ -17,7 +17,7 @@ describe('languageLinks', () => {
   it('an English-only event page offers its tracker dashboard in the other languages', () => {
     const links = languageLinks({ pathname: '/gaza-war/events/2026-12-19-x/', basePath: '/', localizedSlugs: SLUGS, fallbackPath: '/gaza-war/' });
     expect(links.find((l) => l.current)?.href).toBe('/gaza-war/events/2026-12-19-x/');
-    expect(links.find((l) => l.locale === 'es')?.href).toBe('/es/gaza-war/');
+    expect(links.find((l) => l.locale === 'es')?.href).toBe('/es/gaza-war/#only-in-english');
   });
 
   it('an event with a page in Spanish links it, and the topic in the languages it is not in', () => {
@@ -25,10 +25,10 @@ describe('languageLinks', () => {
     const opts = { basePath: '/', localizedSlugs: SLUGS, spanishEvents, fallbackPath: '/gaza-war/' };
     const from = (pathname: string) => languageLinks({ ...opts, pathname }).map((l) => [l.locale, l.href, l.current]);
     expect(from('/gaza-war/events/2026-12-19-x/')).toEqual([
-      ['en', '/gaza-war/events/2026-12-19-x/', true], ['es', '/es/gaza-war/events/2026-12-19-x/', false], ['fr', '/fr/gaza-war/', false], ['pt', '/pt/gaza-war/', false],
+      ['en', '/gaza-war/events/2026-12-19-x/', true], ['es', '/es/gaza-war/events/2026-12-19-x/', false], ['fr', '/fr/gaza-war/#only-in-english', false], ['pt', '/pt/gaza-war/#only-in-english', false],
     ]);
     expect(from('/es/gaza-war/events/2026-12-19-x/')).toEqual([
-      ['en', '/gaza-war/events/2026-12-19-x/', false], ['es', '/es/gaza-war/events/2026-12-19-x/', true], ['fr', '/fr/gaza-war/', false], ['pt', '/pt/gaza-war/', false],
+      ['en', '/gaza-war/events/2026-12-19-x/', false], ['es', '/es/gaza-war/events/2026-12-19-x/', true], ['fr', '/fr/gaza-war/#only-in-english', false], ['pt', '/pt/gaza-war/#only-in-english', false],
     ]);
   });
 

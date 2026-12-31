@@ -24,7 +24,7 @@ describe('buildTrackerDataPayload weight', () => {
   it('carries each event once, and none of the tables the page has in its HTML', () => {
     const p = buildTrackerDataPayload(data([]));
     expect(JSON.stringify(p).match(/"id":"a"/g)).toHaveLength(1);
-    expect(Object.keys(p).sort()).toEqual(['kpis', 'mapLines', 'mapPoints', 'meta', 'timeline']);
+    expect(Object.keys(p).sort()).toEqual(['disclaimer', 'kpis', 'mapLines', 'mapPoints', 'meta', 'timeline']);
     expect(withEvents(p).events.map((e) => [e.id, e.resolvedDate])).toEqual([['a', '2026-12-01'], ['b', '2026-12-01']]);
   });
 });

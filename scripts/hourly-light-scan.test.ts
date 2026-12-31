@@ -483,7 +483,7 @@ describe('buildPublicAlert + sameStoryPool (C-05)', () => {
       '<b>🇱🇧 Israel strikes Beirut suburb</b>',
       '',
       'Previously on the tracker (Dec 7): Israeli strike hits Dahiyeh building',
-      '<a href="https://watchboard.dev/israel-lebanon/?utm_source=telegram&amp;utm_medium=alert">Israel–Lebanon tracker on Watchboard</a>',
+      '<a href="https://watchboard.dev/israel-lebanon/?utm_source=telegram&amp;utm_medium=alert">Israel–Lebanon tracker on Watchboard: what came before</a>',
       '',
       '<i>Automated alert, not yet verified · Reuters via Google News (tier 2) · 2 sources · <a href="https://news.google.com/rss/articles/abc">source</a></i>',
     ]);

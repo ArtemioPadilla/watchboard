@@ -3,13 +3,16 @@
  * own topic had 12 news items of a month in which 108 of other topics had
  * Israel in the headline, and its page said nothing of them (Dec 2026).
  *
- * Three rules keep it from flooding: only what has the name in its headline;
+ * Three rules keep it from flooding: only what has the name in its headline,
+ * or is of the last days and of a topic about that country's public life;
  * a fact told by several topics, or by this one too, once; and each row says
  * whose it is. Pure; elsewhere-node.ts reads the corpus.
  */
 import { sameStory, titleWords } from './latest-events';
 
 export const ELSEWHERE_DAYS = 60;
+/** Mexico's page was a week old while its own topics told of the day before without saying "Mexico" (30 Dec 2026). */
+export const HOME_DAYS = 7;
 export const ELSEWHERE_MAX = 20;
 export const ELSEWHERE_SHOWN = 5;
 
@@ -38,15 +41,16 @@ const near = (a: string, b: string): boolean => Math.abs(Date.parse(a) - Date.pa
 
 /**
  * The rows, newest first. `others` are the events of other topics that name
- * the entity; `own` the topic's.
+ * the entity; `own` the topic's. `home`: the topics of the same country's
+ * public life, whose last days (`homeSince`) are its news whatever they name.
  */
-export function elsewhere({ own, others, named, since, until }: { own: readonly ElsewhereEvent[]; others: readonly ElsewhereEvent[]; named: (title: string) => boolean; since: string; until: string }): ElsewhereRow[] {
+export function elsewhere({ own, others, named, since, until, home, homeSince = '9999' }: { home?: ReadonlySet<string>; homeSince?: string; own: readonly ElsewhereEvent[]; others: readonly ElsewhereEvent[]; named: (title: string) => boolean; since: string; until: string }): ElsewhereRow[] {
   const inside = (e: ElsewhereEvent): e is ElsewhereEvent & { date: string } => !!e.date && e.date.length === 10 && e.date >= since && e.date <= until;
   type Known = { words: Set<string>; date: string; happening?: string; urls: string[]; row?: ElsewhereRow };
   const known: Known[] = own.filter(inside).map((e) => ({ words: titleWords(e.title), date: e.date, happening: e.happening, urls: e.urls ?? [] }));
   const rows: ElsewhereRow[] = [];
   // The best sourced telling speaks for the others.
-  const list = others.filter((e) => inside(e) && !e.unverified && named(e.title)) as Array<ElsewhereEvent & { date: string }>;
+  const list = others.filter((e) => inside(e) && !e.unverified && (named(e.title) || (home?.has(e.tracker) && e.date! >= homeSince))) as Array<ElsewhereEvent & { date: string }>;
   list.sort((a, b) => (a.tier ?? 9) - (b.tier ?? 9) || b.date.localeCompare(a.date) || a.tracker.localeCompare(b.tracker) || a.id.localeCompare(b.id));
   for (const event of list) {
     const words = titleWords(event.title);

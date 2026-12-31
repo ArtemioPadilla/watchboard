@@ -103,7 +103,7 @@ const label = {
           {s.sources.map((x) => (
             <span class="ed-source"><a href={x.url} rel="noopener noreferrer" target="_blank">{x.name}</a> <TierPill tier={x.tier} locale={locale} /></span>
           ))}
-          <span class="ed-outlets">{s.outlets}<PublishedAt at={s.published} day={s.day} locale={locale} before=" · " /></span>
+          <span class="ed-outlets">{s.outlets}<PublishedAt at={s.published} day={v.date} locale={locale} before=" · " /></span>
         </p>
         <p class="ed-more">
           <a href={s.tracker.href}>{label.context}: {s.tracker.name}</a>
@@ -128,13 +128,13 @@ const label = {
       <h2 id="ed-economy-h">{label.economy}</h2>
       <ul>
         {economy.map((e) => (
-          <li><a href={e.href} hreflang={e.hreflang} lang={e.lang}>{e.title}</a> <span>{e.topic}<PublishedAt at={e.published} day={e.day} locale={locale} before=" · " /></span></li>
+          <li><a href={e.href} hreflang={e.hreflang} lang={e.lang}>{e.title}</a> <span>{e.topic}<PublishedAt at={e.published} day={v.date} locale={locale} before=" · " /></span></li>
         ))}
       </ul>
       <p><a href={`${basePath}${es ? 'es/temas' : 'topics'}/#g-economy`}>{label.economyAll}</a></p>
     </section>
   )}
-  <EditionPeople date={v.date} locale={locale} latest={latest} />
+  <EditionPeople date={v.date} locale={locale} />
 
   {dates.length > 0 && (
     <section class="ed-next" aria-labelledby="ed-next-h" data-testid="edition-next">

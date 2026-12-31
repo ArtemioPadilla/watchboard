@@ -35,6 +35,11 @@ describe('filterAndSort (story order)', () => {
     expect(orderAt(BUILD + 24 * HOUR)[0]).toBe('fresh');
   });
 
+  it('puts what the reader follows first, seen or not', () => {
+    vi.useFakeTimers({ now: BUILD });
+    expect(filterAndSort(trackers, ['busy', 'mid'], new Set(['mid'])).map(t => t.slug)).toEqual(['busy', 'mid', 'fresh']);
+  });
+
   it('keeps only active trackers with a headline', () => {
     const extra = [
       ...trackers,

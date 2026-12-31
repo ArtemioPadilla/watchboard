@@ -162,7 +162,7 @@ export default function GraphExplorer({ locale, basePath, starters, pairs, subje
   const focusKey = focus ? nodeRefString(focus) : '';
   const node = useLoad<NodeFile>(focusKey, () => getNode(focus!, base), attempt);
   const rows = useLoad<RowsFile>(nodeKey && state.node!.k !== 'h' && filtered ? nodeKey : '', () => getRows(state.node!, base), attempt);
-  const network = useLoad(mounted && (nodeKey || state.view !== 'arcs') ? 'network' : '', () => getJson<NetworkFile>(`${base}api/v1/graph/explorer/network.json`).then(readNetwork), attempt);
+  const network = useLoad(mounted && (focusKey || state.view !== 'arcs') ? 'network' : '', () => getJson<NetworkFile>(`${base}api/v1/graph/explorer/network.json`).then(readNetwork), attempt);
   const arcs = useLoad<ExplorerArc[]>(state.view === 'arcs' ? 'arcs' : '', () => getJson<{ arcs: ExplorerArc[] }>(`${base}api/v1/graph/explorer/arcs.json`).then((d) => d.arcs), attempt);
 
   const names = dataOf(index);
@@ -392,7 +392,7 @@ export default function GraphExplorer({ locale, basePath, starters, pairs, subje
     <GraphTime span={state.span} day={day} last={days.last} daily={days.daily} kind={days.rows ? kindOf(focus!.k, seen?.node.s) : undefined} playing={days.playing} locale={locale} onSpan={days.setSpan} onDay={days.setDay} onPlay={days.play} />
   );
   const arcsView = (
-    <div className="gx-scroll"><ArcsView arcs={dataOf(arcs)} failed={arcs.status === 'error'} file={file} selected={state.arc} locale={locale} basePath={base} topicName={topicName} onSelect={(id) => update({ arc: id })} onRetry={retry} /></div>
+    <div className="gx-scroll"><ArcsView arcs={focus && !seen && node.status !== 'error' ? null : dataOf(arcs)} failed={arcs.status === 'error'} file={seen} selected={state.arc} locale={locale} basePath={base} topicName={topicName} onSelect={(id) => update({ arc: id })} onRetry={retry} /></div>
   );
   const waiting = <div className="gx-net gx-canvas"><p className="gx-note">{xs('loading', locale)}</p></div>;
   const trouble = <div className="gx-scroll"><LoadError locale={locale} onRetry={retry} /></div>;
@@ -425,7 +425,12 @@ export default function GraphExplorer({ locale, basePath, starters, pairs, subje
       onRetry={retry}
     />
   );
-  const stage = { locale, crumbs, search: search_, filters: filterPanel, filtering, time };
+  const kinds = !arcsOn && (
+    <ul className="gx-key" aria-label={xs('show', locale)}>
+      {KINDS.filter((k) => !hidden.has(k)).map((k) => <li key={k} className={KIND_CLASS[k]}><span className="gx-dot" aria-hidden="true" />{xs(KIND_KEY[k], locale)}</li>)}
+    </ul>
+  );
+  const stage = { kinds, locale, crumbs, search: search_, filters: filterPanel, filtering, time };
   const status = <p className="sr-only" role="status" aria-live="polite">{own && ready && n ? xs('announce', locale, { label: name, connections: neighbours.length }) : ''}</p>;
 
   if (!own) {

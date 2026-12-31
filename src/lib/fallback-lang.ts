@@ -40,6 +40,8 @@ export interface EnglishFallback {
   sections?: Partial<Record<FileSection, boolean>>;
   /** Texts of an English meta.json that are in the page's language all the same: the translation memory holds them. */
   ownText?: { headline?: boolean; summary?: boolean; note?: boolean };
+  /** Ids of the map's points whose name (`labels`) or note (`notes`) is in English, and of its lines. */
+  mapText?: { labels: string[]; notes: string[]; lines: string[] };
 }
 
 /** Is this text of the opening still in English? */
@@ -78,6 +80,10 @@ export function mergeFallbacks(parts: EnglishFallback[], pick: Pick<EnglishFallb
   }
   if (Object.keys(sections).length > 0) merged.sections = sections;
   if (pick.ownText) merged.ownText = pick.ownText;
+  if (parts.some((p) => p.mapText)) {
+    const all = (k: 'labels' | 'notes' | 'lines') => [...new Set(parts.flatMap((p) => p.mapText?.[k] ?? []))];
+    merged.mapText = { labels: all('labels'), notes: all('notes'), lines: all('lines') };
+  }
   return merged;
 }
 

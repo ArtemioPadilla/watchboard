@@ -28,6 +28,8 @@ export const EMBED_FIGURES = 3;
 export interface EmbedText { text: string; attrs: Record<string, string> }
 
 export interface EmbedCardTexts {
+  /** "since Oct 27, 2023": beside the count of days. */
+  since: EmbedText;
   name: EmbedText;
   /** `url`: the page the figure comes from; without one the card says so. */
   figures: Array<{ value: EmbedText; label: EmbedText; url?: string; /** Its sources disagree. */ contested: boolean }>;
@@ -80,11 +82,17 @@ function checkedText(days: readonly number[]): EmbedText | undefined {
   return inEvery(say('en'), (l) => ({ text: say(l) }));
 }
 
-export function embedCardTexts(topic: { slug: string; shortName: string }, kpis: readonly KpiItem[]): EmbedCardTexts {
+const SINCE: Record<EmbedLang, (day: string) => string> = { en: (d) => `since ${d}`, es: (d) => `desde el ${d}`, fr: (d) => `depuis le ${d}`, pt: (d) => `desde ${d}` };
+
+/** `start`: the day the topic counts from. "Day 1161" of Gaza was of the ground invasion, and nothing said so. */
+export function embedCardTexts(topic: { slug: string; shortName: string }, kpis: readonly KpiItem[], start = ''): EmbedCardTexts {
   const top = kpis.slice(0, EMBED_FIGURES);
   const days = checkedDays(top);
   const checked = checkedText(days);
+  const from = Date.parse(start);
+  const since = (l: EmbedLang) => (Number.isNaN(from) ? '' : SINCE[l](new Intl.DateTimeFormat(DATES[l], { timeZone: 'UTC', day: 'numeric', month: 'short', year: 'numeric' }).format(from)));
   return {
+    since: inEvery(since('en'), (l) => ({ text: since(l) })),
     // The table of Spanish names answers for "CDMX" too, which is no English name left as it was.
     name: inEvery(topic.shortName, (l) => {
       const es = l === 'es' ? trackerNameEs(topic.slug) : null;
