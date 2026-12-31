@@ -7726,5 +7726,27 @@
       "es": "El nivel que se muestra es ahora siempre el que nuestra tabla fija da a la página citada. El comunicado de una empresa es de nivel 3."
     },
     "reference": "https://github.com/ArtemioPadilla/watchboard/pull/878"
+  },
+  {
+    "id": "2026-12-31-old-first-lines",
+    "date": "2026-12-31",
+    "trackers": [
+      "ukraine-war",
+      "afghanistan-pakistan-war",
+      "israel-palestine",
+      "yemen-conflict"
+    ],
+    "sections": [
+      "timeline"
+    ],
+    "wrong": {
+      "en": "In 78 news items written before 20 December, the first line gave a figure, a record or a quotation that none of the pages it cited had. Among them: 42 injured at the ammunition depot near Kyiv, when the sources say 20; two killed and 14 wounded in the attack of 27 August; and 90 minutes for the detention of US representative Ro Khanna.",
+      "es": "En 78 noticias escritas antes del 20 de diciembre, la primera línea daba una cifra, un récord o una cita que no estaba en ninguna de las páginas citadas. Entre ellas: 42 heridos en el depósito de municiones cerca de Kiev, cuando las fuentes dicen 20; dos muertos y 14 heridos en el ataque del 27 de agosto, y 90 minutos para la detención del representante estadounidense Ro Khanna."
+    },
+    "fixed": {
+      "en": "We rewrote 63 of them with what their sources say. The other 15 cite pages that do not tell the event, or not any more: they now read “unverified”.",
+      "es": "Reescribimos 63 con lo que dicen sus fuentes. Las otras 15 citan páginas que no cuentan el hecho, o ya no lo cuentan: ahora dicen «sin verificar»."
+    },
+    "reference": "https://github.com/ArtemioPadilla/watchboard/pull/879"
   }
 ]
