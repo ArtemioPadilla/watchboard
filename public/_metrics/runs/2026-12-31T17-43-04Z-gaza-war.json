@@ -1,0 +1,39 @@
+{
+  "timestamp": "2026-12-31T17:43:04Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "gaza-war"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169096",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5Odk9tc24yaFI4UlJsV2x0eDZjZTdMVWgwZEJhOWZNeEoxTEdsYWU4blhqcDA1c3Y5MnQzQ1hkODJSODFQOEp2U1VXTkdYd3FrN2NKZHdTMEFyd0RFLXVQWGVPMkNhNmFqem9IZkJZeW41cGo0VVBsRzEzYVJsSWc?oc=5",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
