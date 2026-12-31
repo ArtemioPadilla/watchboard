@@ -4,6 +4,7 @@ import { t, type Locale } from '../../i18n/translations';
 import { figureSource } from '../../lib/figure-source';
 import { weakSource } from '../../lib/figures';
 import { FALLBACK_LANG, fallbackLang } from '../../lib/fallback-lang';
+import { localText } from '../../lib/local-text';
 import { sourceLineLang } from '../../lib/figure-source';
 import { stateAgencyOf } from '../../lib/source-tiers';
 import { stateOutlet } from '../../lib/state-outlet';
@@ -12,9 +13,11 @@ import TierPill from './TierPill.astro';
 interface Props { row: { source: string; sourceUrl?: string }; locale: Locale; /** The name alone: the column says "Source". */ bare?: boolean; /** Computed by the site, so there is no page to open. */ computed?: boolean }
 
 const { row, locale, bare = false, computed = false } = Astro.props;
-const s = figureSource(row);
-// The line is written once, in English; a name alone ("INEGI") reads right in any voice.
-const lang = fallbackLang(locale, sourceLineLang(row.source) === FALLBACK_LANG);
+// Written in English: a line with words in it ("Calculated from Feb 1, 2021") has its translation in the memory.
+const said = localText(row.source, locale);
+const s = figureSource({ ...row, source: said.text });
+// A name alone ("INEGI") reads right in any voice.
+const lang = fallbackLang(locale, !!said.lang && sourceLineLang(row.source) === FALLBACK_LANG);
 // By its name: the line may cite three, and only one of them is a government's.
 const agency = s?.url ? stateAgencyOf({ name: row.source, url: s.url }) : null;
 const state = agency && `${agency.name}: ${stateOutlet({ name: row.source, url: s!.url }, locale)}`;

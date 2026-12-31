@@ -22,6 +22,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { figureEs } from '../../src/lib/figure-es.js';
 import { figureIn } from '../../src/lib/figure-fr-pt.js';
+import { sourceLineLang } from '../../src/lib/figure-source.js';
 import { trackerNameEs } from '../../src/lib/tracker-names-es.js';
 import { selectLatestEvents } from '../../src/lib/latest-events.js';
 import { sourceNote } from '../../src/lib/event-view.js';
@@ -107,6 +108,9 @@ export function pageWords(trackersDir: string, slug: string, locale: string): Pe
     ...data('assets.json').map((a) => a.type),
   ]).filter((f) => (locale === 'es' ? figureEs(f) : locale === 'fr' || locale === 'pt' ? figureIn(f, locale) : undefined) === undefined);
 
+  // The lines that say where a figure comes from, when they are more than a name (figure-source.ts).
+  const lines = words(data('kpis.json').map((k) => k.source)).filter((s) => sourceLineLang(s));
+
   const file = (rel: string, texts: string[]): PendingFile => ({ slug, rel, patterns: ['texts[]'], data: { texts } });
-  return [...(names.length ? [file(NAMES_FILE, names)] : []), ...(figures.length ? [file(FIGURES_FILE, figures)] : [])];
+  return [...(names.length ? [file(NAMES_FILE, names)] : []), ...(figures.length + lines.length ? [file(FIGURES_FILE, [...figures, ...lines])] : [])];
 }
