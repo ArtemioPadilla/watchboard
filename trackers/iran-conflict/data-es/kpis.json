@@ -43,7 +43,7 @@
       "period": "since Oct 29"
     },
     "trend": "up",
-    "lastUpdated": "2026-12-25",
+    "lastUpdated": "2026-12-30",
     "sourceUrl": "https://www.militarytimes.com/news/your-military/2026/12/14/identities-of-airmen-in-non-hostile-deaths-amid-iran-war-revealed/"
   },
   {
@@ -72,13 +72,19 @@
   {
     "id": "lebanon_killed",
     "label": "Muertos en el Líbano",
-    "value": "4,393",
+    "value": "4,397",
     "color": "red",
-    "source": "Lebanese authorities (Anadolu, Dec 24, 2026)",
+    "source": "Lebanese Health Ministry, to Dec 27 (Yeni Şafak, Dec 28, 2026)",
     "contested": true,
+    "delta": "+4 since Dec 24",
+    "deltaDetail": {
+      "value": 4,
+      "direction": "up",
+      "period": "since Dec 24"
+    },
     "trend": "up",
-    "lastUpdated": "2026-12-25",
-    "sourceUrl": "https://aa.com.tr/en/middle-east/israel-launches-airstrikes-shells-southern-lebanon-despite-withdrawal-deal/4169952",
+    "lastUpdated": "2026-12-30",
+    "sourceUrl": "https://en.yenisafak.com/world/lebanon-death-toll-from-israeli-attacks-hits-4397-3727229",
     "contestNote": "El Ministerio no distingue entre combatientes y civiles; Israel dice que ~1,700–2,500 eran combatientes de Hezbolá."
   },
   {
@@ -86,11 +92,10 @@
     "label": "Petróleo Brent",
     "value": "$93.05",
     "color": "red",
-    "source": "US EIA, Europe Brent spot price (FRED), Dec 22, 2026",
+    "source": "U.S. Energy Information Administration, 2026-12-22",
     "contested": false,
-    "delta": "+1.1% since Dec 21, +0.3% in 30 days, -19.8% in 90 days",
-    "lastUpdated": "2026-12-25",
-    "sourceUrl": "https://fred.stlouisfed.org/series/DCOILBRENTEU"
+    "delta": "+1.1% since Dec 21, +0.3% in 30 days, -19.0% in 90 days",
+    "lastUpdated": "2026-12-30"
   },
   {
     "id": "hormuz_corridor_status",

@@ -1,0 +1,55 @@
+{
+  "timestamp": "2026-12-31T00:01:55Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "cuba-crises"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 5,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://bsky.app/profile/cnn.com/post/3n5wagalj322l",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://bsky.app/profile/folha.com/post/3n5wavfnyaz2v",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPcVlFOVNlRWhkWlJnSWVsckoxanhTc1dzZTR6V1Fwa2xNMG8tM3kwZHB6SkswaFRKM19sdjRpa3R2bVQxa3dUekpkX2c1YVl3dGQtTE8zMFRRQ20xSk1ISHhySDJza2pVRHRWdFpFZFYzY2ExUHo1QWI0Mms1dFhZc2dneTBvUXdIVEcyNFhlQllWOG0ybGV1RHljLXdFMnFDQWZpVXd4QmpmYUM3OXpRZ29oVk9mMnBCMWtHQTFuMXl0dzA?oc=5",
+      "kind": "aggregator",
+      "ok": true
+    },
+    {
+      "url": "https://bsky.app/profile/bloomberg.com/post/3n5vzxp5dhx2c",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNLXFNR1BrOUVSV0tYWTBWRW5rSW8tbEw2enhHem9PcFhpSlk3eEFYLTJKeXBoUEN5YmhDNnhNM3ZpYkRqWUp0VzhFSFA4RDNINmVOalJ3a1RyYUxNWlY3aDc5UElpYWpid2xFOWctaVczYUFfOWE1TVdtQUVPZWhRWHlOdmxwbFI3MUhpQmRXckZLSGtVMmlyY2dHZklFMWN3UlE?oc=5",
+      "kind": "aggregator",
+      "ok": true
+    }
+  ]
+}

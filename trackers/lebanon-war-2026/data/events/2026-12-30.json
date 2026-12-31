@@ -73,9 +73,9 @@
   {
     "id": "israel-strikes-bus-hezbollah-weapons-tripoli-port-dec-30",
     "year": "Dec 30, 2026",
-    "title": "Israel says it struck a bus carrying Hezbollah weapons near Tripoli port",
+    "title": "Lebanese army finds no weapons in first check of bus Israel struck in Tripoli",
     "type": "conflict.assault",
-    "detail": "The Israeli military said it struck the weapons shipment in the northern Lebanese city of Tripoli on Wednesday, Dec 30, 2026. The Jerusalem Post reports the bus was traveling between Syria and Lebanon. The military said the weapons were intended for Hezbollah operatives in the Tripoli area, to strengthen attacks on Israeli forces and civilians. The paper cites Israel's Army Radio as saying a drone hit the bus, which had Syrian plates. It also cites Lebanon's Al Jadeed, which reported that army intelligence arrested two Syrians fleeing the scene.",
+    "detail": "The Lebanese army said an initial on-site inspection showed no weapons or munitions in the bus. Israel's military said it struck a weapons shipment for Hezbollah on Wednesday, Dec 30, 2026, meant for attacks on Israeli soldiers and civilians. Hezbollah rejected the claim. An Israeli drone strike set the Syrian-registered bus on fire on the Beddawi highway. No casualties were reported. The army said it detained two Syrians who fled just before the strike. Al Jazeera reports it was the first Israeli attack on northern Lebanon since June.",
     "whyItMatters": "The strike reached Tripoli, in Lebanon's far north, four days after Israel killed Hezbollah's military commander near Beirut.",
     "sources": [
       {
@@ -90,11 +90,45 @@
         "url": "https://www.jpost.com/israel-news/defense-news/article-919837",
         "pole": "western",
         "publishedAt": "2026-12-30T14:49:14Z"
+      },
+      {
+        "name": "Naharnet",
+        "tier": 2,
+        "url": "https://www.naharnet.com/stories/en/324754-israel-strikes-bus-carrying-hezbollah-weapons-near-tripoli",
+        "pole": "middle_eastern"
+      },
+      {
+        "name": "JNS",
+        "tier": 3,
+        "url": "https://www.jns.org/news/israel-news/idf-strikes-hezbollah-bound-arms-shipment-deep-in-lebanon",
+        "pole": "western",
+        "publishedAt": "2026-12-30T18:24:26Z"
+      },
+      {
+        "name": "Daily Sabah",
+        "tier": 2,
+        "url": "https://www.dailysabah.com/world/mid-east/hezbollah-rejects-israels-claims-strike-targeted-arms",
+        "pole": "middle_eastern",
+        "publishedAt": "2026-12-30T19:14:00Z"
+      },
+      {
+        "name": "Al Jazeera",
+        "tier": 2,
+        "url": "https://www.aljazeera.com/news/2026/12/30/israeli-strike-in-tripoli-marks-first-attack-in-northern-lebanon-since-june",
+        "pole": "middle_eastern",
+        "publishedAt": "2026-12-30T20:40:36Z"
+      },
+      {
+        "name": "Arab News",
+        "tier": 2,
+        "url": "https://www.arabnews.com/middle-east/un-chief-calls-for-israeli-withdrawal-from-lebanon-as-peacekeeping-mandate-expires-after-48-years-3018355",
+        "pole": "middle_eastern",
+        "publishedAt": "2026-12-30T23:31:03Z"
       }
     ],
-    "eventConfidence": "official_claim",
+    "eventConfidence": "disputed",
     "confidence": "medium",
-    "confidenceReason": "The account of the cargo and its intended recipient is the Israeli military's. The Reuters article page could not be opened; its post and link card were read, as was the Jerusalem Post article.",
+    "confidenceReason": "The strike is widely reported. The account of the cargo and its intended recipient is the Israeli military's; Hezbollah denies it, and the Lebanese army reported no weapons in its initial inspection.",
     "media": [
       {
         "type": "image",
@@ -108,7 +142,27 @@
         "bytes": 48264
       }
     ],
-    "lastUpdated": "2026-12-30T17:26:28Z",
-    "status": "unverified"
+    "lastUpdated": "2026-12-30T23:59:02Z"
+  },
+  {
+    "id": "guterres-calls-israeli-withdrawal-unifil-mandate-ends-dec-30",
+    "year": "Dec 30, 2026",
+    "title": "UN chief calls for Israeli withdrawal from Lebanon on the eve of UNIFIL mandate's end",
+    "type": "diplomacy.statement",
+    "detail": "Secretary-General António Guterres spoke on Wednesday, Dec 30, 2026, a day before the mandate of the UN Interim Force in Lebanon (UNIFIL) ends. He called for a full ceasefire and for Israeli forces to leave all areas north of the Blue Line. He also said the Lebanese state should extend its authority across the country and non-state armed groups should be disarmed. UNIFIL, created in 1978, is to withdraw over one year. UN peacekeeping chief Jean-Pierre Lacroix said the risk of a security vacuum \"is real.\"",
+    "whyItMatters": "UNIFIL's mandate ends after 48 years while Israeli troops still hold a strip of southern Lebanon about 10 km deep.",
+    "sources": [
+      {
+        "name": "Arab News",
+        "tier": 2,
+        "url": "https://www.arabnews.com/middle-east/un-chief-calls-for-israeli-withdrawal-from-lebanon-as-peacekeeping-mandate-expires-after-48-years-3018355",
+        "pole": "middle_eastern",
+        "publishedAt": "2026-12-30T23:31:03Z"
+      }
+    ],
+    "eventConfidence": "official_claim",
+    "confidence": "medium",
+    "lastUpdated": "2026-12-30T23:59:02Z",
+    "media": []
   }
 ]

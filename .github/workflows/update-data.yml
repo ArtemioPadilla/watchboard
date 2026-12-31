@@ -141,7 +141,7 @@ jobs:
             # A frozen tracker (scripts/lib/freezer.ts) stays `active` for the
             # site but takes no automatic update until the light scan thaws it,
             # which dispatches this workflow for its slug (the manual path above).
-            STATUS=$(node -e "const c = JSON.parse(require('fs').readFileSync('$config','utf8')); console.log(c.status === 'active' && c.frozen ? 'frozen' : c.status)")
+            STATUS=$(node -e "const c = JSON.parse(require('fs').readFileSync('$config','utf8')); console.log(c.catchAll ? 'catch-all' : c.status === 'active' && c.frozen ? 'frozen' : c.status)")
             # Interval: escalation[step] (or updateIntervalDays). The step is
             # the adaptive cadence's (public/_metrics/cadence.json, written by
             # this workflow's finalize from visits and the activity pulse),

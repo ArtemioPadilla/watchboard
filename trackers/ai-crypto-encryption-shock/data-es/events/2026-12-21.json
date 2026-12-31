@@ -48,5 +48,41 @@
       }
     ],
     "eventConfidence": "verified"
+  },
+  {
+    "id": "meta-pqc-migration-end-2027-whatsapp",
+    "year": "Dec 21, 2026",
+    "title": "Meta busca terminar las actualizaciones poscuánticas a fines de 2027 y comienza el despliegue en WhatsApp",
+    "type": "computing",
+    "detail": "Meta dijo que está acelerando su transición a la criptografía poscuántica y planea completar las mitigaciones previstas a fines de 2027, empezando por los sistemas críticos. Ha comenzado a añadir protección híbrida, que superpone nuevos algoritmos a los existentes, al cifrado de extremo a extremo de WhatsApp, primero en los mensajes individuales en celulares y web. Más superficies seguirán en el primer semestre de 2027. Meta citó los avances de los laboratorios de IA en cuanto al costo de cómputo para romper los algoritmos estándar, aunque señaló que esto no significa que el cifrado pueda romperse ahora.",
+    "whyItMatters": "Microsoft también apunta a fines de 2027, y el cambio de WhatsApp empieza a aplicar la nueva protección a los mensajes privados entre usuarios.",
+    "sources": [
+      {
+        "name": "Engineering at Meta",
+        "tier": 4,
+        "url": "https://engineering.fb.com/2026/12/21/security/accelerating-metas-migration-to-post-quantum-cryptography/",
+        "pole": "western"
+      },
+      {
+        "name": "Ynetnews",
+        "tier": 2,
+        "url": "https://www.ynetnews.com/tech-and-digital/article/rkjblc511xx",
+        "pole": "middle_eastern"
+      }
+    ],
+    "media": [
+      {
+        "type": "image",
+        "url": "https://www.ynetnews.com/tech-and-digital/article/rkjblc511xx",
+        "thumbnail": "https://ynet-pic1.yit.co.il/cdn-cgi/image/format=auto/picserver6/crop_images/2026/12/24/ByU0vI9Z7g/ByU0vI9Z7g_0_0_2500_1406_0_x-large.jpg",
+        "caption": "WhatsApp post-quantum encryption",
+        "source": "Ynetnews",
+        "width": 1024,
+        "height": 576,
+        "format": "webp",
+        "bytes": 14380
+      }
+    ],
+    "eventConfidence": "official_claim"
   }
 ]

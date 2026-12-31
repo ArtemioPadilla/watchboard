@@ -26,7 +26,7 @@ import { eventLink, spanishPagesOf } from '../../src/lib/event-link';
 import { loadTrackerData } from '../../src/lib/data';
 import { localText, topicName } from '../../src/lib/local-text';
 import { flattenTimelineEvents } from '../../src/lib/timeline-utils';
-import { headlineEvent, latestRows, SECTION_ANCHOR, TOPIC_SECTIONS } from '../../src/lib/topic-view';
+import { headlineEvent, latestRows, SECTION_ANCHOR, shownTitle, TOPIC_SECTIONS } from '../../src/lib/topic-view';
 import { FRAME_ORDER } from '../../src/lib/page-frame';
 import { topicStory } from '../../src/lib/topic-stories';
 import { decodeEntities } from '../../src/lib/html-entities';
@@ -152,7 +152,10 @@ describe(`/${SLUG}/ in every locale`, () => {
       // It was on the screen four times: header, hero, latest events and ticker.
       // The headline may be an event's own title: the list of what is new then says it too, once.
       const headline = text(meta.heroHeadline).slice(0, 60);
-      const isEvent = timeline.some((era) => era.events.some((e) => text(e.title).startsWith(headline)));
+      const names = (d: { meta: typeof meta; timeline: typeof timeline }): boolean =>
+        d.timeline.some((era) => era.events.some((e) => text(e.title).startsWith(text(d.meta.heroHeadline).slice(0, 60))));
+      // In French and Portuguese the loader may leave that event in English while the page has its title translated.
+      const isEvent = names({ meta, timeline }) || names(loadTrackerData(SLUG, loadTrackerConfig(SLUG)!.eraLabel));
       const times = body.split(headline).length - 1;
       expect(times).toBeGreaterThanOrEqual(1);
       expect(times).toBeLessThanOrEqual(isEvent ? 2 : 1);
@@ -357,7 +360,9 @@ describe('English fallback text on localized pages carries lang="en"', () => {
 
       const ids = new Set(fb.eventIds);
       const events = flattenTimelineEvents(data.timeline);
-      const rows = latestRows(events, { slug: SLUG, locale, basePath: '/', except: headlineEvent(data.meta.heroHeadline, events)?.id, english: ids, spanish: spanishPagesOf(SLUG, events), say: (text) => localText(text, locale), told: editionTexts(SLUG, locale) });
+      const said = { locale, english: ids, say: (text: string) => localText(text, locale), told: editionTexts(SLUG, locale) };
+      const except = headlineEvent(data.meta.heroHeadline, events, (e) => shownTitle(e, said).text)?.id;
+      const rows = latestRows(events, { ...said, slug: SLUG, basePath: '/', except, spanish: spanishPagesOf(SLUG, events) });
       const list = block(page, /<section class="topic-latest"[\s\S]*?<\/section>/);
       expect([...list.matchAll(/data-event-id="([^"]+)"/g)].map((m) => m[1]), locale).toEqual(rows.map((r) => r.id));
       expect((list.match(/<span class="tl-row-title en-mark" lang="en">/g) ?? []).length, locale).toBe(rows.filter((r) => r.lang).length);

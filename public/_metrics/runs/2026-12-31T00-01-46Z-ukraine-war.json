@@ -1,0 +1,57 @@
+{
+  "timestamp": "2026-12-31T00:01:46Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "ukraine-war"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 1,
+    "titleOnly": 1,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 1,
+    "sharedArticleShare": 0,
+    "examples": [
+      {
+        "event": "ukraine-war/new-year-truce-russia-ukraine-takes-effect-dec-30-2026",
+        "other": "ukraine/russia-ukraine-swap-350-prisoners-each-dec-30-2026",
+        "rule": "titles agree (ON-06 rule 1), no shared article"
+      }
+    ]
+  },
+  "sourceFetch": [
+    {
+      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxORXduamtXSUhWaG5iX3M4blh0dFRfd1UyTFRaaVdEbXhXWk8xcE5SckJpcncyUERJN0YtcDhpODczMXBVRTdYZTY2UFZwelNfMng3ckxQOHd1emVJcEp0Rk9iRjlhd0ZJbVEyTEpLelRXWHdsUUdJQkkwcDFMWndwRUFVUW9wc0FVSXg3LUxTaUVzYi0zT1ZUQXY5YWFFbl9rSFZpTkFCLTBYZw?oc=5",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&at_campaign=rss",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.lanacion.com.ar/el-mundo/el-llamativo-mensaje-de-trump-a-putin-el-dia-de-una-ola-de-ataques-de-rusia-que-dejaron-a-kiev-a-nid30122026/",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://bsky.app/profile/thehindu.com/post/3n5vzinaadb25",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}

@@ -22,8 +22,10 @@ import {
   formatReport,
   type CheckOutcome,
 } from './lib/video-destinations.js';
+import { DEFAULT_API_BASE, DEFAULT_API_VERSION } from './lib/meta-publish.js';
 
-const META_API = 'https://graph.facebook.com/v21.0';
+// The publisher's own version, so the check tests what the nightly will call.
+const META_API = `${DEFAULT_API_BASE}/${process.env.META_GRAPH_API_VERSION || DEFAULT_API_VERSION}`;
 const GOOGLE_TOKEN = 'https://oauth2.googleapis.com/token';
 const YOUTUBE_API = 'https://www.googleapis.com/youtube/v3';
 

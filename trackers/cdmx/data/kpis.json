@@ -2,26 +2,30 @@
   {
     "id": "population_city",
     "label": "City Population (Proper)",
-    "value": "9.21M",
+    "value": "9.22M",
     "color": "blue",
-    "source": "INEGI Censo 2020 / CONAPO 2024 estimate",
+    "source": "INEGI Encuesta Intercensal 2025 (Sep 22, 2026)",
     "contested": false,
-    "delta": "+0.4% YoY",
-    "deltaNote": "City proper within 16 alcaldías; metro area ~22.5M",
-    "trend": "up",
-    "lastUpdated": "2026-04-25T00:00:00.000Z"
+    "delta": "+0.01M since 2020",
+    "deltaNote": "Sum of 9,165,819 residents in private homes and about 50,600 in collective dwellings, counted in late 2025. INEGI reports 0.0% average annual growth since 2020 for private-home residents.",
+    "trend": "stable",
+    "lastUpdated": "2026-12-30",
+    "sourceUrl": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/ei/EIC2025-def_CDMX.pdf",
+    "deltaDetail": {"value":0.01,"direction":"up","period":"since 2020"}
   },
   {
     "id": "metro_area_population",
     "label": "Metro Area Population",
-    "value": "22.5M",
+    "value": "22.8M",
     "color": "blue",
-    "source": "CONAPO 2024 / MacroTrends",
+    "source": "Sedatu, metropolitan program draft for consultation (2026)",
     "contested": false,
-    "delta": "+1.01% YoY",
-    "deltaNote": "World's 6th-largest metro area; 2nd-largest in Western Hemisphere",
+    "delta": "+0.6M since 2020",
+    "deltaNote": "Sedatu estimate of 22,758,489 residents for 2025 across 84 municipalities and boroughs, a boundary widened from 76 in 2026. The draft puts the 2020 census count at 22,191,698.",
     "trend": "up",
-    "lastUpdated": "2026-04-25T00:00:00.000Z"
+    "lastUpdated": "2026-12-30",
+    "sourceUrl": "https://pozmvm.sedatu.gob.mx/wp-content/uploads/2026/09/Consulta-Pblica_POZMVM-1.pdf",
+    "deltaDetail": {"value":0.6,"direction":"up","period":"since 2020"}
   },
   {
     "id": "homicide_rate_2024",
@@ -41,24 +45,27 @@
   {
     "id": "metro_daily_ridership",
     "label": "Metro Daily Ridership (STC)",
-    "value": "4.2M",
+    "value": "3.8M",
     "color": "green",
-    "source": "Sistema de Transporte Colectivo (STC) 2024",
+    "source": "El Universal, citing STC Metro (Nov 23, 2026)",
     "contested": false,
+    "contestNote": "Average over all 31 days of October 2026, when trips rose 2.43% from October 2025. The earlier 4.2M card figure may use a different basis, so no change is calculated.",
     "deltaNote": "2nd-largest metro in North America; 12 lines, 195 stations, 226 km",
     "trend": "up",
-    "lastUpdated": "2026-04-25T00:00:00.000Z"
+    "lastUpdated": "2026-12-30",
+    "sourceUrl": "https://www.eluniversal.com.mx/metropoli/metro-de-la-cdmx-registra-mas-de-118-millones-de-viajes-en-octubre-linea-2-concentra-mayor-afluencia/"
   },
   {
     "id": "gdp_national_share",
     "label": "Share of National GDP",
-    "value": "22%",
+    "value": "15.0%",
     "color": "green",
-    "source": "INEGI Cuentas Nacionales 2023",
+    "source": "INEGI, GDP by state 2025 (Dec 7, 2026)",
     "contested": false,
-    "deltaNote": "Metro area produces ~22% of Mexico's GDP; city proper ~15.8%. Largest economic zone in Latin America after São Paulo.",
+    "deltaNote": "Mexico City proper (16 boroughs) at 2025 current market prices, the largest share of any state. The earlier 22% card figure was a metro-area estimate, so this is not a like-for-like drop.",
     "trend": "stable",
-    "lastUpdated": "2026-04-25T00:00:00.000Z"
+    "lastUpdated": "2026-12-30",
+    "sourceUrl": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/pibent/PIBE2025_CP.pdf"
   },
   {
     "id": "cutzamala_reservoir_level",

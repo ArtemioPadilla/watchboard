@@ -355,7 +355,7 @@ jobs:
             WORK IT YOURSELF: you have Read and Write only. Do not start sub-agents (Task/Agent) or background tasks, and do not stop to "wait" for anything: when you stop, the run ends and nothing resumes.
 
             STEP 1 — read in parallel:
-            - /tmp/hourly-candidates.json — array of {title, source, matchedTracker, alsoTrackers?, feedOrigin, url, timestamp}. `timestamp` is the feed's publication time. `matchedTracker` is only a keyword guess; `alsoTrackers`, when present, lists other trackers that follow a person, group or place the headline names.
+            - /tmp/hourly-candidates.json — array of {title, source, matchedTracker, alsoTrackers?, feedOrigin, url, timestamp, wide?}. `timestamp` is the feed's publication time. `matchedTracker` is only a keyword guess; `alsoTrackers`, when present, lists other trackers that follow a person, group or place the headline names. `wide`, when present, marks a big story that no keyword matched: how many `outlets` tell it and other `headlines` of it. It often does belong to a tracker the keywords missed (a stampede in Nigeria, missiles on Kyiv): look for one first.
             - /tmp/hourly-context.json — {trackerSlug: [titles of events filed in the last 3 days]}
             - /tmp/hourly-context-urls.json — {trackerSlug: [source URLs those events cite]}
             - /tmp/tracker-catalog.json — every tracker: {slug, name, description, status, temporal, domain, region}
@@ -368,7 +368,8 @@ jobs:
 
             STEP 2 — for EACH candidate decide exactly one of:
             - "update" — a significant NEW development for an existing tracker whose status is "active". Choose the best slug from the catalog by its name and description, not just matchedTracker.
-            - "new_tracker" — a major story that no tracker in the catalog covers (check active and archived ones first). Needs suggestedSlug, suggestedDomain, suggestedRegion, suggestedName.
+            - "update" of "other-news" — news that no other active tracker covers and that a reader who follows the world would expect to find today: many deaths, a decision that affects millions, a company or a public figure known in many countries, science, a world-famous person's death. Use it for `wide` candidates and for any other of that weight. Never for local crime, sport results, celebrity private life, reviews, trailers, weather with no deaths, or a politician's remark: discard those however many outlets tell them. When the story also deserves a tracker of its own, decide "new_tracker" for it and list it under "other-news" in `updates` as well: a proposal waits for a person, the news should not.
+            - "new_tracker" — a major story that no tracker in the catalog covers (check active and archived ones first; "other-news" does not count as covering it) and that will go on for weeks. Needs suggestedSlug, suggestedDomain, suggestedRegion, suggestedName.
             - "discard" — opinion, analysis, explainer, feature, minor, duplicate, or OLD.
 
             DUPLICATE: discard when the candidate's URL is in hourly-context-urls.json, or when the same incident (same actors, place and action, in any wording) is already among that tracker's titles in hourly-context.json.
@@ -468,10 +469,15 @@ jobs:
         # content. parse-triage-plan.ts drops any that is not lowercase
         # kebab-case (S-01: `a";id;"` used to reach shell via ${{ }}), any
         # update for a tracker that does not exist, and any new_tracker that
-        # would overwrite one that does.
+        # would overwrite one that does. In savings mode a topic few people
+        # read gets one session a day; what waits is kept in heavy-state.json.
+        env:
+          SAVINGS_MODE: ${{ vars.SAVINGS_MODE }}
         run: |
           if [ -f /tmp/hourly-action-plan.json ]; then
-            npx tsx scripts/ci/parse-triage-plan.ts /tmp/hourly-action-plan.json /tmp/triage-plan.json
+            npx tsx scripts/ci/parse-triage-plan.ts /tmp/hourly-action-plan.json /tmp/triage-plan.json \
+              --state public/_hourly/heavy-state.json --candidates /tmp/hourly-candidates.json \
+              --queue public/_hourly/pending-candidates.json
           else
             echo "has_actions=false" >> "$GITHUB_OUTPUT"
             echo "plan_json=[]" >> "$GITHUB_OUTPUT"

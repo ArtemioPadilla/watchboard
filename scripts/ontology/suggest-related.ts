@@ -62,7 +62,7 @@ export function loadCorpus(trackersDir: string): Loaded {
     if (!fs.existsSync(cfgPath)) continue;
     const text = fs.readFileSync(cfgPath, 'utf8');
     const cfg = JSON.parse(text) as Record<string, any>;
-    if (cfg.status === 'draft') continue; // not built: nothing may link to it
+    if (cfg.status === 'draft' || cfg.catchAll) continue; // not built: nothing may link to it
     texts.set(slug, text);
     current.set(slug, Array.isArray(cfg.related) ? cfg.related : []);
     facts.set(slug, {

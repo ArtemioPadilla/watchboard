@@ -542,9 +542,20 @@ announced; approving one only moves it ahead in X's order.
 
 1. **`X_AUTO_MODE=rules`** — X then posts by rules, ≤ 3 a day. First the
    X-side steps and the preview in "X" → "Turning it on".
-2. **`META_PAGE_ACCESS_TOKEN`** (secret) + **`META_IG_USER_ID`**,
-   **`META_FB_PAGE_ID`** (variables) — all three or Instagram and Facebook
-   stay off. Partial configuration is detected and reported, not guessed at.
+2. **`META_PAGE_ACCESS_TOKEN`** (secret) with **`META_IG_USER_ID`** (variable)
+   turns on Instagram; with **`META_FB_PAGE_ID`** (variable), the Facebook
+   Page. Either works without the other. The posts are in English.
+
+   Read in Meta's documentation on 30 Dec 2026: the Instagram account must be
+   professional (business or creator) and connected to a Facebook Page; an app
+   that serves only an account you manage needs Standard Access, so no App
+   Review; the permissions are `instagram_basic`, `instagram_content_publish`,
+   `pages_read_engagement` and `pages_show_list` (`pages_manage_posts` too for
+   the Facebook Page). Use the long-lived **Page** token, which has no
+   expiration date: a user token stops working after about 60 days.
+   Not settled by those pages: whether the app must be in Live mode for the
+   public to see the posts, and whether Meta follows the redirect of a GitHub
+   release URL. The first post answers both.
 
    After setting them, run the **Video Destinations Check** workflow
    (manual dispatch, read-only). It reports which destinations are

@@ -447,7 +447,7 @@ function loadActiveTrackers(): TrackerInfo[] {
     if (!existsSync(configPath)) continue;
     try {
       const config = JSON.parse(readFileSync(configPath, 'utf8'));
-      if (config.status !== 'active') continue;
+      if (config.status !== 'active' || config.catchAll) continue;
       trackers.push({
         slug,
         searchContext: config.ai?.searchContext ?? config.name ?? slug,
@@ -668,12 +668,12 @@ async function pollGdelt(
 
 /** A JSON array with one candidate per line (see the triage file's writer). */
 export function candidatesFileText(candidates: readonly Candidate[]): string {
-  return candidates.length ? `[\n${candidates.map((c) => JSON.stringify(c)).join(',\n')}\n]\n` : '[]\n';
+  return candidates.length ? `[\n${candidates.map((c) => JSON.stringify(c.wide ? { ...c, wide: { outlets: c.wide.outlets, headlines: c.wide.headlines } } : c)).join(',\n')}\n]\n` : '[]\n';
 }
 
 /** The light scan's keyword indices over the active trackers (keyword-match.ts). */
 function activeTrackerIndices(): Map<string, KeywordIndex> {
-  const trackers = loadAllTrackers().filter((t) => t.status === 'active');
+  const trackers = loadAllTrackers().filter((t) => t.status === 'active' && !t.catchAll);
   return buildKeywordIndices(trackers.map((t) => ({
     slug: t.slug,
     keywords: [...(Array.isArray(t.tags) ? t.tags : []), ...(t.name ? [t.name] : [])],

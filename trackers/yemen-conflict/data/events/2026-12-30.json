@@ -80,9 +80,9 @@
   {
     "id": "tanker-struck-projectile-jazan-refinery-dec-30",
     "year": "Dec 30, 2026",
-    "title": "Projectile strikes tanker at Saudi Aramco's Jazan refinery, UK maritime agency says",
+    "title": "Houthis say they struck a tanker at Saudi Arabia's Jazan port",
     "type": "attack",
-    "detail": "An unidentified projectile struck a tanker at the Saudi Aramco refinery in Jazan before dawn on Wednesday, the UK Maritime Trade Operations agency (UKMTO) said. The incident was reported at 4:46 a.m. local time. The crew were safe and no environmental impact was identified. The agency did not say who was responsible. Saudi Civil Defense issued an alert about potential danger in Jazan and later said the threat had passed. It was not clear whether the alert and the tanker strike were related.",
+    "detail": "Houthi military spokesperson Yahya Saree said on Wednesday that the group targeted Jazan port \"and an oil tanker inside\", causing fires and damage. The UK Maritime Trade Operations agency (UKMTO) had earlier reported that an unknown projectile struck a tanker at the Saudi Aramco refinery in Jazan. The incident was reported at 4:46 a.m. local time. The crew were safe and no environmental impact was identified. Saree said the group carried out four operations, also targeting a power station, Abha International Airport and a second port. Saudi Civil Defense issued a Jazan danger alert and later said the threat had passed. It was not clear whether the alert and the tanker strike were related.",
     "whyItMatters": "The strike came after the Houthis told seven Saudi Red Sea ports, Jazan among them, to evacuate and warned that ships ignoring this could be targeted.",
     "sources": [
       {
@@ -105,10 +105,53 @@
         "url": "https://www.bairdmaritime.com/security/incidents/acts-of-war/tanker-hit-at-jazan-aramco-refinery-as-saudi-authorities-clear-threat",
         "pole": "international",
         "publishedAt": "2026-12-30T09:49:18Z"
+      },
+      {
+        "name": "Middle East Eye",
+        "tier": 2,
+        "url": "https://www.middleeasteye.net/live-blog/live-blog-update/yemens-houthis-say-they-struck-tanker-saudi-port",
+        "pole": "middle_eastern",
+        "publishedAt": "2026-12-30T19:20:26Z"
       }
     ],
     "media": [],
     "confidence": "high",
-    "eventConfidence": "verified"
+    "eventConfidence": "verified",
+    "confidenceReason": "The hit on the tanker is reported by UKMTO. Houthi responsibility and the other three operations rest on the group's own statement, as reported by Middle East Eye.",
+    "lastUpdated": "2026-12-30T20:41:54Z"
+  },
+  {
+    "id": "houthis-urge-evacuation-al-majdoul-tower-riyadh-dec-30",
+    "year": "Dec 30, 2026",
+    "title": "Houthis tell people to evacuate Riyadh's Al Majdoul Tower, calling it a target",
+    "type": "threat",
+    "detail": "In a statement early on Thursday, local time, Yemen's Houthis urged people to leave Al Majdoul Tower immediately. They said the 54-story commercial skyscraper on King Fahd Road had become a target for their forces.",
+    "whyItMatters": "The Houthis told seven Saudi Red Sea ports to evacuate this week; this warning names a commercial skyscraper in the capital, Riyadh.",
+    "sources": [
+      {
+        "name": "Reuters",
+        "tier": 2,
+        "url": "https://www.reuters.com/world/middle-east/yemens-houthis-urge-evacuation-riyadh-commercial-tower-say-it-is-target-2026-12-30/",
+        "pole": "western"
+      }
+    ],
+    "media": [
+      {
+        "type": "image",
+        "url": "https://www.reuters.com/world/middle-east/yemens-houthis-urge-evacuation-riyadh-commercial-tower-say-it-is-target-2026-12-30/",
+        "thumbnail": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreier5zjgmmzq4aj7axepsq4m5gyvigwysw2c23yb3px2i45rtlwj5e",
+        "caption": "Houthi warning over a Riyadh commercial tower",
+        "source": "Reuters",
+        "width": 1000,
+        "height": 523,
+        "format": "webp",
+        "bytes": 20498
+      }
+    ],
+    "confidence": "high",
+    "eventConfidence": "official_claim",
+    "confidenceReason": "The warning is the Houthis' own statement, reported by Reuters. The Reuters article page could not be opened, so Reuters' own post and link summary were used. The statement came early on Thursday Dec 31 local time (Dec 30 UTC). No Saudi response was in the text read.",
+    "lastUpdated": "2026-12-30T23:58:56Z",
+    "status": "unverified"
   }
 ]

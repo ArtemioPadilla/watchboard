@@ -1,12 +1,85 @@
 [
   {
-    "date": "2026-04-13",
-    "title": "Última hora: Cámara de Diputados aprueba reforma electoral 'Plan B' de Sheinbaum 377–102",
-    "summary": "La Cámara de Diputados de México aprobó la reforma electoral revisada de la presidenta Claudia Sheinbaum ('Plan B') con 377 votos a favor y 102 en contra, respaldada por Morena y Movimiento Ciudadano.",
+    "date": "2026-12-23",
+    "title": "Actualización de la historia política de México — 23 dic 2026",
+    "summary": "El PAN y el PRI registraron ante el INE el 19 de diciembre la coalición “México Merece Más” para 163 de los 300 distritos federales en las elecciones intermedias de 2027, y anunciaron candidaturas conjuntas a gobernador en seis estados. Movimiento Ciudadano irá solo, mientras que Morena, el PT y el PVEM han registrado su propia coalición en cuatro estados.",
+    "sectionsUpdated": [
+      "events",
+      "kpis"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-23T14:30:06Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
+    "date": "2026-12-22",
+    "title": "Última hora: el PAN y el PRI registran su alianza ante el INE para las elecciones de 2027, y la presidenta…",
+    "summary": "El PAN y el PRI registraron su alianza ante el INE para las elecciones de 2027, y la presidenta Sheinbaum dijo que ambos partidos deben explicarla tras haberse negado a competir en coalición, informó Infobae el 22 de diciembre.",
+    "summaryEs": "El PAN y el PRI registraron su alianza ante el INE para las elecciones de 2027, y la presidenta Sheinbaum dijo que ambos partidos deben explicarla tras negarse a ir en coalición, informó Infobae el 22 de diciembre.",
     "sectionsUpdated": [
       "events",
       "meta"
     ],
-    "source": "breaking"
+    "source": "breaking",
+    "eventIds": [
+      "sheinbaum-pan-pri-alliance-explain-2027"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-22T16:11:02.321Z",
+      "pipeline": "hourly-scan"
+    }
+  },
+  {
+    "date": "2026-12-21",
+    "title": "Actualización de la historia política de México — lun 21 dic 2026",
+    "summary": "El PAN y el PRI anuncian candidaturas conjuntas a gobernador en seis estados para 2027; MC irá solo.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-23T14:39:43.170Z",
+      "pipeline": "ensure-digests"
+    }
+  },
+  {
+    "date": "2026-12-20",
+    "title": "Última hora: el PRI y el PAN de México pactan una coalición para las elecciones de diputados federales de 2027, en las que competirán…",
+    "summary": "El PRI y el PAN de México pactaron una coalición para las elecciones de diputados federales de 2027, en las que competirán juntos en 163 de los 300 distritos electorales, informó El Universal el 19 de diciembre de 2026.",
+    "summaryEs": "El PRI y el PAN acordaron una coalición para las elecciones federales de diputados de 2027 y competirán juntos en 163 de los 300 distritos electorales, informó El Universal el 19 de diciembre de 2026.",
+    "sectionsUpdated": [
+      "events",
+      "meta"
+    ],
+    "source": "breaking",
+    "eventIds": [
+      "pri-pan-coalition-2027-deputies"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-20T04:21:50.392Z",
+      "pipeline": "hourly-scan"
+    }
+  },
+  {
+    "date": "2026-12-19",
+    "title": "Actualización de la historia política de México — sáb 19 dic 2026",
+    "summary": "El PRI y el PAN pactan coalición para las elecciones de diputados federales de 2027.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-20T14:46:22.232Z",
+      "pipeline": "ensure-digests"
+    }
   }
 ]

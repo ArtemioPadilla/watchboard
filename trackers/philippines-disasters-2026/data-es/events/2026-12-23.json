@@ -1,21 +1,97 @@
 [
   {
-    "id": "kanlaon-alert-level-3-dec-23",
+    "id": "kanlaon-evacuations-negros-dec-23",
     "year": "Dec 23, 2026",
-    "title": "La alerta del volcán Kanlaon sube al nivel 3 mientras un enjambre sísmico provoca evacuaciones",
-    "type": "disaster.hazard",
-    "detail": "Volcano Discovery informó el 23 de dic. que el nivel de alerta del volcán Kanlaon, en Filipinas, subió al nivel 3 mientras un enjambre sísmico provocaba evacuaciones.",
+    "title": "Autoridades de Negros comienzan a alejar familias del volcán Kanlaon",
+    "type": "evacuation",
+    "detail": "Los gobiernos locales de Negros iniciaron evacuaciones preventivas el 23 de diciembre. La Oficina de Defensa Civil (OCD) identificó 5,704 familias, o 17,338 personas, en Bago, La Carlota, La Castellana y Canlaon. Para el 24 de diciembre, la ciudad de La Carlota tenía 724 personas del barangay Ara-al en cuatro centros de evacuación, informa Daily Tribune. El departamento de bienestar social (DSWD) contabiliza 3,543 personas aún desplazadas en la región de la isla de Negros, informa GMA News.",
+    "whyItMatters": "Las evacuaciones sacan de sus casas a familias de las laderas del volcán en los días previos a Navidad.",
     "sources": [
       {
-        "name": "Google News (Volcano Discovery)",
-        "tier": 4,
-        "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxOT0J4MnNrUFlEQWctbS1pOW92R2MtYkVmWXJaUDJlVFhkNC1qSW5YdDc1MDJJTjFwYUpNc2pVR0JqZnBpanhMMDFsNjUzemtPaEhpOUw2dHl4cnp6TEJuUVF2V0xoR2ZXOFc2SzRmM0NHUGRSUlZqVE9SSEpMQjRrVUlmZllUdWVOOFhUcFZjT2piZzZEWEJ4RTg5WjdlcktBRmJTLW42dGlhWjZ1aWkxS2NXeTJtXzhxVXY0Wld6NWVNd1dCRWhKYXIxdjdDQlBoYl96Qkh2Y09aalJvZGFDRDcwWQ?oc=5",
+        "name": "Philippine News Agency",
+        "tier": 1,
+        "url": "https://www.pna.gov.ph/article/kanlaon-now-under-alert-level-3-negocc-lgus-enforce-preemptive-evacuation",
+        "pole": "international",
+        "publishedAt": "2026-12-23T11:23:37Z"
+      },
+      {
+        "name": "Inquirer",
+        "tier": 2,
+        "url": "https://newsinfo.inquirer.net/2362608/in-negros-evacuation-starts-around-kanlaon",
+        "pole": "international"
+      },
+      {
+        "name": "Philstar",
+        "tier": 2,
+        "url": "https://www.philstar.com/nation/2026/12/24/2578749/preemptive-evacuation-begins-amid-kanlaon-unrest",
+        "pole": "international"
+      },
+      {
+        "name": "Daily Tribune",
+        "tier": 3,
+        "url": "https://tribune.net.ph/2026/12/25/724-residents-evacuated-as-mt-kanlaon-remains-on-alert-level-3",
+        "pole": "international",
+        "publishedAt": "2026-12-25T02:47:07Z"
+      },
+      {
+        "name": "GMA News",
+        "tier": 2,
+        "url": "https://www.gmanetwork.com/news/topstories/regions/1013685/phivolcs-218-volcanic-earthquakes-logged-in-kanlaon/story/",
+        "pole": "international",
+        "publishedAt": "2026-12-25T04:13:42Z"
+      }
+    ],
+    "confidence": "high",
+    "eventConfidence": "verified",
+    "media": [
+      {
+        "type": "image",
+        "url": "https://newsinfo.inquirer.net/2362608/in-negros-evacuation-starts-around-kanlaon",
+        "thumbnail": "https://newsinfo.inquirer.net/files/2026/12/Regions1356160-1200x900.jpeg",
+        "caption": "Evacuation starts around Kanlaon in Negros",
+        "source": "Inquirer",
+        "width": 1200,
+        "height": 900,
+        "format": "jpeg",
+        "bytes": 132143
+      }
+    ]
+  },
+  {
+    "id": "lpg-kerosene-excise-suspension-dec-23",
+    "year": "Dec 23, 2026",
+    "title": "Marcos suspende los impuestos especiales al gas LP y al queroseno hasta por tres meses",
+    "type": "policy",
+    "detail": "El presidente Ferdinand Marcos Jr. firmó el 23 de diciembre la Orden Ejecutiva (EO) 132, que suspende por tercera vez en 2026 los impuestos especiales al gas licuado de petróleo (gas LP) y al queroseno. El Inquirer calcula el alivio en ₱3.30 por kilogramo de gas LP y ₱5.60 por litro de queroseno. El departamento de energía certificó que el promedio de 30 días del crudo Dubái fue de 87.44 dólares por barril, por encima del umbral legal de 80 dólares. Las tasas normales volverán después de tres meses, o antes si ese promedio cae por debajo de 80 dólares.",
+    "whyItMatters": "La orden elimina el impuesto especial al gas LP y al queroseno mientras los altos precios de los combustibles siguen pesando sobre los hogares.",
+    "sources": [
+      {
+        "name": "Inquirer",
+        "tier": 2,
+        "url": "https://newsinfo.inquirer.net/2362796/marcos-suspends-lpg-kerosene-excise-taxes-for-3rd-time",
+        "pole": "international"
+      },
+      {
+        "name": "Philstar",
+        "tier": 2,
+        "url": "https://www.philstar.com/headlines/2026/12/25/2579053/marcos-jr-suspends-excise-tax-lpg-kerosene",
         "pole": "international"
       }
     ],
-    "status": "unverified",
-    "eventConfidence": "unverified",
-    "confidenceReason": "Only an aggregator link (tier 4) carrying the headline was available; the original Volcano Discovery page could not be opened and no PHIVOLCS statement was read.",
-    "media": []
+    "confidence": "high",
+    "eventConfidence": "verified",
+    "media": [
+      {
+        "type": "image",
+        "url": "https://www.philstar.com/headlines/2026/12/25/2579053/marcos-jr-suspends-excise-tax-lpg-kerosene",
+        "thumbnail": "https://media.philstar.com/photos/2026/12/24/gas_2026-12-24_20-27-25.jpg",
+        "caption": "File photo accompanying the report on the excise tax suspension",
+        "source": "Philstar",
+        "width": 1000,
+        "height": 666,
+        "format": "jpeg",
+        "bytes": 128294
+      }
+    ]
   }
 ]

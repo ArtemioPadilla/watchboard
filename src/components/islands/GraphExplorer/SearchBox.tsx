@@ -23,7 +23,7 @@ interface Props {
 }
 
 export function kindLabel(k: 'e' | 't' | 'h', sub: string | undefined, locale: ExplorerLocale): string {
-  if (k === 't') return xs('kindTracker', locale);
+  if (k === 't') return `${xs('kindTracker', locale)}${sub === 'story' || sub === 'field' ? ` · ${xs(sub === 'story' ? 'topicStory' : 'topicField', locale)}` : ''}`;
   if (k === 'h') return xs('kindHappening', locale);
   const key = `kind_${sub}` as ExplorerStringKey;
   return sub && ['kind_person', 'kind_organization', 'kind_armed_group', 'kind_state', 'kind_place'].includes(key) ? xs(key, locale) : xs('kindEntity', locale);

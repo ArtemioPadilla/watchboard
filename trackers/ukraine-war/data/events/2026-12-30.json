@@ -215,16 +215,23 @@
   {
     "id": "ukrainian-drone-attack-kursk-region-kills-ten-dec-30-2026",
     "year": "Dec 30, 2026",
-    "title": "Ukrainian drone attack kills 10 in Russia's Kursk region, governor says",
+    "title": "Ukrainian drone attack kills 18 in Russia's Kursk region, governor says",
     "type": "conflict.assault",
-    "detail": "At least 27 people were also wounded, Regional Governor Alexander Khinshtein said on Wednesday, Dec. 30, according to Reuters.",
-    "whyItMatters": "The deaths inside Russia were reported on the day a New Year truce between Russia and Ukraine is due to start.",
+    "detail": "Regional Governor Alexander Khinshtein reported 18 dead and 40 injured in the town of Lgov late on Wednesday, Dec. 30. Reuters had earlier carried his count of 10 dead and at least 27 wounded.",
+    "whyItMatters": "The deaths inside Russia were reported on the day a New Year truce between Russia and Ukraine took effect.",
     "sources": [
       {
         "name": "Reuters",
         "tier": 2,
         "url": "https://www.reuters.com/world/ten-people-killed-ukrainian-attack-russias-kursk-region-governor-says-2026-12-30/",
         "pole": "western"
+      },
+      {
+        "name": "Kyiv Independent",
+        "tier": 2,
+        "url": "https://kyivindependent.com/russian-governor-claims-ukrainian-attack-on-kursk-oblast-killed-18-injured-40/",
+        "pole": "western",
+        "publishedAt": "2026-12-30T22:25:54Z"
       }
     ],
     "media": [
@@ -245,8 +252,8 @@
     ],
     "confidence": "medium",
     "eventConfidence": "official_claim",
-    "confidenceReason": "Reuters post and link summary relaying the Kursk regional governor's figures. The day of the attack itself is not stated, so it is filed under the report's day.",
-    "lastUpdated": "2026-12-30T14:11:10Z"
+    "confidenceReason": "Reuters and Kyiv Independent relaying the Kursk regional governor's figures; the newest toll is the governor's and was not independently verified.",
+    "lastUpdated": "2026-12-30T23:58:57Z"
   },
   {
     "id": "zelensky-says-russia-used-north-korean-missiles-mass-attack-dec-30-2026",
@@ -314,21 +321,28 @@
         "url": "https://www.cp24.com/news/world/2026/12/30/russia-knocks-out-power-and-water-supply-in-parts-of-ukraine-ahead-of-pow-swap-and-brief-truce/",
         "pole": "western",
         "publishedAt": "2026-12-30T14:35:33Z"
+      },
+      {
+        "name": "BBC",
+        "tier": 2,
+        "url": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&at_campaign=rss",
+        "pole": "western",
+        "publishedAt": "2026-12-30T21:03:27Z"
       }
     ],
     "confidence": "high",
     "eventConfidence": "official_claim",
-    "confidenceReason": "The 350 figure is Russia's Defense Ministry's, carried by CBS News, RTE and AP; no Ukrainian confirmation of the Dec 30 number was read.",
-    "lastUpdated": "2026-12-30T14:11:53Z",
+    "confidenceReason": "The 350 figure is Russia's Defense Ministry's, carried by CBS News, RTE and AP; BBC reports 700 men swapped in the first phase.",
+    "lastUpdated": "2026-12-30T23:58:57Z",
     "media": []
   },
   {
     "id": "ukrainian-strike-lgov-kursk-kills-ten-dec-30-2026",
     "year": "Dec 30, 2026",
-    "title": "Ukrainian strike on Lgov in Russia's Kursk region kills 10, governor says",
+    "title": "Death toll from Ukrainian strike on Russia's Lgov rises to 18, governor says",
     "type": "conflict.assault",
-    "detail": "Governor Alexander Khinshtein said the strike on Wednesday, Dec. 30, killed eight civilians and two police officers and wounded 27. Eight of the dead were at a grocery store and two at a police station. A defunct school was also damaged, and a square near the train station was hit. He warned that the toll could rise. Nearly 35,000 customers in 119 communities across the region lost electricity. Early reports had given three dead.",
-    "whyItMatters": "The deaths in Russia's Kursk border region came hours before a New Year truce between the two countries was due to start.",
+    "detail": "Governor Alexander Khinshtein said late on Wednesday, Dec. 30, that the attack on the Kursk region town killed 18 people and injured 40; he had earlier reported 10, then 15. A grocery store, a bus station and two police facilities were hit. A four-year-old girl and her mother were killed while shopping, as were three store employees. Six people, mostly police officers, were found dead under a police department's rubble, including the local police chief. Five apartment buildings and a private home were damaged. Russian Foreign Ministry spokesperson Maria Zakharova accused Kyiv of seeking to undermine the New Year truce. Ukraine has not publicly commented.",
+    "whyItMatters": "The deaths in Russia's Kursk border region came hours before a New Year truce between the two countries took effect.",
     "sources": [
       {
         "name": "Meduza",
@@ -349,20 +363,49 @@
         "tier": 2,
         "url": "https://www.rferl.org/a/russia-attacks-ukraine-ahead-of-ceasefire-and-pow-exchange/33930537.html",
         "pole": "western"
+      },
+      {
+        "name": "Kyiv Independent",
+        "tier": 2,
+        "url": "https://kyivindependent.com/russian-governor-claims-ukrainian-attack-on-kursk-oblast-killed-18-injured-40/",
+        "pole": "western",
+        "publishedAt": "2026-12-30T22:25:54Z"
+      },
+      {
+        "name": "BBC",
+        "tier": 2,
+        "url": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&at_campaign=rss",
+        "pole": "western",
+        "publishedAt": "2026-12-30T21:03:27Z"
       }
+    ],
+    "weaponTypes": [
+      "drone"
     ],
     "confidence": "medium",
     "eventConfidence": "official_claim",
-    "confidenceReason": "Casualty figures come from the Kursk regional governor, relayed by Meduza and CBS News; no Ukrainian comment was read.",
-    "lastUpdated": "2026-12-30T14:11:53Z",
-    "media": []
+    "confidenceReason": "Casualty figures come from the Kursk regional governor, relayed by the Kyiv Independent and BBC; the Kyiv Independent could not verify them and Ukraine had not commented.",
+    "lastUpdated": "2026-12-30T23:58:57Z",
+    "media": [
+      {
+        "type": "image",
+        "url": "https://kyivindependent.com/russian-governor-claims-ukrainian-attack-on-kursk-oblast-killed-18-injured-40/",
+        "thumbnail": "https://assets.kyivindependent.com/content/images/2026/12/photo_2026-12-30_09-08-48_20261230-220028_20261230-220100-16x9.jpg",
+        "caption": "Image published with the report",
+        "source": "Kyiv Independent",
+        "width": 1200,
+        "height": 675,
+        "format": "jpeg",
+        "bytes": 158361
+      }
+    ]
   },
   {
     "id": "trump-says-spoke-putin-hails-prisoner-exchanges-dec-30-2026",
     "year": "Dec 30, 2026",
     "title": "Trump says he spoke with Putin and hails Russia-Ukraine prisoner exchanges",
     "type": "diplomacy.talks",
-    "detail": "The US president said the conversation with his Russian counterpart took place on Wednesday, Dec. 30, Bloomberg reports. Trump touted the ongoing prisoner exchanges between Russia and Ukraine, which are part of a broader US diplomatic effort to end the war.",
+    "detail": "US President Donald Trump and Russian President Vladimir Putin spoke by phone on Wednesday, Dec. 30. Trump said they discussed the prisoner exchanges between Russia and Ukraine. On Truth Social, he wrote that he strongly feels Putin would like to end the war and see peace, and that European leaders want peace too. Kremlin aide Yuri Ushakov said a new round of talks could follow in January.",
     "whyItMatters": "The call was disclosed on the day Russia and Ukraine began a 700-for-700 prisoner swap, with a New Year truce due to start that night.",
     "sources": [
       {
@@ -370,6 +413,20 @@
         "tier": 2,
         "url": "https://www.bloomberg.com/news/articles/2026-12-30/trump-speaks-to-putin-hails-russia-ukraine-prisoner-exchanges",
         "pole": "western"
+      },
+      {
+        "name": "La Nación",
+        "tier": 2,
+        "url": "https://www.lanacion.com.ar/el-mundo/el-llamativo-mensaje-de-trump-a-putin-el-dia-de-una-ola-de-ataques-de-rusia-que-dejaron-a-kiev-a-nid30122026/",
+        "pole": "western",
+        "publishedAt": "2026-12-30T22:15:57Z"
+      },
+      {
+        "name": "The Hindu",
+        "tier": 2,
+        "url": "https://www.thehindu.com/news/international/us-working-on-new-round-of-russia-ukraine-peace-talks-in-january-kremlin-says/article71874046.ece",
+        "pole": "international",
+        "publishedAt": "2026-12-30T20:30:00Z"
       }
     ],
     "media": [
@@ -385,10 +442,113 @@
         "bytes": 68608
       }
     ],
-    "confidence": "medium",
+    "confidence": "high",
     "eventConfidence": "official_claim",
-    "confidenceReason": "Bloomberg reporting Trump's own statement. The article page could not be opened; the facts come from Bloomberg's post and link summary. No Kremlin account of the call was read.",
-    "lastUpdated": "2026-12-30T17:26:22Z",
-    "status": "unverified"
+    "confidenceReason": "La Nación reporting Trump's own statement and the Kremlin aide's account; The Hindu carries the Kremlin account and Bloomberg's post reports Trump's statement.",
+    "lastUpdated": "2026-12-30T23:58:57Z"
+  },
+  {
+    "id": "putin-aide-says-peace-talks-may-be-held-abu-dhabi-january-dec-30-2026",
+    "year": "Dec 30, 2026",
+    "title": "Kremlin says new Russia-Ukraine peace talks may be held in Abu Dhabi in January",
+    "type": "diplomacy.talks",
+    "detail": "Kremlin aide Yuri Ushakov said on Wednesday, Dec. 30, that US envoys Steve Witkoff and Jared Kushner are working toward a new round in Abu Dhabi as early as January. He spoke after a call between Presidents Vladimir Putin and Donald Trump. Ushakov said Putin told Trump that Russia wants a \"comprehensive peace settlement\", not a short-term ceasefire. A first round of US-brokered talks in Abu Dhabi in November produced no breakthrough.",
+    "whyItMatters": "It points to a possible next step in diplomacy, two days after Foreign Minister Sergey Lavrov ruled out a permanent ceasefire without agreements.",
+    "sources": [
+      {
+        "name": "Bloomberg",
+        "tier": 2,
+        "url": "https://www.bloomberg.com/news/articles/2026-12-30/russia-touts-new-round-of-peace-talks-with-kyiv-after-trump-call",
+        "pole": "western"
+      },
+      {
+        "name": "The Hindu",
+        "tier": 2,
+        "url": "https://www.thehindu.com/news/international/us-working-on-new-round-of-russia-ukraine-peace-talks-in-january-kremlin-says/article71874046.ece",
+        "pole": "international",
+        "publishedAt": "2026-12-30T20:30:00Z"
+      },
+      {
+        "name": "La Nación",
+        "tier": 2,
+        "url": "https://www.lanacion.com.ar/el-mundo/el-llamativo-mensaje-de-trump-a-putin-el-dia-de-una-ola-de-ataques-de-rusia-que-dejaron-a-kiev-a-nid30122026/",
+        "pole": "western",
+        "publishedAt": "2026-12-30T22:15:57Z"
+      }
+    ],
+    "media": [
+      {
+        "type": "image",
+        "url": "https://www.bloomberg.com/news/articles/2026-12-30/russia-touts-new-round-of-peace-talks-with-kyiv-after-trump-call",
+        "thumbnail": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:uewxgchsjy4kmtu7dcxa77us/bafkreihhmjm7okik5mqemm7c6uwfr32ix3qussawayprhs4soz6f7rych4",
+        "caption": "Image published with the post",
+        "source": "Bloomberg",
+        "width": 1000,
+        "height": 563,
+        "format": "webp",
+        "bytes": 29692
+      }
+    ],
+    "confidence": "high",
+    "eventConfidence": "official_claim",
+    "confidenceReason": "The Hindu and La Nación reporting Kremlin aide Yuri Ushakov's statement; Bloomberg's post reports the same.",
+    "lastUpdated": "2026-12-30T23:58:57Z"
+  },
+  {
+    "id": "russian-strike-civilian-minibus-donetsk-region-dec-30-2026",
+    "year": "Dec 30, 2026",
+    "title": "Russian forces strike a civilian minibus in Donetsk region, wounding five",
+    "type": "conflict.assault",
+    "detail": "Kyiv Post reported the attack in eastern Ukraine on Wednesday, Dec. 30, ahead of the New Year truce between Russia and Ukraine.",
+    "whyItMatters": "The attack on a civilian vehicle was reported on the day a New Year truce between Russia and Ukraine is due to start.",
+    "sources": [
+      {
+        "name": "Kyiv Post",
+        "tier": 2,
+        "url": "https://www.kyivpost.com/post/94254",
+        "pole": "western",
+        "publishedAt": "2026-12-30T19:40:16Z"
+      }
+    ],
+    "status": "unverified",
+    "confidence": "low",
+    "eventConfidence": "unverified",
+    "confidenceReason": "The Kyiv Post article was not opened: only headlines were read, on the Kyiv Post home page (Donetsk region, five wounded) and in the Google News feed. The day and place of the strike within the region are not given, so it is filed under the report's day.",
+    "lastUpdated": "2026-12-30T20:41:59Z",
+    "media": []
+  },
+  {
+    "id": "new-year-truce-russia-ukraine-takes-effect-dec-30-2026",
+    "year": "Dec 30, 2026",
+    "title": "New Year truce between Russia and Ukraine takes effect",
+    "type": "conflict.ceasefire",
+    "detail": "The 48-hour pause began at 21:00 GMT on Wednesday, Dec. 30, and is due to last until the evening of Jan. 1, BBC reports. It followed deadly strikes from both sides and Russian attacks on Ukraine's energy infrastructure. It is the second of three planned pauses over Christmas and New Year. The first, on Dec. 24 and 25, largely held without major violations, according to the BBC.",
+    "whyItMatters": "The pause is temporary: Russia has said it will not accept a permanent ceasefire without agreements.",
+    "sources": [
+      {
+        "name": "BBC",
+        "tier": 2,
+        "url": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&at_campaign=rss",
+        "pole": "western",
+        "publishedAt": "2026-12-30T21:03:27Z"
+      }
+    ],
+    "media": [
+      {
+        "type": "image",
+        "url": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&at_campaign=rss",
+        "thumbnail": "https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/d66c/live/0050c140-046f-11f2-bf77-69cfcc2b6d8b.jpg",
+        "caption": "Image published with the report",
+        "source": "BBC",
+        "width": 1200,
+        "height": 675,
+        "format": "jpeg",
+        "bytes": 144971
+      }
+    ],
+    "confidence": "high",
+    "eventConfidence": "verified",
+    "confidenceReason": "BBC reporting that the truce took effect.",
+    "lastUpdated": "2026-12-30T23:58:57Z"
   }
 ]
