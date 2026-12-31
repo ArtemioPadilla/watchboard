@@ -75,7 +75,7 @@ export default function GraphMap({ net, shown, places, hidden, activity, grew = 
   const [view, setView] = useState<View | null>(null);
   const [hover, setHover] = useState<string>();
   const [line, setLine] = useState<Tie | null>(null);
-  const lastPress = useRef({ ref: '', at: 0 });
+  const lastPress = useRef({ ref: '', at: 0, x: 0, y: 0 });
   /** How far each has stepped aside, in the graph's own units, and where it is going. */
   const aside = useRef(new Map<string, { x: number; y: number }>());
   const came = useRef(false);
@@ -425,9 +425,12 @@ export default function GraphMap({ net, shown, places, hidden, activity, grew = 
     if (!had || e.type !== 'pointerup' || moved.current || (e.target as Element).closest('button')) return;
     const mouse = e.pointerType === 'mouse';
     const ref = nearest(e.clientX, e.clientY, mouse ? 6 : 16);
-    const twice = !!ref && lastPress.current.ref === ref && e.timeStamp - lastPress.current.at < DOUBLE_MS;
-    lastPress.current = { ref: ref ?? '', at: e.timeStamp };
-    if (twice) return onOwn(ref);
+    // Twice on the same spot is twice on the same name: at the first press the drawing starts to
+    // glide to it, and by the second another name was there, or none (11 of 30 names, 31 Dec 2026).
+    const last = lastPress.current;
+    const twice = !!last.ref && e.timeStamp - last.at < DOUBLE_MS && (last.ref === ref || Math.hypot(e.clientX - last.x, e.clientY - last.y) < (mouse ? 6 : 16));
+    lastPress.current = { ref: twice ? '' : ref ?? '', at: e.timeStamp, x: e.clientX, y: e.clientY };
+    if (twice) return onOwn(last.ref);
     const on_ = ref ? null : lineAt(e.clientX, e.clientY, mouse ? 7 : 14);
     if (on_) onTie(on_.a.ref, on_.b.ref);
     else onSelect(ref);
