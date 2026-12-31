@@ -108,7 +108,7 @@ jobs:
           TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
           TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
           PUSH_STATE_HINT: 'Nothing is lost: the next daily run rewrites the same files from the memory.'
-        run: bash scripts/ci/push-state.sh "translation write-back" 5
+        run: bash scripts/ci/push-state.sh "translation write-back" 5 --resolve none
 
       # A rejected tracker means the English fails its own schema or the
       # write-back has a bug: red, and the ops chat hears about it.

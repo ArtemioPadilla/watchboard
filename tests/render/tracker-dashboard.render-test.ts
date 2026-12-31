@@ -208,6 +208,8 @@ describe(`/${SLUG}/ in every locale`, () => {
     const graph = pageGraph();
     const shared = trackerSharedHappenings(graph, SLUG);
     expect(shared.length).toBe(5);
+    const ownDays = new Map(flattenTimelineEvents(loadTrackerData(SLUG).timeline).map((e) => [e.id, e.resolvedDate]));
+    expect(shared.some((h) => ownDays.has(h.event))).toBe(true);
     for (const { locale, prefix } of ROUTES) {
       const page = clean(html.get(locale)!);
       const actors = /<section class="key-actors"[\s\S]*?<\/section>/.exec(page)?.[0] ?? '';
@@ -222,7 +224,9 @@ describe(`/${SLUG}/ in every locale`, () => {
       expect(block, locale).toContain(`${heading[locale][2]}:`);
       for (const h of shared) {
         // This tracker's own event page, in the page locale when it has one there, and the other trackers' dashboards.
-        expect(block, `${locale} ${h.id}`).toContain(`href="${eventLink({ tracker: SLUG, id: h.event, day: h.date }, locale, '/').href}"`);
+        // By its own day: the fact may be told since the day before in another topic.
+        const day = ownDays.get(h.event);
+        if (day) expect(block, `${locale} ${h.id}`).toContain(`href="${eventLink({ tracker: SLUG, id: h.event, day }, locale, '/').href}"`);
         for (const o of h.others) expect(block, `${locale} ${h.id}`).toContain(`href="/${prefix}${o.slug}/"`);
       }
     }

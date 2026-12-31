@@ -3,6 +3,7 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import { mkdtempSync, writeFileSync, readFileSync, mkdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve, dirname } from 'node:path';
+import { serializeMemory } from '../../scripts/translate/string-table';
 
 const SCRIPT = resolve('scripts/ci/resolve-rebase-conflicts.sh');
 const git = (cwd: string, ...a: string[]) => execFileSync('git', a, { cwd, encoding: 'utf8' });
@@ -51,6 +52,15 @@ describe('resolve-rebase-conflicts.sh', () => {
     expect(out.locales.es).toEqual({ lastTranslated: '2026-12-20T22:20:56Z', hashes: { 'digests.json': 'd-job', 'kpis.json': 'k1', 'meta.json': 'm-job' } });
     // The job did not touch French: main's newer record stays.
     expect(out.locales.fr.hashes).toEqual({ 'meta.json': 'f1' });
+  });
+
+  it('the translation memory keeps what both added, in the form its writer gives it, for a job that owns no tracker', () => {
+    const F = 'i18n/memory/es.json';
+    const memory = (entries: Record<string, string>) => serializeMemory({ version: 1, locale: 'es', entries: Object.fromEntries(Object.entries(entries).map(([k, t]) => [k, { t, d: '2026-12-31' }])) });
+    const job = conflicted({ [F]: memory({ a: 'uno', b: 'dos (main)', m: 'de main' }) }, { [F]: memory({ a: 'uno', b: 'dos', j: 'del job', z: 'nuevo' }) }, { [F]: memory({ a: 'uno', b: 'dos', old: 'ido' }) });
+    const r = spawnSync('bash', [SCRIPT, 'none'], { cwd: job, encoding: 'utf8' });
+    expect(r.status, r.stdout + r.stderr).toBe(0);
+    expect(readFileSync(join(job, F), 'utf8')).toBe(memory({ a: 'uno', b: 'dos (main)', j: 'del job', m: 'de main', z: 'nuevo' }));
   });
 
   it('keeps BOTH sides of the metrics index, the events partition and the digests', () => {

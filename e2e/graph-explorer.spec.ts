@@ -276,7 +276,11 @@ test('a line is pressed: the news that tie its two ends; twice on a name: its ow
   await expect(page).toHaveURL(/and=[et]:/);
   await expect(page.getByTestId('graph-with').locator('.gx-event').first()).toBeVisible();
   expect(await axeViolations(page), 'axe on a tie').toEqual([]);
-  await page.mouse.dblclick(...await find('data-over'));
+  // As a hand does it: the drawing starts to glide at the first press.
+  const name = await find('data-over');
+  await page.mouse.click(...name);
+  await page.waitForTimeout(200);
+  await page.mouse.click(...name);
   await expect(page.getByTestId('graph-node')).toBeVisible();
   await expect(page).toHaveURL(/node=[et]:.*span=30d/);
   await expect(page.getByTestId('graph-canvas').locator('.gx-node').first()).toBeVisible();

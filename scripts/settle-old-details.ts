@@ -17,7 +17,7 @@ import { pathToFileURL } from 'node:url';
 import { resolveEventDate } from '../src/lib/timeline-utils';
 import { fetchPage, type Fetcher } from './settle-evidence';
 import { usablePage } from './lib/figure-link';
-import { numbersOf, readAgainst } from './lib/old-details';
+import { isSection, numbersOf, readAgainst } from './lib/old-details';
 import { topicReaders } from './lib/topic-readers';
 
 export const RULES_FROM = '2026-12-20';
@@ -46,7 +46,7 @@ export function jobs(root: string, state: State, readers: ReadonlyMap<string, nu
         // One sentence, or nothing a page would have to print: there is nothing to take out.
         if (!ev.detail || ev.detail.length < 200 || !numbersOf(ev.detail).length) continue;
         const urls = (ev.sources ?? []).flatMap((s) => (s.url ? [s.url] : []));
-        if (urls.length && urls.every((u) => usablePage(u).ok)) out.push({ tracker, file, ev });
+        if (urls.length && urls.every((u) => usablePage(u).ok && !isSection(u))) out.push({ tracker, file, ev });
       }
     }
   }

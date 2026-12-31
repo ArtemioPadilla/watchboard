@@ -6,6 +6,7 @@
 #
 # Usage: resolve-rebase-conflicts.sh <tracker-slug>...   (hourly-scan: its own tracker)
 #        resolve-rebase-conflicts.sh --all-trackers      (nightly finalize: one commit, many trackers)
+#        resolve-rebase-conflicts.sh none                (no tracker file: only the shared files with a policy)
 # A tracker file is only resolved when its tracker is owned; any other
 # conflicted path aborts the rebase (exit 1) so the caller fails loudly.
 # Handles several local commits: every rebase stop is resolved in turn.
@@ -54,6 +55,9 @@ resolve_one() {
     # and every hourly act job) and by the weekly rebuild: merged by key.
     ontology/event-entities/_*.json) git checkout --ours -- "$f" ;;
     ontology/event-entities/*.json) union event-entities "$f" ;;
+    # The translation, its write-back and the sections job all add to it: on
+    # 31 Dec 2026 a run lost 2,433 texts because another had pushed 47.
+    i18n/memory/[a-z][a-z].json) union translation-memory "$f" ;;
     ontology/happenings/[0-9][0-9][0-9][0-9]-[0-9][0-9].json) union happenings "$f" ;;
     *)
       owned "$f" || abort "no policy for conflicted path $f"

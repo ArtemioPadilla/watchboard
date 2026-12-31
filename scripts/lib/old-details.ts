@@ -14,6 +14,7 @@
  * first sentence, nor one that counts victims (a toll raised since is what the
  * reader needs, and the cited page may be the earlier one): those go to `ask`.
  */
+import { aboutLabel } from './figure-link';
 import { plainWords, quoteSegments } from './evidence-check.js';
 
 /** Characters of a page under which it was a wall, a video or a stub. */
@@ -66,9 +67,24 @@ export interface OldEvent { title: string; year: string; detail: string }
 export interface Reading { kept: string; removed: { sentence: string; why: string }[]; ask?: string }
 
 /** What of an event's text none of its pages supports. Null when the pages do not let one say. */
+/**
+ * A section, a tag or an index ("/rubric-ato", "/tag/war/", "/en/"): it showed
+ * the story that day and shows others now, so what it does not say proves
+ * nothing. An article's address ends in a long name or a number.
+ */
+export function isSection(url: string): boolean {
+  const u = new URL(url);
+  const last = u.pathname.split('/').filter(Boolean).at(-1) ?? '';
+  return !/\d{3,}/.test(u.pathname + u.search) && last.length < 24 && !/-.*-.*-/.test(last);
+}
+
+/** Share of the title's words the pages have, under which they tell something else. */
+export const ABOUT_MIN = 0.4;
+
 export function readAgainst(event: OldEvent, pages: readonly string[]): Reading | null {
   if (!pages.length || pages.some((p) => p.length < PAGE_MIN)) return null;
   const all = pages.join('\n');
+  if (aboutLabel(event.title, all) < ABOUT_MIN) return { kept: event.detail, removed: [], ask: 'the pages tell something else' };
   const have = new Set(numbersOf(all));
   const words = ` ${plainWords(all)} `;
   // "Dix-neuf personnes": in a page of another language a small number may be spelled out.

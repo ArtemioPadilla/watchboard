@@ -443,7 +443,7 @@ jobs:
           done < "$RUNNER_TEMP/files.txt"
           if git diff --cached --quiet; then echo "Nothing to commit"; exit 0; fi
           git commit -m "chore(sections): ${TEXTS:-0} opening text(s), ${SOURCED:-0} sourced row(s), ${LINKED:-0} fact(s) linked $(date -u +%Y-%m-%d)"
-          bash scripts/ci/push-state.sh sections-refresh 5
+          bash scripts/ci/push-state.sh sections-refresh 5 --resolve none
           if [ "$DATA" = "true" ]; then echo "data=true" >> "$GITHUB_OUTPUT"; fi
 
       # The Spanish of the new texts is in the translation memory: the daily
