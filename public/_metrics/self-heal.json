@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-31T18:35:15.554Z",
+  "updatedAt": "2026-12-31T19:49:19.086Z",
   "actions": [
     {
       "at": "2026-12-21T00:50:21.352Z",
@@ -51,12 +51,7 @@
       "outcome": "ok"
     }
   ],
-  "problems": {
-    "wf:translate-data.yml": {
-      "since": "2026-12-31T18:35:15.554Z",
-      "detail": "translations (translate-data.yml) failing: 1 failed run in a row at \"Commit and push\": resolve-rebase-conflicts: no policy for conflicted path i18n/memory/es.json — aborting"
-    }
-  },
+  "problems": {},
   "resolved": [
     {
       "key": "wf:video-formats.yml",
@@ -93,6 +88,12 @@
       "since": "2026-12-31T06:51:50.472Z",
       "at": "2026-12-31T08:49:43.561Z",
       "detail": "heavy-queue: 1 candidate scored ≥ 0.85 not triaged by the heavy scan (oldest queued 7.3 h ago)"
+    },
+    {
+      "key": "wf:translate-data.yml",
+      "since": "2026-12-31T18:35:15.554Z",
+      "at": "2026-12-31T19:49:19.086Z",
+      "detail": "translations (translate-data.yml) failing: 1 failed run in a row at \"Commit and push\": resolve-rebase-conflicts: no policy for conflicted path i18n/memory/es.json — aborting"
     }
   ],
   "failures": {
