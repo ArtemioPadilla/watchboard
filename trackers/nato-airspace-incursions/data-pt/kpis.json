@@ -1,13 +1,13 @@
 [
   {
     "id": "kpi-total-incursions",
-    "label": "Incidentes de incursão confirmados",
-    "value": "43+",
+    "label": "Violações do espaço aéreo registradas pela Romênia em 2026",
+    "value": "43",
     "color": "amber",
-    "source": "Romanian Defense Ministry figures for 2026 alone, as of Dec 19 (YAC News)",
+    "source": "Romanian Defense Ministry, as of Dec 19, 2026 (YAC News)",
     "sourceUrl": "https://www.yacnews.com/romania-drone-incursions-nato-black-sea-seventh-shootdown/",
     "contested": true,
-    "contestNote": "As 43 violações do espaço aéreo da Romênia em 2026 são um piso: somam-se a elas os incidentes de outros membros, e os governos contam de formas diferentes. As interceptações polonesas de voos russos Il-20 ficam de fora, pois as autoridades não confirmaram violação.",
+    "contestNote": "Conta apenas a Romênia, ante nove em 2025. Os incidentes de outros membros se somam a esses, e os governos contam de formas diferentes.",
     "trend": "up",
     "lastUpdated": "2026-12-30"
   },
@@ -37,19 +37,6 @@
     "lastUpdated": "2026-12-25"
   },
   {
-    "id": "kpi-days-since-first-incursion",
-    "label": "Dias desde a primeira incursão confirmada",
-    "value": "189",
-    "color": "blue",
-    "source": "First incident: Lithuania, March 23, 2026",
-    "contested": false,
-    "trend": "up",
-    "delta": "+7 since Sep 20",
-    "deltaDetail": { "value": 7, "direction": "up", "period": "since Sep 20" },
-    "lastUpdated": "2026-09-27T00:00:00.000Z",
-    "dayCounter": { "from": "startDate", "mode": "daysSince" }
-  },
-  {
     "id": "kpi-governments-destabilized",
     "label": "Governos da OTAN desestabilizados",
     "value": "1",
@@ -70,29 +57,5 @@
     "trend": "stable",
     "lastUpdated": "2026-12-22",
     "sourceUrl": "https://www.npr.org/2026/05/29/g-s1-124773/russian-drone-romania"
-  },
-  {
-    "id": "kpi-nac-sessions",
-    "label": "Sessões do Conselho do Atlântico Norte sobre incursões",
-    "value": "3+",
-    "color": "blue",
-    "source": "Formal NAC sessions incl. the Aug 12, 2026 statement assigning Russia full responsibility",
-    "contested": true,
-    "contestNote": "Consultas informais adicionais no estilo do Artigo 4 entre aliados afetados não são todas divulgadas individualmente.",
-    "trend": "up",
-    "lastUpdated": "2026-08-20T00:00:00.000Z"
-  },
-  {
-    "id": "kpi-air-defence-reinforcement",
-    "label": "Unidades de defesa aérea reforçando o flanco leste",
-    "value": "14+",
-    "color": "green",
-    "source": "Dutch Patriot/NASAMS (Poland), Spanish NASAMS (Estonia), Italian Eurofighter & Turkish F-16 detachments (Baltic Air Policing), French Rafale rotation, Spanish F/A-18 rotation (Romania), German counter-drone unit expansion, Cochstedt drone-security research centre, U.S. EA-37B electronic-warfare rotation (Poland/Baltic), Slovak 3D radar & troop deployment (Poland/Romania), German Eurofighter election-security detachment (Latvia)",
-    "contested": false,
-    "delta": "+1 since Aug 28",
-    "deltaDetail": { "value": 1, "direction": "up", "period": "since Aug 28" },
-    "deltaNote": "A Alemanha vai posicionar quatro Eurofighter Typhoon na Base Aérea de Lielvārde, Letônia, para a eleição parlamentar de 3 de out (anunciado em 17 de set)",
-    "trend": "up",
-    "lastUpdated": "2026-09-20T17:53:08.000Z"
   }
 ]

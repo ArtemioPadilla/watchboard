@@ -4,23 +4,26 @@
     "label": "Venezuelanos deslocados",
     "value": "7.9M",
     "color": "red",
-    "source": "UNHCR / R4V (2024)",
+    "source": "UNHCR estimate via El Nacional (Dec 18, 2026)",
     "contested": false,
     "delta": "+400K vs 2023",
     "trend": "up",
-    "lastUpdated": "2026-04-24T00:00:00Z"
+    "lastUpdated": "2026-12-31",
+    "sourceUrl": "https://www.elnacional.com/2026/12/migrantes-venezolanos-exigen-proteccion-derecho-al-voto-y-participacion-en-la-transicion-democratica/"
   },
   {
     "id": "oil-production",
     "label": "Produção diária de petróleo",
-    "value": "~900K–1.2M bpd",
+    "value": "1.15–1.25M bpd",
     "color": "amber",
-    "source": "EIA / Chevron / PDVSA (May 2026)",
+    "source": "OPEC monthly report via Bloomberg Línea (Dec 14, 2026)",
     "contested": true,
-    "contestNote": "A Chevron acertou com a Venezuela em 2 de setembro investir mais de US$ 7 bi em cinco anos e dobrar sua produção conjunta para ~600 mil bpd. A produção do país já havia subido 15% em 2026 até então.",
-    "delta": "−67% vs 1998 peak (3.3M bpd); +29% vs 2020 low",
+    "contestNote": "Produção de petróleo bruto em novembro: as fontes secundárias da OPEC estimam 1,148 milhão de bpd, enquanto a Venezuela informou 1,247 milhão de bpd à OPEC. O número das fontes secundárias caiu 15 mil bpd em relação a outubro; o oficial subiu 23 mil bpd.",
+    "delta": "+323K bpd since Jan 2026 (official figures)",
+    "deltaDetail": { "value": 323000, "direction": "up", "period": "since Jan 2026" },
     "trend": "up",
-    "lastUpdated": "2026-09-02T00:00:00.000Z"
+    "lastUpdated": "2026-12-31",
+    "sourceUrl": "https://www.bloomberglinea.com/latinoamerica/venezuela/produccion-petrolera-de-venezuela-cae-a-114-millones-de-bpd-segun-opep-mientras-pdvsa-reporta-un-aumento/"
   },
   {
     "id": "inflation-peak",
@@ -78,14 +81,16 @@
   {
     "id": "remittances",
     "label": "Remessas anuais",
-    "value": "~$4.6B",
+    "value": "~$3.2B",
     "color": "blue",
-    "source": "World Bank (2023)",
+    "source": "Ecoanalítica via El Nacional (Dec 14, 2026)",
     "contested": false,
-    "trend": "up",
-    "delta": "+15% vs 2022",
-    "deltaNote": "Maior fonte individual de renda familiar para muitas famílias",
-    "lastUpdated": "2026-04-24T00:00:00Z"
+    "trend": "stable",
+    "delta": "$0B vs 2025 (~$3.2B)",
+    "deltaDetail": { "value": 0, "direction": "flat", "period": "since 2025" },
+    "deltaNote": "Projeção privada para o ano de 2026 inteiro, não uma contagem oficial. Os US$ 4,6 bi mostrados antes vinham de outra fonte, portanto a diferença não representa uma queda medida.",
+    "lastUpdated": "2026-12-31",
+    "sourceUrl": "https://www.elnacional.com/2026/12/las-remesas-llegan-a-dos-tercios-de-los-hogares-pero-cubren-solo-lo-basico/"
   },
   {
     "id": "minimum-wage",

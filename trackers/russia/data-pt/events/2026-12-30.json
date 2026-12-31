@@ -4,7 +4,7 @@
     "year": "Dec 30, 2026",
     "title": "Trump diz que conversou com Putin e celebra trocas de prisioneiros entre Rússia e Ucrânia",
     "type": "diplomacy.talks",
-    "detail": "O presidente dos EUA disse que a ligação com o presidente Vladimir Putin ocorreu na quarta-feira. Donald Trump exaltou as trocas de prisioneiros em andamento entre a Ucrânia e a Rússia. A Bloomberg informa que as trocas fazem parte de um esforço diplomático mais amplo dos EUA para encerrar a guerra.",
+    "detail": "O presidente dos EUA disse que o telefonema com o presidente Vladimir Putin ocorreu na quarta-feira. Donald Trump destacou as trocas de prisioneiros em curso entre Ucrânia e Rússia. Ele escreveu na Truth Social que tinha a forte sensação de que Putin gostaria de encerrar a guerra e ver a paz, informa o La Nación. A Bloomberg informa que as trocas fazem parte de um esforço diplomático mais amplo dos EUA para pôr fim à guerra.",
     "whyItMatters": "A ligação coloca os presidentes dos EUA e da Rússia em contato direto dois dias depois de o ministro das Relações Exteriores, Sergei Lavrov, descartar um cessar-fogo permanente na Ucrânia sem acordos.",
     "sources": [
       {
@@ -12,6 +12,13 @@
         "tier": 2,
         "url": "https://www.bloomberg.com/news/articles/2026-12-30/trump-speaks-to-putin-hails-russia-ukraine-prisoner-exchanges",
         "pole": "western"
+      },
+      {
+        "name": "La Nación",
+        "tier": 2,
+        "url": "https://www.lanacion.com.ar/el-mundo/el-llamativo-mensaje-de-trump-a-putin-el-dia-de-una-ola-de-ataques-de-rusia-que-dejaron-a-kiev-a-nid30122026/",
+        "pole": "western",
+        "publishedAt": "2026-12-30T22:15:57Z"
       }
     ],
     "media": [
@@ -27,18 +34,17 @@
         "bytes": 68608
       }
     ],
-    "confidence": "medium",
-    "eventConfidence": "official_claim",
-    "confidenceReason": "Single tier 2 source: Bloomberg's own post, with the headline and summary of its linked article. The article page returned HTTP 403.",
-    "lastUpdated": "2026-12-30T17:26:20Z",
-    "status": "unverified"
+    "confidence": "high",
+    "eventConfidence": "verified",
+    "confidenceReason": "Two tier 2 sources: Bloomberg's post (its article page returned HTTP 403) and the La Nación article, which was read.",
+    "lastUpdated": "2026-12-31T20:55:51Z"
   },
   {
     "id": "russia-putin-aide-abu-dhabi-talks-january-2026-12-30",
     "year": "Dec 30, 2026",
-    "title": "Assessor de Putin diz que novas negociações de paz sobre a Ucrânia podem ocorrer em Abu Dhabi em janeiro",
+    "title": "Assessor de Putin, Ushakov diz que novas negociações de paz sobre a Ucrânia podem ocorrer em Abu Dhabi em janeiro",
     "type": "diplomacy.statement",
-    "detail": "A possível nova rodada entre Rússia e Ucrânia foi mencionada na quarta-feira, após a ligação do presidente Vladimir Putin com o presidente dos EUA, Donald Trump. A Bloomberg informa que os dois lados também estavam trocando mais prisioneiros e se preparando para um breve cessar-fogo de Ano-Novo.",
+    "detail": "O assessor do Kremlin Yuri Ushakov disse que os enviados dos EUA Steve Witkoff e Jared Kushner trabalham para uma nova rodada já em janeiro. Ele falou na quarta-feira, após o telefonema do presidente Vladimir Putin com o presidente dos EUA, Donald Trump. Putin disse a Trump que a Rússia quer um acordo de paz abrangente, não um cessar-fogo de curto prazo, afirmou Ushakov. Uma primeira rodada mediada pelos EUA em Abu Dhabi, em novembro, não trouxe avanços, informa o The Hindu.",
     "whyItMatters": "Isso aponta para uma possível próxima rodada de negociações dois dias depois de o ministro das Relações Exteriores, Sergei Lavrov, descartar um cessar-fogo permanente na Ucrânia sem acordos.",
     "sources": [
       {
@@ -46,6 +52,20 @@
         "tier": 2,
         "url": "https://www.bloomberg.com/news/articles/2026-12-30/russia-touts-new-round-of-peace-talks-with-kyiv-after-trump-call",
         "pole": "western"
+      },
+      {
+        "name": "The Hindu",
+        "tier": 2,
+        "url": "https://www.thehindu.com/news/international/us-working-on-new-round-of-russia-ukraine-peace-talks-in-january-kremlin-says/article71874046.ece",
+        "pole": "international",
+        "publishedAt": "2026-12-30T20:30:00Z"
+      },
+      {
+        "name": "Kyiv Independent",
+        "tier": 2,
+        "url": "https://bsky.app/profile/kyivindependent.com/post/3n5x25ir7hc2s",
+        "pole": "western",
+        "publishedAt": "2026-12-31T06:20:59Z"
       }
     ],
     "media": [
@@ -61,10 +81,43 @@
         "bytes": 29692
       }
     ],
-    "confidence": "medium",
+    "confidence": "high",
     "eventConfidence": "official_claim",
-    "confidenceReason": "Single tier 2 source: Bloomberg's own post and the summary of its linked article, which returned HTTP 403. Neither names the aide.",
-    "lastUpdated": "2026-12-30T20:41:55Z",
-    "status": "unverified"
+    "confidenceReason": "Ushakov's statement as reported by Bloomberg, The Hindu and the Kyiv Independent (all tier 2). The Bloomberg article page returned HTTP 403.",
+    "lastUpdated": "2026-12-31T20:55:51Z"
+  },
+  {
+    "id": "russia-emelyanova-france-extradition-avoided-2026-12-30",
+    "year": "Dec 30, 2026",
+    "title": "Ex-voluntária de Navalny, Yulia Emelyanova chega à França e evita extradição para a Rússia",
+    "type": "legal.judicial",
+    "detail": "Emelyanova deixou de avião o Cazaquistão, onde estava sob custódia, informou o serviço russo da BBC em 30 de dezembro. Ela foi detida no aeroporto de Almaty em setembro de 2025 porque a Rússia a incluiu na lista de procurados. Ela nega a acusação de furto de telefone e diz que o caso foi forjado por motivos políticos. As autoridades cazaques não comentaram sua libertação.",
+    "whyItMatters": "O pedido de extradição da Rússia havia sido aprovado e, depois que o Cazaquistão negou asilo a ela em setembro, não restava obstáculo formal para sua entrega.",
+    "sources": [
+      {
+        "name": "Meduza",
+        "tier": 2,
+        "url": "https://meduza.io/en/news/2026/12/30/russian-activist-yulia-emelyanova-is-free-and-in-france-after-kazakhstan-arrested-her-and-approved-her-extradition-to-russia-bbc-reports",
+        "pole": "western",
+        "publishedAt": "2026-12-30T20:45:04Z"
+      }
+    ],
+    "media": [
+      {
+        "type": "image",
+        "url": "https://meduza.io/en/news/2026/12/30/russian-activist-yulia-emelyanova-is-free-and-in-france-after-kazakhstan-arrested-her-and-approved-her-extradition-to-russia-bbc-reports",
+        "thumbnail": "https://meduza.io/imgly/share/1798663504/en/news/2026/12/30/russian-activist-yulia-emelyanova-is-free-and-in-france-after-kazakhstan-arrested-her-and-approved-her-extradition-to-russia-bbc-reports",
+        "caption": "Yulia Emelyanova is now in France",
+        "source": "Meduza",
+        "width": 1200,
+        "height": 675,
+        "format": "png",
+        "bytes": 96167
+      }
+    ],
+    "confidence": "medium",
+    "eventConfidence": "verified",
+    "confidenceReason": "Single tier 2 source (Meduza) citing the BBC's Russian service. The day she flew out is not given; filed under the report's day.",
+    "lastUpdated": "2026-12-31T20:55:51Z"
   }
 ]

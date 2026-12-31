@@ -16,14 +16,16 @@
   {
     "id": "homicide-rate",
     "label": "Taxa de homicídios (por 100 mil)",
-    "value": "17.5",
+    "value": "22.6",
     "color": "amber",
-    "source": "SNSP / INEGI; García Harfuch security balance, H1 2026 report; Sheinbaum Second Government Report, September 1, 2026",
+    "source": "INEGI final 2025 death-registry count (Publimetro, Nov 10, 2026)",
     "contested": true,
-    "contestNote": "Número oficial. Críticos dizem que os desaparecimentos continuam aumentando, e analistas independentes alertam que alguns homicídios podem estar sendo reclassificados. PAN e PRI contestam o relato do governo sobre a segurança.",
-    "delta": "-51% in daily average homicides since Sept 2024 (~44 fewer deaths/day), per Sept 1 Second Government Report",
+    "contestNote": "O INEGI conta as mortes registradas em 2025. A taxa preliminar do governo, do SESNSP, baseada em inquéritos, era de 12,9 para 2026 até setembro. Críticos dizem que os desaparecimentos estão aumentando, e analistas alertam que alguns homicídios podem ser reclassificados.",
+    "delta": "-3.2 per 100k in 2025 vs. 2024 (INEGI final counts)",
+    "deltaDetail": {"value": -3.2, "direction": "down", "period": "since 2024"},
     "trend": "down",
-    "lastUpdated": "2026-09-01T16:00:00Z"
+    "lastUpdated": "2026-12-31",
+    "sourceUrl": "https://www.publimetro.com.mx/nacional/2026/11/10/homicidios-sinaloa-2025-inegi-aumento/"
   },
   {
     "id": "total-homicides-2025",
@@ -93,13 +95,13 @@
   {
     "id": "peso-usd-rate",
     "label": "Taxa de câmbio peso/dólar",
-    "value": "19.93 MXN",
+    "value": "20.03 MXN",
     "color": "amber",
-    "source": "ECB reference rate USD/MXN (Frankfurter), Dec 30, 2026",
+    "source": "ECB reference rate USD/MXN (Frankfurter), Dec 31, 2026",
     "contested": false,
     "trend": "up",
     "lastUpdated": "2026-12-31",
-    "deltaDetail": {"value":0.32,"direction":"up","period":"vs Dec 2, 2026"},
+    "deltaDetail": {"value":0.38,"direction":"up","period":"vs Dec 3, 2026"},
     "sourceUrl": "https://api.frankfurter.dev/v1/2026-11-21..2026-12-31?base=USD&symbols=MXN"
   },
   {
@@ -147,12 +149,13 @@
   {
     "id": "fentanyl-seizure-decline",
     "label": "Queda nas apreensões de fentanil nos EUA",
-    "value": "-53%",
+    "value": "-66%",
     "color": "green",
-    "source": "DEA / CBP, Jan–Jun 2025 vs. 2024",
+    "source": "Mexico SRE and FGR release on bilateral security group (Dec 7, 2026)",
     "contested": true,
-    "contestNote": "Especialistas debatem a causa: sucesso da repressão vs. mudança na demanda; cartéis mantêm capacidade de produção",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "contestNote": "Mais de 66%, comparando outubro de 2026 com outubro de 2024 na fronteira sul dos EUA. Os totais nacionais do CBP por ano fiscal caíram menos, de 12.000 libras no AF2025 para 11.200 no AF2026. Especialistas debatem se a queda se explica pela repressão ou pela demanda.",
+    "lastUpdated": "2026-12-31",
+    "sourceUrl": "https://www.gob.mx/sre/prensa/mexico-and-the-united-states-hold-second-session-of-the-bilateral-security-implementation-group"
   },
   {
     "id": "minimum-wage-monthly",
