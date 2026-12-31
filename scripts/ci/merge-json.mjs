@@ -14,6 +14,8 @@
 //   translation-hashes: trackers/{slug}/translation-hashes.json — three-way by locale and
 //                   file: what the job recorded or dropped against the base goes on top of
 //                   main's (the job also wins the locale file itself when both changed it)
+//   translation-memory: i18n/memory/{locale}.json — three-way by the text's hash: what the job
+//                   added, changed or dropped against the base goes on top of main's
 // Usage: merge-json.mjs <mode> <ours(main)> <theirs(job)> <out> [base]. Exit 2 on input of the wrong shape.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 const [mode, oursPath, theirsPath, outPath, basePath] = process.argv.slice(2);
@@ -51,6 +53,19 @@ if (mode === 'event-entities' || mode === 'happenings') {
     const list = [...out.values()].sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
     writeFileSync(outPath, `{\n  "version": 1,\n  "month": ${JSON.stringify(main.month)},\n  "happenings": [\n${list.map(h => `    ${JSON.stringify(h)}`).join(',\n')}\n  ]\n}\n`);
   }
+  process.exit(0);
+}
+if (mode === 'translation-memory') {
+  const entries = f => (f && typeof f.entries === 'object' && f.entries && !Array.isArray(f.entries) ? f.entries : null);
+  if (!entries(main) || !entries(job) || main.locale !== job.locale) { console.error('merge-json: not translation memories of one language'); process.exit(2); }
+  let base = {};
+  try { base = (basePath && existsSync(basePath) && entries(read(basePath))) || {}; } catch { base = {}; }
+  const out = { ...main.entries };
+  for (const [k, v] of Object.entries(job.entries)) if (base[k]?.t !== v.t) out[k] = v;
+  for (const k of Object.keys(base)) if (!(k in job.entries)) delete out[k];
+  // As scripts/translate/string-table.ts serializeMemory writes it: one line a text, in order.
+  const lines = Object.keys(out).sort().map(k => `    ${JSON.stringify(k)}: ${JSON.stringify({ t: out[k].t, d: out[k].d })}`);
+  writeFileSync(outPath, `{\n  "version": 1,\n  "locale": ${JSON.stringify(main.locale)},\n  "entries": {\n${lines.join(',\n')}${lines.length ? '\n' : ''}  }\n}\n`);
   process.exit(0);
 }
 if (mode === 'translation-hashes') {

@@ -268,6 +268,11 @@ test('a line is pressed: the news that tie its two ends; twice on a name: its ow
     for (let y = 0.2; y < 0.95; y += 0.04) for (let x = 0.05; x < 0.95; x += 0.02) {
       const at: [number, number] = [box.x + box.width * x, box.y + box.height * y];
       await page.mouse.move(...at);
+      if ((await map.getAttribute(what)) !== 'true') continue;
+      // Still there once the drawing rests: it glides to what was pressed, and on a slow machine the name had left.
+      await page.waitForTimeout(600);
+      await page.mouse.move(at[0] + 1, at[1]);
+      await page.mouse.move(...at);
       if ((await map.getAttribute(what)) === 'true') return at;
     }
     throw new Error(`nothing with ${what}`);
