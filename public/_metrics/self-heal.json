@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-31T07:49:04.074Z",
+  "updatedAt": "2026-12-31T08:49:43.561Z",
   "actions": [
     {
       "at": "2026-12-21T00:50:21.352Z",
@@ -51,12 +51,7 @@
       "outcome": "ok"
     }
   ],
-  "problems": {
-    "out:heavy-queue": {
-      "since": "2026-12-31T06:51:50.472Z",
-      "detail": "heavy-queue: 1 candidate scored ≥ 0.85 not triaged by the heavy scan (oldest queued 7.3 h ago)"
-    }
-  },
+  "problems": {},
   "resolved": [
     {
       "key": "wf:video-formats.yml",
@@ -87,6 +82,12 @@
       "since": "2026-12-30T15:49:20.983Z",
       "at": "2026-12-30T16:49:16.963Z",
       "detail": "Telegram updates (telegram-notify.yml) stopped: no run for 2.8 d (expected every 12.0 h)"
+    },
+    {
+      "key": "out:heavy-queue",
+      "since": "2026-12-31T06:51:50.472Z",
+      "at": "2026-12-31T08:49:43.561Z",
+      "detail": "heavy-queue: 1 candidate scored ≥ 0.85 not triaged by the heavy scan (oldest queued 7.3 h ago)"
     }
   ],
   "failures": {
