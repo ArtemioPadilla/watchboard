@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "pipeline": "hourly-scan",
+  "at": "2026-12-31T20:57:16.085Z",
+  "scope": "afghanistan-pakistan-war",
+  "method": "A proposed happening id is accepted when it names a happening of ontology/happenings/, an id other events already carry, or the id the ingest context gave one event (happeningId of ON-06), and the event shares an article (articleKey; articles cited by more than 6 events are roundups) with one of those events within 2 days: the model is one signal, the shared article the other (plan §6.3). Without a shared article, each title must be told by the other event's text (textAgreement >= 0.4). Rejected otherwise, and when the target already has an event of the same tracker, the span exceeds the window or ontology/happenings/overrides.json rejects the pair. A rejected proposal loses the field. build-happenings.ts confirms the accepted pairs at the weekly refresh.",
+  "decisions": [
+    {"event":"afghanistan-pakistan-war/balochistan-clashes-18-soldiers-killed-dec-31","date":"2026-12-31","title":"Militants kill 18 soldiers in Noshki, Balochistan, Pakistan's military says","proposed":"hp_20261231_3c5605","outcome":"rejected","rule":"tracker-already-member","target":"happening","with":["afghanistan-pakistan-war/kp-operations-22-militants-five-soldiers-killed-dec-31","pakistan/noshki-attack-18-soldiers-killed-2026-12-31"],"articles":[],"reason":"afghanistan-pakistan-war/kp-operations-22-militants-five-soldiers-killed-dec-31 already holds this happening for the tracker"}
+  ]
+}
