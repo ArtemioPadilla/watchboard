@@ -36,6 +36,12 @@ describe('readAgainst', () => {
     expect(readAgainst(ev('It opened. It has 19 rooms.'), ['dix-neuf chambres dans le nouveau bâtiment de la ville '.repeat(60)])!.removed).toEqual([]);
   });
 
+  it('the day of a war and the name of a missile are not figures; a sum of money is', () => {
+    const text = "Overnight, Day 1,555 of Russia's full-scale invasion, drones hit. Russia fired S8000 and Kh-101 missiles from a Tu-142. It lost US$75 million and $90B, and 40mm guns.";
+    expect(readAgainst(ev(text), [page('drones hit, 40mm guns')])!.removed.map((x) => x.why)).toEqual(['no page prints 75, 90']);
+    expect(readAgainst(ev(text), [page('drones hit')])!.ask).toBeUndefined();
+  });
+
   it('a record and a quotation have to be on a page; an apostrophe opens none', () => {
     const p = [page('Russia keeps its conditions, "until its goals are achieved", he said')];
     expect(readAgainst(ev("He spoke. Russia's conditions are known and the city's port is open. He said it lasts 'until its goals are achieved'."), p)!.removed).toEqual([]);
