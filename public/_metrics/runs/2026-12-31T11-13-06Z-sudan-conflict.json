@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-31T11:13:06Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "sudan-conflict"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 1,
+    "sharedArticle": 1,
+    "duplicateShare": 0,
+    "sharedArticleShare": 1,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://bsky.app/profile/reuters.com/post/3n5xduuorjw24",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
