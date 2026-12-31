@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-31T11:12:44Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "papua-riots-2026"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQZy1RUDJfX2gzVVJWVldTcjVUUE5JbU8tSUZfZlJRcWl4ZFhERjVVM1RHYnFveFFKQ3VtVXBCTmxQUjh1ajh5Z3B4TWpHVm04Sy1iNFQwR0VlbkZJSE42VUVQUnlfV0h3LXQzYXNMV2ljZGtpMVFYSDgtWnN0TC0xVU5Hc005ZF9OUE5ndmdqSFBDOWY5QUM0ZjQ5bFZvdWIydU1kM2F6TExDLUNVeldqOVg5QUtsTm5WMk5aTjJ1RUzSAcABQVVfeXFMUGctUVAyX19oM1VSVlZXU3I1VFBOSW1PLUlGX2ZSUXFpeGRYREY1VTNUR2Jxb3hRSkN1bVVwQk5sUFI4dWo4eWdweE1qR1ZtOEstYjRUMEdFZW5GSUhONlVFUFJ5X1dIdy10M2FzTFdpY2RraTFRWEg4LVpzdEwtMVVOR3NNOWRfTlBOZ3ZnakhQQzlmOUFDNGY0OWxWb3ViMnVNZDNhekxMQy1DVXpXajlYOUFLbE5uVjJOWk4ydUVM?oc=5",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
