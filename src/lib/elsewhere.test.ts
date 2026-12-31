@@ -1,7 +1,8 @@
+import { readFileSync } from 'node:fs';
 import { existsSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { elsewhere, ELSEWHERE_MAX, namesIt, type ElsewhereEvent } from './elsewhere';
-import { subjectRedirects } from './subjects-node';
+import { movedEventRedirects, subjectRedirects } from './subjects-node';
 
 const ev = (tracker: string, date: string, title: string, more: Partial<ElsewhereEvent> = {}): ElsewhereEvent => ({ tracker, id: `${tracker}-${title.slice(0, 12)}`, date, title, tier: 2, ...more });
 const named = namesIt(['Israel', 'Israeli', 'il']);
@@ -54,4 +55,14 @@ it('the old address of each name we follow goes to a topic that exists', () => {
   expect(to['/entity/Q96']).toBe('/mexico/');
   expect(to['/es/entity/Q96']).toBe('/es/mexico/');
   for (const slug of new Set(Object.values(to).map((h) => h.split('/').at(-2)!))) expect(existsSync(`trackers/${slug}/tracker.json`), slug).toBe(true);
+});
+
+it('a merged event sends its old address to one that exists, and is gone itself', () => {
+  for (const { tracker, day, from, to } of JSON.parse(readFileSync('src/data/moved-events.json', 'utf8')) as Record<string, string>[]) {
+    const ids = (JSON.parse(readFileSync(`trackers/${tracker}/data/events/${day}.json`, 'utf8')) as { id: string }[]).map((e) => e.id);
+    expect(ids).toContain(to);
+    expect(ids).not.toContain(from);
+  }
+  const map = movedEventRedirects(process.cwd());
+  expect(Object.keys(map).every((k) => !k.endsWith('/')) && Object.values(map).every((v) => v.endsWith('/'))).toBe(true);
 });
