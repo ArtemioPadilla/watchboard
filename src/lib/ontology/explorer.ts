@@ -264,7 +264,8 @@ export const MAX_SEARCH_NAMES = 12;
 /**
  * Extra search keys for a node: `extra` names as search keys, without the
  * ones its labels already give, keys under three characters ("ca", "ge" find
- * everything and mean nothing) and at most MAX_SEARCH_NAMES.
+ * everything and mean nothing), the ones inside a longer one, and at most
+ * MAX_SEARCH_NAMES.
  */
 export function searchNames(primary: string, local: LocalLabels | undefined, extra: Array<string | undefined>): string[] | undefined {
   const seen = new Set([primary, ...Object.values(local ?? {})].map(searchKey));
@@ -277,7 +278,11 @@ export function searchNames(primary: string, local: LocalLabels | undefined, ext
     out.push(k);
     if (out.length >= MAX_SEARCH_NAMES) break;
   }
-  return out.length ? out : undefined;
+  // "trump presidencies" finds nothing that "donald trump presidencies" does not (explorer-view.ts
+  // `searchNodes` reads from the start of any word). One word stays: "bibi" is the whole name he goes by.
+  const all = [...seen];
+  const kept = out.filter((k) => !k.includes(' ') || !all.some((o) => o !== k && ` ${o} `.includes(` ${k} `)));
+  return kept.length ? kept : undefined;
 }
 
 const monthOf = (d: string | null): string | null => (d && DAY.test(d) ? d.slice(0, 7) : null);

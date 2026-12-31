@@ -111,6 +111,8 @@ describe('search index', () => {
 
   it('search names drop duplicates, two-letter codes and stop at the cap', () => {
     expect(searchNames('Iran', undefined, ['IRAN', 'Irán', 'IR', 'the Iran', undefined])).toBeUndefined();
+    // Inside a longer name it is found all the same; a nickname of one word stays.
+    expect(searchNames('Trump', undefined, ['Trump Presidencies', 'Donald Trump Presidencies', 'Potus', 'Potus 47'])).toEqual(['donald trump presidencies', 'potus', 'potus 47']);
     const many = searchNames('X', undefined, Array.from({ length: 40 }, (_, i) => `name ${i}`))!;
     expect(many).toHaveLength(MAX_SEARCH_NAMES);
   });

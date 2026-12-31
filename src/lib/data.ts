@@ -196,6 +196,8 @@ export function servesLocaleData(slug: string, locale: Locale): boolean {
     loadAllTrackers().find((t) => t.slug === slug)?.eraLabel || 'Events',
     ...read<{ era: string }>('timeline.json').map((e) => e.era),
     ...read<{ label?: string; sub?: string }>('map-points.json').flatMap((p) => [p.label, p.sub]),
+    // The opening's texts too (loadTrackerData): a new topic's usual note on its sources was translated already.
+    ...Object.values((({ heroHeadline, heroSubtitle, footerNote }) => ({ heroHeadline, heroSubtitle, footerNote }))((unwrapModule(dataModules[`../../trackers/${slug}/data/meta.json`]) ?? {}) as Record<string, string | undefined>)),
   ];
   if (alone.some((t) => t && lookup(memory, t))) return true;
   return Object.keys(eventModules).some(p =>

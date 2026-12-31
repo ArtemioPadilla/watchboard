@@ -119,6 +119,7 @@ export const TRACKER_NAMES_ES: Readonly<Record<string, string>> = {
   'shield-of-the-americas': 'Escudo de las Américas',
   'sinaloa-fragmentation': 'Fractura en Sinaloa',
   'somalia-conflict': 'Somalia',
+  'mozambique-insurgency': 'Insurgencia en Mozambique',
   'south-africa': 'Sudáfrica',
   'south-korea': 'Corea del Sur',
   'southeast-asia-escalation': 'Escalada en el Sudeste Asiático',
