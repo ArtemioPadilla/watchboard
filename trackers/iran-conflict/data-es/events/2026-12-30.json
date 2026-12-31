@@ -4,7 +4,7 @@
     "year": "Dec 30, 2026",
     "title": "La marina de Irán afirma que cuatro buques tanque chocaron con minas cerca de Ormuz y la Guardia Revolucionaria reporta otros dos",
     "type": "conflict.assault",
-    "detail": "La marina regular de Irán dijo que tres buques tanque chocaron con minas entre las 10:30 p. m. del martes y la madrugada del miércoles, con lo que sumaron cuatro los que se incendiaron al este del estrecho durante la noche. La Marina de la Guardia Revolucionaria Islámica dijo que otros dos buques tanque explotaron y se incendiaron la madrugada del miércoles, uno cerca de la península de Musandam, en Omán, y otro en el oeste del estrecho. Los acusó de contrabandear petróleo. Ninguna de las fuerzas nombró los buques ni dijo si había tripulantes heridos, y las afirmaciones no pudieron verificarse de forma independiente, informa The Defense Post. El secretario del Tesoro de EE. UU., Scott Bessent, dijo la semana pasada que la Guardia “mentía” sobre buques tanque que chocaban con minas.",
+    "detail": "La marina regular de Irán dijo que tres petroleros chocaron con minas entre las 10:30 p. m. del martes y la madrugada del miércoles, con lo que suman cuatro los que se incendiaron durante la noche al este del estrecho. La Marina de la Guardia Revolucionaria afirmó que otros dos explotaron y se incendiaron en la madrugada del miércoles, cerca de la península de Musandam, en Omán, y en el oeste del estrecho, y los acusó de contrabandear petróleo. Más tarde, Al Jazeera informó que la marina dijo que un sexto petrolero se había incendiado en un lapso de 24 horas. Ninguna de las dos fuerzas nombró los barcos ni dijo si hubo tripulantes heridos, y las afirmaciones no pudieron verificarse de forma independiente, informa The Defense Post. El secretario del Tesoro de EE. UU., Scott Bessent, dijo la semana pasada que la Guardia “mentía” sobre petroleros que chocaban con minas.",
     "whyItMatters": "La marina de Irán afirma que su control del estrecho ya es un hecho operativo, mientras EE. UU. rechaza las afirmaciones iraníes de que los buques tanque chocan con minas ahí.",
     "sources": [
       {
@@ -38,6 +38,12 @@
         "name": "The New Arab",
         "tier": 2,
         "url": "https://www.newarab.com/news/cuba-rejects-us-drone-claims-iran-reports-hormuz-tanker-attacks",
+        "pole": "middle_eastern"
+      },
+      {
+        "name": "Al Jazeera",
+        "tier": 2,
+        "url": "https://www.aljazeera.com/news/liveblog/2026/12/31/iran-war-live-more-tankers-catch-fire-after-hitting-strait-of-hormuz-mines",
         "pole": "middle_eastern"
       }
     ],
@@ -111,11 +117,45 @@
   {
     "id": "trump-administration-considers-new-strikes-iran-fox-business-2026-12-30",
     "year": "Dec 30, 2026",
-    "title": "El gobierno de Trump considera nuevos ataques contra Irán, informa Fox Business",
+    "title": "Trump se reúne con su equipo de seguridad mientras evalúa nuevos ataques de gran escala contra Irán",
     "type": "conflict.mobilize",
-    "detail": "El reporte, fechado el 30 de diciembre de 2026, señala que la Casa Blanca evalúa su siguiente paso después de que Teherán rechazara las negociaciones directas.",
-    "whyItMatters": "Irán dijo el 28 de diciembre que no dialogaría con EE. UU. a menos que se levanten las sanciones y termine el bloqueo naval, y Trump dijo el 29 de diciembre que un acuerdo estaba cerca.",
+    "detail": "El presidente Trump convocó el miércoles en Mar-a-Lago a altos funcionarios del gabinete y de seguridad nacional para hablar de Irán, informaron medios estadounidenses. No ha tomado una decisión final, y el momento y la escala de cualquier ataque no están claros, según The New York Times. Un funcionario estadounidense no identificado dijo a Axios que el objetivo de nuevos ataques sería lograr que Irán regrese a la mesa de negociación. The Times informa que los funcionarios están frustrados por los ataques iraníes en el estrecho de Ormuz y por la falta de respuesta de Teherán sobre las conversaciones para terminar la guerra. Citando a funcionarios de defensa israelíes, también informa que Israel ha recibido reportes que indican que EE. UU. podría lanzar un ataque de gran escala. El ejército israelí estaba en alerta máxima.",
+    "whyItMatters": "Trump había dicho la semana pasada que no había planes de reanudar la guerra contra Irán, y el 29 de diciembre que un acuerdo estaba cerca.",
     "sources": [
+      {
+        "name": "The New York Times",
+        "tier": 2,
+        "url": "https://www.nytimes.com/2026/12/30/us/politics/trump-weighing-new-round-of-major-strikes-against-iran.html",
+        "pole": "western"
+      },
+      {
+        "name": "CNN",
+        "tier": 2,
+        "url": "https://bsky.app/profile/cnn.com/post/3n5wldsccuj22",
+        "pole": "western",
+        "publishedAt": "2026-12-31T01:56:05Z"
+      },
+      {
+        "name": "The Guardian",
+        "tier": 2,
+        "url": "https://www.theguardian.com/world/2026/dec/31/trump-us-mulling-new-iran-strikes-reports",
+        "pole": "western",
+        "publishedAt": "2026-12-31T02:29:02Z"
+      },
+      {
+        "name": "The Hindu",
+        "tier": 2,
+        "url": "https://www.thehindu.com/news/international/trump-mulling-new-attacks-on-iran-reports/article71875075.ece",
+        "pole": "eastern",
+        "publishedAt": "2026-12-31T01:38:15Z"
+      },
+      {
+        "name": "The National",
+        "tier": 2,
+        "url": "https://www.thenationalnews.com/news/mena/2026/12/31/live-iran-war-trump-hormuz-attacks/",
+        "pole": "middle_eastern",
+        "publishedAt": "2026-12-31T03:47:00Z"
+      },
       {
         "name": "Fox Business (via Google News)",
         "tier": 3,
@@ -124,11 +164,20 @@
         "publishedAt": "2026-12-30T16:27:21Z"
       }
     ],
-    "confidence": "low",
-    "eventConfidence": "unverified",
-    "status": "unverified",
-    "confidenceReason": "Single tier-3 source. The Fox Business report could not be opened; only its headline and a short search summary were read. No second outlet or US government statement confirms that new strikes are being considered.",
-    "media": []
+    "confidence": "high",
+    "eventConfidence": "verified",
+    "confidenceReason": "The New York Times, CNN, The Guardian and The Hindu report the deliberations, resting on unnamed officials. The New York Times and CNN accounts were read from their posts and link cards. No on-record US statement was read.",
+    "media": [
+      {
+        "type": "image",
+        "url": "https://www.thenationalnews.com/news/mena/2026/12/31/live-iran-war-trump-hormuz-attacks/",
+        "thumbnail": "https://www.thenationalnews.com/resizer/v2/M4YGRWRBYVFZHISDWVK5X4ZSSI.jpg?auth=921ed1f9363a4fd185d215a9eae9e101a5efdf4ae9836b284010877a1998979c&smart=true&width=1200&height=630",
+        "caption": "Trump weighs new military strikes on Iran",
+        "source": "The National",
+        "format": "avif",
+        "bytes": 49418
+      }
+    ]
   },
   {
     "id": "iran-state-media-video-depicts-trump-assassination-2026-12-30",
