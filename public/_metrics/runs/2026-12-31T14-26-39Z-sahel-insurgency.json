@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-31T14:26:39Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "sahel-insurgency"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://punchng.com/army-deploys-more-troops-to-nigeria-niger-border-over-expelled-arabs/?utm_source=rss.punchng.com&utm_medium=web",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
