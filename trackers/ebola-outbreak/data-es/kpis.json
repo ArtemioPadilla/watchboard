@@ -2,15 +2,16 @@
   {
     "id": "kpi-total-cases-2026",
     "label": "Casos confirmados en la RDC (brote de 2026)",
-    "value": "14,001",
+    "value": "14,196",
     "color": "red",
-    "source": "Health ministry via NPR, Dec 27, 2026",
+    "source": "Congolese health authorities via UN News, Dec 30, 2026",
+    "sourceUrl": "https://news.un.org/fr/story/2026/12/1160087",
     "contested": true,
     "contestNote": "Solo casos confirmados. Los CDC de África advirtieron el 22 de agosto que el total real puede ser de 2 a 3 veces mayor, porque se detecta entre 30 y 40% de los contagios, y no comparten que el alza tocara techo a mediados de agosto, como dijo el ministro de Salud.",
     "deltaNote": "Los casos confirmados pasaron de 400 el 5 de junio a 3,605 el 30 de julio, 6,186 el 31 de agosto y 8,665 el 7 de octubre. Es el segundo brote de ébola más grande registrado, detrás del de África Occidental en 2014-16 (28,616 casos).",
-    "deltaDetail": {"value":55,"direction":"up","period":"since Dec 26"},
+    "deltaDetail": {"value":195,"direction":"up","period":"since Dec 27"},
     "trend": "up",
-    "lastUpdated": "2026-12-28"
+    "lastUpdated": "2026-12-31"
   },
   {
     "id": "kpi-deaths-2026",
@@ -23,7 +24,7 @@
     "deltaNote": "Las muertes confirmadas pasaron de 64 el 5 de junio a 1,587 el 30 de julio, 3,007 el 31 de agosto y 3,799 el 23 de septiembre.",
     "deltaDetail": {"value":118,"direction":"up","period":"since Dec 27"},
     "trend": "up",
-    "lastUpdated": "2026-12-30",
+    "lastUpdated": "2026-12-31",
     "sourceUrl": "https://news.un.org/en/story/2026/12/1169090"
   },
   {
@@ -35,7 +36,7 @@
     "contested": true,
     "contestNote": "Muertes confirmadas entre casos confirmados. Los CDC de África dicen que la tasa real podría ser bastante menor, porque las cuentas oficiales captan solo entre 30 y 40% de los contagios. En brotes anteriores de esta cepa fue de 25–47%.",
     "trend": "stable",
-    "lastUpdated": "2026-12-26",
+    "lastUpdated": "2026-12-31",
     "sourceUrl": "https://french.news.cn/20261226/9052333e68d5459593c431562b40f955/c.html"
   },
   {
@@ -56,20 +57,20 @@
   {
     "id": "kpi-health-zones-affected",
     "label": "Zonas de salud afectadas (RDC)",
-    "value": "69 of 178",
+    "value": "70",
     "color": "red",
-    "source": "ECDC epidemic update, 22 December 2026 (data to 21 December)",
+    "source": "UN News, Dec 30, 2026 (data to Dec 28)",
     "contested": false,
-    "delta": "Health zones affected rose from 63 of 167 (Sept) to 69 of 178; Nord-Ubangi added as eighth province",
+    "delta": "1 more than the 69 of 178 in ECDC's Dec 23 update, with Kamango in North Kivu newly affected",
     "deltaNote": "Ituri sigue siendo el epicentro; Kivu del Norte tiene la letalidad más alta. Sud-Ubangi, en el oeste, tuvo su primer caso el 9 de septiembre. La OMS dice que la expansión aumenta el riesgo de contagio entre países.",
     "trend": "up",
-    "lastUpdated": "2026-12-26",
+    "lastUpdated": "2026-12-31",
     "deltaDetail": {
-      "value": 6,
+      "value": 1,
       "direction": "up",
-      "period": "since 25 Sep"
+      "period": "since Dec 23"
     },
-    "sourceUrl": "https://www.ecdc.europa.eu/en/public-health-events/2026-eip-00026/2026-12-23"
+    "sourceUrl": "https://news.un.org/fr/story/2026/12/1160087"
   },
   {
     "id": "kpi-contact-tracing",
@@ -87,7 +88,7 @@
       "period": "since 16 Dec"
     },
     "trend": "up",
-    "lastUpdated": "2026-12-25",
+    "lastUpdated": "2026-12-31",
     "sourceUrl": "https://www.ecdc.europa.eu/en/public-health-events/2026-eip-00026/2026-12-23"
   },
   {
