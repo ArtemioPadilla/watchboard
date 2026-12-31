@@ -1,0 +1,39 @@
+{
+  "timestamp": "2026-12-31T20:57:37Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "usmca-trade-rupture"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://www.ft.com/content/84a0eb67-c37c-427c-9ffa-6889de124063?syn-25a6b1a6=1",
+      "kind": "page",
+      "ok": false,
+      "status": 403
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBoQ3BtdWxvOGoxbkhpRXdWVElpeTlvZ2ptcVNFVFhWcUlxTXpIRm54MWstNV9LenpOT3V4eXBDYjUyWXh2T0NqT1RNQVJlc3FKdlp4bWM1aEptWkdVMXcxcV92M0hIejdkWVZCaE96X1pXa0c1YXc?oc=5",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
