@@ -1,0 +1,45 @@
+{
+  "timestamp": "2026-12-31T14:27:51Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "india"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 0,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://bsky.app/profile/npr.org/post/3n5xndvuj3u2s",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNOHRoUk5adXBIMk9jVGRJcGtreW1tRUJBeWNDMUlpdUV4WHRhTTVIcThqNjEyX251Tldta1ZudzdGdUFpTXJQbzdxdG5RRFBoMjRMLTYtcnFOekEzTXpianQ3OTgwQWlSblEwYUU0QzZxSldMbFJIU3ExODRsZ1lwaXI2cTg1SFlOWU1VWm1NRUIwdW4xLW9PU05rRG03Y1JlVWJQWFppNDVYZ9IBrwFBVV95cUxNeHNuOXBZSDgtNWpXaXg5REhLMFRCSjhMbEdTX3FXOFdRaUZURlRYLWJFWGJ0OEJONm5mMmY3c0lQMWwwYWpLNFNQUmtjUWdFTjBKNTVlczJqZGRpZ2tRT0pNM19qZVZ3N2RjZ0UydTlST193VDE3bm1JSVB4czFxMzlBd0d0WTJraVRHNm52M3ZhODREbk9NV0cxclNOMlMxbmlsZW5IZTJXcGtjTzZV?oc=5",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://bsky.app/profile/nytimes.com/post/3n5xtuwe7em2b",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}

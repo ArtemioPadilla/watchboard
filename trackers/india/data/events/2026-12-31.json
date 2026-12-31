@@ -2,10 +2,10 @@
   {
     "id": "gurez-avalanche-gund-gul-sheikh-dec-2026",
     "year": "Dec 31, 2026",
-    "title": "Avalanche in Indian Kashmir kills at least 28, with about 60 feared dead",
+    "title": "Avalanche in Indian Kashmir kills at least 65, Indian minister says",
     "type": "disaster.hazard",
     "active": true,
-    "detail": "An avalanche hit Gund Gul Sheikh village in the Gurez area of Bandipora district, Al Jazeera reported on Dec 31. It said at least 28 people were confirmed dead and dozens were trapped. Chief Minister Omar Abdullah wrote on X that \"all indications are that it will be around 60\" and that the death toll was yet to be ascertained. Reuters had earlier quoted an official as saying at least 60 people were feared buried. The region is being battered by its heaviest snowfall in decades.",
+    "detail": "An Indian minister gave the toll on Thursday, Dec 31, NPR reported. The avalanche buried Gund Gul Sheikh, a remote village in the Gurez area of Bandipora district. Science Minister Jitendra Singh said it likely struck two or three days earlier. Al Jazeera reported that word got out only after villagers reached a network signal and sought help. Bad weather is hampering the recovery of bodies. The New York Times, citing officials, reported at least 34 dead and dozens more possibly trapped. The region is being battered by its heaviest snowfall in decades.",
     "sources": [
       {
         "name": "Al Jazeera",
@@ -26,6 +26,25 @@
         "url": "https://bsky.app/profile/cnn.com/post/3n5xflcewja2d",
         "pole": "western",
         "publishedAt": "2026-12-31T09:45:34Z"
+      },
+      {
+        "name": "Al Jazeera",
+        "tier": 2,
+        "url": "https://www.aljazeera.com/news/2026/12/31/heaviest-snowfall-in-decades-kills-at-least-25-people-in-kashmir",
+        "pole": "middle_eastern",
+        "publishedAt": "2026-12-31T07:46:48Z"
+      },
+      {
+        "name": "NPR",
+        "tier": 2,
+        "url": "https://www.npr.org/2026/12/31/nx-s1-6097252/india-65-people-killed-avalanche-himalayan-kashmir",
+        "pole": "western"
+      },
+      {
+        "name": "The New York Times",
+        "tier": 2,
+        "url": "https://www.nytimes.com/2026/12/31/world/asia/india-avalanche-kashmir.html",
+        "pole": "western"
       }
     ],
     "media": [
@@ -39,13 +58,23 @@
         "height": 1350,
         "format": "webp",
         "bytes": 231742
+      },
+      {
+        "type": "image",
+        "url": "https://www.npr.org/2026/12/31/nx-s1-6097252/india-65-people-killed-avalanche-himalayan-kashmir",
+        "thumbnail": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:ln72v57ivz2g46uqf4xxqiuh/bafkreig54p7wdrpn6q32zbdws6n2ob5vq3bytnqacx5bjz5uthdns72mnu",
+        "caption": "Kashmir avalanche",
+        "source": "NPR",
+        "width": 1000,
+        "height": 563,
+        "format": "webp",
+        "bytes": 70240
       }
     ],
-    "eventConfidence": "unverified",
+    "eventConfidence": "official_claim",
     "confidence": "medium",
-    "confidenceReason": "Al Jazeera, Reuters and CNN, all tier 2, report the avalanche. The figure of 28 confirmed dead is from Al Jazeera alone and the toll of about 60 is not yet confirmed. The Reuters article page could not be opened; its text comes from Reuters' own post and link card. No text gives the hour or day the avalanche struck, so it is filed under the report day.",
-    "whyItMatters": "The avalanche came during the region's heaviest snowfall in decades, in which authorities said at least 25 people had already died by Dec 30.",
-    "lastUpdated": "2026-12-31T11:11:24Z",
-    "status": "unverified"
+    "confidenceReason": "Al Jazeera's article and NPR's own post, both tier 2, report at least 65 dead, citing authorities and an Indian minister. The NPR article page could not be opened; its text comes from NPR's post and link card. The New York Times post gives a lower figure of at least 34. No text gives the exact day the avalanche struck, so it is filed under the report day.",
+    "whyItMatters": "The toll is far above the at least 25 deaths authorities had reported across Indian Kashmir as of Dec 30, during its heaviest snowfall in decades.",
+    "lastUpdated": "2026-12-31T14:25:20Z"
   }
 ]
