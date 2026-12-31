@@ -2,13 +2,14 @@
   {
     "id": "regions-affected",
     "label": "Regiões com escassez de combustível",
-    "value": "78 of 83",
+    "value": "82 of 83",
     "color": "red",
-    "source": "Novaya Gazeta / Wikipedia tracker, Jul 2026",
+    "source": "UA.NEWS, citing Malcontent News (Dec 10, 2026)",
     "contested": true,
-    "contestNote": "As estimativas variam por fonte e data: a Novaya Gazeta contou 78 de 83 regiões mais territórios ocupados em 2 de jul. de 2026; alguns relatos sobre território controlado pela Rússia (incluindo regiões ocupadas) indicam 88 de 89.",
+    "contestNote": "O Malcontent News relatou problemas de abastecimento em todas as regiões, exceto Chukotka, que não tinha dados; qualquer escassez local conta. Os limites de venda em nível regional são muito menos numerosos: o 7×7 contou pelo menos oito em 7 de dezembro.",
     "trend": "up",
-    "lastUpdated": "2026-08-20T00:00:00Z"
+    "lastUpdated": "2026-12-30",
+    "sourceUrl": "https://ua.news/en/war-vs-rf/u-rosiyi-fiksuiut-pereboyi-z-postachanniam-palnogo-maizhe-v-usikh-regionakh"
   },
   {
     "id": "population-affected",
@@ -23,53 +24,56 @@
   {
     "id": "refining-capacity-offline",
     "label": "Capacidade de refino desativada",
-    "value": "20–43%",
+    "value": "Over 50%",
     "color": "amber",
-    "source": "IEA / Ukraine General Staff / Finnish President Stubb, Jul 2026",
+    "source": "IEA December Oil Market Report via Rigzone (Dec 12, 2026)",
     "contested": true,
-    "contestNote": "A AIE diz \"mais de 20%\"; o Estado-Maior ucraniano alega 42,74%; o presidente finlandês Alexander Stubb estimou 40%. A Reuters constatou separadamente que o processamento nacional total caiu apenas 3–6%, pois refinarias não afetadas compensaram em parte.",
+    "contestNote": "Estimativa da IEA para a capacidade de destilação de petróleo parada em 30 de novembro. Fontes do setor disseram à Reuters que o processamento na primeira quinzena de dezembro foi cerca de metade da capacidade nominal.",
     "trend": "up",
-    "lastUpdated": "2026-08-20T00:00:00Z"
+    "lastUpdated": "2026-12-30",
+    "sourceUrl": "https://www.rigzone.com/news/iea_sees_russian_refining_at_decades_low-12-dec-2026-185295-article"
   },
   {
     "id": "gasoline-retail-price",
     "label": "Preço no varejo da AI-95",
-    "value": "78.61 RUB/L official; 200–350 RUB/L black market (Crimea)",
+    "value": "78.93 RUB/L",
     "color": "amber",
-    "source": "Rosstat via The Moscow Times, Dec 16 2026 (week of Dec 8-14) / Meduza, Aug 27 2026",
+    "source": "Rosstat via The Moscow Times, Dec 23 2026 (week of Dec 15-21)",
     "contested": true,
     "contestNote": "As médias nacionais oficiais da Rosstat permanecem bem abaixo dos preços de postos independentes e do mercado negro; a diferença é mais extrema na Crimeia ocupada, onde a AI-95 teve média de 155,96 RUB/L mesmo em postos que informam formalmente, com preços do mercado negro não oficiais relatados muito mais altos ainda.",
-    "delta": "+0.75 RUB/L",
+    "delta": "+0.32 RUB/L",
     "deltaDetail": {
-      "value": 0.75,
+      "value": 0.32,
       "direction": "up",
       "period": "7d"
     },
-    "deltaNote": "Monitoramento semanal do Rosstat: AI-95 a 78,61 RUB/L em 14 de dez., contra 77,86 em 7 de dez.; gasolina no varejo +1,0% na semana",
+    "deltaNote": "Monitoramento semanal da Rosstat: AI-95 a 78,93 RUB/L em 21 de dezembro contra 78,61 em 14 de dezembro; gasolina no varejo +0,4% na semana",
     "trend": "up",
-    "lastUpdated": "2026-12-23"
+    "lastUpdated": "2026-12-28",
+    "sourceUrl": "https://ru.themoscowtimes.com/2026/12/23/rost-roznichnyh-cen-na-benzin-v-rf-zamedlilsya-do-0-4-za-15-21-dek-rosstat-a814910"
   },
   {
     "id": "crude-throughput",
     "label": "Taxa de processamento de petróleo bruto",
-    "value": "~3.2M bbl/day (Nov 2026, lowest since late 1990s)",
+    "value": "~3.3M bbl/day",
     "color": "red",
-    "source": "Kpler / Bloomberg via Transport Topics, Dec 1 2026",
+    "source": "Reuters sources via The Moscow Times, Dec 18 2026 (first half of December)",
     "contested": false,
-    "delta": "-1.0M bbl/day",
+    "delta": "-0.9M bbl/day",
     "deltaDetail": {
-      "value": -1.0,
+      "value": -0.9,
       "direction": "down",
       "period": "since Oct 2026"
     },
-    "deltaNote": "Abaixo de cerca de 4,2 M barris/dia em outubro; pelo menos 18 refinarias atacadas desde o fim de outubro; a Kpler espera recuperação parcial para 3,5-3,6 M em dezembro; a primeira quinzena de dezembro teve média de cerca de 3,3 M barris/dia (fontes da Reuters via OilPrice, 17 de dez.)",
+    "deltaNote": "Média da primeira quinzena de dezembro, contra cerca de 4,2 milhões de barris por dia em outubro.",
     "trend": "down",
-    "lastUpdated": "2026-12-23"
+    "lastUpdated": "2026-12-28",
+    "sourceUrl": "https://www.themoscowtimes.com/2026/12/18/russian-oil-refining-remains-at-post-soviet-lows-sources-say-a812566"
   },
   {
     "id": "states-of-emergency",
     "label": "Regiões em estado de emergência",
-    "value": "5+ (Crimea, Sevastopol, Penza, Irkutsk, Zabaykalsky)",
+    "value": "5+",
     "color": "red",
     "source": "Regional decrees, Jun–Jul 2026",
     "contested": false,
@@ -90,7 +94,8 @@
       "period": "since Oct 2026"
     },
     "trend": "down",
-    "lastUpdated": "2026-12-23"
+    "lastUpdated": "2026-12-23",
+    "sourceUrl": "https://ru.themoscowtimes.com/2026/12/04/belorussiya-sokratila-postavki-benzina-na-rynok-rf-na-15-v-noya-okt-istochniki-a813624"
   },
   {
     "id": "inflation-forecast-2026",
@@ -107,7 +112,8 @@
     },
     "deltaNote": "O Banco da Rússia elevou sua faixa para 2026 de 6,0–7,0% para 7,1–7,6%",
     "trend": "up",
-    "lastUpdated": "2026-12-23"
+    "lastUpdated": "2026-12-23",
+    "sourceUrl": "https://cbr.ru/eng/dkp/mp_dec/decision_key_rate/summary_key_rate_05112026/"
   },
   {
     "id": "petrol-station-availability",
@@ -130,26 +136,32 @@
   {
     "id": "regions-under-rationing",
     "label": "Regiões com racionamento ativo de venda de combustível",
-    "value": "63 of 85 (+19 localized)",
+    "value": "At least 16 regions",
     "color": "red",
-    "source": "TASS / RBC-Ukraine, Aug 23 2026",
-    "contested": false,
-    "delta": "+4",
-    "deltaNote": "Acima de 59 regiões em 20 de ago.; Putin reconheceu 'certos inconvenientes' no mesmo dia",
+    "source": "Kyiv Post (Dec 2, 2026)",
+    "contested": true,
+    "contestNote": "O mínimo do Kyiv Post inclui territórios ocupados; o 7×7 contou pelo menos oito regiões em 7 de dezembro. Os limites adotados em toda a rede pelas grandes distribuidoras vão mais longe, e essas contagens não são comparáveis com as 63 de agosto.",
     "trend": "up",
-    "lastUpdated": "2026-08-23T00:00:00Z"
+    "lastUpdated": "2026-12-30",
+    "sourceUrl": "https://www.kyivpost.com/post/91887"
   },
   {
     "id": "moscow-station-availability",
     "label": "Disponibilidade de postos de gasolina na região de Moscou",
-    "value": "~20-23% of stations",
+    "value": "26–34% of stations",
     "color": "red",
-    "source": "Meduza (GdeBenz app data), Aug 18-19 2026",
+    "source": "Benzonavt driver-report tracker (Dec 30, 2026)",
     "contested": false,
-    "delta": "-63pp",
-    "deltaNote": "A região de Moscou caiu de 62% (6 de ago.) para 23% (19 de ago.); a cidade de Moscou caiu de 53% para cerca de 20% na mesma janela",
+    "delta": "-31pp",
+    "deltaDetail": {
+      "value": -31,
+      "direction": "down",
+      "period": "since Dec 23 (AI-92)"
+    },
+    "deltaNote": "Apenas a cidade de Moscou: a AI-95 estava em 26% e a AI-92 em 34% de 767 postos em 30 de dezembro. A AI-92 havia chegado a 65% em 22–23 de dezembro.",
     "trend": "down",
-    "lastUpdated": "2026-08-23T00:00:00Z"
+    "lastUpdated": "2026-12-30",
+    "sourceUrl": "https://benzonavt.ru/city/moskva"
   },
   {
     "id": "gasoline-output-vs-demand",
@@ -161,7 +173,8 @@
     "delta": "-24% m/m output",
     "deltaNote": "Produção de gasolina em novembro de 2,5 Mt, contra 3,4 Mt em outubro; cerca de 20% abaixo da demanda interna de até 3,1 Mt",
     "trend": "down",
-    "lastUpdated": "2026-12-23"
+    "lastUpdated": "2026-12-23",
+    "sourceUrl": "https://cyprus-mail.com/2026/12/02/exclusive-ukrainian-drone-attacks-slash-russian-petrol-production-by-24"
   },
   {
     "id": "diesel-refineries-curtailed",
@@ -177,53 +190,30 @@
   {
     "id": "ai92-ai95-station-unavailability",
     "label": "Postos sem AI-92 / AI-95",
-    "value": "45% / 53% of stations",
+    "value": "69% / 83% of stations",
     "color": "red",
-    "source": "Novaya Gazeta Europe via UA.News, Sep 17 2026",
+    "source": "MEN TODAY, citing Benzonavt data (Dec 30, 2026)",
     "contested": false,
-    "delta": "+12pp / +15pp",
-    "deltaNote": "Acima de 33% (AI-92) / 38% (AI-95) indisponíveis no fim de agosto; postos com restrições de venda agora em 11-12%, filas relatadas em 20-27% dos postos, pior em São Petersburgo/oblast de Leningrado",
+    "delta": "+9pp / +16pp",
+    "deltaDetail": {
+      "value": 16,
+      "direction": "up",
+      "period": "since early Oct 2026 (AI-95)"
+    },
+    "deltaNote": "O Benzonavt encontrou AI-92 em 31% e AI-95 em 17% dos postos em operação em 30 de dezembro, contra 40% e 33% no início de outubro.",
     "trend": "up",
-    "lastUpdated": "2026-09-17T00:00:00Z"
+    "lastUpdated": "2026-12-30",
+    "sourceUrl": "https://www.mentoday.ru/life/news/30-12-2026/ceny-derjatsya-a-benzina-vse-menshe-chto-proishodit-s-toplivom-v-rossii-v-konce-goda/"
   },
   {
     "id": "moscow-kapotnya-refinery-hit",
-    "label": "Capacidade de refino atingida na região de Moscou",
-    "value": "Kapotnya refinery fully halted (40% of Moscow's fuel)",
+    "label": "Combustível de Moscou perdido com a refinaria de Kapotnya",
+    "value": "40%",
     "color": "red",
-    "source": "Kyiv Post / Ukrainska Pravda / Militarnyi, Sep 20-21 2026",
+    "source": "Kyiv Post (Sep 20, 2026)",
     "contested": false,
     "trend": "up",
-    "lastUpdated": "2026-09-23T00:00:00Z"
-  },
-  {
-    "id": "samara-ufa-refineries-struck",
-    "label": "Refinarias adicionais atacadas (22 de set.)",
-    "value": "Kuibyshev (Samara) + Bashneft-UNPZ (Ufa)",
-    "color": "red",
-    "source": "The Moscow Times / Militarnyi / Kyiv Independent, Sep 22 2026",
-    "contested": false,
-    "trend": "up",
-    "lastUpdated": "2026-09-23T00:00:00Z"
-  },
-  {
-    "id": "perm-novoshakhtinsk-refineries-struck-again",
-    "label": "Refinarias atacadas novamente (25 de set.)",
-    "value": "Perm (6th strike since April) + Novoshakhtinsk re-hit",
-    "color": "red",
-    "source": "Militarnyi / The Moscow Times / Kyiv Post, Sep 25 2026",
-    "contested": false,
-    "trend": "up",
-    "lastUpdated": "2026-09-25T19:09:52Z"
-  },
-  {
-    "id": "ilsky-refinery-struck",
-    "label": "Refinaria de Ilsky atacada (26 de set.) — 3 mortos",
-    "value": "Krasnodar refinery halted, 17th strike since war began",
-    "color": "red",
-    "source": "Bloomberg / Kyiv Independent / Militarnyi, Sep 26 2026",
-    "contested": false,
-    "trend": "up",
-    "lastUpdated": "2026-09-27T00:00:00Z"
+    "lastUpdated": "2026-12-30",
+    "sourceUrl": "https://www.kyivpost.com/post/84927"
   }
 ]

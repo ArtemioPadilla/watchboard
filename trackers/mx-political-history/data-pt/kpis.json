@@ -10,19 +10,21 @@
     "deltaNote": "Controle ininterrupto do Executivo",
     "trend": "stable",
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.deseret.com/2000/7/3/19516234/voters-end-71-years-of-pri-rule-in-mexico/"
   },
   {
     "id": "elections-since-1988",
     "label": "Eleições presidenciais competitivas",
-    "value": "10",
+    "value": "7",
     "color": "blue",
-    "source": "INE electoral results 1988–2024",
+    "source": "Expansión Política (June 3, 2024)",
     "contested": false,
     "delta": "Since 1988 reforms",
     "deltaNote": "1988, 1994, 2000, 2006, 2012, 2018, 2024",
     "trend": "up",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "lastUpdated": "2026-12-30",
+    "sourceUrl": "https://politica.expansion.mx/elecciones/2024/06/03/cuanta-gente-voto-por-amlo-2028"
   },
   {
     "id": "sheinbaum-2024-vote",
@@ -36,20 +38,22 @@
     "deltaNote": "Acima da margem de AMLO em 2018",
     "trend": "up",
     "lastUpdated": "2026-12-17",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://politica.expansion.mx/elecciones/2024/06/06/cuantos-votos-tuvo-claudia-sheinbaum"
   },
   {
     "id": "amlo-2018-margin",
-    "label": "Margem de vitória de AMLO em 2018",
+    "label": "Fatia de votos de AMLO (2018)",
     "value": "53.2%",
     "color": "red",
     "source": "INE official results, July 2018",
     "contested": false,
-    "delta": "+30.9%",
+    "delta": "+31 points over second place",
     "deltaNote": "Maior margem desde o fim da hegemonia do PRI",
     "trend": "stable",
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://forbes.com.mx/computo-final-amlo-se-lleva-30-11-millones-de-votos-53-19/"
   },
   {
     "id": "registered-voters-2024",
@@ -62,7 +66,8 @@
     "deltaNote": "Desde a eleição de 2018",
     "trend": "up",
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://politica.expansion.mx/elecciones/2024/04/30/98-3-millones-de-mexicanos-podran-votar-el-proximo-2-de-junio-informa-el-ine"
   },
   {
     "id": "women-congress-2024",
@@ -75,7 +80,8 @@
     "deltaNote": "A lei de paridade de 2014 entrou em pleno vigor",
     "trend": "up",
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://comunicacion.diputados.gob.mx/sintesis/LINKSIN2/30824_M_BOLETIN_0_LASECRETARIAGENERAL_COMPOSICIONINICIALLXVILEGISLATURA_1M_.pdf"
   },
   {
     "id": "fox-2000-margin",
@@ -88,21 +94,23 @@
     "deltaNote": "Pôs fim a 71 anos de presidência do PRI",
     "trend": "stable",
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.everycrsreport.com/files/20000928_RS20611_16b5a91cf39f0f1f61dd054fc33efc6df643128b.html"
   },
   {
     "id": "calderon-margin-2006",
     "label": "Margem de Calderón em 2006",
     "value": "0.56%",
     "color": "amber",
-    "source": "IFE official results, August 2006",
+    "source": "TEPJF final count, Sep 5, 2006",
     "contested": true,
     "contestNote": "AMLO alegou fraude; o TEPJF manteve o resultado",
-    "delta": "~244,000 votes",
+    "delta": "233,831 votes",
     "deltaNote": "Menor margem da história eleitoral mexicana",
     "trend": "stable",
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.congressoemfoco.com.br/noticia/88917/justica-confirma-vitoria-de-calderon-no-mexico"
   },
   {
     "id": "active-political-parties",
@@ -114,7 +122,8 @@
     "delta": "Up from 7 in 2024",
     "deltaNote": "Somos México e PAZ iniciaram atividades em 1º de julho de 2026",
     "trend": "up",
-    "lastUpdated": "2026-12-23"
+    "lastUpdated": "2026-12-23",
+    "sourceUrl": "https://politica.expansion.mx/mexico/2026/06/25/ine-avala-que-somos-mexico-y-paz-sean-nuevos-partidos-politicos-nacionales"
   },
   {
     "id": "morena-founding-year",
@@ -127,7 +136,8 @@
     "deltaNote": "Ascensão mais rápida ao poder de qualquer partido mexicano",
     "trend": "stable",
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://expansion.mx/nacional/2014/07/09/el-ine-otorga-registro-a-tres-nuevos-partidos-politicos-con-miras-al-2015"
   },
   {
     "id": "judicial-election-2025-turnout",
@@ -137,10 +147,11 @@
     "source": "INE official results, June 2025",
     "contested": false,
     "delta": "Below INE's 25% minimum participation goal",
-    "deltaNote": "Primeira eleição de juízes federais na história do México; segundo turno em 2027",
+    "deltaNote": "Primeira eleição de juízes federais na história do México; segunda rodada em 2028",
     "trend": "stable",
     "lastUpdated": "2026-05-13T15:41:46Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://forbes.com.mx/?p=1320226"
   },
   {
     "id": "new-parties-seeking-registration-2026",
@@ -152,6 +163,7 @@
     "delta": "Somos México and PAZ approved",
     "deltaNote": "México Tiene Vida e Que Siga la Democracia negados por irregularidades",
     "trend": "stable",
-    "lastUpdated": "2026-12-23"
+    "lastUpdated": "2026-12-23",
+    "sourceUrl": "https://politica.expansion.mx/mexico/2026/06/25/ine-avala-que-somos-mexico-y-paz-sean-nuevos-partidos-politicos-nacionales"
   }
 ]

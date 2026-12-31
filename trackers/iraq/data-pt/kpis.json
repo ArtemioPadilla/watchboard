@@ -2,15 +2,15 @@
   {
     "id": "iraq-population",
     "label": "População (2024)",
-    "value": "42.5 million",
+    "value": "46.1 million",
     "color": "blue",
-    "source": "World Bank / UN Population Division 2024",
+    "source": "Iraq 2024 census via NBC News, Feb 24, 2025",
     "contested": false,
-    "delta": "+600,000/yr",
-    "deltaNote": "Taxa de crescimento de cerca de 1,5% ao ano; uma das populações mais jovens do mundo, com idade mediana de cerca de 22 anos",
+    "deltaNote": "Censo de novembro de 2024, o primeiro completo em quase 40 anos.",
     "trend": "up",
-    "lastUpdated": "2026-04-25",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://www.nbcnews.com/news/world/46-million-people-counted-iraq-first-census-nearly-40-years-rcna193577"
   },
   {
     "id": "oil-production",
@@ -19,9 +19,9 @@
     "color": "red",
     "source": "Iraqi Cabinet / Bloomberg / Turkish Minute / AGBI July 2026",
     "contested": true,
-    "contestNote": "Pré-crise (jan. de 2026): cerca de 4,4 milhões de bpd. O bloqueio de Ormuz (fev.–jun. de 2026) reduziu a produção a cerca de 800 mil bpd no fundo do poço; recuperação para cerca de 1,5 milhão de bpd. O gabinete do Iraque aprovou (2 de junho) triplicar as exportações do oleoduto Kirkuk-Ceyhan, de 220 mil para uma meta de 770 mil bpd até o fim de agosto de 2026. Os terminais do sul em Basra seguem severamente limitados; é preciso a plena normalização de Ormuz para a recuperação total. Cerca de 37 milhões de barris em armazenamento flutuante/em terra. O tratado do oleoduto Iraque-Turquia de 1973, que rege as exportações de Ceyhan, expira em 27 de julho de 2026; a Turquia rejeitou uma prorrogação nos mesmos termos e ambos os lados negociam um protocolo provisório para manter mais de 200 mil bpd fluindo enquanto um acordo sucessor é elaborado, o que acrescenta nova incerteza à rota de exportação do norte.",
+    "contestNote": "Antes da crise (jan. 2026): ~4,4 milhões de bpd. O bloqueio de Ormuz (fev.–jun. 2026) reduziu a produção a ~800 mil bpd no fundo do poço; recuperação para ~1,5 milhão de bpd.",
     "delta": "-66% vs pre-crisis",
-    "deltaNote": "O bloqueio de Ormuz (guerra EUA-Irã, desde fev. de 2026) restringe a capacidade de exportação do sul. A ampliação do oleoduto Kirkuk-Ceyhan para 770 mil bpd está em curso (junho de 2026), agora complicada pela expiração do tratado ITP em 27 de julho. O oleoduto Basra-Haditha (US$ 1,5 bi, obras em maio de 2026) está a 18–24 meses de operar. A disputa KRG-Bagdá sobre contratos de gás de US$ 110 bi acrescenta risco político à rota de exportação do norte. A visita do primeiro-ministro Zaidi a Washington em 13–14 de julho incluiu a proposta de um fundo de energia EUA-Iraque baseado em 500 mil bpd de exportações em troca de apoio ao setor elétrico.",
+    "deltaNote": "O bloqueio de Ormuz (guerra EUA-Irã, desde fev. 2026) restringe a capacidade de exportação pelo sul.",
     "trend": "up",
     "lastUpdated": "2026-07-16"
   },
@@ -64,27 +64,15 @@
   {
     "id": "years-of-civilization",
     "label": "Anos de civilização contínua",
-    "value": "~5,500 years",
+    "value": "~5,200 years",
     "color": "amber",
-    "source": "Archaeological consensus; Uruk period ~3500 BCE",
+    "source": "The Metropolitan Museum of Art (metmuseum.org), Uruk",
     "contested": false,
-    "delta": "Since ~3500 BCE",
+    "delta": "Since ~3200 BCE",
     "deltaNote": "A civilização urbana contínua mais antiga do mundo; inclui a invenção da escrita, da roda e dos primeiros impérios e códigos de leis",
-    "lastUpdated": "2026-04-25",
-    "static": true
-  },
-  {
-    "id": "isis-attacks-2024",
-    "label": "Ataques do EI no Iraque (2024)",
-    "value": "~500 incidents",
-    "color": "red",
-    "source": "ACLED / UNAMI Threat Assessment 2024",
-    "contested": true,
-    "contestNote": "O EI reivindicou cerca de 200 ataques; o restante foi atribuído ao EI pelas forças de segurança iraquianas. O EI foi derrotado territorialmente (2017), mas mantém uma insurgência ativa, principalmente nas províncias de Anbar, Diyala, Kirkuk e Salah al-Din",
-    "delta": "-15% vs 2023",
-    "trend": "down",
-    "lastUpdated": "2026-04-25",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://www.metmuseum.org/essays/uruk-the-first-city"
   },
   {
     "id": "oil-export-revenue",
@@ -93,9 +81,9 @@
     "color": "red",
     "source": "Bloomberg / SOMO / IMF / AGBI / The National August 2026",
     "contested": true,
-    "contestNote": "As receitas de exportação de petróleo do 1º semestre de 2026 somaram cerca de US$ 18,5 bi (AGBI), bem abaixo das projeções orçamentárias. A receita mensal desabou de cerca de US$ 6,8 bi em fevereiro para cerca de US$ 2,3 bi em junho, com a persistência do bloqueio de Ormuz. A dívida do Iraque atingiu máximas recordes enquanto o governo toma emprestado para cobrir a diferença (cerca de ID 13 trilhões emprestados nos cinco primeiros meses de 2026). FMI/Banco Mundial projetam que o déficit orçamentário de 2026 pode chegar a 8-11% do PIB. Um acordo de trânsito de um ano em Kirkuk-Ceyhan (assinado em 1º de ago., capacidade de 750 mil bpd, fluxo real de cerca de 170 mil bpd) oferece apenas alívio parcial; Bagdá buscou separadamente arranjos especiais de trânsito por Ormuz com o Irã durante a visita de Ghalibaf em 19–21 de ago.",
+    "contestNote": "A receita com exportação de petróleo no 1º semestre de 2026 somou ~US$ 18,5 bi (AGBI), muito abaixo das projeções orçamentárias. A receita mensal desabou de ~US$ 6,8 bi em fevereiro para ~US$ 2,3 bi em junho, com a persistência do bloqueio de Ormuz.",
     "delta": "-58% vs 2024 ($88B)",
-    "deltaNote": "O orçamento federal do Iraque para 2026, de US$ 74 bi, está severamente subfinanciado; os salários do setor público continuam o maior item de despesa. A disputa orçamentária do KRG com Bagdá persiste. O tratado de trânsito de 1973 que sustenta o oleoduto Kirkuk-Ceyhan expirou em 27 de julho; o acordo provisório de um ano de 1º de ago. mantém um fluxo reduzido enquanto um sucessor de longo prazo é negociado. O governo Zaidi enfrenta simultaneamente crises do petróleo, do KRG e do desarmamento das PMF rumo ao prazo de 30 de setembro.",
+    "deltaNote": "O orçamento federal do Iraque para 2026, de US$ 74 bi, está gravemente subfinanciado; os salários do setor público continuam sendo a maior despesa.",
     "trend": "down",
     "lastUpdated": "2026-08-25"
   }

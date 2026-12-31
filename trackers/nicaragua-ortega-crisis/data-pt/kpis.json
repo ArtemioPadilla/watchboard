@@ -16,25 +16,26 @@
   {
     "id": "kpi-political-prisoners",
     "label": "Presos políticos atualmente detidos",
-    "value": "68",
+    "value": "72",
     "color": "red",
-    "source": "Mechanism for Recognition of Political Prisoners (AMJ)",
+    "source": "Mechanism for Recognition of Political Prisoners, as of Oct 23, 2026 (Memoria y Justicia)",
+    "sourceUrl": "https://www.memoriayjusticia.com/lista-de-personas-presas-politicas-el-registro-sube-a-72-documentadas-con-33-en-desaparicion-forzada/",
     "contested": true,
-    "contestNote": "O governo nicaraguense nega manter qualquer preso político, descrevendo todos os casos como assuntos criminais comuns. A contagem da AMJ de 24 de set. de 2026 (53 homens, 15 mulheres, 31 em desaparecimento forçado) substitui o número anterior de mais de 46; um registro separado do Colectivo de Derechos Humanos para la Memoria Histórica, sediado na Costa Rica, contou 60 em 31 de ago. de 2026.",
+    "contestNote": "O governo nega ter presos políticos e classifica os casos como crimes comuns. A contagem do Mecanismo até 23 de outubro de 2026 inclui 33 pessoas em desaparecimento forçado.",
     "trend": "up",
-    "deltaDetail": {"value":22,"direction":"up","period":"since Aug 31, 2026"},
-    "lastUpdated": "2026-09-24"
+    "deltaDetail": {"value":4,"direction":"up","period":"since Sep 24, 2026"},
+    "lastUpdated": "2026-12-28"
   },
   {
     "id": "kpi-stripped-nationality",
     "label": "Nicaraguenses privados da nacionalidade",
     "value": "452+",
     "color": "red",
-    "source": "Human Rights Watch",
+    "source": "Infobae (Dec 3, 2026)",
     "contested": false,
     "trend": "up",
-    "lastUpdated": "2026-08-20",
-    "sourceUrl": "https://www.hrw.org/world-report/2026/country-chapters/nicaragua"
+    "lastUpdated": "2026-12-31",
+    "sourceUrl": "https://www.infobae.com/nicaragua/2026/12/03/la-persecucion-transnacional-del-regimen-de-ortega-y-el-alcance-de-su-represion-mas-alla-de-las-fronteras-de-nicaragua/"
   },
   {
     "id": "kpi-us-sanctioned-officials",
@@ -46,7 +47,8 @@
     "delta": "+100",
     "deltaNote": "Acrescentados em 8 de jun. de 2026, após a morte de Brooklyn Rivera sob custódia",
     "trend": "up",
-    "lastUpdated": "2026-08-20"
+    "lastUpdated": "2026-12-28",
+    "sourceUrl": "https://www.thestar.com.my/news/world/2026/06/08/us-adds-visa-restrictions-for-nicaraguans-over-death-of-indigenous-leader"
   },
   {
     "id": "kpi-oas-vote-margin",
@@ -76,11 +78,12 @@
     "label": "Dioceses sem bispo residente",
     "value": "4",
     "color": "amber",
-    "source": "Catholic World Report",
+    "source": "Bloomberg Línea (Dec 10, 2026)",
+    "sourceUrl": "https://www.bloomberglinea.com/2026/12/10/un-informe-documenta-mas-de-30000-agresiones-contra-la-iglesia-catolica-en-nicaragua/",
     "contested": false,
     "deltaNote": "Jinotega, Matagalpa, Estelí, Siuna",
     "trend": "stable",
-    "lastUpdated": "2026-08-20"
+    "lastUpdated": "2026-12-31"
   },
   {
     "id": "kpi-us-tariff-ceiling",
@@ -91,7 +94,7 @@
     "contested": false,
     "deltaNote": "Entrada gradual de 0% (2026) para 10% (2027) e 15% (2028), somando-se à tarifa recíproca existente de 18%",
     "trend": "up",
-    "lastUpdated": "2026-12-21",
+    "lastUpdated": "2026-12-28",
     "sourceUrl": "https://www.supplychaindive.com/news/us-impose-15-tariff-nicaragua-human-rights-concerns/807618/"
   },
   {
@@ -99,11 +102,12 @@
     "label": "Desaparecimentos forçados ainda sem solução (contagem da ONU)",
     "value": "29",
     "color": "red",
-    "source": "UN Group of Human Rights Experts on Nicaragua (Sept 22, 2026 report)",
+    "source": "CIVICUS Monitor, citing the UN Group of Human Rights Experts report (Nov 24, 2026)",
+    "sourceUrl": "https://monitor.civicus.org/explore/nicaragua-entrenches-repression-amid-disappearances-surveillance-and-restrictions-on-political-participation/",
     "contested": true,
     "contestNote": "O Colectivo de Derechos Humanos para la Memoria Histórica, sediado na Costa Rica, contou 23 desaparecidos forçadamente na mesma data de corte de 31 de ago. de 2026; o governo não comentou nenhum dos dois totais. O relatório da ONU verificou separadamente 161 desaparecimentos forçados desde abril de 2018.",
     "trend": "up",
-    "lastUpdated": "2026-09-22",
+    "lastUpdated": "2026-12-31",
     "deltaDetail": {"value":6,"direction":"up","period":"since Aug 31, 2026"}
   },
   {
@@ -111,11 +115,12 @@
     "label": "Organizações da sociedade civil dissolvidas desde 2018",
     "value": "5,539",
     "color": "red",
-    "source": "UN Office of the High Commissioner for Human Rights (Sept 16, 2026 report to HRC63)",
+    "source": "UN News, on the High Commissioner for Human Rights report to HRC63 (Sep 16, 2026)",
+    "sourceUrl": "https://news.un.org/es/story/2026/09/1541916",
     "contested": false,
     "deltaNote": "Inclui pelo menos 56 veículos de comunicação fechados à força no mesmo período de oito anos",
     "trend": "up",
-    "lastUpdated": "2026-09-18"
+    "lastUpdated": "2026-12-31"
   },
   {
     "id": "kpi-deaths-state-custody",

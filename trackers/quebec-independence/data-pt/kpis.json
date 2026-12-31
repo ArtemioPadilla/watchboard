@@ -4,50 +4,61 @@
     "label": "Cadeiras do PQ (de 127)",
     "value": "60",
     "color": "blue",
-    "source": "National Assembly of Quebec seat standings (since Oct 5, 2026); Wikipedia results table",
+    "source": "National Assembly of Quebec, members by party",
     "contested": false,
-    "lastUpdated": "2026-12-22",
+    "lastUpdated": "2026-12-30",
     "deltaDetail": {
       "value": 1,
       "direction": "up",
       "period": "since Dec 11"
-    }
+    },
+    "contestNote": "Um tribunal deu a circunscrição de Vachon aos liberais e o PQ recorreu; se a decisão for mantida, o PQ terá 59.",
+    "sourceUrl": "https://www.assnat.qc.ca/en/deputes/index.html"
   },
   {
     "id": "pq-vote-share",
     "label": "Votos populares do PQ",
     "value": "28.0%",
     "color": "amber",
-    "source": "Official results table, 2026 Quebec general election (Wikipedia)",
+    "source": "Noovo Info, 2026 Quebec general election results (28%)",
     "contested": false,
-    "lastUpdated": "2026-12-19",
+    "lastUpdated": "2026-12-30",
     "deltaDetail": {
       "value": 0,
       "direction": "flat",
       "period": "since Dec 11"
-    }
+    },
+    "sourceUrl": "https://www.noovo.info/nouvelles/politique/elections-quebec/article/le-pq-formera-un-gouvernement-minoritaire-5-points-a-retenir-des-elections/"
   },
   {
     "id": "sovereignty-support",
-    "label": "Apoio à soberania (Léger, pré-eleição)",
-    "value": "31%",
+    "label": "Apoio à soberania (Léger, nov. 2026)",
+    "value": "26%",
     "color": "red",
-    "source": "Léger via Noovo",
+    "source": "Cult MTL, Nov 17, 2026, reporting a Léger study",
     "contested": false,
-    "lastUpdated": "2026-10-07T19:56:07.990Z"
+    "lastUpdated": "2026-12-30",
+    "deltaDetail": {
+      "value": -1,
+      "direction": "down",
+      "period": "since Sep 5"
+    },
+    "sourceUrl": "https://cultmtl.com/2026/11/support-for-quebec-sovereignty-independence/"
   },
   {
     "id": "liberal-seats",
     "label": "Cadeiras dos Liberais (oposição oficial)",
     "value": "39",
     "color": "blue",
-    "source": "National Assembly of Quebec seat standings (Oct 2026)",
+    "source": "National Assembly of Quebec, members by party",
     "contested": false,
-    "lastUpdated": "2026-12-22",
+    "lastUpdated": "2026-12-30",
     "deltaDetail": {
       "value": -1,
       "direction": "down",
       "period": "since Dec 11"
-    }
+    },
+    "contestNote": "Teriam 40 se for mantida a decisão que lhes deu a circunscrição de Vachon.",
+    "sourceUrl": "https://www.assnat.qc.ca/en/deputes/index.html"
   }
 ]

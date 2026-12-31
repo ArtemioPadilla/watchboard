@@ -4,37 +4,40 @@
     "label": "Mortos — conflito de 2024",
     "value": "~4,000",
     "color": "red",
-    "source": "Lebanese Ministry of Public Health / UN OCHA",
+    "source": "Lebanese health minister via AFP/Arab News, Dec 4, 2024 (4,047)",
     "contested": true,
     "contestNote": "Contagens do Ministério da Saúde libanês; as mortes de combatentes do Hezbollah muitas vezes não são separadas dos números de civis",
     "delta": "+4,000 from Sep–Nov 2024",
     "trend": "stable",
     "lastUpdated": "2026-04-25",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.arabnews.com/node/2581812/amp"
   },
   {
     "id": "displaced-2024",
     "label": "Deslocados — pico de 2024",
     "value": "1.2 million",
     "color": "amber",
-    "source": "UNHCR / IOM (Oct 2024)",
+    "source": "Al Jazeera, Nov 5, 2024",
     "contested": false,
     "delta": "Most returned after Nov 27 ceasefire",
     "trend": "down",
     "lastUpdated": "2026-04-25",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.aljazeera.com/news/2024/11/5/death-toll-from-israeli-attacks-on-lebanon-surpasses-3000-health-ministry"
   },
   {
     "id": "currency-devaluation",
     "label": "Desvalorização da lira 2019–2023",
     "value": "~98%",
     "color": "red",
-    "source": "Banque du Liban / IMF",
+    "source": "World Bank via The National, May 2023",
     "contested": false,
     "delta": "From 1,507 LBP/$ (official 2019) to ~90,000 LBP/$ (2023 Sayrafa)",
     "trend": "stable",
     "lastUpdated": "2026-04-25",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.thenationalnews.com/business/economy/2023/05/18/lebanese-economy-in-decline-with-no-stabilisation-in-sight-world-bank-says"
   },
   {
     "id": "syrian-refugees",
@@ -50,48 +53,52 @@
   {
     "id": "presidential-vacuum-days",
     "label": "Duração da vacância presidencial",
-    "value": "791 days",
+    "value": "801 days",
     "color": "amber",
-    "source": "Lebanese Parliament records",
+    "source": "Xinhua, Jan 2025 (Oct 31, 2022 to Jan 9, 2025)",
     "contested": false,
-    "contestNote": "De 1º de nov. de 2022 (fim do mandato de Aoun) a 9 de jan. de 2025 (Joseph Aoun eleito)",
+    "contestNote": "De 31 de outubro de 2022, quando terminou o mandato de Michel Aoun, a 9 de janeiro de 2025, quando Joseph Aoun foi eleito.",
     "delta": "Ended Jan 9, 2025",
     "trend": "stable",
-    "lastUpdated": "2026-04-25",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://en.people.cn/n3/2025/0110/c90000-20264267.html"
   },
   {
     "id": "beirut-port-explosion-dead",
     "label": "Mortos — Porto de Beirute 2020",
-    "value": "217",
+    "value": "218",
     "color": "red",
-    "source": "Lebanese Red Cross / WHO",
+    "source": "Human Rights Watch, Aug 2021",
     "contested": true,
     "contestNote": "Algumas fontes citam mais de 220, incluindo mortes tardias; investigação bloqueada por interferência política",
-    "lastUpdated": "2026-04-25",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://www.hrw.org/report/2021/08/03/they-killed-us-inside/investigation-august-4-beirut-blast"
   },
   {
     "id": "killed-2026-conflict",
     "label": "Mortos — guerra do Líbano de 2026 (desde 2 de mar.)",
-    "value": "4,393",
+    "value": "4,397",
     "color": "red",
-    "source": "Lebanese authorities (Anadolu, Dec 24, 2026)",
+    "source": "Lebanese health ministry (Anadolu, Dec 28, 2026)",
     "contested": true,
     "contestNote": "O ministério não separa combatentes de civis; Israel diz que cerca de 1.700–2.500 eram combatentes do Hezbollah.",
     "trend": "up",
-    "lastUpdated": "2026-12-24",
-    "sourceUrl": "https://aa.com.tr/en/middle-east/israel-launches-airstrikes-shells-southern-lebanon-despite-withdrawal-deal/4169952"
+    "lastUpdated": "2026-12-30",
+    "sourceUrl": "https://aa.com.tr/en/middle-east/lebanon-death-toll-from-israeli-attacks-since-march-reaches-4-397-ministry/4172830",
+    "deltaDetail": {"value":4,"direction":"up","period":"since Dec 24"}
   },
   {
     "id": "displaced-2026-conflict",
     "label": "Deslocados — guerra do Líbano de 2026",
     "value": "1.2M",
     "color": "amber",
-    "source": "Lebanese government / OCHA",
+    "source": "Al Jazeera, Oct 9, 2026",
     "contested": false,
     "lastUpdated": "2026-10-15T01:30:00Z",
-    "deltaNote": "Cerca de 500.000 ainda deslocados no início de julho."
+    "deltaNote": "Cerca de 500.000 ainda deslocados no início de julho.",
+    "sourceUrl": "https://www.aljazeera.com/news-analysis/2026/10/9/how-october-7-changed-lebanon-and-hezbollahs-political-reality"
   },
   {
     "id": "unifil-troops",

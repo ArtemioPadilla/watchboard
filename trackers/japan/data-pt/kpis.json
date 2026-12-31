@@ -7,7 +7,7 @@
     "source": "World Bank (SP.POP.TOTL), 2025",
     "contested": false,
     "trend": "down",
-    "lastUpdated": "2026-12-24",
+    "lastUpdated": "2026-12-31",
     "deltaDetail": {"value":-0.61,"direction":"down","period":"vs 2024"},
     "sourceUrl": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=JP"
   },
@@ -49,15 +49,17 @@
   },
   {
     "id": "defense-budget",
-    "label": "Orçamento de defesa (ano fiscal 2026)",
-    "value": "¥9.035T",
+    "label": "Orçamento de defesa (proposta para 2027)",
+    "value": "¥13.4T",
     "color": "amber",
-    "source": "Ministry of Defense Japan, FY2026 Budget",
+    "source": "The Hindu, Dec 25, 2026",
+    "sourceUrl": "https://www.thehindu.com/news/international/japan-approves-a-record-828-billion-defense-budget-ramping-up-drones-and-stealth-strike/article71855992.ece",
     "contested": false,
-    "delta": "~1.7% of GDP",
-    "deltaNote": "12ª máxima recorde consecutiva; primeiro ano acima de ¥ 9 tri. O ministério pediu mais ¥ 8,9 tri (~US$ 56 bi) para o ano fiscal 2027, último ano do plano quinquenal de reforço de ¥ 43 tri; em 31 de ago de 2026 detalhou o pedido centrado em uma plataforma de comando com 'orquestrador de IA', mísseis hipersônicos lançados de submarinos e drones de ataque produzidos em massa, após o livro branco 'Defesa do Japão 2026' de 4 de ago. Meta de 2,0% do PIB até o ano fiscal 2027 sob a Estratégia de Segurança Nacional de 2022",
+    "delta": "Up nearly 50% from FY2026",
+    "deltaDetail": {"value":4.4,"direction":"up","period":"vs FY2026"},
+    "deltaNote": "Proposta aprovada pelo gabinete em 25 de dezembro de 2026, para o ano fiscal que começa em abril. O valor é noticiado como superior a ¥13,4 trilhões (US$ 82,8 bilhões).",
     "trend": "up",
-    "lastUpdated": "2026-08-31T00:00:00Z"
+    "lastUpdated": "2026-12-25"
   },
   {
     "id": "cpi-inflation",
@@ -88,13 +90,14 @@
     "label": "Balança comercial (2024)",
     "value": "-¥5.5T",
     "color": "red",
-    "source": "Ministry of Finance Japan, 2024",
+    "source": "Nippon.com, Apr 2025",
     "contested": false,
     "delta": "Deficit",
     "deltaNote": "Mudança histórica em relação a nação superavitária; importações de energia e iene fraco são os principais fatores",
     "trend": "down",
     "lastUpdated": "2026-04-26T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.nippon.com/en/japan-data/h02370/"
   },
   {
     "id": "boj-policy-rate",
@@ -112,16 +115,13 @@
   {
     "id": "yen-exchange-rate",
     "label": "Iene / dólar americano",
-    "value": "¥162.0",
+    "value": "¥162.5",
     "color": "amber",
-    "source": "ECB reference rate USD/JPY (Frankfurter), Dec 24, 2026",
+    "source": "ECB reference rate USD/JPY (Frankfurter), Dec 30, 2026",
     "contested": false,
-    "deltaDetail": {
-      "value": 2.69,
-      "direction": "up",
-      "period": "vs Nov 26, 2026"
-    },
+    "deltaDetail": {"value":1.17,"direction":"up","period":"vs Dec 2, 2026"},
     "trend": "up",
-    "lastUpdated": "2026-12-24"
+    "lastUpdated": "2026-12-31",
+    "sourceUrl": "https://api.frankfurter.dev/v1/2026-11-21..2026-12-31?base=USD&symbols=JPY"
   }
 ]

@@ -2,36 +2,30 @@
   {
     "id": "nino34-anomaly",
     "label": "Anomalia da TSM Niño 3.4",
-    "value": "+3.6°C (wk centered Dec 9)",
+    "value": "+3.6°C (week of Dec 23)",
     "color": "red",
-    "source": "The El Niño Briefing citing NOAA weekly Niño 3.4 (Dec 18, 2026)",
+    "source": "NOAA CPC weekly file (Dec 23, 2026)",
     "contested": false,
     "delta": "+0.3°C vs wk centered Oct 14",
-    "deltaNote": "Maior leitura no arquivo semanal da NOAA, que começa em 1981; a semana anterior marcou +3,5°C. A escolha do índice importa: séries de índice relativo (como a CPC) mostram valores menores para a mesma semana.",
+    "deltaNote": "Maior leitura no arquivo semanal da NOAA, que começa em 1981; as duas semanas anteriores registraram o mesmo valor. A escolha do índice importa: séries de índice relativo (p. ex., CPC) marcam valores menores na mesma semana.",
     "trend": "up",
-    "lastUpdated": "2026-12-23",
+    "lastUpdated": "2026-12-28",
     "deltaDetail": {
       "value": 0.3,
       "direction": "up",
       "period": "since Oct 14"
-    }
+    },
+    "sourceUrl": "https://www.cpc.ncep.noaa.gov/data/indices/wksst9120.for"
   },
   {
     "id": "very-strong-el-nino-probability",
-    "label": "Probabilidade de El Niño 'super' muito forte (pico em out–dez de 2026)",
-    "value": "98%",
+    "label": "Chance de um El Niño muito forte (nov. 2026–jan. 2027)",
+    "value": "96%",
     "color": "red",
-    "source": "NOAA Climate Prediction Center (Sep 10, 2026)",
+    "source": "NOAA Climate Prediction Center strength table (Dec 2026)",
     "contested": false,
-    "delta": "+3pts vs Aug 17 estimate",
-    "deltaNote": "A Discussão de Diagnóstico do ENSO do CPC de 10 de set elevou a probabilidade de evento muito forte em relação aos 95%, depois que o evento acoplado oceano-atmosfera se fortaleceu ainda mais no Pacífico tropical.",
-    "deltaDetail": {
-      "value": 3,
-      "direction": "up",
-      "period": "since Aug 17"
-    },
-    "trend": "up",
-    "lastUpdated": "2026-09-10T00:00:00.000Z"
+    "deltaNote": "Chance de o índice Niño 3.4 relativo da estação ficar em +2,0°C ou mais.",
+    "lastUpdated": "2026-12-25"
   },
   {
     "id": "historic-event-probability",
@@ -43,42 +37,35 @@
     "delta": "Down from prior month's estimate",
     "deltaNote": "A discussão do CPC de 10 de dez põe a chance de um evento histórico (RONI de nov-jan de +2,5 °C ou mais) em cerca de 1 em 4, uma queda em relação ao mês passado; o evento muito forte ainda é esperado para atingir o pico neste inverno. Estimativa anterior: 83% em 8 de out.",
     "deltaDetail": {
-      "value": 58,
+      "value": -58,
       "direction": "down",
       "period": "since Oct 8"
     },
     "trend": "down",
-    "lastUpdated": "2026-12-23"
-  },
-  {
-    "id": "uk-metoffice-el-nino-superlative",
-    "label": "Avaliação do Met Office do Reino Unido",
-    "value": "Strongest El Niño in 'Living Memory'",
-    "color": "red",
-    "source": "UK Met Office, via Al Jazeera (Aug 21, 2026)",
-    "contested": false,
-    "delta": "SST already >2°C above normal; forecast to exceed +3°C later in 2026",
-    "deltaNote": "Adam Scaife, do Met Office: 'Nunca vi um sinal de El Niño tão intenso em nossas previsões.'",
-    "trend": "up",
-    "lastUpdated": "2026-08-23T14:00:00.000Z"
+    "lastUpdated": "2026-12-28",
+    "sourceUrl": "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml"
   },
   {
     "id": "peru-anchovy-catch-decline",
     "label": "Queda dos desembarques de anchoveta no Peru (mai de 2026 a/a)",
     "value": "-97.6%",
     "color": "red",
-    "source": "Tridge Insights / Peru PRODUCE",
+    "source": "Andina (May 2026)",
     "contested": false,
-    "lastUpdated": "2026-08-19T14:43:33.000Z"
+    "lastUpdated": "2026-08-19T14:43:33.000Z",
+    "static": true,
+    "sourceUrl": "https://andina.pe/ingles/noticia-peru-domestic-cement-consumption-up-797-in-may-2026-fifth-straight-month-of-growth-1081822.aspx"
   },
   {
     "id": "india-monsoon-deficit",
     "label": "Déficit de chuvas das monções na Índia (jun de 2026)",
-    "value": "-40%",
+    "value": "-36.5%",
     "color": "amber",
-    "source": "Down To Earth / IMD",
+    "source": "IMD, via Business Standard (Sep 30, 2026)",
     "contested": false,
-    "lastUpdated": "2026-08-17T00:00:00.000Z"
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://www.business-standard.com/india-news/india-monsoon-lowest-rainfall-one-decade-el-nino-impact-rains-126093000722_1.html"
   },
   {
     "id": "global-insured-cat-losses-h1",
@@ -93,40 +80,46 @@
       "period": "since earlier $46B estimate"
     },
     "lastUpdated": "2026-12-18",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.munichre.com/en/company/media-relations/media-information-and-corporate-news/media-information/2026/natural-disaster-figures-first-half-2026.html"
   },
   {
     "id": "hottest-year-odds-2026",
     "label": "Chance de 2026 ser o ano mais quente já registrado",
-    "value": "69%",
+    "value": "97%",
     "color": "red",
-    "source": "Berkeley Earth (Aug 14, 2026)",
+    "source": "Berkeley Earth October update (Nov 19, 2026)",
     "contested": true,
     "contestNote": "A Carbon Brief e a OMM argumentam que 2027 tem mais probabilidade de bater o recorde, devido aos efeitos defasados do aquecimento do El Niño sobre a temperatura média global.",
-    "delta": "+57pts vs July",
+    "delta": "+28pts vs August estimate",
+    "deltaDetail": {
+      "value": 28,
+      "direction": "up",
+      "period": "since Aug 14"
+    },
     "trend": "up",
-    "lastUpdated": "2026-08-19T14:43:33.000Z"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://berkeleyearth.org/october-2026-temperature-update/"
   },
   {
     "id": "cocoa-price-kpi",
     "label": "Preço do cacau",
-    "value": "$6,290/tonne",
+    "value": "$5,674/tonne",
     "color": "red",
-    "source": "Investing.com / ICE Futures (Sep 11, 2026)",
+    "source": "Trading Economics (Dec 28, 2026)",
     "contested": false,
-    "delta": "+1.9% vs $6,175 on Sep 7",
-    "deltaNote": "Voltou a subir apesar da alta nas chegadas aos portos da Costa do Marfim (2,14 milhões de toneladas embarcadas até 30 de ago, +19% a/a), enquanto o mercado continua pesando volumes recordes de embarque contra a previsão cada vez mais sombria de produção de 2026/27 de Gana.",
+    "delta": "-$26/tonne since Dec 25",
     "deltaDetail": {
-      "value": 115,
-      "direction": "up",
-      "period": "since Sep 7"
+      "value": -26,
+      "direction": "down",
+      "period": "since Dec 25"
     },
-    "trend": "up",
-    "lastUpdated": "2026-09-11T00:00:00.000Z"
+    "trend": "down",
+    "lastUpdated": "2026-12-28"
   },
   {
     "id": "wmo-el-nino-persistence-probability",
-    "label": "Probabilidade da OMM de o El Niño persistir até fev de 2027",
+    "label": "Probabilidade da WMO de o El Niño persistir até mar. 2027",
     "value": "~100%",
     "color": "red",
     "source": "World Meteorological Organization (Dec 3, 2026)",
@@ -134,50 +127,62 @@
     "delta": "Most definitive ENSO certainty WMO has ever issued",
     "deltaNote": "A secretária-geral da OMM, Celeste Saulo: o evento poderia ficar 'literalmente fora da escala' se a trajetória atual continuar, superando tudo desde que a OMM começou a monitorar, há 50 anos.",
     "trend": "up",
-    "lastUpdated": "2026-12-23"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://wmo.int/media/press-release/record-breaking-el-nino-set-continue-until-least-march-2027"
   },
   {
     "id": "india-monsoon-seasonal-deficit",
-    "label": "Déficit de chuvas das monções na Índia (acumulado jun-ago de 2026)",
-    "value": "-13.8%",
+    "label": "Déficit de chuvas da monção na Índia (jun.–set. 2026)",
+    "value": "-12.6%",
     "color": "amber",
-    "source": "IMD, via Business Standard (Sep 1, 2026)",
+    "source": "IMD, via Business Standard (Sep 30, 2026)",
     "contested": false,
-    "delta": "47% of districts (~350) deficient or very deficient as of Aug 31",
-    "deltaNote": "Distinto do déficit específico de junho, de -40%, relatado antes; este é o déficit sazonal acumulado de junho a agosto. A Índia também registrou seu agosto mais quente desde 1901, e o IMD prevê que a chuva de setembro ficará abaixo de 91% da média de longo prazo.",
+    "deltaNote": "Encerramento da estação; só junho terminou em -36,5%. Foi a monção mais seca em mais de uma década.",
     "trend": "down",
-    "lastUpdated": "2026-09-04T18:00:00.000Z",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://www.business-standard.com/india-news/india-monsoon-lowest-rainfall-one-decade-el-nino-impact-rains-126093000722_1.html"
   },
   {
     "id": "peru-anchovy-job-losses",
     "label": "Empregos projetados a perder na indústria de anchoveta do Peru (até 2027)",
-    "value": "122,000",
+    "value": "~100,000",
     "color": "red",
-    "source": "Peru National Fisheries Society (SNP), via France 24 (Sep 1, 2026)",
+    "source": "Peru National Fisheries Society (SNP), via RPP (Oct 21, 2026)",
     "contested": false,
-    "delta": "of ~250,000 jobs the sector normally creates",
-    "deltaNote": "Jessica Luna, presidente da SNP: 'É um golpe devastador para o setor.' A participação da pesca no PIB do Peru caiu para cerca de 1,1% em 2026, de 2,1% em 2025.",
+    "delta": "-22,000 vs the Sep 1 estimate",
+    "deltaNote": "Projeção da SNP para 2026 e 2027: 81.000 empregos neste ano mais 20.000 no ano que vem se a primeira temporada de 2027 atrasar para maio ou junho. Em 15 de dezembro, a presidente da SNP, Jessica Luna, disse que 81.000 já haviam sido perdidos em 2026. A estimativa de 1º de setembro era de 122.000.",
     "trend": "down",
-    "lastUpdated": "2026-09-02T20:15:00.000Z"
+    "lastUpdated": "2026-12-30",
+    "deltaDetail": {
+      "value": -22000,
+      "direction": "down",
+      "period": "since Sep 1"
+    },
+    "sourceUrl": "https://rpp.pe/economia/economia/sociedad-nacional-de-pesqueria-hay-una-pandemia-de-la-pesca-por-el-nino-y-advierte-que-se-perderan-100000-empleos-en-el-sector-noticia-1713739"
   },
   {
     "id": "singapore-psi-unhealthy",
     "label": "PSI de 24 h de Singapura (região central)",
-    "value": "105 (Unhealthy)",
+    "value": "38 (Good)",
     "color": "amber",
-    "source": "NEA, via Mothership (Sep 4, 2026)",
+    "source": "NEA, via data.gov.sg (Dec 30, 2026)",
     "contested": false,
-    "delta": "First 'Unhealthy' reading since October 2023",
-    "deltaNote": "A NEA ativou sua Força-Tarefa de Neblina e passou a emitir alertas diários de neblina quando a fumaça transfronteiriça de Sumatra e Kalimantan chegou a Singapura, o quarto país (depois de Indonésia, Malásia e Filipinas) atingido pela crise regional de neblina.",
-    "trend": "up",
-    "lastUpdated": "2026-09-04T12:37:00.000Z",
-    "sourceUrl": "https://mothership.sg/2026/09/nea-daily-haze-advisories-sep-2026/"
+    "delta": "-67 vs Sep 4 reading",
+    "deltaNote": "PSI de 24 horas da NEA para a região central às 16h, horário de Singapura, em 30 de dezembro; leituras de 0 a 50 estão na faixa Boa. A leitura de 105 em 4 de setembro estava na faixa Insalubre.",
+    "trend": "down",
+    "lastUpdated": "2026-12-30",
+    "sourceUrl": "https://api-open.data.gov.sg/v2/real-time/api/psi?date=2026-12-30T16:00:00",
+    "deltaDetail": {
+      "value": -67,
+      "direction": "down",
+      "period": "since Sep 4"
+    }
   },
   {
     "id": "serian-api-trend",
-    "label": "API de Serian, Sarawak (epicentro da emergência)",
-    "value": "245 (Very Unhealthy), 2pm Sep 7 — Emergency Lifted",
+    "label": "Índice de poluição do ar em Serian, Sarawak (7 de setembro de 2026)",
+    "value": "245",
     "color": "amber",
     "source": "Sarawak Tribune / Reuters (Sep 7, 2026)",
     "contested": false,
@@ -185,6 +190,7 @@
     "deltaNote": "O rei da Malásia suspendeu o estado de emergência de Serian em 7 de set depois que as leituras da manhã de segunda-feira caíram para 222, abaixo do limite perigoso de 300 — mas o API voltou a subir para 245 às 14h e Serian/Samarahan permaneceram na faixa 'muito insalubre'. 647 escolas de Sarawak ficaram fechadas até 11 de set.",
     "trend": "down",
     "lastUpdated": "2026-09-07T15:00:00.000Z",
+    "static": true,
     "sourceUrl": "https://www.sarawaktribune.com/serian-api-at-245-downward-trend-continues/"
   },
   {
@@ -197,14 +203,15 @@
     "delta": "Forecast well above the +2.0°C 'very strong' threshold",
     "deltaNote": "Os Centros Produtores Globais da OMM mostram alta confiança na previsão, com pequena dispersão entre os modelos para a média sazonal SON de 2026, em linha com o alerta da secretária-geral Celeste Saulo de que o evento poderia ficar 'literalmente fora da escala'.",
     "trend": "up",
-    "lastUpdated": "2026-09-03T00:00:00.000Z"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://wmo.int/resources/publication-series/global-seasonal-climate-updates/gscu-son2026"
   },
   {
     "id": "central-america-food-insecurity",
-    "label": "População da América Latina que enfrenta insegurança alimentar causada pelo El Niño",
+    "label": "Latino-americanos diante de insegurança alimentar pelo El Niño",
     "value": "16 million",
     "color": "red",
-    "source": "World Food Programme, via Tico Times (Sep 7, 2026)",
+    "source": "World Food Programme (Aug 5, 2026)",
     "contested": false,
     "delta": "Guatemala alone: 3.2M in acute humanitarian crisis",
     "deltaNote": "Quase 80% de Honduras está sob alerta de seca; Panamá e El Salvador declararam emergência nacional em 26 de ago, juntando-se a Honduras. Uma avaliação de campo da Oxfam/Action Against Hunger relatada em 12 de set constatou que ~70.000 de 73.000 propriedades pesquisadas perderam a colheita de milho do primeiro ciclo de 2026.",
@@ -214,6 +221,7 @@
       "period": "since Aug 2026 emergency declarations"
     },
     "trend": "up",
-    "lastUpdated": "2026-09-12T00:00:00.000Z"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.wfp.org/news/world-food-programme-ramps-preparedness-and-response-plans-el-nino-threatens-push-tens"
   }
 ]

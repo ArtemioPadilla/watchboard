@@ -2,15 +2,15 @@
   {
     "id": "total-war-dead",
     "label": "Mortes estimadas na guerra (2011–2024)",
-    "value": "500,000+",
+    "value": "528,500+",
     "color": "red",
-    "source": "UN / SOHR / SNHR",
+    "source": "SOHR via AFP/The Defense Post, Jan 2025",
     "contested": true,
-    "contestNote": "O Observatório Sírio de Direitos Humanos (SOHR) documentou ~580.000 mortes; a Rede Síria de Direitos Humanos contou ~232.000 civis mortos apenas; fontes russas e do regime de Assad minimizaram os números; o total real pode passar de 600.000, incluindo desaparecidos.",
-    "delta": "+1,500 in 2024 (pre-Dec)",
+    "contestNote": "O Syrian Observatory for Human Rights conta mais de 528.500 mortos desde 2011; a Syrian Network for Human Rights conta apenas civis, mais de 231.000. Muitos dos desaparecidos não estão em nenhum dos dois números.",
     "trend": "down",
-    "lastUpdated": "2026-04-25",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://thedefensepost.com/2025/01/02/syrian-civil-war-monitor/"
   },
   {
     "id": "displaced-persons",
@@ -31,9 +31,13 @@
     "color": "amber",
     "source": "UNHCR Refugee Data Finder (refugees under UNHCR mandate), mid-2026",
     "contested": false,
-    "trend": "down",
-    "lastUpdated": "2026-12-24",
-    "deltaDetail": {"value":-0.49,"direction":"down","period":"since 2026-04-25"},
+    "trend": "up",
+    "lastUpdated": "2026-12-31",
+    "deltaDetail": {
+      "value": 0.15,
+      "direction": "up",
+      "period": "vs end-2025"
+    },
     "sourceUrl": "https://www.unhcr.org/refugee-statistics/"
   },
   {
@@ -44,9 +48,16 @@
     "source": "December 8, 2024 (regime collapse) to September 26, 2026",
     "contested": false,
     "delta": "+31 since Aug 26, 2026",
-    "deltaDetail": { "value": 31, "direction": "up", "period": "31d" },
+    "deltaDetail": {
+      "value": 31,
+      "direction": "up",
+      "period": "31d"
+    },
     "lastUpdated": "2026-09-26",
-    "dayCounter": { "from": "2024-12-08", "mode": "daysSince" }
+    "dayCounter": {
+      "from": "2024-12-08",
+      "mode": "daysSince"
+    }
   },
   {
     "id": "hts-territory-control",
@@ -79,7 +90,8 @@
     "contested": true,
     "contestNote": "A estimativa do Banco Mundial de 2017 era de US$ 226 bi; a destruição posterior elevou as estimativas. Alguns analistas citam mais de US$ 400 bi; o valor real depende muito do ambiente de segurança e do retorno da população. Uma estimativa do setor de julho de 2026 (Al Arabia Law) cita US$ 216 bi — quase 10x o PIB atual da Síria — ilustrando como as estimativas de custo de reconstrução ainda divergem amplamente 19 meses após o início da transição.",
     "trend": "up",
-    "lastUpdated": "2026-12-18"
+    "lastUpdated": "2026-12-18",
+    "sourceUrl": "https://www.worldbank.org/en/news/press-release/2025/10/21/syria-s-post-conflict-reconstruction-costs-estimated-at-216-billion"
   },
   {
     "id": "gdp-collapse",
@@ -90,7 +102,8 @@
     "contested": true,
     "contestNote": "Os dados econômicos abrangentes da Síria não são confiáveis. A desvalorização da libra síria, a economia de mercado negro e as sanções dificultam comparações. Alguns analistas situam o PIB atual em apenas 15% dos níveis pré-guerra.",
     "trend": "down",
-    "lastUpdated": "2026-12-18"
+    "lastUpdated": "2026-12-18",
+    "sourceUrl": "https://www.worldbank.org/en/news/press-release/2025/10/21/syria-s-post-conflict-reconstruction-costs-estimated-at-216-billion"
   },
   {
     "id": "isis-attacks-2026-ytd",
@@ -106,32 +119,9 @@
     "sourceUrl": "https://www.thenationalnews.com/news/mena/2026/06/26/isis-attacks-against-syrian-forces-rising-sharply-warns-conflict-monitor/"
   },
   {
-    "id": "us-terrorism-designation-status",
-    "label": "Designação de Estado patrocinador do terrorismo pelos EUA",
-    "value": "Rescinded (Aug 24, 2026)",
-    "color": "green",
-    "source": "US Dept. of State, Aug 24, 2026",
-    "contested": false,
-    "delta": "Formally rescinded after the 45-day congressional review concluded; HTS also delisted as a Specially Designated Global Terrorist the same day",
-    "deltaNote": "A designação foi imposta à Síria em 1979, sob Hafez al-Assad; só Cuba, Irã e Coreia do Norte continuam na lista. Espera-se que a retirada facilite o financiamento da reconstrução e o acesso bancário.",
-    "trend": "down",
-    "lastUpdated": "2026-08-26"
-  },
-  {
-    "id": "fuel-price-protest-scale",
-    "label": "Protestos por preços de combustíveis (set de 2026)",
-    "value": "Widest unrest since Assad's fall",
-    "color": "amber",
-    "source": "Al Jazeera / Haaretz, Sep 14-18, 2026",
-    "contested": false,
-    "delta": "Diesel +40%, petrol +25-28% (Sep 13); government rolled back to subsidized tiers (Sep 18) after protests spread to Aleppo, Idlib, Hama, Daraa, Damascus, Deir ez-Zor and Hasakah",
-    "trend": "up",
-    "lastUpdated": "2026-09-18"
-  },
-  {
     "id": "israeli-strikes-incursions-since-assad-fall",
-    "label": "Ataques, incursões e detenções israelenses na Síria (desde dez de 2024)",
-    "value": "500 strikes / 1,200+ incursions / 300 detentions",
+    "label": "Ataques israelenses na Síria (desde dez. 2024)",
+    "value": "500",
     "color": "red",
     "source": "President Ahmad al-Sharaa, UN General Assembly address, Sep 23, 2026",
     "contested": true,
@@ -151,18 +141,5 @@
     "trend": "up",
     "lastUpdated": "2026-09-21",
     "sourceUrl": "https://www.aljazeera.com/news/2026/9/21/poor-storage-or-sabotage-series-of-explosions-in-syria-raises-fears"
-  },
-  {
-    "id": "sdf-integration-status",
-    "label": "Integração das SDF ao Estado sírio",
-    "value": "Complete — SDF dissolved (Aug 25, 2026)",
-    "color": "green",
-    "source": "SDF Commander Mazloum Abdi / Al Jazeera, Aug 25, 2026",
-    "contested": false,
-    "delta": "SDF announced its dissolution as an independent military force on Aug 25, 2026, four days after Kurdish civil/administrative institutions completed integration into state ministries (Aug 21)",
-    "deltaNote": "Conclui a integração em fases acordada entre Damasco e as SDF em janeiro de 2026; o acordo inclui o reconhecimento de direitos culturais, civis e educacionais curdos, embora os direitos curdos ainda não estejam refletidos no rascunho da constituição",
-    "trend": "up",
-    "lastUpdated": "2026-08-26",
-    "static": true
   }
 ]

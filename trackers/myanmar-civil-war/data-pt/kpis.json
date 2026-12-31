@@ -2,50 +2,42 @@
   {
     "id": "civilian-deaths-aapp",
     "label": "Pessoas mortas pela junta (AAPP)",
-    "value": "8,888+",
+    "value": "8,933+",
     "color": "red",
-    "source": "AAPP (Dec 21, 2026)",
+    "source": "AAPP daily briefing (Dec 25, 2026)",
     "contested": true,
     "contestNote": "A AAPP documenta mortes confirmadas; o total real é muito maior — a ACLED confirmou que o total de mortes no conflito (todos os atores, todas as causas) superou 100.000 em julho de 2026. O relatório do ACNUDH da ONU de 26 de ago de 2026 documentou separadamente 8.075 mortes de civis confirmadas (até 15.731 estimadas) desde 2021, usando metodologia própria.",
-    "delta": "+474 since Sep 21, 2026",
+    "delta": "+14 since Dec 23, 2026",
     "deltaNote": "Ritmo de mortes acelera em 2025–2026 com o aumento dos ataques aéreos",
     "trend": "up",
-    "lastUpdated": "2026-12-22",
-    "deltaDetail": {
-      "value": 474,
-      "direction": "up",
-      "period": "since Sep 21, 2026"
-    }
+    "lastUpdated": "2026-12-25",
+    "deltaDetail": {"value":14,"direction":"up","period":"since Dec 23, 2026"},
+    "sourceUrl": "https://aappb.org/%e2%81%a8daily-25-12-26/"
   },
   {
     "id": "idps-total",
     "label": "Deslocados internos",
-    "value": "~5.2 million",
+    "value": "4 million+",
     "color": "amber",
-    "source": "UN OCHA / WFP (June 2026)",
+    "source": "UN in Myanmar (Dec 9, 2026)",
     "contested": false,
-    "delta": "Up from 3.6M in Nov 2025",
-    "deltaNote": "Deslocamento acelerado pela ofensiva em várias frentes do SAC em maio–junho de 2026 em Rakhine, Chin, Tanintharyi, Sagaing e Kachin; 16,2 milhões precisam de assistência humanitária",
-    "trend": "up",
-    "lastUpdated": "2026-06-02"
+    "delta": "A June 2026 estimate was about 5.2 million",
+    "deltaNote": "A ONU diz que muitas pessoas foram deslocadas mais de uma vez e prevê que 14,8 milhões precisarão de ajuda em 2027.",
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://myanmar.un.org/en/327295-un-and-humanitarian-partners-appeal-us2-billion-assist-111-million-people-myanmar-2027"
   },
   {
     "id": "political-prisoners",
-    "label": "Presos políticos",
-    "value": "22,997",
+    "label": "Presos políticos com detenção confirmada",
+    "value": "15,279",
     "color": "red",
-    "source": "AAPP (Dec 21, 2026)",
+    "source": "AAPP daily briefing (Dec 25, 2026)",
     "contested": false,
-    "contestNote": "32.512 presos no total desde o golpe (15.287 confirmados como ainda detidos, 7.710 aguardando verificação); mais de 2.000 morreram sob custódia",
-    "delta": "32,512 total arrested",
-    "deltaNote": "Inclui mortes sob custódia por tortura e negação de cuidados de saúde",
-    "trend": "up",
-    "lastUpdated": "2026-12-22",
-    "deltaDetail": {
-      "value": 288,
-      "direction": "up",
-      "period": "since Sep 21, 2026"
-    }
+    "contestNote": "A AAPP conta 32.622 prisões desde o golpe; outros 7.699 casos ainda precisam ser verificados.",
+    "delta": "-7 since Dec 23, 2026",
+    "lastUpdated": "2026-12-25",
+    "deltaDetail": {"value":-7,"direction":"down","period":"since Dec 23, 2026"},
+    "sourceUrl": "https://aappb.org/%e2%81%a8daily-25-12-26/"
   },
   {
     "id": "junta-territory",
@@ -81,7 +73,7 @@
     "color": "red",
     "source": "ACLED (June 2026 cumulative)",
     "contested": true,
-    "contestNote": "Acumulado da ACLED desde fev de 2021; mais de 3.800 civis mortos em ataques aéreos; mais de 3.300 ataques só em 2025–2026; a junta realiza até 50 ataques aéreos por dia só em Bhamo",
+    "contestNote": "Acumulado da ACLED desde fev. 2021; mais de 3.800 mortes de civis por ataques aéreos; mais de 3.300 ataques só em 2025–2026",
     "delta": "+3,488 since Mar 2026 update",
     "trend": "up",
     "lastUpdated": "2026-06-02"
@@ -109,6 +101,7 @@
     "delta": "One of the world's worst-funded humanitarian crises",
     "trend": "down",
     "lastUpdated": "2026-07-13",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://myanmar.un.org/en/node/306830"
   }
 ]

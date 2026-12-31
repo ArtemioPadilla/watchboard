@@ -2,42 +2,41 @@
   {
     "id": "kpi-total-killed",
     "label": "Total estimado de mortos",
-    "value": "140+",
+    "value": "149+",
     "color": "red",
-    "source": "Aggregated independent media/WHO estimates",
+    "source": "Reuters via Arab News, Feb 13, 2026",
     "contested": true,
-    "contestNote": "As contagens dos governos tailandês e cambojano diferem; as estimativas independentes combinam as fases de julho (mais de 43) e dezembro (mais de 101).",
+    "contestNote": "Pelo menos 149 pessoas mortas nos confrontos de fronteira, na contagem da Reuters em fevereiro de 2026. Os balanços dos governos tailandês e cambojano divergem, e o Camboja não publicou suas mortes militares de dezembro de 2025.",
     "trend": "stable",
-    "lastUpdated": "2026-08-20T12:00:00.000Z"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.arabnews.com/node/2632900/world"
   },
   {
     "id": "kpi-peak-displaced",
     "label": "Pico de deslocamento (dez. de 2025)",
-    "value": "644,589",
+    "value": "649,163",
     "color": "amber",
-    "source": "Cambodia National Committee for Disaster Management (NCDM)",
+    "source": "NCDM via UN Humanitarian Response Forum (Dec 27, 2025)",
     "contested": true,
-    "contestNote": "O pico oficial do NCDM (25-27 de dez. de 2025) é maior que as estimativas agregadas anteriores da Reuters/AP, de mais de 500.000; cerca de 85% do total do pico haviam voltado para casa quando saiu o relatório de situação da World Vision de julho de 2026.",
+    "contestNote": "Contagem oficial do Camboja em 27 de dezembro de 2025, conforme informada pela ONU; dois dias antes era de 644.589. Cerca de 85% haviam voltado para casa até julho de 2026, segundo a World Vision.",
     "delta": "20,923 still unable to return as of Jul 8, 2026",
     "deltaNote": "Queda gradual desde o cessar-fogo de 27 de dez. de 2025",
     "trend": "down",
-    "lastUpdated": "2026-09-19T00:00:00.000Z",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://cambodia.un.org/sites/default/files/2026-01/13th-HRF%20Situation%20Report%202%20Jan%202026%20Fianl_0.pdf"
   },
   {
     "id": "kpi-still-displaced",
-    "label": "Ainda sem poder retornar (jul. de 2026)",
-    "value": "20,923",
+    "label": "Ainda sem poder voltar (set. 2026)",
+    "value": "18,625",
     "color": "amber",
-    "source": "World Vision International Situation Report #25",
+    "source": "Cambodia's Interior Ministry via Cambodianess, Sep 22, 2026",
     "contested": false,
-    "deltaDetail": {
-      "value": -388077,
-      "direction": "down",
-      "period": "since Jan 1, 2026"
-    },
+    "contestNote": "Cambojanos que o Ministério do Interior disse, em 21 de setembro de 2026, não poderem voltar para casa por causa das forças tailandesas, o que a Tailândia contesta. A World Vision havia contado 20.923 em julho, e a CamboJA News estimou o número em cerca de 20.000 em 24 de dezembro de 2026.",
     "trend": "down",
-    "lastUpdated": "2026-09-19T00:00:00.000Z"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://cambodianess.com/index.php/article/more-than-6000-children-displaced-despite-ceasefire"
   },
   {
     "id": "kpi-ceasefire-day-count",
@@ -58,11 +57,12 @@
     "label": "Crianças cambojanas deslocadas sem poder retornar",
     "value": "6,066",
     "color": "amber",
-    "source": "Cambodia Ministry of Information",
+    "source": "Cambodia's Interior Ministry via Cambodianess, Sep 22, 2026",
     "contested": false,
-    "contestNote": "Subconjunto dos cerca de 20.000 civis que o Camboja diz continuarem impedidos de entrar em aldeias ocupadas; a Tailândia contesta a caracterização de ocupação.",
+    "contestNote": "Parte das 18.625 pessoas que o Camboja disse, em 21 de setembro de 2026, não poderem voltar para casa. A Tailândia contesta que ocupe seus vilarejos.",
     "trend": "stable",
-    "lastUpdated": "2026-09-09T00:00:00.000Z"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://cambodianess.com/index.php/article/more-than-6000-children-displaced-despite-ceasefire"
   },
   {
     "id": "kpi-fence-length-planned",
@@ -77,32 +77,35 @@
       "value": 0,
       "direction": "flat",
       "period": "since Sep 2026"
-    }
+    },
+    "sourceUrl": "https://khaosodenglish.com/news/2026/12/02/thai-military-tests-automated-system-for-cambodia-border-fence"
   },
   {
     "id": "kpi-bilateral-trade",
     "label": "Valor do comércio bilateral em 2024",
-    "value": "366.7B baht (~$10B)",
+    "value": "367.2B baht (~$10B)",
     "color": "amber",
-    "source": "ITD Thailand",
+    "source": "The Nation (Thailand)",
     "contested": false,
     "delta": "Land trade down from $1.9B to $0.9B, Q2 to Q4 2025",
     "deltaNote": "Fechamentos de fronteira durante escaladas",
     "trend": "down",
-    "lastUpdated": "2026-08-20T12:00:00.000Z",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://www.nationthailand.com/business/economy/40054070"
   },
   {
     "id": "kpi-us-tariff-rate",
-    "label": "Tarifa dos EUA",
-    "value": "19%",
-    "color": "green",
-    "source": "US Trade Representative",
+    "label": "Tarifa dos EUA sobre produtos tailandeses / cambojanos",
+    "value": "12.5% / 10%",
+    "color": "amber",
+    "source": "The Nation (Thailand), Jul 24, 2026",
     "contested": false,
-    "delta": "Down from 36% threatened",
-    "deltaNote": "Reduzida depois que o cessar-fogo de 28 de jul. de 2025 se manteve",
+    "delta": "Down from 19% for both countries in 2025",
+    "deltaNote": "A Suprema Corte dos EUA derrubou as taxas anteriores em fevereiro de 2026, e estas alíquotas começaram em 24 de julho de 2026. Washington propôs desde então um teto de 18% para os dois países, com audiência em 25 de janeiro de 2027.",
     "trend": "down",
-    "lastUpdated": "2026-08-20T12:00:00.000Z"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.nationthailand.com/business/40068980"
   },
   {
     "id": "kpi-conflict-day-count",

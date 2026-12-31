@@ -2,39 +2,49 @@
   {
     "id": "total-homicides",
     "label": "Homicídios desde 9 de set de 2024",
-    "value": "4,172",
+    "value": "4,461",
     "color": "red",
-    "source": "Informe Ciudadano 2026 (UnoTV, Nov 28, 2026; count to Nov 7)",
+    "source": "Noroeste, Dec 29, 2026 (count to Dec 28)",
     "contested": true,
-    "contestNote": "O relatório diário do Noroeste (25 de set de 2026, cobrindo até 23 de set) cita um balanço acumulado de 3.892 mortes violentas, 4.424 sequestros e 12.570 roubos de veículos em Sinaloa desde 9 de set de 2024 (média de 5,2 homicídios/dia). Separadamente, a Infobae informa que Sinaloa ficou em 4º lugar nacional em homicídios dolosos de jan a ago de 2026 (866 casos, 7,5% do total nacional), atrás de Guanajuato, Baja California e Chihuahua, mesmo com a média diária caindo 26,1% a/a (2025 vs. 2026) — discrepância que pesquisadores atribuem à subnotificação de desaparecimentos ligados ao conflito como homicídios. ONG Sabuesos Unidas: ~5.800 desaparecimentos desde set de 2024. Os dados oficiais do SNSP continuam menores que as contagens independentes.",
+    "contestNote": "Homicídios dolosos desde 9 de setembro de 2024, contados dia a dia pelo jornal Noroeste, que também contabiliza 4.792 pessoas privadas de liberdade. Os dados oficiais do SNSP são menores que os levantamentos independentes.",
     "trend": "up",
-    "delta": "4,640 people abducted in the same period",
-    "lastUpdated": "2026-12-24",
-    "sourceUrl": "https://www.unotv.com/estados/sinaloa/mas-de-4-mil-homicidios-y-84-mil-personas-que-han-dejado-sinaloa-informe-ciudadano-exhibe-crisis-tras-dos-anos-de-violencia/"
+    "delta": "+33",
+    "deltaDetail": {
+      "value": 33,
+      "direction": "up",
+      "period": "since Dec 23"
+    },
+    "lastUpdated": "2026-12-30",
+    "sourceUrl": "https://www.noroeste.com.mx/seguridad/informe-diario-matan-a-5-mujeres-en-un-solo-dia-en-mazatlan-12-homicidios-5-feminicidios-y-14-vehiculos-robados-el-lunes-OC1273339"
   },
   {
     "id": "families-displaced",
     "label": "Famílias deslocadas",
-    "value": "9,000+",
+    "value": "3,619",
     "color": "amber",
-    "source": "Universidad Autónoma de Sinaloa",
+    "source": "Sebides secretary, via Noroeste (Dec 29, 2026)",
     "contested": true,
-    "contestNote": "Contagem oficial da Sebides (assistência social estadual) em 31 de março de 2026: ~3.800 famílias — quase o dobro das 1.763 de out de 2025. As estimativas acadêmicas (UAS) continuam em mais de 9.000. Pelo menos 50 comunidades rurais abandonadas.",
+    "contestNote": "Famílias no cadastro da secretaria estadual de bem-estar (Sebides), que, segundo seu titular, vai de 2012 até hoje e, portanto, inclui deslocamentos anteriores à guerra. Uma estimativa anterior da Universidad Autónoma de Sinaloa, abrangendo todas as causas, apontava mais de 9.000.",
     "trend": "up",
-    "delta": "+115%",
-    "deltaNote": "A contagem oficial de deslocados quase dobrou entre out de 2025 e mar de 2026 (de 1.763 para 3.800 famílias); as estimativas acadêmicas são ainda maiores",
-    "lastUpdated": "2026-04-22T14:20:00.000Z"
+    "delta": "+6",
+    "deltaDetail": {
+      "value": 6,
+      "direction": "up",
+      "period": "since Dec 15"
+    },
+    "lastUpdated": "2026-12-30"
   },
   {
     "id": "disappeared-persons",
     "label": "Pessoas desaparecidas",
-    "value": "2,133+",
+    "value": "4,000+",
     "color": "red",
-    "source": "Noroeste",
+    "source": "Interim Gov. Domínguez, via UnoTV (Dec 2, 2026)",
     "contested": true,
-    "contestNote": "Os desaparecimentos são o principal mecanismo letal; muitos corpos nunca são recuperados",
-    "trend": "stable",
-    "lastUpdated": "2026-03-22T06:00:00.000Z"
+    "contestNote": "Número do governador interino para mais de dois anos de violência, sem informar quantas pessoas foram encontradas depois. O Noroeste contabiliza 4.792 pessoas privadas de liberdade de 9 de setembro de 2024 a 27 de dezembro de 2026.",
+    "trend": "up",
+    "lastUpdated": "2026-12-29",
+    "sourceUrl": "https://www.unotv.com/estados/sinaloa/gobernadora-interina-reconoce-crisis-de-desapariciones-en-sinaloa/"
   },
   {
     "id": "trafficking-routes-lost",
@@ -47,16 +57,14 @@
   },
   {
     "id": "fentanyl-pills-seized-2025",
-    "label": "Comprimidos de fentanil apreendidos (2025 até agora)",
-    "value": "44M+",
+    "label": "Comprimidos de fentanil apreendidos pela DEA (2025)",
+    "value": "47M",
     "color": "blue",
-    "source": "DEA / DOJ",
+    "source": "DEA, 2025 year-end total",
     "contested": false,
-    "trend": "up",
-    "delta": "+38%",
-    "deltaNote": "Em comparação com o mesmo período de 2024",
-    "lastUpdated": "2026-03-22T06:00:00.000Z",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://www.dea.gov/sites/default/files/2026-02/2025%20EOY%20Graphic_4.pdf"
   },
   {
     "id": "fentanyl-price-culiacan",
@@ -102,15 +110,16 @@
   {
     "id": "drugs-seized-20mo",
     "label": "Drogas apreendidas (out de 2024–jun de 2026)",
-    "value": "94.5t",
+    "value": "94.5 tonnes",
     "color": "blue",
-    "source": "SSPC / García Harfuch",
+    "source": "SSPC / García Harfuch, via Crónica, Jul 7, 2026",
     "contested": false,
     "trend": "up",
     "delta": "2,540 detained / 2,412 labs dismantled",
     "deltaNote": "Informado em 7 de jul de 2026: 20 meses de operações federais (~16.440 agentes mobilizados) resultaram em 94,5 toneladas de drogas apreendidas (incluindo 2 milhões de comprimidos de fentanil), 2.540 detenções de alto impacto, 5.900 armas de fogo confiscadas e 2.412 laboratórios clandestinos desmantelados — além de uma redução alegada de 44% na média diária de homicídios desde junho de 2025.",
     "lastUpdated": "2026-07-07T14:15:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.cronica.com.mx/nacional/2026/07/07/plan-sinaloa-harfuch-reporta-reduccion-de-homicidios-tras-reforzar-estrategia-federal/"
   },
   {
     "id": "cartel-factions",
@@ -121,7 +130,7 @@
     "contested": false,
     "trend": "stable",
     "delta": "20+ subordinate cells",
-    "deltaNote": "Relatório do Crisis Group de 7 de jul de 2026, 'La guerra de los herederos en Sinaloa': La Mayiza (Mayito Flaco, centro de Sinaloa/Culiacán), Los Chapitos (Iván Archivaldo + El Mochomito, sul de Sinaloa), facção El Chapo Isidro (norte de Sinaloa, foco em fentanil), facção El Guano (Aureliano Guzmán Loera, sem território fixo) — além de mais de 20 células subordinadas nomeadas (Los Ninis, Los Canobbio, rede Martínez Larios, Ranas/40/Amigos e outras).",
+    "deltaNote": "Segundo o Crisis Group (7 de julho de 2026): La Mayiza, no centro de Sinaloa; Los Chapitos, no sul; a facção de El Chapo Isidro, no norte; e a de El Guano, sem território fixo.",
     "lastUpdated": "2026-07-07T14:15:00.000Z"
   },
   {
@@ -136,15 +145,16 @@
   {
     "id": "us-overdose-fentanyl-2024",
     "label": "Mortes por overdose de fentanil nos EUA (2024)",
-    "value": "~48,422",
+    "value": "47,735",
     "color": "blue",
-    "source": "CDC / DEA NDTA 2025",
+    "source": "CDC/NCHS Data Brief 549, Jan 2026 (final data)",
     "contested": true,
     "contestNote": "Queda acentuada em relação às 76.282 de 2023; vários fatores causais em debate",
     "trend": "down",
     "delta": "-37%",
     "deltaNote": "Queda significativa em relação ao ano anterior",
-    "lastUpdated": "2026-03-22T06:00:00.000Z",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://www.cdc.gov/nchs/products/databriefs/db549.htm"
   }
 ]

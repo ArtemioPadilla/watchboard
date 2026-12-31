@@ -1,15 +1,21 @@
 [
   {
     "id": "gdp-total",
-    "label": "PIB (2º tri. de 2026: +4,3% a/a)",
-    "value": "$18.8T+",
+    "label": "Crescimento do PIB (3º tri 2026, em um ano)",
+    "value": "4.5%",
     "color": "blue",
-    "source": "National Bureau of Statistics China",
+    "source": "National Bureau of Statistics via Xinhua, Oct 19, 2026",
+    "sourceUrl": "https://english.www.gov.cn/archive/statistics/202610/19/content_WS6ad5a59bc6d00ca5f9a0dc86.html",
     "contested": true,
-    "delta": "+4.3%",
-    "deltaNote": "O crescimento do 2º trimestre de 2026 desacelerou bruscamente de 5,0% no 1º para 4,3% — a leitura trimestral mais fraca desde o 4º trimestre de 2022 e abaixo da previsão de consenso de 4,5%. O crescimento do 1º semestre de 2026 está em 4,7%, ainda dentro da faixa-meta anual de 4,5-5% de Pequim. A fraqueza do setor imobiliário e o desabamento do investimento em ativos fixos pesaram na leitura, apesar de um salto de 17,6% nas exportações no 1º semestre.",
-    "trend": "down",
-    "lastUpdated": "2026-08-10"
+    "delta": "+0.2%",
+    "deltaDetail": {
+      "value": 0.2,
+      "direction": "up",
+      "period": "since Q2 2026"
+    },
+    "deltaNote": "Ante 4,3% no segundo trimestre. O crescimento de janeiro a setembro foi de 4,6%.",
+    "trend": "up",
+    "lastUpdated": "2026-12-30"
   },
   {
     "id": "military-budget",
@@ -52,28 +58,40 @@
   {
     "id": "nuclear-warheads",
     "label": "Ogivas nucleares (est.)",
-    "value": "~500",
+    "value": "600s",
     "color": "red",
-    "source": "SIPRI Yearbook 2024",
+    "source": "Pentagon annual report via The Defense Post, Dec 30, 2026",
+    "sourceUrl": "https://thedefensepost.com/2026/12/30/china-nuclear-warhead-stockpile/",
     "contested": true,
-    "contestNote": "O Pentágono projeta que a China chegue a 1.500 ogivas até 2035; a expansão nuclear mais rápida do mundo",
+    "contestNote": "Estimativa do Pentágono. O relatório diz que chegar a 1.000 ogivas até 2030 provavelmente exigiria mais de 100 novas ogivas por ano.",
     "delta": "+100",
-    "deltaNote": "Taxa anual aproximada de acréscimo desde 2023",
+    "deltaDetail": {
+      "value": 100,
+      "direction": "up",
+      "period": "since SIPRI 2024 estimate"
+    },
+    "deltaNote": "Em comparação com a estimativa do SIPRI de cerca de 500 em 2024. O Pentágono diz que o estoque cresceu apenas ligeiramente em 2025.",
     "trend": "up",
-    "lastUpdated": "2026-04-25"
+    "lastUpdated": "2026-12-30"
   },
   {
     "id": "youth-unemployment",
     "label": "Desemprego juvenil (16-24)",
-    "value": "17.6%",
+    "value": "16.7%",
     "color": "amber",
-    "source": "National Bureau of Statistics China",
+    "source": "National Bureau of Statistics via Trading Economics, Dec 18, 2026",
+    "sourceUrl": "https://tradingeconomics.com/china/youth-unemployment-rate/news/610925",
     "contested": true,
     "contestNote": "O NBS suspendeu a divulgação no pico de 21,3% (jul. de 2023); retomou com metodologia revisada em jan. de 2024",
-    "delta": "-3.7%",
-    "deltaNote": "Queda em relação ao pico de 21,3% em julho de 2023",
+    "delta": "-0.5%",
+    "deltaDetail": {
+      "value": -0.5,
+      "direction": "down",
+      "period": "since Oct 2026"
+    },
+    "deltaNote": "Taxa de novembro de 2026, ante 17,2% em outubro.",
     "trend": "down",
-    "lastUpdated": "2026-04-25"
+    "lastUpdated": "2026-12-30"
   },
   {
     "id": "forex-reserves",
