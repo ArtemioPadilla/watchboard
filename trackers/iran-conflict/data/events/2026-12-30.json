@@ -4,7 +4,7 @@
     "year": "Dec 30, 2026",
     "title": "Iran's navy says four tankers hit mines near Hormuz and the Guards claim two more",
     "type": "conflict.assault",
-    "detail": "Iran's regular navy said three tankers hit mines between 10:30 pm Tuesday and early Wednesday, bringing to four the number that caught fire east of the strait overnight. The Islamic Revolutionary Guard Corps (IRGC) Navy said two other tankers exploded and caught fire early Wednesday, one near Oman's Musandam Peninsula and one in the western strait. It accused them of smuggling oil. Neither force named the ships or said whether crew were hurt, and the claims could not be independently verified, The Defense Post reports. US Treasury Secretary Scott Bessent said last week that the Guards were \"lying\" about tankers hitting mines.",
+    "detail": "Iran's regular navy said three tankers hit mines between 10:30 pm Tuesday and early Wednesday, bringing to four the number that caught fire east of the strait overnight. The Islamic Revolutionary Guard Corps (IRGC) Navy said two others exploded and caught fire early Wednesday, near Oman's Musandam Peninsula and in the western strait, and accused them of smuggling oil. Al Jazeera later reported the navy saying a sixth tanker had caught fire within 24 hours. Neither force named the ships or said whether crew were hurt, and the claims could not be independently verified, The Defense Post reports. US Treasury Secretary Scott Bessent said last week the Guards were \"lying\" about tankers hitting mines.",
     "whyItMatters": "Iran's navy says its control of the strait is now an operational fact, while the US rejects Iran's claims that tankers are hitting mines there.",
     "sources": [
       {
@@ -38,6 +38,12 @@
         "name": "The New Arab",
         "tier": 2,
         "url": "https://www.newarab.com/news/cuba-rejects-us-drone-claims-iran-reports-hormuz-tanker-attacks",
+        "pole": "middle_eastern"
+      },
+      {
+        "name": "Al Jazeera",
+        "tier": 2,
+        "url": "https://www.aljazeera.com/news/liveblog/2026/12/31/iran-war-live-more-tankers-catch-fire-after-hitting-strait-of-hormuz-mines",
         "pole": "middle_eastern"
       }
     ],
@@ -111,11 +117,45 @@
   {
     "id": "trump-administration-considers-new-strikes-iran-fox-business-2026-12-30",
     "year": "Dec 30, 2026",
-    "title": "Trump administration is considering new strikes on Iran, Fox Business reports",
+    "title": "Trump meets his security team as he weighs major new strikes on Iran",
     "type": "conflict.mobilize",
-    "detail": "The report, dated Dec 30, 2026, says the White House is weighing its next move after Tehran rejected direct negotiations.",
-    "whyItMatters": "Iran said on Dec 28 it would not talk with the US unless sanctions are lifted and the naval blockade ends, and Trump said on Dec 29 that a deal was near.",
+    "detail": "President Trump convened top Cabinet and national security officials at Mar-a-Lago on Wednesday to discuss Iran, US media reported. He has not made a final decision, and the timing and scale of any attack are unclear, according to The New York Times. An unnamed US official told Axios the aim of new strikes would be to get Iran back to the negotiating table. The Times reports that officials are frustrated by Iranian attacks in the Strait of Hormuz and Tehran's lack of response on talks to end the war. Citing Israeli defense officials, it also reports that Israel has received updates indicating the US could launch a major attack. The Israeli military was on high alert.",
+    "whyItMatters": "Trump had said last week there were no plans to resume the war against Iran, and on Dec 29 that a deal was near.",
     "sources": [
+      {
+        "name": "The New York Times",
+        "tier": 2,
+        "url": "https://www.nytimes.com/2026/12/30/us/politics/trump-weighing-new-round-of-major-strikes-against-iran.html",
+        "pole": "western"
+      },
+      {
+        "name": "CNN",
+        "tier": 2,
+        "url": "https://bsky.app/profile/cnn.com/post/3n5wldsccuj22",
+        "pole": "western",
+        "publishedAt": "2026-12-31T01:56:05Z"
+      },
+      {
+        "name": "The Guardian",
+        "tier": 2,
+        "url": "https://www.theguardian.com/world/2026/dec/31/trump-us-mulling-new-iran-strikes-reports",
+        "pole": "western",
+        "publishedAt": "2026-12-31T02:29:02Z"
+      },
+      {
+        "name": "The Hindu",
+        "tier": 2,
+        "url": "https://www.thehindu.com/news/international/trump-mulling-new-attacks-on-iran-reports/article71875075.ece",
+        "pole": "eastern",
+        "publishedAt": "2026-12-31T01:38:15Z"
+      },
+      {
+        "name": "The National",
+        "tier": 2,
+        "url": "https://www.thenationalnews.com/news/mena/2026/12/31/live-iran-war-trump-hormuz-attacks/",
+        "pole": "middle_eastern",
+        "publishedAt": "2026-12-31T03:47:00Z"
+      },
       {
         "name": "Fox Business (via Google News)",
         "tier": 3,
@@ -124,11 +164,20 @@
         "publishedAt": "2026-12-30T16:27:21Z"
       }
     ],
-    "confidence": "low",
-    "eventConfidence": "unverified",
-    "status": "unverified",
-    "confidenceReason": "Single tier-3 source. The Fox Business report could not be opened; only its headline and a short search summary were read. No second outlet or US government statement confirms that new strikes are being considered.",
-    "media": []
+    "confidence": "high",
+    "eventConfidence": "verified",
+    "confidenceReason": "The New York Times, CNN, The Guardian and The Hindu report the deliberations, resting on unnamed officials. The New York Times and CNN accounts were read from their posts and link cards. No on-record US statement was read.",
+    "media": [
+      {
+        "type": "image",
+        "url": "https://www.thenationalnews.com/news/mena/2026/12/31/live-iran-war-trump-hormuz-attacks/",
+        "thumbnail": "https://www.thenationalnews.com/resizer/v2/M4YGRWRBYVFZHISDWVK5X4ZSSI.jpg?auth=921ed1f9363a4fd185d215a9eae9e101a5efdf4ae9836b284010877a1998979c&smart=true&width=1200&height=630",
+        "caption": "Trump weighs new military strikes on Iran",
+        "source": "The National",
+        "format": "avif",
+        "bytes": 49418
+      }
+    ]
   },
   {
     "id": "iran-state-media-video-depicts-trump-assassination-2026-12-30",
