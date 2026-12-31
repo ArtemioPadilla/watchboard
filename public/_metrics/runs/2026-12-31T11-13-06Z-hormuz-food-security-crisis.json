@@ -1,0 +1,38 @@
+{
+  "timestamp": "2026-12-31T11:13:06Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "hormuz-food-security-crisis"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNSjR6LTM1dzZPMzQxVm80ZnRwLXVES0NxSUZqdXZUWUpLMkN4U1MyQmVNOFhWX1EyVjdRcnRmajQxakJBNFFRTnBOMlRqbzc2SDVUaWdvUTZJUzFuQlczblFZMjVvNVVCQ0VjOGs0UlNBQ3dzZHEtZkRtTm9TQ3FMbkc2SW1YQUM0YzlSNmVLaTA5XzZWQ3htRUFMaHZkbm9PcUZTSk1n?oc=5",
+      "kind": "aggregator",
+      "ok": true
+    },
+    {
+      "url": "https://www.aljazeera.com/economy/2026/12/31/oil-prices-spike-after-reports-trump-considering-new-strikes-on-iran?traffic_source=rss",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
