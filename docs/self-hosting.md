@@ -123,9 +123,9 @@ The table is generated from the source by `scripts/list-env-vars.ts`
 | `GITHUB_TOKEN` | CI scripts | `scripts/ci/host-release-asset.ts`, `scripts/metrics/audience.ts`, `scripts/metrics/delivery-canary.ts`, `scripts/metrics/latency-ledger.ts`, `scripts/self-heal/repair-publish.ts`, `scripts/tally-tracker-votes.ts` |
 | `GRADUATES_OUT` | CI scripts | `scripts/tally-tracker-votes.ts` |
 | `HOME` | CI scripts | `scripts/ci/confine-agent-writes.ts` |
-| `KOKORO_PYTHON` | video render | `video/src/formats/cli.ts` |
-| `KOKORO_SPEED` | video render | `video/src/formats/cli.ts` |
-| `KOKORO_VOICE` | video render | `video/src/formats/cli.ts` |
+| `KOKORO_PYTHON` | video render | `video/src/formats/cli.ts`, `video/src/formats/recap-make.ts` |
+| `KOKORO_SPEED` | video render | `video/src/formats/cli.ts`, `video/src/formats/recap-make.ts` |
+| `KOKORO_VOICE` | video render | `video/src/formats/cli.ts`, `video/src/formats/recap-make.ts` |
 | `KPI_REFRESH_ADAPTIVE` | CI scripts | `scripts/kpi-refresh-pick.ts` |
 | `KPI_REFRESH_TRACKERS` | CI scripts | `scripts/kpi-refresh-pick.ts` |
 | `MAX_BACKFILL_GAPS` | CI scripts | `scripts/backfill-gaps.ts` |
@@ -136,7 +136,7 @@ The table is generated from the source by `scripts/list-env-vars.ts`
 | `META_PAGE_ACCESS_TOKEN` | CI scripts | `scripts/check-video-destinations.ts`, `scripts/lib/meta-publish.ts` |
 | `META_VIDEO_URL` | CI scripts | `scripts/lib/meta-publish.ts` |
 | `NAME` | video render | `video/render.ts` |
-| `NATURAL_EARTH_DIR` | video render | `video/src/formats/cli.ts` |
+| `NATURAL_EARTH_DIR` | video render | `video/src/formats/cli.ts`, `video/src/formats/recap-make.ts` |
 | `NEWSLETTER_FROM` | CI scripts | `scripts/newsletter/send.ts` |
 | `NEWSLETTER_POSTAL_ADDRESS` | CI scripts | `scripts/newsletter/build.ts`, `scripts/newsletter/send.ts` |
 | `NIGHTLY_STRUCTURED_OUTPUT` | CI scripts | `scripts/nightly-run-report.ts` |
@@ -151,7 +151,7 @@ The table is generated from the source by `scripts/list-env-vars.ts`
 | `PUBLIC_POSTHOG_KEY` | site build | `src/layouts/BaseLayout.astro` |
 | `PULSE_MAX_PER_NIGHT` | CI scripts | `scripts/self-heal/pulse-node.ts` |
 | `RADIO_TOWERS_ACCEPT_DROP` | CI scripts | `scripts/geo/refresh-layers.ts` |
-| `REMOTION_BROWSER_EXECUTABLE` | video render | `video/src/formats/cli.ts` |
+| `REMOTION_BROWSER_EXECUTABLE` | video render | `video/src/formats/cli.ts`, `video/src/formats/recap-make.ts` |
 | `RENDER_CONCURRENCY` | video render | `video/src/formats/cli.ts` |
 | `RESEND_API_KEY` | CI scripts | `scripts/newsletter/send.ts` |
 | `REVIEW_WINDOW_MAX_DAYS` | CI scripts | `scripts/generate-review-manifest.ts` |
