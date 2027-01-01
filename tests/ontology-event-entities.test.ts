@@ -61,6 +61,9 @@ function textOf(tracker: string, id: string): string {
   return ev ? `${ev.title} ${ev.detail ?? ''}` : '';
 }
 
+/** "title: …KIA Forces Kill 40…" → "KIA Forces Kill 40". */
+const excerpt = (context: string): string => context.replace(/^(?:title|detail): /, '').replace(/^…|…$/g, '').trim();
+
 describe('labelled sample', () => {
   it('has the full sample, every row labelled, precision >= 90 %', () => {
     expect(sample.events).toHaveLength(SAMPLE_SIZE);
@@ -69,9 +72,15 @@ describe('labelled sample', () => {
     expect(p.precision).toBeGreaterThanOrEqual(0.9);
   });
   it('labels exactly what the committed files say for those events', () => {
+    let same = 0;
     for (const e of sample.events) {
       const committed = files.get(e.tracker)?.events[e.event];
       expect(committed, `${e.tracker}/${e.event}`).toBeDefined();
+      // What was labelled was this text. One corrected since (old ones are
+      // rewritten from their sources or trimmed) names whom it names now.
+      const text = textOf(e.tracker, e.event);
+      if (!e.rows.every((r) => text.includes(excerpt(r.context)))) continue;
+      same++;
       const now = committed!.entities.filter((id) => !discoveredIds.has(id));
       const labelled = e.rows.map((r) => r.id);
       // Entities the candidate queue added later are not part of the labelled
@@ -79,11 +88,10 @@ describe('labelled sample', () => {
       // since the longest name wins ("West Kordofan" for "Kordofan",
       // 2026-12-22): at most one labelled entity may go per addition, and
       // nothing outside the queue may appear.
-      // And a text corrected since (78 old ones were rewritten from their sources on 31 Dec 2026) names only who it names.
-      const text = textOf(e.tracker, e.event);
-      const gone = e.rows.filter((r) => !now.includes(r.id) && text.includes(r.surface)).map((r) => r.id);
+      const gone = labelled.filter((id) => !now.includes(id));
       expect(labelled.filter((id) => now.includes(id)), `${e.tracker}/${e.event}`).toEqual(now);
       expect(gone.length, `${e.tracker}/${e.event} lost ${gone.join(', ')}`).toBeLessThanOrEqual(committed!.entities.length - now.length);
     }
+    expect(same, 'events of the sample whose text is still the labelled one').toBeGreaterThan(SAMPLE_SIZE / 2);
   });
 });
