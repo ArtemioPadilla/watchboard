@@ -122,10 +122,10 @@
   {
     "id": "trump-declines-to-rule-out-ground-troops-in-cuba-dec-31",
     "year": "Dec 31, 2026",
-    "title": "Trump declines to rule out sending ground troops into Cuba",
+    "title": "Trump keeps all options open on Cuba and says he expects the Castros to leave",
     "type": "diplomacy.statement",
-    "detail": "President Donald Trump is seeking to increase pressure on Cuba's political leaders after US strikes that targeted the country's drone and missile program, CNN reported on Dec 31.",
-    "whyItMatters": "The remarks leave a ground operation open days after the Dec 28 airstrikes, as Democrats prepare a war powers measure to bar further military action.",
+    "detail": "President Donald Trump told reporters on Thursday, Dec 31, that \"all options\" remained on the table and that he expected the Castro family \"would be leaving\" Cuba, the BBC reports. CNN reported that Trump declined to rule out sending ground troops and is seeking to increase pressure on Cuba's political leaders after the US strikes.",
+    "whyItMatters": "The remarks leave further US action open days after the Dec 28 airstrikes, as Democrats prepare a war powers measure to bar it.",
     "sources": [
       {
         "name": "CNN",
@@ -133,6 +133,13 @@
         "url": "https://bsky.app/profile/cnn.com/post/3n5z6np5pum2l",
         "pole": "western",
         "publishedAt": "2027-01-01T02:46:57Z"
+      },
+      {
+        "name": "BBC",
+        "tier": 2,
+        "url": "https://www.bbc.co.uk/news/articles/c6d99l5721g3o",
+        "pole": "western",
+        "publishedAt": "2026-12-31T21:46:27Z"
       }
     ],
     "media": [
@@ -148,11 +155,10 @@
         "bytes": 86650
       }
     ],
-    "eventConfidence": "unverified",
+    "eventConfidence": "verified",
     "confidence": "medium",
-    "confidenceReason": "Facts are taken from CNN's own post; the linked CNN article could not be opened (HTTP 451). The day Trump spoke is not given, so the event is filed under the day of the report, US time.",
-    "lastUpdated": "2027-01-01T04:56:09Z",
-    "status": "unverified"
+    "confidenceReason": "The all-options and Castro family remarks are taken from the start of the BBC article. The ground troops point rests on CNN's own post; the linked CNN article could not be opened (HTTP 451).",
+    "lastUpdated": "2027-01-01T11:25:20Z"
   },
   {
     "id": "nigeria-recalls-un-ambassador-over-cuba-strike-remarks-dec-31",
@@ -186,5 +192,86 @@
     "confidence": "medium",
     "confidenceReason": "Facts are taken from Reuters' own post and link description; the article page was not read.",
     "lastUpdated": "2027-01-01T04:56:09Z"
+  },
+  {
+    "id": "raul-castro-says-cuba-will-overcome-obstacles-dec-31",
+    "year": "Dec 31, 2026",
+    "title": "Raúl Castro says Cuba will overcome all obstacles in first message since US strike",
+    "type": "diplomacy.statement",
+    "detail": "A presenter on Cuban state television read the 95-year-old former president's New Year message. \"United by duty and principles, we will move forward and overcome all obstacles,\" he said. The message also marked the 68th anniversary of the Revolution's triumph. He did not directly refer to Monday's attack on a Havana naval yard, the BBC reports.",
+    "whyItMatters": "It is the first public word since the Dec 28 strike from the main living figure of the generation that led the Cuban Revolution.",
+    "sources": [
+      {
+        "name": "BBC",
+        "tier": 2,
+        "url": "https://www.bbc.co.uk/news/articles/c6d99l5721g3o",
+        "pole": "western",
+        "publishedAt": "2026-12-31T21:46:27Z"
+      },
+      {
+        "name": "BBC News Mundo",
+        "tier": 2,
+        "url": "https://www.bbc.com/mundo/articles/cmvggqxqqld4o",
+        "pole": "western",
+        "publishedAt": "2027-01-01T09:12:11Z"
+      },
+      {
+        "name": "La Tercera",
+        "tier": 2,
+        "url": "https://www.latercera.com/mundo/noticia/raul-castro-rompe-el-silencio-tras-ataque-de-eeuu-a-cuba-venceremos-todos-los-obstaculos/",
+        "pole": "western",
+        "publishedAt": "2027-01-01T10:55:29Z"
+      }
+    ],
+    "media": [
+      {
+        "type": "image",
+        "url": "https://www.bbc.com/mundo/articles/cmvggqxqqld4o?at_medium=RSS&at_campaign=rss",
+        "thumbnail": "https://ichef.bbci.co.uk/news/1200/branded_mundo/8518/live/eb05f590-05c1-11f2-a0fd-d55129ceb920.jpg",
+        "caption": "Raúl Castro's message after the US strike",
+        "source": "BBC News Mundo",
+        "width": 1024,
+        "height": 576,
+        "format": "jpeg",
+        "bytes": 84341
+      }
+    ],
+    "eventConfidence": "verified",
+    "confidence": "high",
+    "lastUpdated": "2027-01-01T11:25:20Z"
+  },
+  {
+    "id": "trump-says-us-working-to-get-stranded-americans-out-of-cuba-dec-31",
+    "year": "Dec 31, 2026",
+    "title": "Trump says the US is working to get stranded Americans out of Cuba",
+    "type": "diplomacy.statement",
+    "detail": "President Donald Trump made the comment in an interview with NBC News, the BBC reports. In the same interview, he said he had been briefed on Israeli intelligence that Cuban drones could target his Mar-a-Lago estate in Florida. \"It's not dangerous as long as we know about it,\" he said.",
+    "whyItMatters": "Airlines halted Cuba flights after the Dec 28 strikes, and travelers have been waiting to return to the US.",
+    "sources": [
+      {
+        "name": "BBC",
+        "tier": 2,
+        "url": "https://www.bbc.co.uk/news/articles/c6d99l5721g3o",
+        "pole": "western",
+        "publishedAt": "2026-12-31T21:46:27Z"
+      }
+    ],
+    "media": [
+      {
+        "type": "image",
+        "url": "https://www.bbc.co.uk/news/articles/c6d99l5721g3o?at_medium=RSS&at_campaign=rss",
+        "thumbnail": "https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/82e9/live/707c5390-05cc-11f2-83aa-1be806eb3ef7.jpg",
+        "caption": "Trump on Americans stranded in Cuba",
+        "source": "BBC",
+        "width": 1200,
+        "height": 675,
+        "format": "jpeg",
+        "bytes": 149734
+      }
+    ],
+    "eventConfidence": "verified",
+    "confidence": "high",
+    "confidenceReason": "Facts are taken from the start of the BBC article. The day of the NBC interview is not given, so the event is filed under the day of the report.",
+    "lastUpdated": "2027-01-01T11:25:20Z"
   }
 ]
