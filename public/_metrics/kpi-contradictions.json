@@ -1,11 +1,32 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-31T23:47:16.934Z",
+  "generatedAt": "2027-01-01T14:50:41.802Z",
   "windowDays": 45,
   "trackersChecked": 86,
   "kpisChecked": 967,
-  "count": 0,
-  "contradictions": [],
+  "count": 1,
+  "contradictions": [
+    {
+      "tracker": "gaza-war",
+      "kpiId": "total-palestinians-killed",
+      "label": "Palestinians Killed (Gaza)",
+      "value": "75,000",
+      "kpiLastUpdated": "2026-12-30",
+      "kind": "count",
+      "kpiFigures": [
+        "75,000"
+      ],
+      "eventFigures": [
+        "15 dead"
+      ],
+      "event": {
+        "id": "israeli-strikes-kill-nine-gaza-jan-1",
+        "date": "2027-01-01",
+        "title": "Israeli attacks kill 15 in Gaza, including seven from one family, medics say"
+      },
+      "sentence": "Al Jazeera counted 15 dead."
+    }
+  ],
   "heroCount": 0,
   "hero": [],
   "casualtyCount": 0,
@@ -13,27 +34,6 @@
   "statements": [],
   "statementCount": 0,
   "twins": [
-    {
-      "happening": "hp_20261225_3c0cbd",
-      "date": "2026-12-25",
-      "measure": "killed",
-      "a": {
-        "tracker": "gaza-war",
-        "event": "idf-says-killed-three-hamas-operatives-central-gaza-dec-25",
-        "title": "IDF says it killed three Hamas operatives in central Gaza, two of them October 7 attackers",
-        "counts": [
-          3
-        ]
-      },
-      "b": {
-        "tracker": "october-7-attack",
-        "event": "idf-says-it-killed-two-october-7-attackers-central-gaza",
-        "title": "IDF says it killed two Hamas members who took part in the October 7 attack",
-        "counts": [
-          2
-        ]
-      }
-    },
     {
       "happening": "hp_20261219_b06a19",
       "date": "2026-12-19",
@@ -77,5 +77,5 @@
       }
     }
   ],
-  "twinCount": 3
+  "twinCount": 2
 }
