@@ -1,5 +1,37 @@
 [
   {
+    "date": "2027-01-01",
+    "title": "Russian Fuel Crisis Tracker Update — Jan 1, 2027",
+    "summary": "Driver-report data showed AI-95 gasoline at only 17% of operating Russian filling stations on Dec 30, 2026, about half the level a week earlier. In Moscow, AI-92 was at 31% and AI-95 at 26% of stations in the 24 hours to Jan 1. Higher excise rates on gasoline and diesel took effect on Jan 1, 2027.",
+    "sectionsUpdated": [
+      "events",
+      "kpis",
+      "claims",
+      "upcoming",
+      "meta"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2027-01-01T14:15:22Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
+    "date": "2026-12-30",
+    "title": "Russian Fuel Crisis Tracker Update — Wed Dec 30, 2026",
+    "summary": "Benzonavt, a driver-report service, had AI-95 at 17% of operating stations and AI-92 at 31% on Dec 30, MEN TODAY reported.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2027-01-01T14:47:58.350Z",
+      "pipeline": "ensure-digests"
+    }
+  },
+  {
     "date": "2026-12-28",
     "title": "Fuel Crisis Watch Update — Dec 28, 2026",
     "summary": "Deputy Prime Minister Alexander Novak said on Dec 28 that imports are covering a slight gasoline shortage, and Russia will keep buying abroad in January. Rosstat put AI-95 at 78.93 rubles a liter on Dec 21, with the weekly gasoline price rise slowing to 0.4%. The government has also extended a reduced exchange-sales quota for gasoline through March 2027.",
@@ -673,38 +705,6 @@
       "model": "claude",
       "generatedAt": "2026-10-19T19:50:20.000Z",
       "pipeline": "update-data"
-    }
-  },
-  {
-    "date": "2026-10-17",
-    "title": "Breaking: Trump defends Russia diesel deal as lawmakers from both parties complain",
-    "summary": "Trump defends Russia diesel deal as lawmakers from both parties complain",
-    "sectionsUpdated": [
-      "events",
-      "meta"
-    ],
-    "source": "breaking",
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-10-17T14:42:27.090Z",
-      "pipeline": "hourly-scan"
-    }
-  },
-  {
-    "date": "2026-10-16",
-    "title": "Breaking: Zelensky criticizes Trump's diesel deal with Russia while praising European lead",
-    "summary": "Zelensky criticizes Trump's diesel deal with Russia while praising European leaders",
-    "sectionsUpdated": [
-      "events",
-      "meta"
-    ],
-    "source": "breaking",
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-10-16T15:49:59.136Z",
-      "pipeline": "hourly-scan"
     }
   }
 ]

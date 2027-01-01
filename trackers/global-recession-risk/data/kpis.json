@@ -9,7 +9,7 @@
     "delta": "+0.9pp vs advance estimate (+3.4%)",
     "deltaNote": "NOV 25: Q3 second estimate revised up to +4.3% annualized from +3.4% advance, on investment (software) and goods spending; Q2 +2.2%. Third estimate on Dec 23 left growth at +4.3% (CNBC).",
     "trend": "up",
-    "lastUpdated": "2026-12-29",
+    "lastUpdated": "2027-01-01",
     "deltaDetail": {
       "value": 0.9,
       "direction": "up",
@@ -47,7 +47,7 @@
     "delta": "-0.2pp",
     "deltaNote": "From the January 2026 forecast of 3.3%",
     "trend": "down",
-    "lastUpdated": "2026-12-29",
+    "lastUpdated": "2027-01-01",
     "sourceUrl": "https://www.imf.org/en/publications/weo/issues/2026/10/13/world-economic-outlook-october-2026"
   },
   {
@@ -60,7 +60,7 @@
     "delta": "-6,000 payrolls in November",
     "deltaNote": "November payrolls fell 6,000 against about 90,000 expected; September and October were revised down by a combined 78,000; average hourly earnings up 3% year over year",
     "trend": "down",
-    "lastUpdated": "2026-12-29",
+    "lastUpdated": "2027-01-01",
     "deltaDetail": {
       "value": -0.1,
       "direction": "down",
@@ -94,7 +94,7 @@
     "source": "Federal Reserve target range (BIS policy-rate series), Dec 23, 2026",
     "contested": false,
     "trend": "up",
-    "lastUpdated": "2026-12-29",
+    "lastUpdated": "2027-01-01",
     "deltaDetail": {
       "value": 0.25,
       "direction": "up",
@@ -121,15 +121,19 @@
   {
     "id": "us-10y-treasury-yield",
     "label": "US 10-Year Treasury Yield",
-    "value": "5.06%",
+    "value": "5.2%",
     "color": "red",
-    "source": "US Treasury 10-year constant maturity (FRED), Dec 30, 2026",
+    "source": "NBC News, Dec 31, 2026 (year-end level)",
     "contested": false,
-    "delta": "-0.01 pp since Dec 29, +0.13 pp in 30 days, -0.18 pp in 90 days",
+    "delta": "+0.14 pp on Dec 31",
     "lastUpdated": "2027-01-01",
-    "sourceUrl": "https://fred.stlouisfed.org/series/DGS10",
-    "deltaDetail": {"value":-0.01,"direction":"down","period":"vs Dec 2, 2026"},
-    "trend": "down"
+    "sourceUrl": "https://www.nbcnews.com/business/markets/trump-copper-tariffs-oil-iran-markets-rcna617217",
+    "deltaDetail": {
+      "value": 0.14,
+      "direction": "up",
+      "period": "24h"
+    },
+    "trend": "up"
   },
   {
     "id": "us-consumer-confidence",
@@ -166,19 +170,19 @@
   {
     "id": "vix-fear-gauge",
     "label": "S&P 500 Index",
-    "value": "7,418.97",
+    "value": "7,265.61",
     "color": "amber",
-    "source": "CNBC (Dec 28, 2026 close)",
+    "source": "CNBC (Dec 31, 2026 close)",
     "contested": false,
-    "delta": "-11.96 points on Dec 28",
+    "delta": "-0.9% on Dec 31; up about 6.1% in 2026",
     "trend": "down",
-    "lastUpdated": "2026-12-29",
+    "lastUpdated": "2027-01-01",
     "deltaDetail": {
-      "value": -11.96,
+      "value": -153.36,
       "direction": "down",
-      "period": "24h"
+      "period": "since Dec 28, 2026"
     },
-    "sourceUrl": "https://www.cnbc.com/2026/12/27/stock-market-today-live-updates.html"
+    "sourceUrl": "https://www.cnbc.com/2026/12/30/stock-market-today-live-updates.html"
   },
   {
     "id": "china-gdp-2025",
@@ -188,7 +192,7 @@
     "source": "National Bureau of Statistics of China (Oct 21, 2026)",
     "contested": true,
     "trend": "up",
-    "lastUpdated": "2026-12-29",
+    "lastUpdated": "2027-01-01",
     "sourceUrl": "https://www.stats.gov.cn/english/PressRelease/202610/t20261021_1965671.html",
     "deltaDetail": {
       "value": 0.2,

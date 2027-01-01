@@ -32,11 +32,25 @@
         "url": "https://bsky.app/profile/japantimes.co.jp/post/3n5zm3kbloa2r",
         "pole": "international",
         "publishedAt": "2027-01-01T06:47:21Z"
+      },
+      {
+        "name": "AP (via NBC News)",
+        "tier": 2,
+        "url": "https://www.nbcnews.com/world/asia/taiwan-lai-calls-peace-china-xi-urges-reunification-rcna617332",
+        "pole": "western",
+        "publishedAt": "2027-01-01T05:06:04Z"
+      },
+      {
+        "name": "Al Jazeera",
+        "tier": 2,
+        "url": "https://www.aljazeera.com/news/2026/12/31/chinas-xi-urges-taiwanese-to-support-reunification-in-new-year-address",
+        "pole": "middle_eastern",
+        "publishedAt": "2026-12-31T23:47:25Z"
       }
     ],
     "confidence": "high",
     "eventConfidence": "verified",
-    "confidenceReason": "Read from the opening of The Hindu's article, The Japan Times' post, and the Reuters and AP posts and article summaries.",
+    "confidenceReason": "Read from the opening of The Hindu's article, The Japan Times' post, the Reuters and AP posts and article summaries, and the AP and Al Jazeera articles.",
     "media": [
       {
         "type": "image",
@@ -56,18 +70,25 @@
     "year": "Jan 1, 2027",
     "title": "EU says it opposes any unilateral change to the status quo across the Taiwan Strait",
     "type": "diplomacy.statement",
-    "detail": "Christian Wigand, the European Union's foreign affairs spokesperson, stated the bloc's position on Friday. Chinese President Xi Jinping had called for reunification with Taiwan in his New Year message a day earlier. Taiwan's President Lai Ching-te used his own New Year address on Friday to call for preserving the status quo.",
+    "detail": "EU foreign affairs spokesperson Christian Wigand said on Friday that the bloc opposes any unilateral change to the status quo, \"in particular by force or coercion\". He said the EU remains committed to its One China policy and that peace and stability across the strait are key to global security and prosperity. He also said China's recent activities in waters east of Taiwan carry risks for regional stability and the safety of international shipping. The statement came a day after Chinese President Xi Jinping called for reunification.",
+    "whyItMatters": "The EU went beyond restating its policy, saying China's recent activities east of Taiwan carry risks for international shipping.",
     "sources": [
       {
         "name": "Reuters",
         "tier": 2,
         "url": "https://www.reuters.com/world/china/eu-opposes-any-unilateral-change-across-taiwan-strait-spokesperson-says-2027-01-01/",
         "pole": "western"
+      },
+      {
+        "name": "ThePrint (Reuters)",
+        "tier": 2,
+        "url": "https://theprint.in/world/eu-opposes-any-unilateral-change-across-taiwan-strait-spokesperson-says/3141897/",
+        "pole": "international",
+        "publishedAt": "2027-01-01T11:01:15Z"
       }
     ],
     "confidence": "high",
-    "eventConfidence": "unverified",
-    "confidenceReason": "Read from Reuters' post and the article summary it carries; the full Reuters page could not be opened.",
+    "eventConfidence": "official_claim",
     "media": [
       {
         "type": "image",
@@ -80,7 +101,6 @@
         "format": "webp",
         "bytes": 31842
       }
-    ],
-    "status": "unverified"
+    ]
   }
 ]

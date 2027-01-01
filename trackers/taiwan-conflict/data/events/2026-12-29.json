@@ -90,7 +90,8 @@
         "name": "Bloomberg",
         "tier": 2,
         "url": "https://www.bloomberg.com/news/articles/2026-12-30/pentagon-says-china-s-military-skills-advance-amid-taiwan-fears",
-        "pole": "western"
+        "pole": "western",
+        "publishedAt": "2026-12-30T01:16:11Z"
       },
       {
         "name": "The Japan Times",
@@ -98,11 +99,18 @@
         "url": "https://bsky.app/profile/japantimes.co.jp/post/3n5tz4iqjhe2w",
         "pole": "international",
         "publishedAt": "2026-12-30T01:24:33Z"
+      },
+      {
+        "name": "CNBC",
+        "tier": 2,
+        "url": "https://www.cnbc.com/2026/12/31/china-taiwan-military-us-pentagon-report.html",
+        "pole": "western",
+        "publishedAt": "2026-12-31T05:39:43Z"
       }
     ],
     "confidence": "high",
-    "eventConfidence": "official_claim",
-    "confidenceReason": "Read from Bloomberg's post and article summary and The Japan Times's post; the Bloomberg page returned an error and the Pentagon report itself was not read. Dated Dec 29 Washington time: both posts appeared before midnight there.",
+    "eventConfidence": "verified",
+    "confidenceReason": "Read from CNBC's article and the Bloomberg and Japan Times posts; the Pentagon report itself was not read. Dated Dec 29 Washington time: both posts appeared before midnight there.",
     "media": [
       {
         "type": "image",

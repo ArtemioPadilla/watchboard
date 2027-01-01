@@ -1,6 +1,22 @@
 [
   {
     "date": "2027-01-01",
+    "title": "Taiwan Strait Tensions Tracker Update — Jan 1, 2027",
+    "summary": "President Lai Ching-te called for peace with China and the status quo on Jan 1, a day after Xi Jinping urged more people in Taiwan to back reunification. The EU said it opposes any unilateral change across the strait, in particular by force or coercion. President Trump signed a law on Dec 30 that cuts the congressional review period for qualifying arms sales to Taiwan from 30 days to 15. Taiwan counted 2,713 Chinese military sorties in 2026, against 5,448 in 2025, CNBC reports.",
+    "sectionsUpdated": [
+      "events",
+      "claims",
+      "meta"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2027-01-01T14:16:39Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
+    "date": "2027-01-01",
     "title": "Breaking: The European Union said it opposes any unilateral change across the Taiwan Strait, a spokesperson said, reported on 1 January 2027.",
     "summary": "The European Union said it opposes any unilateral change across the Taiwan Strait, a spokesperson said, reported on 1 January 2027.",
     "summaryEs": "La Unión Europea dijo que se opone a cualquier cambio unilateral en el estrecho de Taiwán, según declaró un portavoz, en una nota publicada el 1 de enero de 2027.",
@@ -751,70 +767,6 @@
       "method": "heuristic",
       "generatedAt": "2026-09-25T20:13:31.530Z",
       "pipeline": "ensure-digests"
-    }
-  },
-  {
-    "date": "2026-09-23",
-    "title": "Taiwan Strait Tensions Tracker Update — Wed Sep 23, 2026",
-    "summary": "Xi Jinping arrived in Washington for a three-day state visit as Taiwan pressed to keep the paused $14 billion US arms package on track, with Taiwan's dailies reporting Washington had separately asked Taiwanese officials to reduce US visits ahead of the summit. Taiwan's Army staged a live-fire media debut of its domestically built Cheetah armored vehicle in Tainan hours before Xi's arrival. PLA aircraft sorties jumped to 10 (9 crossing the median line) on Sept 23 — the highest since the Sept 18 Jioupeng-drill window — after holding at 4 sorties on both Sept 21 and Sept 22. Backfilled events, map lines, map points, the PLA activity KPI and a new contested claim on the arms-sale outcome for Sept 21-23.",
-    "sectionsUpdated": [
-      "events",
-      "mapLines",
-      "mapPoints",
-      "kpis",
-      "claims"
-    ],
-    "source": "daily",
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-09-23T19:16:36.000Z",
-      "pipeline": "update-data"
-    }
-  },
-  {
-    "date": "2026-09-22",
-    "title": "Taiwan Strait Tensions Tracker Update — Tue Sep 22, 2026",
-    "summary": "Taiwan's Ministry of National Defense detected 4 PLA aircraft sorties, 6 PLAN vessels and 3 official ships operating around Taiwan in the 24 hours to 6 a.m. Taiwan Dailies: Washington Asks Taiwan Officials to Reduce US Visits Ahead of Trump-Xi Summit; US, China to Set Up AI Dialogue Mechanism.",
-    "sectionsUpdated": [
-      "events"
-    ],
-    "source": "freshness",
-    "provenance": {
-      "method": "heuristic",
-      "generatedAt": "2026-09-23T19:42:58.101Z",
-      "pipeline": "ensure-digests"
-    }
-  },
-  {
-    "date": "2026-09-21",
-    "title": "Taiwan Strait Tensions Tracker Update — Mon Sep 21, 2026",
-    "summary": "Taiwan's Ministry of National Defense detected 4 PLA aircraft sorties, 7 PLAN vessels and 4 official ships operating around Taiwan in the 24 hours to 6 a.m. Trump Set for Washington Summit With Xi as $14B Taiwan Arms Package Remains Pending.",
-    "sectionsUpdated": [
-      "events"
-    ],
-    "source": "freshness",
-    "provenance": {
-      "method": "heuristic",
-      "generatedAt": "2026-09-23T19:42:58.101Z",
-      "pipeline": "ensure-digests"
-    }
-  },
-  {
-    "date": "2026-09-20",
-    "title": "Taiwan Strait Tensions Tracker Update — Sun Sep 20, 2026",
-    "summary": "PLA aircraft sorties eased sharply after the Sept 16-18 Jioupeng Base drill window, falling from 28 (24 crossing) on Sept 18 to 20 (13 crossing) on Sept 19 and just 5 (all 5 crossing) on Sept 20. Even as sortie volume dropped, the accompanying PLAN and coast-guard presence climbed to 17 ships on Sept 20 — the most since the Sept 7 surge — suggesting a shift toward sustained maritime pressure. Separately, a senior US official disputed a report that China threatened to cancel the Sept 24 Trump-Xi summit over a pending $14 billion Taiwan arms sale. Updated events, map lines and the PLA activity KPI.",
-    "sectionsUpdated": [
-      "events",
-      "mapLines",
-      "kpis"
-    ],
-    "source": "daily",
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-09-20T18:14:46.000Z",
-      "pipeline": "update-data"
     }
   }
 ]

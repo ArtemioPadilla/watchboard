@@ -1,6 +1,24 @@
 [
   {
     "date": "2027-01-01",
+    "title": "USMCA Trade Rupture Tracker Update — Jan 1, 2027",
+    "summary": "The 35% US tariff on Canadian cars and core auto parts takes effect within a week of a Commerce Department notice. Ontario Premier Doug Ford urged a matching tariff on US vehicles. A separate 15% tariff on refined copper, of which Canada is a main US supplier, applies from January 1.",
+    "sectionsUpdated": [
+      "events",
+      "map-points",
+      "meta",
+      "upcoming",
+      "coverage"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2027-01-01T14:11:31Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
+    "date": "2027-01-01",
     "title": "Breaking: President Trump raised US tariffs on Canadian cars and auto parts from 25% to 35%, reported on 2026-12-31.",
     "summary": "President Trump raised US tariffs on Canadian cars and auto parts from 25% to 35%, reported on 2026-12-31.",
     "summaryEs": "El presidente Trump subió de 25% a 35% los aranceles de Estados Unidos a los autos y autopartes de Canadá, según se informó el 31 de diciembre de 2026.",
@@ -41,9 +59,9 @@
   },
   {
     "date": "2026-12-30",
-    "title": "Breaking: Trump said he does not care about USMCA as the United States and Canada plan trade talks, EnergyNow reported on 30 December 2026.",
-    "summary": "Trump said he does not care about USMCA as the United States and Canada plan trade talks, EnergyNow reported on 30 December 2026.",
-    "summaryEs": "Trump dijo que no le importa el T-MEC mientras Estados Unidos y Canadá planean conversaciones comerciales, según informó EnergyNow el 30 de diciembre de 2026.",
+    "title": "Correction: Trump's remark that he does not care about updating USMCA dates from July 28, 2026",
+    "summary": "Trump's remark that he did not care about updating USMCA, circulated on December 30, was made to Fox News on July 28, 2026, not in late December.",
+    "summaryEs": "La frase de Trump de que no le importaba actualizar el T-MEC, que circuló el 30 de diciembre, la dijo a Fox News el 28 de julio de 2026, no a fines de diciembre.",
     "sectionsUpdated": [
       "events",
       "meta"
@@ -602,5 +620,19 @@
       "claims",
       "political"
     ]
+  },
+  {
+    "date": "2026-07-28",
+    "title": "USMCA Trade Rupture Tracker Update — Tue Jul 28, 2026",
+    "summary": "President Donald Trump told Fox News he did not care about updating the United States-Mexico-Canada Agreement and would \"rather be independent\".",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2027-01-01T14:47:58.417Z",
+      "pipeline": "ensure-digests"
+    }
   }
 ]

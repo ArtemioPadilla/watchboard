@@ -2,10 +2,10 @@
   {
     "id": "china-factory-activity-contracts-third-month-dec-31",
     "year": "Dec 31, 2026",
-    "title": "China's factory activity contracts for a third month, official survey shows",
+    "title": "China's official factory index reads 49.5, a third month of contraction",
     "type": "economic",
     "active": true,
-    "detail": "Conditions at China's factories worsened again in December, according to an official purchasing managers' index (PMI) survey released on Thursday, Dec 31. Sluggish consumer demand weighed on manufacturing and dampened business sentiment, Reuters reported.",
+    "detail": "The official manufacturing purchasing managers' index (PMI) edged up to 49.5 in December from 49.4, matching a Reuters poll, data released on Thursday, Dec 31, showed. Readings below 50 mean contraction. Large manufacturers reached 50.8, but medium-sized firms stood at 48.1 and small ones at 47.0. New orders declined, which the National Bureau of Statistics said showed slightly weaker demand. Reuters reported that sluggish consumer demand weighed on factories.",
     "whyItMatters": "Weak consumer demand was still holding back China's factories at year-end, after the economy grew 4.5% year on year in the third quarter.",
     "sources": [
       {
@@ -13,12 +13,25 @@
         "tier": 2,
         "url": "https://www.reuters.com/world/chinas-factory-sector-extends-contraction-december-pmi-shows-2026-12-31/",
         "pole": "western"
+      },
+      {
+        "name": "CNBC",
+        "tier": 2,
+        "url": "https://www.cnbc.com/2026/12/31/chinas-factory-activity-contracts-for-a-third-straight-month.html",
+        "pole": "western",
+        "publishedAt": "2026-12-31T01:38:29Z"
+      },
+      {
+        "name": "StockAnalysis",
+        "tier": 3,
+        "url": "https://stockanalysis.com/news/china-official-manufacturing-pmi-december-2026/",
+        "pole": "western",
+        "publishedAt": "2026-12-31T09:50:05Z"
       }
     ],
-    "confidence": "medium",
-    "eventConfidence": "unverified",
-    "confidenceReason": "Based on the Reuters post and its link summary; the full article could not be opened and the index reading is not given in the text read.",
-    "lastUpdated": "2026-12-31",
+    "confidence": "high",
+    "eventConfidence": "verified",
+    "lastUpdated": "2027-01-01",
     "media": [
       {
         "type": "image",
@@ -31,8 +44,7 @@
         "format": "webp",
         "bytes": 141752
       }
-    ],
-    "status": "unverified"
+    ]
   },
   {
     "id": "traders-expect-three-fed-hikes-by-june-dec-31",
@@ -40,7 +52,7 @@
     "title": "Traders bet on three Fed rate hikes in the first half of 2027",
     "type": "market",
     "active": true,
-    "detail": "Market bets on Thursday, Dec 31, pointed to the Federal Reserve speeding up its fight against inflation. Traders saw three quarter-point interest-rate increases as likely by June, with inflation risks rising, Reuters reported.",
+    "detail": "Futures on Thursday, Dec 31, pointed to quarter-point Federal Reserve rate increases in January and March, with a third in June increasingly likely, Reuters reported. They fell after oil jumped about 7% that day. A year earlier, futures had signaled rate cuts for 2026, before US and Israeli strikes on Iran in late February pushed up energy prices. Nearly all Fed policymakers had projected at least two more increases in 2027.",
     "whyItMatters": "The Fed's target range already stands at 4.00–4.25% after its December increase, and further rises would make borrowing costlier still.",
     "sources": [
       {
@@ -48,11 +60,18 @@
         "tier": 2,
         "url": "https://www.reuters.com/business/traders-expect-three-fed-rate-hikes-by-june-inflation-risks-rise-2026-12-31/",
         "pole": "western"
+      },
+      {
+        "name": "Reuters (via KELO)",
+        "tier": 3,
+        "url": "https://kelo.com/2026/12/31/traders-expect-three-fed-rate-hikes-by-june-as-inflation-risks-rise/",
+        "pole": "western",
+        "publishedAt": "2026-12-31T18:23:16Z"
       }
     ],
     "confidence": "medium",
-    "confidenceReason": "The claim is stated in Reuters' own post and article summary, which were read; the full article could not be opened.",
-    "lastUpdated": "2026-12-31",
+    "confidenceReason": "Both pages carry the same Reuters reporting (the full text was read on a tier-3 republication); no second news organisation confirms the market pricing.",
+    "lastUpdated": "2027-01-01",
     "media": [
       {
         "type": "image",
@@ -68,5 +87,86 @@
     ],
     "status": "unverified",
     "eventConfidence": "unverified"
+  },
+  {
+    "id": "us-10y-yield-ends-2026-at-5-2-percent-dec-31",
+    "year": "Dec 31, 2026",
+    "title": "US 10-year Treasury yield ends 2026 at 5.2%, highest year-end level since 1999",
+    "type": "market",
+    "active": true,
+    "detail": "The 10-year yield rose more than 14 basis points on Thursday, Dec 31, to its highest since mid-October, CNBC and NBC News reported. Brent crude closed up 7.1%, back above $90 a barrel, and oil gained more than 40% over the year. Higher yields and expectations of further Federal Reserve rate hikes in 2027 weighed on stocks.",
+    "whyItMatters": "No year since 1999 had closed with the 10-year yield this high, and higher yields raise the cost of borrowing.",
+    "sources": [
+      {
+        "name": "NBC News",
+        "tier": 2,
+        "url": "https://www.nbcnews.com/business/markets/trump-copper-tariffs-oil-iran-markets-rcna617217",
+        "pole": "western",
+        "publishedAt": "2026-12-31T21:36:31Z"
+      },
+      {
+        "name": "CNBC",
+        "tier": 2,
+        "url": "https://www.cnbc.com/2026/12/30/stock-market-today-live-updates.html",
+        "pole": "western",
+        "publishedAt": "2026-12-30T23:02:53Z"
+      }
+    ],
+    "confidence": "high",
+    "eventConfidence": "verified",
+    "lastUpdated": "2027-01-01",
+    "media": []
+  },
+  {
+    "id": "wall-street-ends-2026-sp500-up-6-percent-dec-31",
+    "year": "Dec 31, 2026",
+    "title": "S&P 500 ends 2026 up 6.1% after falling 0.9% on the final day",
+    "type": "market",
+    "active": true,
+    "detail": "The S&P 500 closed at 7,265.61 on Thursday, Dec 31. The Nasdaq Composite fell about 1% to 24,493.17 and the Dow 441.73 points to 49,520.78. For the year, the Nasdaq gained 5.4% and the Dow 3%. A New York Times report that the White House was weighing new major strikes on Iran lifted oil and pressured stocks, CNBC reported.",
+    "whyItMatters": "All three main US indexes fell on every day of the holiday-shortened final week of the year.",
+    "sources": [
+      {
+        "name": "CNBC",
+        "tier": 2,
+        "url": "https://www.cnbc.com/2026/12/30/stock-market-today-live-updates.html",
+        "pole": "western",
+        "publishedAt": "2026-12-30T23:02:53Z"
+      },
+      {
+        "name": "NBC News",
+        "tier": 2,
+        "url": "https://www.nbcnews.com/business/markets/trump-copper-tariffs-oil-iran-markets-rcna617217",
+        "pole": "western",
+        "publishedAt": "2026-12-31T21:36:31Z"
+      }
+    ],
+    "confidence": "high",
+    "eventConfidence": "verified",
+    "lastUpdated": "2027-01-01",
+    "media": []
+  },
+  {
+    "id": "us-jobless-claims-188000-christmas-week-dec-31",
+    "year": "Dec 31, 2026",
+    "title": "US jobless claims edge up to 188,000 in Christmas week",
+    "type": "economic",
+    "active": true,
+    "detail": "New claims for unemployment benefits rose by 6,000 in the week ended Dec 26, below the 190,000 economists expected, data released on Dec 31 showed. Roughly 15 states had stopped or limited new filings after cyberattacks on their portals. A Jefferies economist said the outages likely explain much of the drop to the lowest level since 1969. Continuing claims were 1.637 million in the week ended Dec 19, Reuters reported.",
+    "whyItMatters": "The low figures may understate layoffs, because about 15 states stopped or limited new filings after cyberattacks.",
+    "sources": [
+      {
+        "name": "Reuters (via WHBL)",
+        "tier": 3,
+        "url": "https://whbl.com/2026/12/31/us-weekly-jobless-claims-edged-up-last-week/",
+        "pole": "western",
+        "publishedAt": "2026-12-31T14:09:24Z"
+      }
+    ],
+    "confidence": "high",
+    "eventConfidence": "unverified",
+    "confidenceReason": "Read on a tier-3 republication of a Reuters report.",
+    "lastUpdated": "2027-01-01",
+    "media": []
   }
 ]

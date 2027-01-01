@@ -4,8 +4,23 @@
     "year": "Dec 31, 2026",
     "title": "Xi says he hopes Taiwan will promote peaceful ties and reunification with the mainland",
     "type": "statement",
-    "detail": "Chinese President Xi Jinping made the appeal on Thursday in his annual New Year message. The Chicago Tribune reports that he urged more people in Taiwan to take part in \"reunification\". Reuters reports that President Trump's recent comments on Taiwan formed the backdrop to the speech. China claims Taiwan as its territory, which Taipei rejects.",
+    "detail": "Chinese President Xi Jinping used his New Year message on Thursday, released by state broadcaster CCTV, to urge more people in Taiwan to take part in \"reunification\". He said the \"sons and daughters of the Chinese nation share close blood ties\" and gave no timeline. The tone was softer than a year earlier, when he called reunification \"unstoppable\", Al Jazeera reports. China claims Taiwan as its territory. Taipei rejects that and says only Taiwan's people can decide its future.",
+    "whyItMatters": "The call came days after Trump suggested Taiwan was part of China, and it was softer than last year, when Xi called reunification unstoppable.",
     "sources": [
+      {
+        "name": "Al Jazeera",
+        "tier": 2,
+        "url": "https://www.aljazeera.com/news/2026/12/31/chinas-xi-urges-taiwanese-to-support-reunification-in-new-year-address",
+        "pole": "middle_eastern",
+        "publishedAt": "2026-12-31T23:47:25Z"
+      },
+      {
+        "name": "AP (via PBS NewsHour)",
+        "tier": 2,
+        "url": "https://www.pbs.org/newshour/world/xi-calls-on-more-people-in-taiwan-to-join-reunification-cause-in-new-year-message",
+        "pole": "western",
+        "publishedAt": "2027-01-01T00:06:35Z"
+      },
       {
         "name": "Reuters (via Google News)",
         "tier": 2,
@@ -28,10 +43,40 @@
         "publishedAt": "2026-12-31T14:01:38Z"
       }
     ],
+    "confidence": "high",
+    "eventConfidence": "verified",
+    "media": [
+      {
+        "type": "image",
+        "url": "https://www.pbs.org/newshour/world/xi-calls-on-more-people-in-taiwan-to-join-reunification-cause-in-new-year-message",
+        "thumbnail": "https://d3i6fh83elv35t.cloudfront.net/static/2026/12/2026-11-18T022721Z_481490956_RC22QOAKX91X_RTRMADP_3_APEC-SUMMIT-CEO-1024x683.jpg",
+        "caption": "Xi Jinping, file photo",
+        "source": "PBS NewsHour",
+        "width": 1024,
+        "height": 683,
+        "format": "jpeg",
+        "bytes": 73151
+      }
+    ]
+  },
+  {
+    "id": "taiwan-counts-half-as-many-chinese-military-flights-2026",
+    "year": "Dec 31, 2026",
+    "title": "Taiwan counted about half as many Chinese military flights in 2026 as in 2025",
+    "type": "conflict.mobilize",
+    "detail": "Taiwan's Defense Ministry counted 2,713 Chinese military sorties in 2026, against 5,448 in 2025, CNBC reports. Detections of Chinese government ships rose to 940 from 286. The figures run through Dec 31, the day they were reported.",
+    "whyItMatters": "Fewer military flights did not mean less pressure at sea: detections of Chinese government ships more than tripled over the same period.",
+    "sources": [
+      {
+        "name": "CNBC",
+        "tier": 2,
+        "url": "https://www.cnbc.com/2026/12/31/china-taiwan-military-us-pentagon-report.html",
+        "pole": "western",
+        "publishedAt": "2026-12-31T05:39:43Z"
+      }
+    ],
     "confidence": "medium",
-    "eventConfidence": "unverified",
-    "status": "unverified",
-    "confidenceReason": "No article page was read in full. The Reuters and The Tribune items are unopened Google News links, read only as feed headlines. The Chicago Tribune page could not be fetched; only its headline and summary in a news search feed were read.",
-    "media": []
+    "eventConfidence": "official_claim",
+    "confidenceReason": "One tier-2 outlet citing Taiwan Defense Ministry counts; the ministry's own tally was not read, and the year-end total may be preliminary."
   }
 ]
