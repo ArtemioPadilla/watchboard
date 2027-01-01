@@ -15,7 +15,8 @@
         "publishedAt": "2026-12-31T02:15:35Z"
       }
     ],
-    "eventConfidence": "verified"
+    "eventConfidence": "verified",
+    "media": []
   },
   {
     "id": "trump-vetoes-permitting-law-amendment-dec-30",
@@ -40,7 +41,8 @@
         "publishedAt": "2026-12-30T20:57:43Z"
       }
     ],
-    "eventConfidence": "verified"
+    "eventConfidence": "verified",
+    "media": []
   },
   {
     "id": "trump-weighs-new-iran-strikes-mar-a-lago-meeting-dec-30",
@@ -70,5 +72,35 @@
       }
     ],
     "eventConfidence": "official_claim"
+  },
+  {
+    "id": "trump-imposes-15pct-refined-copper-tariff-dec-30",
+    "year": "Dec 30, 2026",
+    "title": "Trump imposes a 15% tariff on refined copper imports",
+    "type": "economy.trade",
+    "detail": "The tariff takes effect on Jan 1, 2027, and doubles to 30% in January 2028. Trump's proclamation says copper imports threaten national security and aims to spur domestic refining. Copper is key to electronics and artificial intelligence (AI) data centers. Building construction used 42% of US copper and copper alloy products in 2025, according to the US Geological Survey.",
+    "sources": [
+      {
+        "name": "Al Jazeera",
+        "tier": 2,
+        "url": "https://www.aljazeera.com/economy/2027/1/1/trump-announces-15-percent-tariff-on-copper-imports-to-us",
+        "pole": "middle_eastern",
+        "publishedAt": "2027-01-01T01:41:26Z"
+      }
+    ],
+    "media": [
+      {
+        "type": "image",
+        "url": "https://www.aljazeera.com/economy/2027/1/1/trump-announces-15-percent-tariff-on-copper-imports-to-us?traffic_source=rss",
+        "thumbnail": "https://www.aljazeera.com/wp-content/uploads/2027/01/AP26349842324456-1798766216.jpg?resize=1920%2C1440",
+        "caption": "US tariff on refined copper imports",
+        "source": "Al Jazeera",
+        "width": 1920,
+        "height": 1440,
+        "format": "webp",
+        "bytes": 302740
+      }
+    ],
+    "eventConfidence": "verified"
   }
 ]
