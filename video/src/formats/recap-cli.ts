@@ -145,7 +145,7 @@ async function cmdJudge(): Promise<number> {
 }
 
 /** Wikimedia asks for one request at a time and says how long to wait when it is busy: it is done so, and given up without noise. */
-async function commons(url: string, tries = 6): Promise<Response | null> {
+async function commons(url: string, tries = 5): Promise<Response | null> {
   for (let i = 0; i < tries; i++) {
     let wait = 5;
     try {
@@ -154,7 +154,7 @@ async function commons(url: string, tries = 6): Promise<Response | null> {
       if (res.status !== 429 && res.status < 500) return null;
       wait = Math.min(60, Number(res.headers.get('retry-after')) || 10) + 1;
     } catch { /* again */ }
-    await sleep(wait * 1000);
+    await sleep(wait * 1000 + Math.random() * 3000);
   }
   return null;
 }
@@ -162,17 +162,21 @@ async function commons(url: string, tries = 6): Promise<Response | null> {
 const CELL = { w: 500, h: 340 };
 async function cmdPhotos(): Promise<number> {
   const { stories } = readJson<Chosen>(at('chosen.json'));
-  const found: Record<string, FreePhoto[]> = {};
-  const lines: string[] = [];
-  // By importance: if Wikimedia keeps us waiting, the ones left on the map alone are the least.
+  // Kept as it goes: a second run of this step asks only for what is missing.
+  const found: Record<string, FreePhoto[]> = existsSync(at('photo-candidates.json')) ? readJson(at('photo-candidates.json')) : {};
+  mkdirSync(at('sheets'), { recursive: true });
   const stop = Date.now() + 25 * 60_000;
-  for (const { pick: p } of [...stories].sort((a, b) => a.pick.rank - b.pick.rank)) {
-    if (Date.now() > stop) { console.log(`::warning::out of time for photos at ${p.id}`); break; }
+  /** False when Wikimedia did not answer: that is not "there is no photo". */
+  const look = async (p: Verdict['pick']): Promise<boolean> => {
     const list: FreePhoto[] = [];
+    let answered = false;
     for (const q of p.photos) {
-      if (list.length >= 6) break;
+      // The second search is the safe one, for when the exact one finds little.
+      if (list.length >= 4) break;
       const res = await commons(searchUrl(q));
-      for (const x of usable(res ? await res.json() : null).slice(0, 5)) if (list.length < SHEET && !list.some((y) => y.thumb === x.thumb)) list.push(x);
+      if (!res) continue;
+      answered = true;
+      for (const x of usable(await res.json())) if (list.length < SHEET && !list.some((y) => y.thumb === x.thumb)) list.push(x);
       await sleep(700);
     }
     const shown: FreePhoto[] = [];
@@ -186,15 +190,24 @@ async function cmdPhotos(): Promise<number> {
       cells.push({ input: img, left, top }, { input: Buffer.from(`<svg width="52" height="44"><rect width="52" height="44" fill="#ffb224"/><text x="26" y="33" font-family="sans-serif" font-size="32" font-weight="700" text-anchor="middle">${k + 1}</text></svg>`), left, top });
       await sleep(300);
     }
-    if (!shown.length) { console.log(`[photos] ${p.id}: none found`); continue; }
-    found[p.id] = shown;
-    mkdirSync(at('sheets'), { recursive: true });
+    if (!shown.length) { console.log(`[photos] ${p.id}: ${!answered ? 'Wikimedia did not answer' : list.length ? 'none could be downloaded' : 'none found'}`); return answered; }
     await sharp({ create: { width: CELL.w * 2, height: CELL.h * Math.ceil(shown.length / 2), channels: 3, background: '#111' } }).composite(cells).jpeg({ quality: 82 }).toFile(at(`sheets/${p.id}.jpg`));
-    lines.push(`## ${p.id}\n${p.en.text} (${p.en.place}, ${p.date})\nSheet: ${dirname(paths.photos)}/sheets/${p.id}.jpg\n${shown.map((x, k) => `${k + 1}. ${x.title}${x.year ? `, ${x.year}` : ''}. ${x.description}`).join('\n')}`);
+    found[p.id] = shown;
+    write(at('photo-candidates.json'), found);
     console.log(`[photos] ${p.id}: ${shown.length}`);
+    return true;
+  };
+  // By importance: if Wikimedia keeps us waiting, the ones told on the map alone are the least. Then once more for those it did not answer.
+  let left = stories.map((v) => v.pick).filter((p) => !found[p.id]?.length).sort((a, b) => a.rank - b.rank);
+  for (let round = 0; round < 2 && left.length; round++) {
+    const again: typeof left = [];
+    for (const p of left) if (Date.now() > stop || !(await look(p))) again.push(p);
+    left = again;
   }
+  if (left.length) console.log(`::warning::no answer from Wikimedia for ${left.map((p) => p.id).join(', ')}: they are told on the map`);
+  const told = stories.map((v) => v.pick).filter((p) => found[p.id]?.length);
   write(at('photo-candidates.json'), found);
-  write(at('photos.md'), `${lines.join('\n\n')}\n`);
+  write(at('photos.md'), `${told.map((p) => `## ${p.id}\n${p.en.text} (${p.en.place}, ${p.date})\nSheet: ${dirname(paths.photos)}/sheets/${p.id}.jpg\n${found[p.id].map((x, k) => `${k + 1}. ${x.title}${x.year ? `, ${x.year}` : ''}. ${x.description}`).join('\n')}`).join('\n\n')}\n`);
   write(at('photo-prompt.txt'), photoPrompt(edition));
   return 0;
 }
