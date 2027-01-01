@@ -1,0 +1,51 @@
+{
+  "timestamp": "2027-01-01T11:27:26Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "ukraine"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 3,
+    "duplicates": 1,
+    "titleOnly": 1,
+    "linked": 0,
+    "sharedArticle": 1,
+    "duplicateShare": 0.3333,
+    "sharedArticleShare": 0.3333,
+    "examples": [
+      {
+        "event": "ukraine/russian-truce-violations-kill-six-civilians-jan-1-2027",
+        "other": "ukraine-war/russian-drone-kills-child-kharkiv-new-year-truce-dec-31-2026",
+        "rule": "titles agree (ON-06 rule 1), no shared article"
+      }
+    ]
+  },
+  "sourceFetch": [
+    {
+      "url": "https://www.aljazeera.com/news/2027/1/1/ukraine-reports-six-civilians-killed-during-new-year-truce-with-russia?traffic_source=rss",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://bsky.app/profile/kyivindependent.com/post/3n5zwderh6c2a",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://bsky.app/profile/kyivindependent.com/post/3n5zs2w6kis2a",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
