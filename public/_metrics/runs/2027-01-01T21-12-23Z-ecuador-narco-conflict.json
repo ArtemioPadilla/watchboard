@@ -1,0 +1,33 @@
+{
+  "timestamp": "2027-01-01T21:12:23Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "ecuador-narco-conflict"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://news.google.com/rss/articles/CBMiqwJBVV95cUxNekxMQlhrUWlrdVIwd2FES3lrQmJWb2otdFFaMXFyckl1dEpXTEw3UF83cUVNX3REcTF1RUVBMERBaFMtUmpkTGNKbC1leWE0OEktbGkxa1JITWVDUTFiNFc0ZWRhOGlPRkxrWEhCeVNDdlV6RGVFYVMzbUZDdVcxNDlqOVl2TWZQbWl0V1AybWRwRDBZZGlyalM1X3Y4YVU4NlR2RWVzSTRZR3Q3UTlWV3JYTGVOQUIzbGdhNElPTWRndC1FdmRUN3NSdUlIeDlTVmdoQ1hxclBoM3JCc1JPXzIyWWxOR2x2V3pORW5KVWdaMzdwWk1oVzNYY1dxZ3lKS3JHN3dZRTg5MkY5VEhFbzFqZFRLQ09tNmhnTXpIbUR4UWJEZURLeXowYw?oc=5",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
