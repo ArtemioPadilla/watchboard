@@ -244,7 +244,8 @@
         "name": "Bloomberg",
         "tier": 2,
         "url": "https://www.bloomberg.com/news/articles/2026-12-30/mexico-pushes-to-revive-cuba-oil-shipments-despite-trump-threat",
-        "pole": "western"
+        "pole": "western",
+        "publishedAt": "2026-12-30T19:22:22Z"
       }
     ],
     "media": [
@@ -367,7 +368,8 @@
         "name": "Bloomberg",
         "tier": 2,
         "url": "https://www.bloomberg.com/news/articles/2026-12-30/us-bombing-run-hit-cuban-army-enterprise-facility-envoy-says",
-        "pole": "western"
+        "pole": "western",
+        "publishedAt": "2026-12-30T17:59:29Z"
       }
     ],
     "media": [
@@ -421,10 +423,10 @@
   {
     "id": "suspicious-polymarket-bets-before-us-strike-on-cuba-dec-30",
     "year": "Dec 30, 2026",
-    "title": "Suspicious Polymarket bets hit big just before the US strike on Cuba, AP reports",
+    "title": "New Polymarket accounts made about $143,000 betting on the US strike on Cuba",
     "type": "controversy",
-    "detail": "The report on wagers placed on the prediction market was published on Dec 30.",
-    "whyItMatters": "It raises a question about betting just ahead of the Dec 28 strikes on Cuba.",
+    "detail": "Sixty-one accounts created the week of the attack bet about $17,000 that the US would strike Cuba by Dec 31. They earned about $143,000 within minutes, according to Betting Intelligence. The firm said the activity is consistent with trading on national security secrets, but inconclusive because the account holders are anonymous. The Associated Press (AP) found at least eight accounts whose only bet was on a US strike. Senator Richard Blumenthal asked Polymarket's chief executive to investigate suspicious trading.",
+    "whyItMatters": "The pattern points to possible trading on advance knowledge of the Dec 28 strikes, though the anonymous accounts leave that unproven.",
     "sources": [
       {
         "name": "AP (via Google News)",
@@ -432,13 +434,31 @@
         "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNLXFNR1BrOUVSV0tYWTBWRW5rSW8tbEw2enhHem9PcFhpSlk3eEFYLTJKeXBoUEN5YmhDNnhNM3ZpYkRqWUp0VzhFSFA4RDNINmVOalJ3a1RyYUxNWlY3aDc5UElpYWpid2xFOWctaVczYUFfOWE1TVdtQUVPZWhRWHlOdmxwbFI3MUhpQmRXckZLSGtVMmlyY2dHZklFMWN3UlE?oc=5",
         "pole": "western",
         "publishedAt": "2026-12-30T17:29:00Z"
+      },
+      {
+        "name": "Al Jazeera",
+        "tier": 2,
+        "url": "https://www.aljazeera.com/news/2027/1/1/betting-on-the-cuba-strike-what-we-know",
+        "pole": "middle_eastern",
+        "publishedAt": "2027-01-01T00:58:06Z"
       }
     ],
-    "eventConfidence": "unverified",
-    "confidence": "low",
-    "confidenceReason": "The AP article could not be opened; only its headline was read. The day and size of the bets are not given, so the event is filed under the report's day.",
-    "status": "unverified",
-    "lastUpdated": "2026-12-30T23:59:00Z",
-    "media": []
+    "eventConfidence": "verified",
+    "confidence": "medium",
+    "confidenceReason": "Figures are taken from Al Jazeera's article, which is co-credited to AP and attributes the totals to Betting Intelligence. The event stays filed under the day of the first report.",
+    "lastUpdated": "2027-01-01T04:56:09Z",
+    "media": [
+      {
+        "type": "image",
+        "url": "https://www.aljazeera.com/news/2027/1/1/betting-on-the-cuba-strike-what-we-know?traffic_source=rss",
+        "thumbnail": "https://www.aljazeera.com/wp-content/uploads/2026/12/afp_6b33d4fea986-1798558974.jpg?resize=1920%2C1440",
+        "caption": "Betting on the US strike on Cuba",
+        "source": "Al Jazeera",
+        "width": 1920,
+        "height": 1440,
+        "format": "webp",
+        "bytes": 457286
+      }
+    ]
   }
 ]
