@@ -198,5 +198,80 @@
     "eventConfidence": "unverified",
     "confidenceReason": "The Washington Post's own post and link card, citing Pentagon figures. The full article returned HTTP 403.",
     "status": "unverified"
+  },
+  {
+    "id": "trump-says-nothing-imminent-on-new-iran-strikes-2026-12-31",
+    "year": "Dec 31, 2026",
+    "title": "Trump says nothing is imminent on new strikes but Iran is 'misbehaving'",
+    "type": "diplomacy.statement",
+    "detail": "\"Nothing imminent, but Iran is misbehaving,\" President Trump told reporters on Thursday at a New Year's Eve celebration at his Mar-a-Lago club in Florida. He had been asked about possible fresh US strikes. \"I never talk about strikes,\" he added. His top security officials were weighing their next steps, The Hindu reports. The remarks followed warnings from Tehran, where Foreign Minister Abbas Araghchi had said: \"Do not threaten us. We are ready for war, more ready than any time before.\"",
+    "whyItMatters": "Reports that Trump was weighing new strikes had heightened fears of a new round of fighting in the Middle East.",
+    "sources": [
+      {
+        "name": "Bloomberg",
+        "tier": 2,
+        "url": "https://www.bloomberg.com/news/articles/2027-01-01/trump-says-nothing-imminent-iran-worries-new-strikes-middle-east",
+        "pole": "western",
+        "publishedAt": "2027-01-01T02:21:49Z"
+      },
+      {
+        "name": "The Hindu",
+        "tier": 2,
+        "url": "https://www.thehindu.com/news/international/trump-says-nothing-imminent-on-iran-strikes-as-tehran-seeks-regional-talks/article71878970.ece",
+        "pole": "eastern",
+        "publishedAt": "2027-01-01T03:56:49Z"
+      },
+      {
+        "name": "Al Jazeera",
+        "tier": 2,
+        "url": "https://bsky.app/profile/aljazeera.com/post/3n5zcqgxlv624",
+        "pole": "middle_eastern",
+        "publishedAt": "2027-01-01T04:00:04Z"
+      }
+    ],
+    "media": [
+      {
+        "type": "image",
+        "url": "https://bsky.app/profile/aljazeera.com/post/3n5zcqgxlv624",
+        "thumbnail": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:2lofqead276vtc5647ye7sl2/bafkreiaarqxkpqbg6c4l3jeeji4danlmvwvxiipm454ueqktd4fep3f5bi",
+        "caption": "Trump signals no imminent Iran strikes",
+        "source": "Al Jazeera",
+        "width": 1200,
+        "height": 800,
+        "format": "webp",
+        "bytes": 65438
+      }
+    ],
+    "confidence": "high",
+    "eventConfidence": "official_claim",
+    "confidenceReason": "On-record remarks to reporters, carried by Bloomberg, The Hindu and Al Jazeera."
+  },
+  {
+    "id": "iran-to-host-regional-summit-egypt-saudi-expected-2026-12-31",
+    "year": "Dec 31, 2026",
+    "title": "Iran is to host a regional summit, with Egypt and Saudi Arabia expected to attend",
+    "type": "diplomacy.talks",
+    "detail": "The plan was reported on Dec 31, 2026, by The Times of Israel, which listed Egypt and Saudi Arabia among the expected attendees. The Hindu reports that Tehran has signaled plans for diplomatic talks with regional powers.",
+    "whyItMatters": "Tehran is turning to regional diplomacy at a time when President Trump has been weighing new strikes on Iran.",
+    "sources": [
+      {
+        "name": "The Times of Israel",
+        "tier": 2,
+        "url": "https://www.timesofisrael.com/liveblog_entry/iran-to-host-regional-summit-with-egypt-saudi-arabia-among-expected-attendees-as-trump-threatens-to-attack/",
+        "pole": "middle_eastern"
+      },
+      {
+        "name": "The Hindu",
+        "tier": 2,
+        "url": "https://www.thehindu.com/news/international/trump-says-nothing-imminent-on-iran-strikes-as-tehran-seeks-regional-talks/article71878970.ece",
+        "pole": "eastern",
+        "publishedAt": "2027-01-01T03:56:49Z"
+      }
+    ],
+    "confidence": "low",
+    "eventConfidence": "unverified",
+    "confidenceReason": "The summit and its expected attendees rest on a Times of Israel headline seen through a Google News link; the article was not read. The Hindu's text mentions plans for talks with regional powers, not a summit or who would attend.",
+    "status": "unverified",
+    "media": []
   }
 ]
