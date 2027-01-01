@@ -2,11 +2,18 @@
   {
     "id": "russia-accuses-kyiv-violating-new-year-truce-dec-31-2026",
     "year": "Dec 31, 2026",
-    "title": "Russia accuses Ukraine of breaking the New Year truce with hundreds of attacks",
+    "title": "Russia accuses Ukraine of violating the New Year truce thousands of times",
     "type": "diplomacy.statement",
-    "detail": "Russia says Kyiv violated the truce with several hundred drone and artillery attacks, Le Monde reported on Thursday, Dec. 31. Ukraine's General Staff reported 114 combat engagements despite the ceasefire and said its forces continued to put up \"effective resistance\" along the front line, according to the Kyiv Independent. The 48-hour pause began late on Wednesday, Dec. 30. It is the second of three US-brokered holiday truces.",
+    "detail": "Russia's Defense Ministry alleged 4,007 Ukrainian violations, up from an initial 420, Al Jazeera reports. Le Monde had reported on Thursday, Dec. 31, that Russia accused Kyiv of several hundred drone and artillery attacks. Ukraine's General Staff reported 114 combat engagements despite the ceasefire and said its forces continued to put up \"effective resistance\" along the front line, according to the Kyiv Independent. The 48-hour pause began late on Wednesday, Dec. 30. It is the second of three US-brokered holiday truces.",
     "whyItMatters": "The accusation puts in dispute the second of three US-brokered holiday truces within hours of its start.",
     "sources": [
+      {
+        "name": "Al Jazeera",
+        "tier": 2,
+        "url": "https://www.aljazeera.com/news/2027/1/1/ukraine-reports-six-civilians-killed-during-new-year-truce-with-russia?traffic_source=rss",
+        "pole": "middle_eastern",
+        "publishedAt": "2027-01-01T10:43:59Z"
+      },
       {
         "name": "Le Monde",
         "tier": 2,
@@ -30,9 +37,8 @@
     ],
     "confidence": "medium",
     "eventConfidence": "official_claim",
-    "confidenceReason": "Russia's accusation rests on Le Monde's post and its link summary; the linked live article could not be opened. Only the headline of the 联合早报 item was read. The General Staff figure comes from the Kyiv Independent.",
-    "lastUpdated": "2026-12-31T14:25:19Z",
-    "status": "unverified",
+    "confidenceReason": "Russia's accusation is reported by Al Jazeera, quoting the Russian Defense Ministry, and by Le Monde's post and link summary; the Le Monde live article could not be opened. Only the headline of the 联合早报 item was read. The General Staff figure comes from the Kyiv Independent.",
+    "lastUpdated": "2027-01-01T11:25:25Z",
     "media": []
   },
   {
@@ -172,5 +178,46 @@
     "eventConfidence": "official_claim",
     "confidenceReason": "Kyiv Independent reporting the Ukrainian military's own assessment; the figures are not independently confirmed.",
     "lastUpdated": "2026-12-31T17:41:49Z"
+  },
+  {
+    "id": "russian-truce-violations-kill-six-civilians-ukraine-says-dec-31-2026",
+    "year": "Dec 31, 2026",
+    "title": "Russian truce violations killed six civilians in a day, Ukraine's army says",
+    "type": "humanitarian.crisis",
+    "detail": "Ukraine's General Staff said on Friday, Jan. 1, that 15 people were also injured over the past day. It counted 5,726 Russian violations as of 8 a.m., including 4,681 drone strikes, 990 shelling incidents and 55 assaults. Regional authorities had separately confirmed four dead, including three in the Donetsk region and a 16-year-old boy in the city of Kharkiv. Russia's Defense Ministry alleged 4,007 violations by Ukraine. Fighting continued on parts of the front, but the pause gave most civilians a respite from the usual daily drone and missile attacks, Al Jazeera reports.",
+    "whyItMatters": "The deaths came during the second of three planned two-day holiday truces; the next is due to start on Jan 5, ahead of Orthodox Christmas.",
+    "sources": [
+      {
+        "name": "Al Jazeera",
+        "tier": 2,
+        "url": "https://www.aljazeera.com/news/2027/1/1/ukraine-reports-six-civilians-killed-during-new-year-truce-with-russia?traffic_source=rss",
+        "pole": "middle_eastern",
+        "publishedAt": "2027-01-01T10:43:59Z"
+      },
+      {
+        "name": "Kyiv Independent",
+        "tier": 2,
+        "url": "https://kyivindependent.com/moscow-violates-new-year-ceasefire-over-5-000-times-as-russian-attacks-kill-at-least-6-injure-15-across-ukraine-over-past-day/",
+        "pole": "western",
+        "publishedAt": "2027-01-01T09:48:54Z"
+      }
+    ],
+    "media": [
+      {
+        "type": "image",
+        "url": "https://www.aljazeera.com/news/2027/1/1/ukraine-reports-six-civilians-killed-during-new-year-truce-with-russia?traffic_source=rss",
+        "thumbnail": "https://www.aljazeera.com/wp-content/uploads/2027/01/afp_6b376c4f7484-1798794319.jpg?resize=1920%2C1440",
+        "caption": "Image published with the report",
+        "source": "Al Jazeera",
+        "width": 1920,
+        "height": 1440,
+        "format": "webp",
+        "bytes": 288300
+      }
+    ],
+    "confidence": "medium",
+    "eventConfidence": "official_claim",
+    "confidenceReason": "Al Jazeera and the Kyiv Independent relaying Ukraine's General Staff; the toll and violation counts are not independently confirmed. Filed under Dec 31, which covers most of the past-day window reported on the morning of Jan 1.",
+    "lastUpdated": "2027-01-01T11:25:25Z"
   }
 ]
