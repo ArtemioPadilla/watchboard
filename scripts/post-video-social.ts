@@ -32,7 +32,7 @@
  *   META_PAGE_ACCESS_TOKEN   — long-lived Page token (instagram_content_publish + pages_manage_posts)
  *   META_IG_USER_ID          — Instagram professional account id (enables the instagram adapter)
  *   META_FB_PAGE_ID          — Facebook Page id (enables the facebook adapter)
- *   META_VIDEO_URL           — public URL of this run's MP4; Facebook fetches it (Instagram is sent the file).
+ *   META_VIDEO_URL           — public URL of this run's MP4; Meta fetches it from there.
  *                              daily-video.yml sets it from scripts/ci/host-release-asset.ts.
  */
 import { BskyAgent, RichText } from '@atproto/api';
@@ -653,8 +653,7 @@ function metaEnabled(kind: 'instagram' | 'facebook'): { enabled: boolean; reason
   if (!cfg) return { enabled: false, reason: 'META_PAGE_ACCESS_TOKEN not set' };
   const id = kind === 'instagram' ? cfg.igUserId : cfg.fbPageId;
   if (!id) return { enabled: false, reason: `${kind === 'instagram' ? 'META_IG_USER_ID' : 'META_FB_PAGE_ID'} not set` };
-  // Facebook fetches the file from a public URL; Instagram is sent the file itself.
-  if (kind === 'facebook' && !cfg.videoUrl) return { enabled: false, reason: 'META_VIDEO_URL not set — Meta needs a public URL for the MP4 (see host-release-asset.ts)' };
+  if (!cfg.videoUrl) return { enabled: false, reason: 'META_VIDEO_URL not set — Meta needs a public URL for the MP4 (see host-release-asset.ts)' };
   return { enabled: true };
 }
 
@@ -673,11 +672,11 @@ function createInstagramAdapter(lexicon?: CaseLexicon): SocialPlatform {
   return {
     name: 'instagram',
     enabled: gate.enabled,
-    async postVideo(videoPath: string, meta: VideoMeta): Promise<{ url: string } | null> {
+    async postVideo(_videoPath: string, meta: VideoMeta): Promise<{ url: string } | null> {
       const cfg = metaConfigFromEnv();
-      if (!cfg) return null;
+      if (!cfg?.videoUrl) return null;
       const caption = buildIgCaption(buildCaptionEn(meta, VIDEO_TYPE, lexicon), videoHashtags());
-      const result = await publishInstagramReel(cfg, { file: new Uint8Array(readFileSync(videoPath)), caption }, {
+      const result = await publishInstagramReel(cfg, { videoUrl: cfg.videoUrl, caption }, {
         fetch: fetch as never,
         sleep,
         log: (l) => console.log(l),

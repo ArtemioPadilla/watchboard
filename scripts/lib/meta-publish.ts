@@ -12,12 +12,15 @@
  *     `pages_manage_posts` (Page video), reviewed;
  *   - a long-lived Page access token → META_PAGE_ACCESS_TOKEN.
  *
- * Instagram is sent the file itself (a resumable upload, `uploadReel`).
- * Facebook fetches it: `file_url` must be public, so the workflow publishes
- * the MP4 as a GitHub release asset first (scripts/ci/host-release-asset.ts)
- * and passes that URL in META_VIDEO_URL.
+ * Reels go by `video_url`, a public URL Meta's servers can fetch. Sending the
+ * file itself (upload_type=resumable) was tried on 2027-01-01: Meta processes
+ * it within the request and answered ProcessingFailedError after 36 s for an
+ * 84 s video (others report the same limit), so it is no way for long ones. daily-video.yml publishes the MP4 as
+ * a GitHub release asset first (scripts/ci/host-release-asset.ts) and passes
+ * that URL in META_VIDEO_URL.
  *
- * Reels constraints (Meta docs): MP4/MOV, H.264, 9:16, 3–90 s, ≤ 300 MB.
+ * Reels constraints (Meta docs): MP4/MOV, H.264, 9:16, 3–90 s, ≤ 1 GB.
+ * The daily brief is 1080×1920, ~25 s, ~12–20 MB — inside every limit.
  */
 
 /** v21.0 expires on 21 Jan 2027 (Meta's changelog); v27.0 answers and is what the publishing docs use (30 Dec 2026). */
@@ -48,7 +51,7 @@ export interface FetchResponseLike {
   json(): Promise<unknown>;
   text(): Promise<string>;
 }
-export type FetchLike = (url: string, init: { method: string; headers?: Record<string, string>; body?: string | Uint8Array }) => Promise<FetchResponseLike>;
+export type FetchLike = (url: string, init: { method: string; headers?: Record<string, string>; body?: string }) => Promise<FetchResponseLike>;
 export type SleepLike = (ms: number) => Promise<void>;
 
 export interface PublishDeps {
@@ -102,8 +105,7 @@ export function buildIgCaption(text: string, hashtags: readonly string[], max = 
 
 // ── Request builders (pure) ──────────────────────────────────────────────────
 
-/** Without `videoUrl` the container waits for the file itself (`uploadReel`). */
-export function buildIgContainerRequest(cfg: MetaConfig, input: { videoUrl?: string; caption: string; shareToFeed?: boolean }): GraphRequest {
+export function buildIgContainerRequest(cfg: MetaConfig, input: { videoUrl: string; caption: string; shareToFeed?: boolean }): GraphRequest {
   if (!cfg.igUserId) throw new Error('igUserId is required for Instagram');
   return {
     method: 'POST',
@@ -111,7 +113,6 @@ export function buildIgContainerRequest(cfg: MetaConfig, input: { videoUrl?: str
     body: form({
       media_type: 'REELS',
       video_url: input.videoUrl,
-      upload_type: input.videoUrl ? undefined : 'resumable',
       caption: input.caption,
       share_to_feed: String(input.shareToFeed ?? true),
       access_token: cfg.accessToken,
@@ -120,7 +121,7 @@ export function buildIgContainerRequest(cfg: MetaConfig, input: { videoUrl?: str
 }
 
 export function buildIgStatusRequest(cfg: MetaConfig, containerId: string): GraphRequest {
-  return { method: 'GET', url: `${base(cfg)}/${containerId}?${form({ fields: 'status_code,status,video_status', access_token: cfg.accessToken })}` };
+  return { method: 'GET', url: `${base(cfg)}/${containerId}?${form({ fields: 'status_code,status', access_token: cfg.accessToken })}` };
 }
 
 export function buildIgPublishRequest(cfg: MetaConfig, containerId: string): GraphRequest {
@@ -180,62 +181,36 @@ export type ContainerStatus = 'IN_PROGRESS' | 'FINISHED' | 'ERROR' | 'EXPIRED' |
 export interface PublishResult {
   id: string;
   url: string;
-  /** Instagram's own copy of the video, when it says where it is: what people see. */
+  /**
+   * Instagram's own copy, when it says where it is: what people see. FINISHED
+   * does not mean whole: on 2027-01-01 it published 6 of a video's 84 seconds,
+   * while Facebook took all of it from the same URL. The caller measures this.
+   */
   mediaUrl?: string;
 }
 
 /**
- * Sends the file to its container. On 2027-01-01 Instagram fetched the year's
- * recap from its public URL, kept the first 6 of its 84 seconds and reported
- * FINISHED, while Facebook took all of it from the same URL. Sent this way
- * Meta answers for the whole file, before anything is public.
- */
-async function uploadReel(cfg: MetaConfig, containerId: string, uri: string | undefined, file: Uint8Array, fetchImpl: FetchLike): Promise<void> {
-  const url = uri ?? `https://rupload.facebook.com/ig-api-upload/${cfg.apiVersion ?? DEFAULT_API_VERSION}/${containerId}`;
-  // The token goes in a header of this request: only to Meta.
-  if (!/^https:\/\/rupload\.facebook\.com\//.test(url)) throw new GraphError('the upload address is not rupload.facebook.com', 200);
-  const res = await fetchImpl(url, {
-    method: 'POST',
-    headers: { Authorization: `OAuth ${cfg.accessToken}`, offset: '0', file_size: String(file.byteLength), 'Content-Type': 'application/octet-stream' },
-    body: file,
-  });
-  const text = await res.text().catch(() => '');
-  let ok = false;
-  try { ok = (JSON.parse(text) as { success?: boolean }).success === true; } catch { /* said below */ }
-  if (!res.ok || !ok) throw new GraphError(`upload of ${file.byteLength} bytes refused (HTTP ${res.status}): ${redact(text.slice(0, 200), cfg.accessToken)}`, res.status);
-}
-
-type VideoStatus = { uploading_phase?: { bytes_transferred?: number } };
-
-/**
- * Create the Reels container from the file (or from a public video URL), wait
- * until Meta has transcoded it, publish, and resolve the permalink. Every
- * failure is thrown; nothing is retried here beyond the status poll (the
- * caller decides).
+ * Create the Reels container from a public video URL, wait until Meta has
+ * transcoded it, publish, and resolve the permalink. Every failure is thrown;
+ * nothing is retried here beyond the status poll (the caller decides).
  */
 export async function publishInstagramReel(
   cfg: MetaConfig,
-  input: { caption: string; shareToFeed?: boolean } & ({ file: Uint8Array; videoUrl?: undefined } | { videoUrl: string; file?: undefined }),
+  input: { videoUrl: string; caption: string; shareToFeed?: boolean },
   deps: PublishDeps,
 ): Promise<PublishResult> {
   const log = deps.log ?? (() => {});
   const maxAttempts = deps.maxAttempts ?? 40;
   const intervalMs = deps.intervalMs ?? 5000;
 
-  const created = await graphCall<{ id: string; uri?: string }>(buildIgContainerRequest(cfg, input), cfg, deps.fetch);
+  const created = await graphCall<{ id: string }>(buildIgContainerRequest(cfg, input), cfg, deps.fetch);
   if (!created?.id) throw new GraphError('container creation returned no id', 200);
-  if (input.file) {
-    await uploadReel(cfg, created.id, created.uri, input.file, deps.fetch);
-    log(`[instagram] ${input.file.byteLength} bytes sent`);
-  }
   log(`[instagram] container ${created.id} created, waiting for processing`);
 
   let status: ContainerStatus | undefined;
-  let received: number | undefined;
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
-    const s = await graphCall<{ status_code?: ContainerStatus; status?: string; video_status?: VideoStatus }>(buildIgStatusRequest(cfg, created.id), cfg, deps.fetch);
+    const s = await graphCall<{ status_code?: ContainerStatus; status?: string }>(buildIgStatusRequest(cfg, created.id), cfg, deps.fetch);
     status = s.status_code;
-    received = s.video_status?.uploading_phase?.bytes_transferred ?? received;
     if (status === 'FINISHED') break;
     if (status === 'ERROR' || status === 'EXPIRED') {
       throw new GraphError(`container ${created.id} ended in ${status}: ${redact(s.status ?? '', cfg.accessToken)}`, 200);
@@ -244,10 +219,6 @@ export async function publishInstagramReel(
     await deps.sleep(intervalMs);
   }
   if (status !== 'FINISHED') throw new GraphError(`container ${created.id} not ready after ${maxAttempts} polls`, 200);
-  if (input.file && received !== undefined && Number(received) !== input.file.byteLength) {
-    throw new GraphError(`Instagram has ${received} of ${input.file.byteLength} bytes: not published`, 200);
-  }
-  if (input.file) log(`[instagram] ready; bytes it says it has: ${received ?? 'not said'}`);
 
   const published = await graphCall<{ id: string }>(buildIgPublishRequest(cfg, created.id), cfg, deps.fetch);
   if (!published?.id) throw new GraphError('media_publish returned no id', 200);

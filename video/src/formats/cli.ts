@@ -370,8 +370,9 @@ function cmdFinish(): number {
     '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11',
     // The picture is copied, only its VUI is rewritten: BT.709 primaries, transfer and matrix, limited range.
     '-c:v', 'copy', '-bsf:v', BT709_TAGS,
-    '-c:a', 'aac', '-b:a', '160k', '-ar', '48000',
-    '-movflags', '+faststart', out,
+    // Instagram's rules for a Reel: audio at 128 kbps at most, no edit list, the index in front.
+    '-c:a', 'aac', '-b:a', '128k', '-ar', '48000', '-use_editlist', '0',
+    '-movflags', '+faststart+negative_cts_offsets', out,
   ], { stdio: 'inherit' });
   const a = probe(input);
   const b = probe(out);

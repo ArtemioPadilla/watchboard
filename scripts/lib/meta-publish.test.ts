@@ -27,9 +27,9 @@ function json(status: number, body: unknown): FetchResponseLike {
 
 /** A scripted fetch: each call takes the next response; records what was sent. */
 function scripted(responses: FetchResponseLike[]) {
-  const calls: Array<{ url: string; method: string; headers?: Record<string, string>; body?: string | Uint8Array }> = [];
+  const calls: Array<{ url: string; method: string; body?: string }> = [];
   const fetchImpl: FetchLike = async (url, init) => {
-    calls.push({ url, method: init.method, headers: init.headers, body: init.body });
+    calls.push({ url, method: init.method, body: init.body });
     const next = responses.shift();
     if (!next) throw new Error(`unexpected call ${init.method} ${url}`);
     return next;
@@ -51,10 +51,10 @@ describe('request builders', () => {
   });
 
   it('status and publish target the container; page video uses file_url', () => {
-    expect(buildIgStatusRequest(cfg, 'c1').url).toContain('/v27.0/c1?fields=status_code%2Cstatus%2Cvideo_status&access_token=SECRET-TOKEN');
+    expect(buildIgStatusRequest(cfg, 'c1').url).toContain('/v27.0/c1?fields=status_code%2Cstatus&access_token=SECRET-TOKEN');
     const pub = buildIgPublishRequest(cfg, 'c1');
     expect(pub.url).toBe('https://graph.facebook.com/v27.0/1789/media_publish');
-    expect(new URLSearchParams(pub.body as string).get('creation_id')).toBe('c1');
+    expect(new URLSearchParams(pub.body).get('creation_id')).toBe('c1');
     const fb = buildFbVideoRequest(cfg, { videoUrl: 'https://example.com/v.mp4', description: 'd' });
     expect(fb.url).toBe('https://graph.facebook.com/v27.0/4242/videos');
     expect(new URLSearchParams(fb.body).get('file_url')).toBe('https://example.com/v.mp4');
@@ -116,48 +116,14 @@ describe('publishInstagramReel', () => {
       json(200, { status_code: 'IN_PROGRESS' }),
       json(200, { status_code: 'FINISHED' }),
       json(200, { id: 'm9' }),
-      json(200, { permalink: 'https://www.instagram.com/reel/ABC/' }),
+      json(200, { permalink: 'https://www.instagram.com/reel/ABC/', media_url: 'https://cdn.example/v.mp4' }),
     ]);
     const logs: string[] = [];
     const r = await publishInstagramReel(cfg, { videoUrl: 'https://example.com/v.mp4', caption: 'c' }, { fetch: fetchImpl, sleep: noSleep, log: (l) => logs.push(l) });
-    expect(r).toEqual({ id: 'm9', url: 'https://www.instagram.com/reel/ABC/' });
+    expect(r).toEqual({ id: 'm9', url: 'https://www.instagram.com/reel/ABC/', mediaUrl: 'https://cdn.example/v.mp4' });
     expect(calls.map((c) => c.method)).toEqual(['POST', 'GET', 'GET', 'POST', 'GET']);
     expect(calls[3].url).toContain('/media_publish');
     expect(logs.some((l) => l.includes('processing'))).toBe(true);
-  });
-
-  const file = new Uint8Array(1000);
-  const uri = 'https://rupload.facebook.com/ig-api-upload/v27.0/c1';
-
-  it('sends the file itself, whole, before it publishes', async () => {
-    const { fetchImpl, calls } = scripted([
-      json(200, { id: 'c1', uri }),
-      json(200, { success: true }),
-      json(200, { status_code: 'FINISHED', video_status: { uploading_phase: { bytes_transferred: 1000 } } }),
-      json(200, { id: 'm9' }),
-      json(200, { permalink: 'https://www.instagram.com/reel/ABC/', media_url: 'https://cdn.example/v.mp4' }),
-    ]);
-    const r = await publishInstagramReel(cfg, { file, caption: 'c' }, { fetch: fetchImpl, sleep: noSleep });
-    expect(r.mediaUrl).toBe('https://cdn.example/v.mp4');
-    const created = new URLSearchParams(calls[0].body as string);
-    expect(created.get('upload_type')).toBe('resumable');
-    expect(created.has('video_url')).toBe(false);
-    expect(calls[1].url).toBe(uri);
-    expect(calls[1].headers).toMatchObject({ offset: '0', file_size: '1000' });
-    expect(calls[1].body).toBe(file);
-  });
-
-  it('does not publish what Instagram did not receive whole', async () => {
-    const part = scripted([json(200, { id: 'c1', uri }), json(200, { success: true }), json(200, { status_code: 'FINISHED', video_status: { uploading_phase: { bytes_transferred: 70 } } })]);
-    await expect(publishInstagramReel(cfg, { file, caption: 'c' }, { fetch: part.fetchImpl, sleep: noSleep })).rejects.toThrow(/70 of 1000/);
-    const refused = scripted([json(200, { id: 'c1', uri }), json(400, { debug_info: { message: 'bad SECRET-TOKEN' } })]);
-    await expect(publishInstagramReel(cfg, { file, caption: 'c' }, { fetch: refused.fetchImpl, sleep: noSleep })).rejects.toThrow(/refused.*\*\*\*/);
-  });
-
-  it('gives the token to no address but Meta’s', async () => {
-    const { fetchImpl, calls } = scripted([json(200, { id: 'c1', uri: 'https://example.com/x' })]);
-    await expect(publishInstagramReel(cfg, { file, caption: 'c' }, { fetch: fetchImpl, sleep: noSleep })).rejects.toThrow(/rupload/);
-    expect(calls).toHaveLength(1);
   });
 
   it('fails fast when the container ends in ERROR and never publishes', async () => {
