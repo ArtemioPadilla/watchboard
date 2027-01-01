@@ -69,13 +69,93 @@
         "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQQnlnZ2gteU41azhYZ2MyTm5TYTQ3SV8xMVoyR2ozUGwtLUNjOGp2MjNvM29pVm9TaWRZVlRVRVpja0RlYlY3NkVVVk5Va19MUnd1RkIwTDQzY2N6QXhJVFVfT1pBTml4bzdVQWpXN041aDB0VFRmWEpFRDlTZDl3bk12cHBlbnU3LTNOWXZ6M1JKNnhmVWtQXzJOU0LSAZwBQVVfeXFMTXFzRVlXdG81aHdrOXRrMGQwazRjd1FFZlREcDFrM18xY3doVm5ZUGhCTDhMbFpPMFB3a2kzOExDaGQ0VWphVzgxSDBfVHNhTDdwZHQycnYySDg0LWE1V3FnTlE5WjBVNG56NFZLbXJYRkllcGpCMEVLOXdkNEdmS085MDVlSG1wTEZMR1dtTHFpc2pFVHc0aS1Bd3R5?oc=5",
         "pole": "western",
         "publishedAt": "2027-01-01T14:04:33Z"
+      },
+      {
+        "name": "Enfoque Noticias (via Google News)",
+        "tier": 3,
+        "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQWHdVWHNYZTI4dDYybWFyYXpSbUZKdjIyTkF1S1pRdzZjdzhMOWpOckhOOGt3Y1FETlpLd1hUWWl6bS1lRUNwZzAzSDZWcFM2RVJWcVhVQTlVZEhyWDlGaXpJU3NzaFpxR3RENm9PZGNXOVRUUFFXckNyaUcyTXlYQ29LOWZ2OGJ2UmRxR01xc0dweUJOV2xR?oc=5",
+        "pole": "western",
+        "publishedAt": "2027-01-01T17:45:21Z"
       }
     ],
     "eventConfidence": "unverified",
     "confidence": "low",
-    "confidenceReason": "The El Periódico article could not be opened through the Google News link; only its headline was read, and no second outlet was read. The headline does not say where or when Díaz-Canel spoke, so the event is filed under the report's day.",
+    "confidenceReason": "Neither the El Periódico nor the Enfoque Noticias article could be opened through their Google News links; only their headlines were read, and no tier 1-2 source was read. The headlines do not say where or when Díaz-Canel spoke, so the event is filed under the report's day.",
     "status": "unverified",
-    "lastUpdated": "2027-01-01T14:41:26Z",
+    "lastUpdated": "2027-01-01T17:56:30Z",
     "media": []
+  },
+  {
+    "id": "cuba-says-drones-at-bombed-havana-site-were-for-defense-jan-1",
+    "year": "Jan 1, 2027",
+    "title": "Cuba says drones built at bombed Havana military site were strictly for defense",
+    "type": "diplomacy.statement",
+    "detail": "Officials confirmed on Friday, Jan 1, that at least one building destroyed in the US attack had housed a drone manufacturing facility, Reuters reports. Captain Lazaro Hernandez Gomez, director of the Granma military industrial company, said between 20 and 30 aerial drones and around 50 naval drones were being worked on, according to Le Monde.",
+    "whyItMatters": "Cuba is confirming that the Dec 28 strikes hit drone production, while disputing Washington's case that it posed a threat.",
+    "sources": [
+      {
+        "name": "Reuters",
+        "tier": 2,
+        "url": "https://www.reuters.com/business/aerospace-defense/cuba-says-drones-built-bombed-military-site-were-strictly-defense-2027-01-01/",
+        "pole": "western"
+      },
+      {
+        "name": "Le Monde",
+        "tier": 2,
+        "url": "https://www.lemonde.fr/international/article/2027/01/01/cuba-indique-que-plusieurs-dizaines-de-drones-defensifs-etaient-fabriques-dans-les-installations-bombardees-par-les-etats-unis-a-la-havane_6827328_3210.html",
+        "pole": "western"
+      }
+    ],
+    "media": [
+      {
+        "type": "image",
+        "url": "https://bsky.app/profile/reuters.com/post/3n62mepcspr23",
+        "thumbnail": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreigat7idi5ap7av64ll57plkyragwnzokv5dvg5tr2jj6xgy3a2axy",
+        "caption": "Cuba on the drones at the bombed site",
+        "source": "Reuters",
+        "width": 1000,
+        "height": 523,
+        "format": "webp",
+        "bytes": 90002
+      }
+    ],
+    "eventConfidence": "verified",
+    "confidence": "high",
+    "confidenceReason": "Facts are taken from Reuters' and Le Monde's own posts and link descriptions; neither article page could be opened.",
+    "lastUpdated": "2027-01-01T17:56:30Z"
+  },
+  {
+    "id": "us-intelligence-did-not-assess-imminent-cuba-threat-before-strike-jan-1",
+    "year": "Jan 1, 2027",
+    "title": "US intelligence did not assess an imminent Cuban threat before Trump's strike, AP reports",
+    "type": "diplomacy.statement",
+    "detail": "US intelligence agencies have briefed Congress on Cuba's drone program, the Associated Press reported on Jan 1. In a separate account published on Dec 31, Reuters said the agencies had not determined that Cuba has a missile development program.",
+    "whyItMatters": "President Donald Trump has presented Cuba's drone and missile program as a threat to justify the Dec 28 strikes.",
+    "sources": [
+      {
+        "name": "AP",
+        "tier": 2,
+        "url": "https://apnews.com/article/united-states-cuba-trump-b122dbcad8d8a49c6a1238245b3a7799",
+        "pole": "western"
+      }
+    ],
+    "media": [
+      {
+        "type": "image",
+        "url": "https://bsky.app/profile/apnews.com/post/3n62l4m7qru2g",
+        "thumbnail": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreie2n4kuv7ecjtp4wkqqkpmt36l43jt3zq2ifq6ucqto5vi3njfzru",
+        "caption": "Congress briefed on Cuba's drone program",
+        "source": "AP",
+        "width": 1000,
+        "height": 667,
+        "format": "webp",
+        "bytes": 51380
+      }
+    ],
+    "eventConfidence": "unverified",
+    "confidence": "medium",
+    "confidenceReason": "Facts are taken from AP's own post and link description; the article page could not be opened. The day of the briefing is not given, so the event is filed under the report's day.",
+    "lastUpdated": "2027-01-01T17:56:30Z",
+    "status": "unverified"
   }
 ]
