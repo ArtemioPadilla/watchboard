@@ -1,6 +1,6 @@
 /**
- * Renders a year recap from its hand-checked plan (recap.ts). By hand, from
- * video/, once a year; nothing schedules it and it publishes nothing.
+ * Renders a year recap from a plan written by hand (recap.ts), from video/.
+ * year-recap.yml does not use it, and it publishes nothing.
  *
  *   npx tsx src/formats/recap-make.ts --plan FILE --out FILE.mp4 [--geo-dir DIR]
  *       [--stills 1,5.5,12]   PNGs at those seconds beside --out, no video
