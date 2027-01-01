@@ -28,8 +28,8 @@ Dos cosas que se vieron al hacerlos pesan en el diseño:
 - **Dos fuentes externas nuevas, ninguna como fuente de un hecho:**
   - la página del año de Wikipedia en inglés, solo para saber qué buscar;
   - Wikimedia Commons, para fotos CC0, de dominio público, CC BY o CC BY-SA, con
-    autor, año y licencia en pantalla. Un modelo mira las candidatas y puede no
-    elegir ninguna.
+    autor, año y licencia en pantalla. Un modelo mira las candidatas; si ninguna
+    muestra el tema, puede usar una del lugar, rotulada como tal, o ninguna.
 - **El borrador pasa de una corrida a otra como artefacto**, no como commit: son
   unos 100 MB de video. Solo se acepta de corridas en `main` de ese diciembre
   (`scripts/ci/recap-draft.sh`).
