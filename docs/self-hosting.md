@@ -87,8 +87,8 @@ The table is generated from the source by `scripts/list-env-vars.ts`
 | `AUDIT_BY_MONTH` | CI scripts | `scripts/ci/kv-newsletter-audit.ts` |
 | `AWS_REGION` | CI scripts | `scripts/local-hourly.ts` |
 | `BEDROCK_MODEL` | CI scripts | `scripts/local-hourly.ts` |
-| `BLUESKY_HANDLE` | CI scripts | `scripts/bluesky-post.ts`, `scripts/post-video-social.ts` |
-| `BLUESKY_PASSWORD` | CI scripts | `scripts/bluesky-post.ts`, `scripts/post-video-social.ts` |
+| `BLUESKY_HANDLE` | CI scripts | `scripts/bluesky-post.ts`, `scripts/post-recap-once.ts`, `scripts/post-video-social.ts` |
+| `BLUESKY_PASSWORD` | CI scripts | `scripts/bluesky-post.ts`, `scripts/post-recap-once.ts`, `scripts/post-video-social.ts` |
 | `BOARD_BODY_FILE` | CI scripts | `scripts/story-queue.ts` |
 | `BOARD_FILE` | CI scripts | `scripts/story-queue.ts` |
 | `CLAUDE_MODEL` | CI scripts | `scripts/lib/model.ts` |
@@ -150,6 +150,7 @@ The table is generated from the source by `scripts/list-env-vars.ts`
 | `PUBLIC_POSTHOG_HOST` | site build | `src/layouts/BaseLayout.astro` |
 | `PUBLIC_POSTHOG_KEY` | site build | `src/layouts/BaseLayout.astro` |
 | `PULSE_MAX_PER_NIGHT` | CI scripts | `scripts/self-heal/pulse-node.ts` |
+| `QWEN_PYTHON` | video render | `video/src/formats/cli.ts` |
 | `RADIO_TOWERS_ACCEPT_DROP` | CI scripts | `scripts/geo/refresh-layers.ts` |
 | `REMOTION_BROWSER_EXECUTABLE` | video render | `video/src/formats/cli.ts`, `video/src/formats/recap-make.ts` |
 | `RENDER_CONCURRENCY` | video render | `video/src/formats/cli.ts` |

@@ -12,7 +12,8 @@
  *              progress: the same; exit 1 when fewer than two good-news stories are left
  *              deepdive: exit 1 when the script is rejected
  *   assets   [--geo-dir DIR] → detailed coastlines + article photos into the plan
- *   voice    [--silent] → Kokoro narration into public/formats/run/, word times into the plan
+ *   voice    [--silent] → narration into public/formats/run/, word times into the plan:
+ *            Kokoro, and for a Spanish plan the narrator of tts_qwen.py when QWEN_PYTHON is set
  *   es-request → es-request.json, es-prompt.txt: the judged plan's strings to translate
  *   localize --out DIR → the Spanish plan from es-strings.json (localize.ts); run after
  *            assets. exit 78: no Spanish cut. Its voice, render… steps take --dir DIR
@@ -26,8 +27,8 @@
  *   site     --in FILE --out DIR → the site's copy (720p), its cover and its record
  *            (src/lib/site-videos.ts), named by format, day and language
  *   log      --video FILE [--run-id ID] → append to video/state/daily-log.json
- *   fetch-assets [--geo-dir DIR] [--kokoro-dir DIR] → the pinned Natural Earth
- *            and Kokoro files (pinned.ts), checked by sha256
+ *   fetch-assets [--geo-dir DIR] [--kokoro-dir DIR] [--qwen-dir DIR] → the pinned
+ *            Natural Earth, Kokoro and Qwen files (pinned.ts), checked by sha256
  */
 import { execFileSync, spawnSync } from 'node:child_process';
 import { appendFileSync, existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
@@ -40,7 +41,7 @@ import { categoryColors, gazetteerInputs, gazetteerReader, loadEvents, loadKpis,
 import { cropForCams, loadGeoSources } from './geo-crop.js';
 import { judgeBrief, judgeDeep } from './judge.js';
 import { fetchPhoto, photoGate } from './photos.js';
-import { GEO, KOKORO, ensurePinned } from './pinned.js';
+import { GEO, KOKORO, QWEN, WHISPER, ensurePinned } from './pinned.js';
 import { buildPrompt } from './prompt.js';
 import { BT709_TAGS, colorProblems } from './delivery.js';
 import { PACE, paceLines, paceReport, paceSamples } from './pace.js';
@@ -229,8 +230,28 @@ export function narrationOf(plan: Plan): string[] {
   return plan.format === 'brief' ? [...plan.stories.map((s) => s.say), plan.outro.say] : plan.scenes.map((s) => s.say);
 }
 
-/** Kokoro voices per language and format. */
-const VOICES = { en: { brief: 'af_heart', deepdive: 'am_michael' }, es: { brief: 'ef_dora', deepdive: 'em_alex' } } as const;
+/** Kokoro voices per language and format. The Spanish one stands in for the narrator below: a man's voice too. */
+const VOICES = { en: { brief: 'af_heart', deepdive: 'am_michael' }, es: { brief: 'em_alex', deepdive: 'em_alex' } } as const;
+
+/**
+ * The Spanish narrator (tts_qwen.py), when QWEN_PYTHON says where his
+ * packages are. False when he could not read it all, or not in time: the cut
+ * then goes out with Kokoro, and `voice-fallback.txt` says so to the workflow.
+ */
+const NARRATOR_MINUTES = 16;
+function narrate(texts: string[], runDir: string): boolean {
+  const py = process.env.QWEN_PYTHON;
+  rmSync(file('voice-fallback.txt'), { force: true });
+  if (!py) return false;
+  // His own pace: the 1.1 of VOICE_SPEED is for Kokoro's.
+  writeJson(file('tts.json'), { voice: 'es-narrator', speed: 1, lang: 'es-419', segments: texts });
+  const r = spawnSync(py, ['-I', join(VIDEO_DIR, 'src', 'formats', 'tts_qwen.py'), file('tts.json'), runDir], { stdio: 'inherit', timeout: NARRATOR_MINUTES * 60_000, killSignal: 'SIGKILL' });
+  if (r.status === 0) return true;
+  const why = r.signal ? `not done in ${NARRATOR_MINUTES} minutes` : `exit ${r.status ?? r.error?.message}`;
+  console.log(`::warning::The Spanish narrator failed (${why}): this cut is read by Kokoro`);
+  writeFileSync(file('voice-fallback.txt'), `${why}\n`);
+  return false;
+}
 
 function cmdVoice(): number {
   const plan = loadPlan();
@@ -245,10 +266,11 @@ function cmdVoice(): number {
   const run = plan.lang === 'es' ? `${PUBLIC_RUN}/es` : PUBLIC_RUN;
   const runDir = join(VIDEO_DIR, 'public', run);
   mkdirSync(runDir, { recursive: true });
+  const narrated = plan.lang === 'es' && narrate(texts, runDir);
   const voice = process.env.KOKORO_VOICE || VOICES[plan.lang][plan.format];
-  writeJson(file('tts.json'), { voice, speed: Number(process.env.KOKORO_SPEED || VOICE_SPEED), lang: plan.lang === 'es' ? 'es-419' : 'en-us', segments: texts });
+  if (!narrated) writeJson(file('tts.json'), { voice, speed: Number(process.env.KOKORO_SPEED || VOICE_SPEED), lang: plan.lang === 'es' ? 'es-419' : 'en-us', segments: texts });
   const py = process.env.KOKORO_PYTHON || 'python3';
-  const r = spawnSync(py, ['-I', join(VIDEO_DIR, 'src', 'formats', 'tts_kokoro.py'), file('tts.json'), runDir], { stdio: 'inherit' });
+  const r = narrated ? { status: 0 } : spawnSync(py, ['-I', join(VIDEO_DIR, 'src', 'formats', 'tts_kokoro.py'), file('tts.json'), runDir], { stdio: 'inherit' });
   if (r.status !== 0) {
     console.error(`::error::Kokoro narration failed (exit ${r.status})`);
     return 1;
@@ -707,6 +729,7 @@ async function cmdFetchAssets(): Promise<number> {
   const jobs: [string | undefined, typeof GEO][] = [
     [opt('geo-dir'), GEO],
     [opt('kokoro-dir'), [KOKORO.model, KOKORO.voices]],
+    [opt('qwen-dir'), [...QWEN, ...WHISPER]],
   ];
   for (const [d, files] of jobs) {
     if (!d) continue;

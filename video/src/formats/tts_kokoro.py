@@ -18,10 +18,6 @@ import re
 import sys
 import unicodedata
 
-import numpy as np
-import soundfile as sf
-from kokoro_onnx import Kokoro
-
 SR = 24000
 SENTENCE_GAP = 0.32
 # The full stops of "EE. UU. captura" end no sentence: the voice stopped twice inside the name.
@@ -76,6 +72,8 @@ def spread(text, start, dur):
 
 
 def trim(a, thr=0.01):
+    import numpy as np
+
     idx = np.where(np.abs(a) > thr)[0]
     if len(idx) == 0:
         return a
@@ -83,6 +81,11 @@ def trim(a, thr=0.01):
 
 
 def main():
+    # Here, not at the top: tts_qwen.py takes the text rules of this file without this voice's packages.
+    import numpy as np
+    import soundfile as sf
+    from kokoro_onnx import Kokoro
+
     spec_path, out_dir = sys.argv[1], sys.argv[2]
     spec = json.load(open(spec_path, encoding="utf-8"))
     voice = spec.get("voice", "am_michael")
