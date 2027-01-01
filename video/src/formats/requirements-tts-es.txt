@@ -1,7 +1,6 @@
 # The Spanish narrator (tts_qwen.py): qwen-tts and faster-whisper, pinned to
 # the set the voice was chosen with. Installed in its own venv by
-# .github/workflows/video-formats.yml; torch is the CPU build.
---extra-index-url https://download.pytorch.org/whl/cpu
+# .github/workflows/video-formats.yml, which adds the index of the CPU torch.
 accelerate==1.12.0
 annotated-doc==0.0.7
 annotated-types==0.9.0

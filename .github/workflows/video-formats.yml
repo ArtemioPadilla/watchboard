@@ -529,7 +529,7 @@ jobs:
         timeout-minutes: 8
         run: |
           python -m venv "$RUNNER_TEMP/narrator"
-          "$RUNNER_TEMP/narrator/bin/pip" install --quiet -r video/src/formats/requirements-tts-es.txt
+          "$RUNNER_TEMP/narrator/bin/pip" install --quiet --extra-index-url https://download.pytorch.org/whl/cpu -r video/src/formats/requirements-tts-es.txt
           (cd video && npx tsx src/formats/cli.ts fetch-assets --qwen-dir "$QWEN_DIR")
           echo "python=$RUNNER_TEMP/narrator/bin/python" >> "$GITHUB_OUTPUT"
 
