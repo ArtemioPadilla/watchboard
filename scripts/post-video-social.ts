@@ -32,14 +32,14 @@
  *   META_PAGE_ACCESS_TOKEN   — long-lived Page token (instagram_content_publish + pages_manage_posts)
  *   META_IG_USER_ID          — Instagram professional account id (enables the instagram adapter)
  *   META_FB_PAGE_ID          — Facebook Page id (enables the facebook adapter)
- *   META_VIDEO_URL           — public URL of this run's MP4; Meta fetches it (no file upload API for Reels).
+ *   META_VIDEO_URL           — public URL of this run's MP4; Facebook fetches it (Instagram is sent the file).
  *                              daily-video.yml sets it from scripts/ci/host-release-asset.ts.
  */
 import { BskyAgent, RichText } from '@atproto/api';
 import { readFileSync, writeFileSync, existsSync, mkdirSync, statSync } from 'fs';
 import { join, basename, resolve } from 'path';
 import { fileURLToPath } from 'url';
-import { execSync } from 'child_process';
+import { execFileSync } from 'child_process';
 import { PATHS } from './social-types.js';
 import { buildIgCaption, metaConfigFromEnv, publishFacebookVideo, publishInstagramReel } from './lib/meta-publish.js';
 import { createWithRetry, makeTid } from './lib/bsky-retry.js';
@@ -138,9 +138,9 @@ function loadBreakingData(): { date: string; format?: string; trackers: Array<{ 
 
 function getVideoDuration(videoPath: string): number {
   try {
-    const output = execSync(
-      `ffprobe -v error -show_entries format=duration -of csv=p=0 "${videoPath}"`,
-      { encoding: 'utf8', timeout: 15000 },
+    const output = execFileSync(
+      'ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', videoPath],
+      { encoding: 'utf8', timeout: 30000 },
     );
     return Math.round(parseFloat(output.trim()));
   } catch {
@@ -653,8 +653,18 @@ function metaEnabled(kind: 'instagram' | 'facebook'): { enabled: boolean; reason
   if (!cfg) return { enabled: false, reason: 'META_PAGE_ACCESS_TOKEN not set' };
   const id = kind === 'instagram' ? cfg.igUserId : cfg.fbPageId;
   if (!id) return { enabled: false, reason: `${kind === 'instagram' ? 'META_IG_USER_ID' : 'META_FB_PAGE_ID'} not set` };
-  if (!cfg.videoUrl) return { enabled: false, reason: 'META_VIDEO_URL not set — Meta needs a public URL for the MP4 (see host-release-asset.ts)' };
+  // Facebook fetches the file from a public URL; Instagram is sent the file itself.
+  if (kind === 'facebook' && !cfg.videoUrl) return { enabled: false, reason: 'META_VIDEO_URL not set — Meta needs a public URL for the MP4 (see host-release-asset.ts)' };
   return { enabled: true };
+}
+
+/** Videos a platform published cut short: recorded as posted, and the run fails at the end. */
+const cutPosts: string[] = [];
+
+/** What is wrong with the copy a platform shows, or null: 0 seconds means it could not be measured. */
+export function shownShort(sent: number, shown: number): string | null {
+  if (!shown || !sent || shown >= sent - 2) return null;
+  return `${shown} of ${sent} seconds`;
 }
 
 function createInstagramAdapter(lexicon?: CaseLexicon): SocialPlatform {
@@ -663,15 +673,20 @@ function createInstagramAdapter(lexicon?: CaseLexicon): SocialPlatform {
   return {
     name: 'instagram',
     enabled: gate.enabled,
-    async postVideo(_videoPath: string, meta: VideoMeta): Promise<{ url: string } | null> {
+    async postVideo(videoPath: string, meta: VideoMeta): Promise<{ url: string } | null> {
       const cfg = metaConfigFromEnv();
-      if (!cfg?.videoUrl) return null;
+      if (!cfg) return null;
       const caption = buildIgCaption(buildCaptionEn(meta, VIDEO_TYPE, lexicon), videoHashtags());
-      const result = await publishInstagramReel(cfg, { videoUrl: cfg.videoUrl, caption }, {
+      const result = await publishInstagramReel(cfg, { file: new Uint8Array(readFileSync(videoPath)), caption }, {
         fetch: fetch as never,
         sleep,
         log: (l) => console.log(l),
       });
+      const short = shownShort(meta.duration, result.mediaUrl ? getVideoDuration(result.mediaUrl) : 0);
+      if (short) {
+        cutPosts.push(short);
+        console.log(`::error::Instagram shows ${short} (${result.url}) — delete it there by hand`);
+      }
       return { url: result.url };
     },
   };
@@ -897,6 +912,7 @@ async function main(): Promise<void> {
     console.log(`::error::Video not posted to: ${missing.join(', ')}`);
     process.exit(2);
   }
+  if (cutPosts.length > 0) process.exit(2);
 }
 
 // Only when run as a script. Importing this module used to run the whole

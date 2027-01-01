@@ -49,7 +49,7 @@ export interface FetchResponseLike {
   json(): Promise<unknown>;
   text(): Promise<string>;
 }
-export type FetchLike = (url: string, init: { method: string; headers?: Record<string, string>; body?: string }) => Promise<FetchResponseLike>;
+export type FetchLike = (url: string, init: { method: string; headers?: Record<string, string>; body?: string | Uint8Array }) => Promise<FetchResponseLike>;
 export type SleepLike = (ms: number) => Promise<void>;
 
 export interface PublishDeps {
@@ -103,7 +103,8 @@ export function buildIgCaption(text: string, hashtags: readonly string[], max = 
 
 // ── Request builders (pure) ──────────────────────────────────────────────────
 
-export function buildIgContainerRequest(cfg: MetaConfig, input: { videoUrl: string; caption: string; shareToFeed?: boolean }): GraphRequest {
+/** Without `videoUrl` the container waits for the file itself (`uploadReel`). */
+export function buildIgContainerRequest(cfg: MetaConfig, input: { videoUrl?: string; caption: string; shareToFeed?: boolean }): GraphRequest {
   if (!cfg.igUserId) throw new Error('igUserId is required for Instagram');
   return {
     method: 'POST',
@@ -111,6 +112,7 @@ export function buildIgContainerRequest(cfg: MetaConfig, input: { videoUrl: stri
     body: form({
       media_type: 'REELS',
       video_url: input.videoUrl,
+      upload_type: input.videoUrl ? undefined : 'resumable',
       caption: input.caption,
       share_to_feed: String(input.shareToFeed ?? true),
       access_token: cfg.accessToken,
@@ -119,7 +121,7 @@ export function buildIgContainerRequest(cfg: MetaConfig, input: { videoUrl: stri
 }
 
 export function buildIgStatusRequest(cfg: MetaConfig, containerId: string): GraphRequest {
-  return { method: 'GET', url: `${base(cfg)}/${containerId}?${form({ fields: 'status_code,status', access_token: cfg.accessToken })}` };
+  return { method: 'GET', url: `${base(cfg)}/${containerId}?${form({ fields: 'status_code,status,video_status', access_token: cfg.accessToken })}` };
 }
 
 export function buildIgPublishRequest(cfg: MetaConfig, containerId: string): GraphRequest {
@@ -128,7 +130,7 @@ export function buildIgPublishRequest(cfg: MetaConfig, containerId: string): Gra
 }
 
 export function buildIgPermalinkRequest(cfg: MetaConfig, mediaId: string): GraphRequest {
-  return { method: 'GET', url: `${base(cfg)}/${mediaId}?${form({ fields: 'permalink', access_token: cfg.accessToken })}` };
+  return { method: 'GET', url: `${base(cfg)}/${mediaId}?${form({ fields: 'permalink,media_url', access_token: cfg.accessToken })}` };
 }
 
 export function buildFbVideoRequest(cfg: MetaConfig, input: { videoUrl: string; description: string; title?: string }): GraphRequest {
@@ -179,30 +181,62 @@ export type ContainerStatus = 'IN_PROGRESS' | 'FINISHED' | 'ERROR' | 'EXPIRED' |
 export interface PublishResult {
   id: string;
   url: string;
+  /** Instagram's own copy of the video, when it says where it is: what people see. */
+  mediaUrl?: string;
 }
 
 /**
- * Create the Reels container from a public video URL, wait until Meta has
- * transcoded it, publish, and resolve the permalink. Every failure is thrown;
- * nothing is retried here beyond the status poll (the caller decides).
+ * Sends the file to its container. On 2027-01-01 Instagram fetched the year's
+ * recap from its public URL, kept the first 6 of its 84 seconds and reported
+ * FINISHED, while Facebook took all of it from the same URL. Sent this way
+ * Meta answers for the whole file, before anything is public.
+ */
+async function uploadReel(cfg: MetaConfig, containerId: string, uri: string | undefined, file: Uint8Array, fetchImpl: FetchLike): Promise<void> {
+  const url = uri ?? `https://rupload.facebook.com/ig-api-upload/${cfg.apiVersion ?? DEFAULT_API_VERSION}/${containerId}`;
+  // The token goes in a header of this request: only to Meta.
+  if (!/^https:\/\/rupload\.facebook\.com\//.test(url)) throw new GraphError('the upload address is not rupload.facebook.com', 200);
+  const res = await fetchImpl(url, {
+    method: 'POST',
+    headers: { Authorization: `OAuth ${cfg.accessToken}`, offset: '0', file_size: String(file.byteLength), 'Content-Type': 'application/octet-stream' },
+    body: file,
+  });
+  const text = await res.text().catch(() => '');
+  let ok = false;
+  try { ok = (JSON.parse(text) as { success?: boolean }).success === true; } catch { /* said below */ }
+  if (!res.ok || !ok) throw new GraphError(`upload of ${file.byteLength} bytes refused (HTTP ${res.status}): ${redact(text.slice(0, 200), cfg.accessToken)}`, res.status);
+}
+
+type VideoStatus = { uploading_phase?: { bytes_transferred?: number } };
+
+/**
+ * Create the Reels container from the file (or from a public video URL), wait
+ * until Meta has transcoded it, publish, and resolve the permalink. Every
+ * failure is thrown; nothing is retried here beyond the status poll (the
+ * caller decides).
  */
 export async function publishInstagramReel(
   cfg: MetaConfig,
-  input: { videoUrl: string; caption: string; shareToFeed?: boolean },
+  input: { caption: string; shareToFeed?: boolean } & ({ file: Uint8Array; videoUrl?: undefined } | { videoUrl: string; file?: undefined }),
   deps: PublishDeps,
 ): Promise<PublishResult> {
   const log = deps.log ?? (() => {});
   const maxAttempts = deps.maxAttempts ?? 40;
   const intervalMs = deps.intervalMs ?? 5000;
 
-  const created = await graphCall<{ id: string }>(buildIgContainerRequest(cfg, input), cfg, deps.fetch);
+  const created = await graphCall<{ id: string; uri?: string }>(buildIgContainerRequest(cfg, input), cfg, deps.fetch);
   if (!created?.id) throw new GraphError('container creation returned no id', 200);
+  if (input.file) {
+    await uploadReel(cfg, created.id, created.uri, input.file, deps.fetch);
+    log(`[instagram] ${input.file.byteLength} bytes sent`);
+  }
   log(`[instagram] container ${created.id} created, waiting for processing`);
 
   let status: ContainerStatus | undefined;
+  let received: number | undefined;
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
-    const s = await graphCall<{ status_code?: ContainerStatus; status?: string }>(buildIgStatusRequest(cfg, created.id), cfg, deps.fetch);
+    const s = await graphCall<{ status_code?: ContainerStatus; status?: string; video_status?: VideoStatus }>(buildIgStatusRequest(cfg, created.id), cfg, deps.fetch);
     status = s.status_code;
+    received = s.video_status?.uploading_phase?.bytes_transferred ?? received;
     if (status === 'FINISHED') break;
     if (status === 'ERROR' || status === 'EXPIRED') {
       throw new GraphError(`container ${created.id} ended in ${status}: ${redact(s.status ?? '', cfg.accessToken)}`, 200);
@@ -211,18 +245,24 @@ export async function publishInstagramReel(
     await deps.sleep(intervalMs);
   }
   if (status !== 'FINISHED') throw new GraphError(`container ${created.id} not ready after ${maxAttempts} polls`, 200);
+  if (input.file && received !== undefined && Number(received) !== input.file.byteLength) {
+    throw new GraphError(`Instagram has ${received} of ${input.file.byteLength} bytes: not published`, 200);
+  }
+  if (input.file) log(`[instagram] ready; bytes it says it has: ${received ?? 'not said'}`);
 
   const published = await graphCall<{ id: string }>(buildIgPublishRequest(cfg, created.id), cfg, deps.fetch);
   if (!published?.id) throw new GraphError('media_publish returned no id', 200);
 
   let url = `https://www.instagram.com/reel/${published.id}/`;
+  let mediaUrl: string | undefined;
   try {
-    const p = await graphCall<{ permalink?: string }>(buildIgPermalinkRequest(cfg, published.id), cfg, deps.fetch);
+    const p = await graphCall<{ permalink?: string; media_url?: string }>(buildIgPermalinkRequest(cfg, published.id), cfg, deps.fetch);
     if (p.permalink) url = p.permalink;
+    mediaUrl = p.media_url;
   } catch (e) {
     log(`[instagram] permalink lookup failed (non-fatal): ${e instanceof Error ? e.message : String(e)}`);
   }
-  return { id: published.id, url };
+  return { id: published.id, url, ...(mediaUrl ? { mediaUrl } : {}) };
 }
 
 /** One call: Meta fetches `file_url` and processes asynchronously; the id is final. */
