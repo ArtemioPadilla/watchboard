@@ -54,7 +54,7 @@ export const recapNarration = (p: RecapPlan): string[] => [p.hook.say, ...p.stor
 
 export const recapSegments = (p: RecapPlan): Segment[] => p.segments ?? recapNarration(p).map((x) => estimateSegment(x));
 
-export const RECAP_TIMING = { lead: 0.1, later: 0.3, pad: 0.45, tail: 1.8, hop: 1.0 };
+export const RECAP_TIMING = { lead: 0.1, later: 0.22, pad: 0.38, tail: 1.8, hop: 1.0 };
 
 export function recapTimeline(segments: Pick<Segment, 'duration'>[]): Timeline {
   const starts: number[] = [];

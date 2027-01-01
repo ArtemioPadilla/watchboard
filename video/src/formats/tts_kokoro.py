@@ -24,6 +24,8 @@ from kokoro_onnx import Kokoro
 
 SR = 24000
 SENTENCE_GAP = 0.32
+# The full stops of "EE. UU. captura" end no sentence: the voice stopped twice inside the name.
+SENTENCE = re.compile(r"(?<=[.!?])(?<!\bEE\.)(?!(?<=\bUU\.)\s+[a-záéíóúñ])\s+")
 
 # Spoken forms only: the captions keep the written word.
 SPOKEN = [
@@ -38,6 +40,8 @@ SPOKEN = [
 
 
 SPOKEN_ES = [
+    # Two words for two, so a caption word keeps its time.
+    (re.compile(r"\bEE\.? UU\b"), "Estados Unidos"),
     (re.compile(r"(\d),(?=\d{3}\b)"), r"\1"),  # 74,944: a comma would be read as the decimal one
     (re.compile(r"(\d)\.(\d)"), r"\1 punto \2"),
     (re.compile(r"(\d) ?%"), r"\1 por ciento"),
@@ -89,7 +93,7 @@ def main():
     os.makedirs(out_dir, exist_ok=True)
     timing = []
     for i, text in enumerate(spec["segments"]):
-        sentences = [s for s in re.split(r"(?<=[.!?])\s+", text.strip()) if s]
+        sentences = [s for s in SENTENCE.split(text.strip()) if s]
         parts, words, t = [], [], 0.0
         for n, s in enumerate(sentences):
             a, sr = kok.create(spoken(s, lang), voice=voice, speed=speed, lang=lang)
