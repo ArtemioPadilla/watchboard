@@ -9,7 +9,7 @@
     "delta": "+0.9pp vs advance estimate (+3.4%)",
     "deltaNote": "25 NOV: la segunda estimación del T3 se revisó al alza a +4.3% anualizado, desde +3.4% de la estimación inicial, por la inversión (software) y el gasto en bienes; T2 +2.2%. La tercera estimación, del 23 de diciembre, dejó el crecimiento en +4.3% (CNBC).",
     "trend": "up",
-    "lastUpdated": "2026-12-29",
+    "lastUpdated": "2027-01-01",
     "deltaDetail": {
       "value": 0.9,
       "direction": "up",
@@ -47,7 +47,7 @@
     "delta": "-0.2pp",
     "deltaNote": "Desde el pronóstico de 3.3% de enero de 2026",
     "trend": "down",
-    "lastUpdated": "2026-12-29",
+    "lastUpdated": "2027-01-01",
     "sourceUrl": "https://www.imf.org/en/publications/weo/issues/2026/10/13/world-economic-outlook-october-2026"
   },
   {
@@ -60,7 +60,7 @@
     "delta": "-6,000 payrolls in November",
     "deltaNote": "Las nóminas de noviembre cayeron 6,000 frente a unos 90,000 esperados; septiembre y octubre se revisaron a la baja en 78,000 combinados; el salario promedio por hora subió 3% interanual",
     "trend": "down",
-    "lastUpdated": "2026-12-29",
+    "lastUpdated": "2027-01-01",
     "deltaDetail": {
       "value": -0.1,
       "direction": "down",
@@ -94,7 +94,7 @@
     "source": "Federal Reserve target range (BIS policy-rate series), Dec 23, 2026",
     "contested": false,
     "trend": "up",
-    "lastUpdated": "2026-12-29",
+    "lastUpdated": "2027-01-01",
     "deltaDetail": {
       "value": 0.25,
       "direction": "up",
@@ -110,7 +110,7 @@
     "source": "ECB deposit facility rate (ECB Data Portal), Dec 23, 2026",
     "contested": false,
     "trend": "up",
-    "lastUpdated": "2026-12-31",
+    "lastUpdated": "2027-01-01",
     "deltaDetail": {
       "value": 0.25,
       "direction": "up",
@@ -121,12 +121,19 @@
   {
     "id": "us-10y-treasury-yield",
     "label": "Rendimiento del bono del Tesoro de EE. UU. a 10 años",
-    "value": "5.06%",
+    "value": "5.2%",
     "color": "red",
-    "source": "U.S. Department of the Treasury, 2026-12-30",
+    "source": "NBC News, Dec 31, 2026 (year-end level)",
     "contested": false,
-    "delta": "-0.01 pp since Dec 29, +0.13 pp in 30 days, -0.18 pp in 90 days",
-    "lastUpdated": "2026-12-30"
+    "delta": "+0.14 pp on Dec 31",
+    "lastUpdated": "2027-01-01",
+    "sourceUrl": "https://www.nbcnews.com/business/markets/trump-copper-tariffs-oil-iran-markets-rcna617217",
+    "deltaDetail": {
+      "value": 0.14,
+      "direction": "up",
+      "period": "24h"
+    },
+    "trend": "up"
   },
   {
     "id": "us-consumer-confidence",
@@ -163,19 +170,19 @@
   {
     "id": "vix-fear-gauge",
     "label": "Índice S&P 500",
-    "value": "7,418.97",
+    "value": "7,265.61",
     "color": "amber",
-    "source": "CNBC (Dec 28, 2026 close)",
+    "source": "CNBC (Dec 31, 2026 close)",
     "contested": false,
-    "delta": "-11.96 points on Dec 28",
+    "delta": "-0.9% on Dec 31; up about 6.1% in 2026",
     "trend": "down",
-    "lastUpdated": "2026-12-29",
+    "lastUpdated": "2027-01-01",
     "deltaDetail": {
-      "value": -11.96,
+      "value": -153.36,
       "direction": "down",
-      "period": "24h"
+      "period": "since Dec 28, 2026"
     },
-    "sourceUrl": "https://www.cnbc.com/2026/12/27/stock-market-today-live-updates.html"
+    "sourceUrl": "https://www.cnbc.com/2026/12/30/stock-market-today-live-updates.html"
   },
   {
     "id": "china-gdp-2025",
@@ -185,7 +192,7 @@
     "source": "National Bureau of Statistics of China (Oct 21, 2026)",
     "contested": true,
     "trend": "up",
-    "lastUpdated": "2026-12-29",
+    "lastUpdated": "2027-01-01",
     "sourceUrl": "https://www.stats.gov.cn/english/PressRelease/202610/t20261021_1965671.html",
     "deltaDetail": {
       "value": 0.2,
