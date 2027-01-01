@@ -145,13 +145,15 @@ async function cmdJudge(): Promise<number> {
 }
 
 /** Wikimedia asks for one request at a time and says how long to wait when it is busy: it is done so, and given up without noise. */
-async function commons(url: string, tries = 5): Promise<Response | null> {
+async function commons(url: string, tries = 8): Promise<Response | null> {
   for (let i = 0; i < tries; i++) {
     let wait = 5;
     try {
       const res = await fetch(url, { headers: { 'user-agent': 'WatchboardRecap/1.0 (https://watchboard.dev)' }, signal: AbortSignal.timeout(25_000) });
-      if (res.ok) return res;
-      if (res.status !== 429 && res.status < 500) return null;
+      // The API says "busy" (maxlag, its own limits) with a 200 and an error inside: taken for an answer, it was "no photo" of Lula.
+      const busy = res.ok && res.headers.get('content-type')?.includes('json') && 'error' in ((await res.clone().json()) as object);
+      if (res.ok && !busy) return res;
+      if (!busy && res.status !== 429 && res.status < 500) return null;
       wait = Math.min(60, Number(res.headers.get('retry-after')) || 10) + 1;
     } catch { /* again */ }
     await sleep(wait * 1000 + Math.random() * 3000);

@@ -29,7 +29,7 @@ export const SHEET = 8;
 type Page = { index?: number; title?: string; imageinfo?: { width?: number; height?: number; thumburl?: string; extmetadata?: Record<string, { value?: unknown } | undefined> }[] };
 
 export const searchUrl = (query: string): string => `https://commons.wikimedia.org/w/api.php?${new URLSearchParams({
-  action: 'query', format: 'json', formatversion: '2', maxlag: '5', generator: 'search', gsrsearch: `${query} filetype:bitmap`, gsrnamespace: '6', gsrlimit: '12',
+  action: 'query', format: 'json', formatversion: '2', maxlag: '5', generator: 'search', gsrsearch: `${query} filetype:bitmap`, gsrnamespace: '6', gsrlimit: '30',
   prop: 'imageinfo', iiprop: 'url|size|extmetadata', iiurlwidth: '500', iiextmetadatafilter: 'LicenseShortName|Artist|DateTimeOriginal|ImageDescription',
 })}`;
 
