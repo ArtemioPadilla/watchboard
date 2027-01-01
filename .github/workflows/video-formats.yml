@@ -125,7 +125,8 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write   # post record + daily log
-    timeout-minutes: 50
+    # The Spanish narrator needs about 8 s of the runner per second he speaks.
+    timeout-minutes: 75
     strategy:
       fail-fast: false
       # One at a time and in this order: all append to video/state/daily-log.json,
@@ -142,6 +143,7 @@ jobs:
       RECORD_PREFIX: ${{ matrix.format == 'brief' && 'video-post-' || format('video-post-{0}-', matrix.format) }}
       NE_DIR: ${{ github.workspace }}/.cache/natural-earth
       KOKORO_DIR: ${{ github.workspace }}/.cache/kokoro
+      QWEN_DIR: ${{ github.workspace }}/.cache/qwen
     steps:
       # `ref: main`, not github.sha: a re-run must see the post record an
       # earlier attempt pushed, or it would post again. No token in
@@ -506,6 +508,38 @@ jobs:
           echo "rc=$rc" >> "$GITHUB_OUTPUT"
           exit $rc
 
+      # The Spanish cut is read by a narrator of its own (tts_qwen.py): a man's
+      # voice the owner chose on 2027-01-01, because Kokoro's Spanish sounded
+      # poor. 4.9 GB of models, kept in the cache and checked by sha256. Without
+      # them the cut still goes out, with Kokoro, and the ops chat is told.
+      - name: Restore the Spanish narrator
+        id: narrator_cache
+        if: steps.es.outputs.on == 'true' && steps.confine_es.outcome == 'success' && steps.translate.outcome == 'success' && steps.qa.outputs.ok == 'true'
+        continue-on-error: true
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .cache/qwen
+          key: video-formats-narrator-qwen3-tts-fd4b2543-whisper-536b0662
+
+      - name: Get the Spanish narrator (sha256-checked)
+        id: narrator
+        if: steps.es.outputs.on == 'true' && steps.confine_es.outcome == 'success' && steps.translate.outcome == 'success' && steps.qa.outputs.ok == 'true'
+        continue-on-error: true
+        timeout-minutes: 8
+        run: |
+          python -m venv "$RUNNER_TEMP/narrator"
+          "$RUNNER_TEMP/narrator/bin/pip" install --quiet --extra-index-url https://download.pytorch.org/whl/cpu -r video/src/formats/requirements-tts-es.txt
+          (cd video && npx tsx src/formats/cli.ts fetch-assets --qwen-dir "$QWEN_DIR")
+          echo "python=$RUNNER_TEMP/narrator/bin/python" >> "$GITHUB_OUTPUT"
+
+      - name: Keep the Spanish narrator for the next run
+        if: steps.narrator.outcome == 'success' && steps.narrator_cache.outputs.cache-hit != 'true'
+        continue-on-error: true
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .cache/qwen
+          key: video-formats-narrator-qwen3-tts-fd4b2543-whisper-536b0662
+
       # After the English posts, so nothing here can delay or stop them, and
       # before the commit, which carries the Spanish entries of the record too.
       # Time-boxed: the commit must still happen.
@@ -513,9 +547,11 @@ jobs:
         id: es_cut
         if: steps.es.outputs.on == 'true' && steps.confine_es.outcome == 'success' && steps.translate.outcome == 'success' && steps.qa.outputs.ok == 'true'
         continue-on-error: true
-        timeout-minutes: 15
+        timeout-minutes: 28
         env:
           DATE: ${{ steps.date.outputs.date }}
+          # Empty when the narrator could not be got: Kokoro reads.
+          QWEN_PYTHON: ${{ steps.narrator.outputs.python }}
         run: |
           cd video
           cli() { npx tsx src/formats/cli.ts "$@"; }
@@ -529,11 +565,26 @@ jobs:
           [ "$rc" -eq 0 ] || exit "$rc"
           OUT="output/watchboard-${FORMAT}-${DATE}-es.mp4"
           KOKORO_PYTHON="$(command -v python)" cli voice --dir output/formats-es
+          if [ -z "$QWEN_PYTHON" ]; then echo "not installed or not downloaded" > output/formats-es/voice-fallback.txt; fi
+          if [ -s output/formats-es/voice-fallback.txt ]; then echo "fallback=$(head -n 1 output/formats-es/voice-fallback.txt)" >> "$GITHUB_OUTPUT"; fi
           RENDER_CONCURRENCY=100% cli render --dir output/formats-es --out output/formats-es/raw.mp4
           cli finish --dir output/formats-es --in output/formats-es/raw.mp4 --out "$OUT" --name "${FORMAT} (es)"
           cli check --dir output/formats-es --in "$OUT" --name "${FORMAT} (es) check"
           cli publish-data --dir output/formats-es --out output/formats-es/post-data.json
           echo "file=video/${OUT}" >> "$GITHUB_OUTPUT"
+
+      - name: Say when the Spanish cut had the other voice
+        if: ${{ !cancelled() && steps.es_cut.outputs.fallback != '' }}
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+          WHY: ${{ steps.es_cut.outputs.fallback }}
+        run: |
+          echo "::warning::The Spanish ${FORMAT} was read by Kokoro, not by its narrator: ${WHY}"
+          if [ "$PUBLISH" = "true" ]; then
+            bash scripts/ci/ops-alert.sh "🎙️ The Spanish ${FORMAT} video went out with the substitute voice (${WHY})."
+          fi
 
       # A missing cut is said, not left to be noticed: the English video went out either way.
       - name: Say when the Spanish cut is missing

@@ -1,0 +1,607 @@
+{
+ "format": "recap",
+ "year": 2026,
+ "lang": "es",
+ "hook": {
+  "say": "Diecisiete noticias marcaron el 2026. Una pasó lejos de la Tierra.",
+  "highlight": "lejos de la Tierra."
+ },
+ "stories": [
+  {
+   "id": "maduro",
+   "date": "2026-01-03",
+   "text": "Estados Unidos captura a Nicolás Maduro en Caracas.",
+   "highlight": "Nicolás Maduro",
+   "figure": {
+    "value": "+150",
+    "label": "aeronaves participaron"
+   },
+   "place": {
+    "name": "Caracas",
+    "lon": -66.9,
+    "lat": 10.49
+   },
+   "focus": [
+    "Venezuela"
+   ],
+   "cam": {
+    "lon": -66.9,
+    "lat": 10.5,
+    "scale": 2600
+   },
+   "tone": "news",
+   "photo": {
+    "src": "formats/recap-2026/maduro.jpg",
+    "credit": "Foto: US Air Force, 3 ene",
+    "at": "50% 70%"
+   },
+   "source": {
+    "name": "PBS NewsHour",
+    "tier": 2,
+    "url": "https://www.pbs.org/newshour/world/how-u-s-forces-captured-venezuelan-leader-nicolas-maduro-in-caracas"
+   }
+  },
+  {
+   "id": "mencho",
+   "date": "2026-02-22",
+   "text": "El capo El Mencho muere tras un operativo del Ejército.",
+   "highlight": "El Mencho",
+   "figure": {
+    "value": "15 millones",
+    "label": "de dólares ofrecía Estados Unidos por él"
+   },
+   "place": {
+    "name": "Tapalpa, Jalisco",
+    "lon": -103.76,
+    "lat": 19.89
+   },
+   "focus": [
+    "Mexico"
+   ],
+   "cam": {
+    "lon": -103.8,
+    "lat": 20.2,
+    "scale": 2600
+   },
+   "tone": "news",
+   "photo": {
+    "src": "formats/recap-2026/mencho.jpg",
+    "credit": "El Mencho · Foto: SFPD, 1989",
+    "portrait": true,
+    "at": "50% 25%"
+   },
+   "source": {
+    "name": "France 24",
+    "tier": 2,
+    "url": "https://www.france24.com/en/americas/20260222-mexican-army-kills-drug-kingpin-el-mencho-during-operation-to-capture-him"
+   }
+  },
+  {
+   "id": "iran",
+   "date": "2026-02-28",
+   "text": "Estados Unidos e Israel atacan Irán y matan a su líder supremo.",
+   "highlight": "atacan Irán",
+   "figure": {
+    "value": "16.1 millones",
+    "label": "de barriles diarios menos en lo peor de la crisis"
+   },
+   "place": {
+    "name": "Teherán",
+    "lon": 51.39,
+    "lat": 35.69
+   },
+   "focus": [
+    "Iran"
+   ],
+   "cam": {
+    "lon": 51.4,
+    "lat": 34,
+    "scale": 2100
+   },
+   "tone": "news",
+   "photo": {
+    "src": "formats/recap-2026/iran.jpg",
+    "credit": "Foto: M. Barno / Avash, 3 mar · CC BY 4.0",
+    "at": "50% 35%"
+   },
+   "source": {
+    "name": "France 24",
+    "tier": 2,
+    "url": "https://www.france24.com/en/americas/20261231-ten-events-that-defined-2026-war-in-iran-french-student-protests-and-the-us-midterms-blunami"
+   }
+  },
+  {
+   "id": "sudan",
+   "date": "2026-03-20",
+   "text": "Un ataque contra un hospital en Sudán deja 70 muertos.",
+   "highlight": "70 muertos",
+   "figure": {
+    "value": "146",
+    "label": "heridos, según la OMS"
+   },
+   "place": {
+    "name": "Al Daein",
+    "lon": 26.13,
+    "lat": 11.46
+   },
+   "focus": [
+    "Sudan"
+   ],
+   "cam": {
+    "lon": 27.5,
+    "lat": 12.8,
+    "scale": 2300
+   },
+   "tone": "news",
+   "photo": {
+    "src": "formats/recap-2026/sudan.jpg",
+    "credit": "Al Daein · Imagen: EOX / Copernicus 2016 · CC BY 4.0",
+    "at": "50% 42%"
+   },
+   "source": {
+    "name": "UN News",
+    "tier": 1,
+    "url": "https://news.un.org/en/story/2026/03/1167189"
+   }
+  },
+  {
+   "id": "artemis",
+   "date": "2026-04-06",
+   "text": "Cuatro astronautas le dan la vuelta a la Luna y vuelven a casa.",
+   "highlight": "la vuelta a la Luna",
+   "figure": {
+    "value": "+400,000",
+    "label": "km de la Tierra: nadie había llegado tan lejos"
+   },
+   "place": {
+    "name": "Florida",
+    "lon": -80.6,
+    "lat": 28.57
+   },
+   "focus": [
+    "United States of America"
+   ],
+   "cam": {
+    "lon": -82,
+    "lat": 24,
+    "scale": 560
+   },
+   "tone": "good",
+   "moon": true,
+   "photo": {
+    "src": "formats/recap-2026/artemis.jpg",
+    "credit": "Foto: NASA, 6 abr",
+    "at": "50% 62%"
+   },
+   "source": {
+    "name": "NASA",
+    "tier": 1,
+    "url": "https://www.nasa.gov/news-release/nasas-artemis-ii-crew-eclipses-record-for-farthest-human-spaceflight/"
+   }
+  },
+  {
+   "id": "orban",
+   "date": "2026-04-12",
+   "text": "Viktor Orbán pierde el poder en Hungría tras 16 años.",
+   "highlight": "Viktor Orbán",
+   "figure": {
+    "value": "141 de 199",
+    "label": "escaños ganó el partido Tisza"
+   },
+   "place": {
+    "name": "Budapest",
+    "lon": 19.04,
+    "lat": 47.5
+   },
+   "focus": [
+    "Hungary"
+   ],
+   "cam": {
+    "lon": 19.05,
+    "lat": 47.4,
+    "scale": 3400
+   },
+   "tone": "news",
+   "photo": {
+    "src": "formats/recap-2026/orban.jpg",
+    "credit": "Magyar y Orbán · Foto: A. Rolland / European Parliament, 2024",
+    "at": "50% 8%"
+   },
+   "source": {
+    "name": "Reuters",
+    "tier": 2,
+    "url": "https://www.thestar.com.my/news/world/2026/04/19/magyar039s-parliamentary-majority-in-hungary-increases-after-final-count"
+   }
+  },
+  {
+   "id": "ebola",
+   "date": "2026-05-17",
+   "text": "La OMS declara emergencia por el ébola en el Congo y Uganda.",
+   "highlight": "emergencia por el ébola",
+   "figure": {
+    "value": "7,184",
+    "label": "muertes confirmadas en el Congo hasta el 28 de diciembre"
+   },
+   "place": {
+    "name": "Ituri",
+    "lon": 30.25,
+    "lat": 1.57
+   },
+   "focus": [
+    "Dem. Rep. Congo",
+    "Uganda"
+   ],
+   "cam": {
+    "lon": 29.5,
+    "lat": 1.2,
+    "scale": 2000
+   },
+   "tone": "news",
+   "photo": {
+    "src": "formats/recap-2026/ebola.jpg",
+    "credit": "Virus del ébola · Foto: C. Goldsmith / CDC",
+    "at": "50% 45%"
+   },
+   "source": {
+    "name": "UN News",
+    "tier": 1,
+    "url": "https://news.un.org/en/story/2026/12/1169090"
+   }
+  },
+  {
+   "id": "quake",
+   "date": "2026-06-24",
+   "text": "Un doble terremoto devasta el norte de Venezuela.",
+   "highlight": "doble terremoto",
+   "figure": {
+    "value": "6,509",
+    "label": "muertos, según el conteo oficial del 24 de agosto"
+   },
+   "place": {
+    "name": "Yaracuy",
+    "lon": -68.74,
+    "lat": 10.34
+   },
+   "focus": [
+    "Venezuela"
+   ],
+   "cam": {
+    "lon": -68.4,
+    "lat": 10.3,
+    "scale": 2800
+   },
+   "tone": "news",
+   "photo": {
+    "src": "formats/recap-2026/quake.jpg",
+    "credit": "Foto: US Marine Corps, 29 jun",
+    "at": "50% 45%"
+   },
+   "source": {
+    "name": "Amnesty International",
+    "tier": 3,
+    "url": "https://www.amnesty.org/en/latest/news/2026/09/venezuela-a-tres-meses-del-doble-terremoto-sigue-ausente-una-respuesta-centrada-en-derechos-humanos/"
+   }
+  },
+  {
+   "id": "heat",
+   "date": "2026-07-05",
+   "when": "VERANO",
+   "text": "Francia registra casi 8,000 muertes más de lo normal en un verano abrasador.",
+   "highlight": "8,000 muertes más de lo normal",
+   "figure": {
+    "value": "45.2 °C",
+    "label": "la temperatura máxima, en el centro del país"
+   },
+   "place": {
+    "name": "Francia",
+    "lon": 2.4,
+    "lat": 46.8
+   },
+   "focus": [
+    "France"
+   ],
+   "cam": {
+    "lon": 2.4,
+    "lat": 46.8,
+    "scale": 2500
+   },
+   "tone": "news",
+   "photo": {
+    "src": "formats/recap-2026/heat.jpg",
+    "credit": "Foto: FreCha, Paris, 26 jun · CC BY-SA 4.0",
+    "at": "50% 50%"
+   },
+   "source": {
+    "name": "AFP",
+    "tier": 2,
+    "url": "https://www.france24.com/en/live-news/20260916-almost-8-000-excess-deaths-in-france-s-scorched-summer-statistics"
+   }
+  },
+  {
+   "id": "cup",
+   "date": "2026-07-19",
+   "text": "España vence a Argentina y gana el Mundial.",
+   "highlight": "España",
+   "figure": {
+    "value": "1–0",
+    "label": "en tiempos extra"
+   },
+   "place": {
+    "name": "Estadio MetLife",
+    "lon": -74.07,
+    "lat": 40.81
+   },
+   "focus": [
+    "United States of America"
+   ],
+   "cam": {
+    "lon": -74.07,
+    "lat": 40.81,
+    "scale": 2100
+   },
+   "tone": "good",
+   "photo": {
+    "src": "formats/recap-2026/cup.jpg",
+    "credit": "Foto: Casa Blanca, 19 jul",
+    "at": "50% 42%"
+   },
+   "source": {
+    "name": "CBS News",
+    "tier": 2,
+    "url": "https://www.cbsnews.com/news/2026-fifa-world-cup-final-spain-argentina-sunday/"
+   }
+  },
+  {
+   "id": "nepal",
+   "date": "2026-08-26",
+   "text": "El derrumbe de un glaciar provoca una inundación mortal en Nepal.",
+   "highlight": "derrumbe de un glaciar",
+   "figure": {
+    "value": "4,568",
+    "label": "muertos, según el conteo oficial del 24 de diciembre"
+   },
+   "place": {
+    "name": "Nepal",
+    "lon": 85.38,
+    "lat": 28.2
+   },
+   "focus": [
+    "Nepal"
+   ],
+   "cam": {
+    "lon": 85.4,
+    "lat": 28.2,
+    "scale": 2900
+   },
+   "tone": "news",
+   "photo": {
+    "src": "formats/recap-2026/nepal.jpg",
+    "credit": "Puerto de Gyirong, lado del Tíbet · Foto: cámara de vigilancia, 26 ago",
+    "at": "50% 45%"
+   },
+   "source": {
+    "name": "Al Jazeera",
+    "tier": 2,
+    "url": "https://www.aljazeera.com/news/2026/12/24/death-toll-from-nepal-flood-disaster-rises-to-4568"
+   }
+  },
+  {
+   "id": "students",
+   "date": "2026-09-25",
+   "when": "SEP",
+   "text": "Las protestas estudiantiles de Francia se extienden por Europa.",
+   "highlight": "protestas estudiantiles",
+   "figure": {
+    "value": "25",
+    "label": "países europeos con protestas"
+   },
+   "place": {
+    "name": "París",
+    "lon": 2.35,
+    "lat": 48.86
+   },
+   "focus": [
+    "France"
+   ],
+   "cam": {
+    "lon": 2.35,
+    "lat": 48.86,
+    "scale": 2300
+   },
+   "tone": "news",
+   "photo": {
+    "src": "formats/recap-2026/students.jpg",
+    "credit": "Foto: Aurelio Cárdenas, 2 oct · CC BY 4.0",
+    "at": "50% 45%"
+   },
+   "source": {
+    "name": "France 24",
+    "tier": 2,
+    "url": "https://www.france24.com/en/americas/20261231-ten-events-that-defined-2026-war-in-iran-french-student-protests-and-the-us-midterms-blunami"
+   }
+  },
+  {
+   "id": "lula",
+   "date": "2026-10-25",
+   "text": "Lula gana la reelección en Brasil. Será su cuarto mandato.",
+   "highlight": "Lula",
+   "figure": {
+    "value": "51.7%",
+    "label": "de los votos en la segunda vuelta"
+   },
+   "place": {
+    "name": "Brasilia",
+    "lon": -47.88,
+    "lat": -15.79
+   },
+   "focus": [
+    "Brazil"
+   ],
+   "cam": {
+    "lon": -47.9,
+    "lat": -13.5,
+    "scale": 1500
+   },
+   "tone": "news",
+   "photo": {
+    "src": "formats/recap-2026/lula.jpg",
+    "credit": "Lula · Foto: Ricardo Stuckert / PR, 2023 · CC BY 2.0",
+    "portrait": true,
+    "at": "50% 12%"
+   },
+   "source": {
+    "name": "France 24",
+    "tier": 2,
+    "url": "https://www.france24.com/en/americas/20261026-brazil-s-president-lula-da-silva-beats-flavio-bolsonaro-to-win-re-election"
+   }
+  },
+  {
+   "id": "midterms",
+   "date": "2026-11-03",
+   "text": "Los demócratas ganan las dos cámaras del Congreso de Estados Unidos.",
+   "highlight": "demócratas",
+   "figure": {
+    "value": "260",
+    "label": "escaños; los republicanos, 175"
+   },
+   "place": {
+    "name": "Washington",
+    "lon": -77,
+    "lat": 38.9
+   },
+   "focus": [
+    "United States of America"
+   ],
+   "cam": {
+    "lon": -77,
+    "lat": 38.9,
+    "scale": 1500
+   },
+   "tone": "news",
+   "photo": {
+    "src": "formats/recap-2026/midterms.jpg",
+    "credit": "Jeffries y Schumer · Foto: Office of Hakeem Jeffries, 2025",
+    "at": "50% 8%"
+   },
+   "source": {
+    "name": "NBC News",
+    "tier": 2,
+    "url": "https://www.nbcnews.com/politics/2026-election/live-blog/live-updates-louisiana-runoff-races-complete-2026-house-elections-rcna614244"
+   }
+  },
+  {
+   "id": "whale",
+   "date": "2026-12-03",
+   "text": "La ballena sei se recupera poco a poco de la caza.",
+   "highlight": "se recupera",
+   "figure": {
+    "value": "~45,000",
+    "label": "adultas; en los setenta quedaban unas 15,000"
+   },
+   "place": {
+    "name": "Atlántico Sur",
+    "lon": -25,
+    "lat": -38
+   },
+   "focus": [],
+   "cam": {
+    "lon": -25,
+    "lat": -38,
+    "scale": 800
+   },
+   "tone": "good",
+   "photo": {
+    "src": "formats/recap-2026/whale.jpg",
+    "credit": "Foto: Christin Khan / NOAA, 2014",
+    "at": "50% 45%"
+   },
+   "source": {
+    "name": "IUCN",
+    "tier": 3,
+    "url": "https://iucn.org/press-release/202612/sei-whale-and-arabian-oryx-recoveries-highlight-conservation-wins-iucn-red"
+   }
+  },
+  {
+   "id": "israel",
+   "date": "2026-12-10",
+   "text": "Netanyahu deja de ser primer ministro de Israel.",
+   "highlight": "Netanyahu",
+   "figure": {
+    "value": "58–50",
+    "label": "votos a favor del gobierno de Gadi Eisenkot"
+   },
+   "place": {
+    "name": "Jerusalén",
+    "lon": 35.21,
+    "lat": 31.78
+   },
+   "focus": [
+    "Israel"
+   ],
+   "cam": {
+    "lon": 35.2,
+    "lat": 31.6,
+    "scale": 5200
+   },
+   "tone": "news",
+   "photo": {
+    "src": "formats/recap-2026/israel.jpg",
+    "credit": "Gadi Eisenkot · Foto: Yahav Trudler, 2026 · CC BY-SA 3.0",
+    "portrait": true,
+    "at": "50% 10%"
+   },
+   "source": {
+    "name": "Al Jazeera",
+    "tier": 2,
+    "url": "https://www.aljazeera.com/news/2026/12/10/israels-gadi-eisenkot-wins-confidence-vote-ousting-netanyahu-as-pm"
+   }
+  },
+  {
+   "id": "cuba",
+   "date": "2026-12-28",
+   "text": "Estados Unidos bombardea el puerto de La Habana. Cuba rompe relaciones.",
+   "highlight": "bombardea el puerto de La Habana",
+   "figure": {
+    "value": "32",
+    "label": "bombas, según Estados Unidos"
+   },
+   "place": {
+    "name": "La Habana",
+    "lon": -82.35,
+    "lat": 23.14
+   },
+   "focus": [
+    "Cuba"
+   ],
+   "cam": {
+    "lon": -81.5,
+    "lat": 22.4,
+    "scale": 2600
+   },
+   "tone": "news",
+   "photo": {
+    "src": "formats/recap-2026/cuba.jpg",
+    "credit": "Astillero de La Habana · Imagen: Pentágono, 27 dic",
+    "at": "50% 48%"
+   },
+   "source": {
+    "name": "CBS News",
+    "tier": 2,
+    "url": "https://www.cbsnews.com/news/cuba-drone-strike-weapons-destroyed-abilities/"
+   }
+  }
+ ],
+ "outro": {
+  "say": "Siguen abiertos los conflictos en Irán, Ucrania, Gaza, Sudán y Cuba. Las fuentes, en watchboard.dev.",
+  "title": "CONFLICTOS ABIERTOS · 31 DIC 2026",
+  "open": [
+   "Irán",
+   "Ucrania",
+   "Gaza",
+   "Sudán",
+   "Cuba"
+  ],
+  "foot": "Cada historia, con sus fuentes"
+ },
+ "aiLabel": "Hecho con IA a partir de fuentes citadas · voz sintética"
+}

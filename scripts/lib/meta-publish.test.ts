@@ -116,11 +116,11 @@ describe('publishInstagramReel', () => {
       json(200, { status_code: 'IN_PROGRESS' }),
       json(200, { status_code: 'FINISHED' }),
       json(200, { id: 'm9' }),
-      json(200, { permalink: 'https://www.instagram.com/reel/ABC/' }),
+      json(200, { permalink: 'https://www.instagram.com/reel/ABC/', media_url: 'https://cdn.example/v.mp4' }),
     ]);
     const logs: string[] = [];
     const r = await publishInstagramReel(cfg, { videoUrl: 'https://example.com/v.mp4', caption: 'c' }, { fetch: fetchImpl, sleep: noSleep, log: (l) => logs.push(l) });
-    expect(r).toEqual({ id: 'm9', url: 'https://www.instagram.com/reel/ABC/' });
+    expect(r).toEqual({ id: 'm9', url: 'https://www.instagram.com/reel/ABC/', mediaUrl: 'https://cdn.example/v.mp4' });
     expect(calls.map((c) => c.method)).toEqual(['POST', 'GET', 'GET', 'POST', 'GET']);
     expect(calls[3].url).toContain('/media_publish');
     expect(logs.some((l) => l.includes('processing'))).toBe(true);

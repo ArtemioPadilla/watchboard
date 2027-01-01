@@ -103,7 +103,7 @@ updates:
     commit-message:
       prefix: "chore(deps)"
 
-  # Kokoro narration for the video formats (requirements-tts.txt, installed
+  # Narration of the video formats (requirements-tts.txt and -es.txt, installed
   # by video-formats.yml). One group: the set is tested together.
   - package-ecosystem: pip
     directory: /video/src/formats
