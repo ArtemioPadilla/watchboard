@@ -52,6 +52,18 @@ describe('ontology/event-entities', () => {
   });
 });
 
+/** Title and detail of an event as they are today. */
+function textOf(tracker: string, id: string): string {
+  const dir = path.join(ROOT, 'trackers', tracker, 'data');
+  const read = (f: string) => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
+  const own = [...(fs.existsSync(path.join(dir, 'events')) ? fs.readdirSync(path.join(dir, 'events')) : []).filter((f) => f.endsWith('.json')).flatMap((f) => read(`events/${f}`)), ...read('timeline.json').flatMap((era: { events: unknown[] }) => era.events)] as { id: string; title: string; detail?: string }[];
+  const ev = own.find((x) => x.id === id);
+  return ev ? `${ev.title} ${ev.detail ?? ''}` : '';
+}
+
+/** "title: …KIA Forces Kill 40…" → "KIA Forces Kill 40". */
+const excerpt = (context: string): string => context.replace(/^(?:title|detail): /, '').replace(/^…|…$/g, '').trim();
+
 describe('labelled sample', () => {
   it('has the full sample, every row labelled, precision >= 90 %', () => {
     expect(sample.events).toHaveLength(SAMPLE_SIZE);
@@ -60,9 +72,15 @@ describe('labelled sample', () => {
     expect(p.precision).toBeGreaterThanOrEqual(0.9);
   });
   it('labels exactly what the committed files say for those events', () => {
+    let same = 0;
     for (const e of sample.events) {
       const committed = files.get(e.tracker)?.events[e.event];
       expect(committed, `${e.tracker}/${e.event}`).toBeDefined();
+      // What was labelled was this text. One corrected since (old ones are
+      // rewritten from their sources or trimmed) names whom it names now.
+      const text = textOf(e.tracker, e.event);
+      if (!e.rows.every((r) => text.includes(excerpt(r.context)))) continue;
+      same++;
       const now = committed!.entities.filter((id) => !discoveredIds.has(id));
       const labelled = e.rows.map((r) => r.id);
       // Entities the candidate queue added later are not part of the labelled
@@ -74,5 +92,6 @@ describe('labelled sample', () => {
       expect(labelled.filter((id) => now.includes(id)), `${e.tracker}/${e.event}`).toEqual(now);
       expect(gone.length, `${e.tracker}/${e.event} lost ${gone.join(', ')}`).toBeLessThanOrEqual(committed!.entities.length - now.length);
     }
+    expect(same, 'events of the sample whose text is still the labelled one').toBeGreaterThan(SAMPLE_SIZE / 2);
   });
 });
