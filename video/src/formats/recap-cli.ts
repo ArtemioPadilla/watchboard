@@ -172,13 +172,14 @@ async function cmdPhotos(): Promise<number> {
   const look = async (p: Verdict['pick']): Promise<boolean> => {
     const list: FreePhoto[] = [];
     let answered = false;
-    for (const q of p.photos) {
-      // The second search is the safe one, for when the exact one finds little.
-      if (list.length >= 4) break;
+    // The exact search, the safe one when that finds little, and the place itself: it is never a lie, and it is better than no picture.
+    const place = [...new Set([p.en.place, p.country ?? ''])].join(' ').trim();
+    for (const [q, upTo] of [...p.photos.slice(0, 3).map((x) => [x, SHEET - 2] as const), [place, SHEET] as const]) {
+      if (upTo < SHEET && list.length >= 4) continue;
       const res = await commons(searchUrl(q));
       if (!res) continue;
       answered = true;
-      for (const x of usable(await res.json())) if (list.length < SHEET && !list.some((y) => y.thumb === x.thumb)) list.push(x);
+      for (const x of usable(await res.json())) if (list.length < upTo && !list.some((y) => y.thumb === x.thumb)) list.push(x);
       await sleep(700);
     }
     const shown: FreePhoto[] = [];

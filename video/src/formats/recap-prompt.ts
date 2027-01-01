@@ -82,7 +82,8 @@ Open every sheet and look. Choose the photo that shows the story's subject: that
 - It may be from another year or another place of the same kind when nothing better exists: the year is printed beside it. Your caption then says what it really is ("Amur tiger, Helsinki").
 - Never one that would make the viewer believe something false: another person, another flood, another war's damage.
 - No corpses or wounds, no child whose face can be recognised, no text or watermark across it, no blurred or tiny subject.
-- None is a good answer: the map tells the story alone.
+- When nothing shows the subject, a clear photo of the city, the country's landscape or the building is better than none, with a caption that names it ("Santiago, Chile").
+- None, only when every photo would mislead: the map tells the story alone.
 
 Write ONLY this JSON to ${p.photoPicks}, and stop. No sub-agents, no background tasks, no other file:
 {"<story id>":{"n":3,"en":"…","es":"…"},"<story id>":null}
