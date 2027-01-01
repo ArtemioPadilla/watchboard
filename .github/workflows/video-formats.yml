@@ -709,9 +709,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
-      contents: write   # the post record, and the release asset Meta reads
+      contents: write   # the release asset Meta reads
     env:
-      REC: main-copy/public/_social/video-post-recap-2026.json
+      REC: public/_social/video-post-recap-2026.json
       EN: recap-once/recap-2026-en.mp4
       ES: recap-once/recap-2026-es.mp4
       DRY: ${{ inputs.dry_run && '--dry-run' || '' }}
@@ -722,13 +722,6 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          ref: main
-          path: main-copy
-          sparse-checkout: |
-            public/_social
-            scripts/ci
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
@@ -775,21 +768,11 @@ jobs:
           npx tsx scripts/post-recap-once.ts es "$ES" --record "$REC" || rc=$?
           npx tsx scripts/telegram-video-post.ts "$ES" --record "$REC" --caption-file /tmp/es.txt --channel es || rc=$?
           exit "$rc"
-      - name: Commit the post record
+      # A branch's run does not write to main (push-state.sh refuses it): the
+      # record is taken from here and goes in with the branch.
+      - name: Show the post record
         if: ${{ !inputs.dry_run && !cancelled() }}
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          [ -f "$REC" ] || { echo "::error::nothing was posted"; exit 1; }
-          cat "$REC"
-          cd main-copy
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
-          git add public/_social/video-post-recap-2026.json
-          git diff --cached --quiet && exit 0
-          git commit -m "chore(video): post record of the 2026 recap"
-          bash scripts/ci/push-state.sh recap-2026 5
+        run: cat "$REC"
       - name: Fail if something did not go out
         if: ${{ !cancelled() && !inputs.dry_run }}
         env:
