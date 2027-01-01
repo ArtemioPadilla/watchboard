@@ -4,8 +4,8 @@
     "year": "Dec 31, 2026",
     "title": "Pakistan says 18 soldiers died in a militant attack in Noshki, Balochistan",
     "type": "conflict.assault",
-    "detail": "Pakistan's military said on Thursday, Dec 31, that 18 soldiers were killed in clashes with militants in the southwestern province of Balochistan. Dawn places the attack in Noshki. The military also reported clashes in northwestern Khyber Pakhtunkhwa, where five soldiers died, bringing the total to 23. It said 45 militants were killed in Balochistan and Khyber Pakhtunkhwa. The fighting was reported on Dec 31.",
-    "whyItMatters": "The military reports 18 soldiers dead in Balochistan, a province hit by a wave of separatist-linked attacks in recent months.",
+    "detail": "Pakistan's military said militants attacked a security post north of Noshki city, near the Afghan border, with armed quadcopters and gunfire, killing 18 soldiers. It reported 23 militants killed in Noshki and surrounding areas. The separatist Baloch Liberation Army said it attacked two military positions. President Asif Ali Zardari condemned the attack and alleged foreign sponsorship. In Khyber Pakhtunkhwa, the military said, five soldiers and 22 Pakistani Taliban fighters died in operations over 72 hours. The military's statement was reported on Dec 31.",
+    "whyItMatters": "Balochistan, where foreign investors are being courted for its minerals, has been hit by a wave of separatist-linked attacks in recent months.",
     "sources": [
       {
         "name": "Reuters",
@@ -25,13 +25,38 @@
         "tier": 2,
         "url": "https://www.dawn.com/news/2054964/18-soldiers-martyred-in-noshki-attack-5-in-kp-operations-45-terrorists-killed-ispr",
         "pole": "eastern"
+      },
+      {
+        "name": "Al Jazeera",
+        "tier": 2,
+        "url": "https://www.aljazeera.com/news/2026/12/31/pakistan-says-23-soldiers-45-fighters-killed-in-two-provinces",
+        "pole": "middle_eastern",
+        "publishedAt": "2026-12-31T20:46:16Z"
+      },
+      {
+        "name": "DW",
+        "tier": 2,
+        "url": "https://www.dw.com/en/pakistan-dozens-killed-as-baloch-rebels-target-army-post/a-80327640",
+        "pole": "western",
+        "publishedAt": "2026-12-31T21:01:16Z"
       }
     ],
     "confidence": "medium",
     "eventConfidence": "official_claim",
-    "confidenceReason": "The figures are the Pakistani military's and are not independently checked. The full Reuters, Straits Times and Dawn articles could not be opened: the facts come from Reuters' own post and link summary, the Straits Times headline and feed summary, and the Dawn headline. The day of the fighting is not given, so the report date is used.",
-    "lastUpdated": "2026-12-31T17:41:33Z",
-    "status": "unverified",
-    "media": []
+    "confidenceReason": "The figures are the Pakistani military's and are not independently checked. The Al Jazeera and DW articles were read; the Reuters, Straits Times and Dawn articles could not be opened. The day of the fighting is not given, so the report date is used.",
+    "lastUpdated": "2027-01-01T17:56:36Z",
+    "media": [
+      {
+        "type": "image",
+        "url": "https://www.aljazeera.com/news/2026/12/31/pakistan-says-23-soldiers-45-fighters-killed-in-two-provinces",
+        "thumbnail": "https://www.aljazeera.com/wp-content/uploads/2022/02/PAKISTAN-NOSHKI-PANJGUR-1000x562-1.jpg?resize=1200%2C675",
+        "caption": "Noshki, Balochistan",
+        "source": "Al Jazeera",
+        "width": 1200,
+        "height": 675,
+        "format": "webp",
+        "bytes": 45882
+      }
+    ]
   }
 ]
