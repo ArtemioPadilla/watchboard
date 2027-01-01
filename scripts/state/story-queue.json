@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-31T10:20:08.397Z",
+  "updatedAt": "2027-01-01T10:20:21.831Z",
   "drafts": [
     {
       "slug": "spain-snap-election-puigdemont-return",
@@ -966,8 +966,8 @@
         "tracker": "serbia-explosives-factory-blast",
         "score": 1,
         "at": "2026-12-28T10:20:02.437Z",
-        "runsSeen": 1,
-        "lastRunSeen": "2026-12-28T14:28:55.192Z"
+        "runsSeen": 2,
+        "lastRunSeen": "2026-12-31T14:25:50.348Z"
       }
     },
     {
@@ -1017,7 +1017,8 @@
         "tracker": "mozambique-insurgency",
         "score": 1,
         "at": "2026-12-31T10:20:08.397Z",
-        "runsSeen": 0
+        "runsSeen": 1,
+        "lastRunSeen": "2026-12-31T23:33:15.946Z"
       }
     },
     {
@@ -1061,6 +1062,48 @@
       ],
       "status": "queued",
       "statusAt": "2026-12-31T10:20:08.397Z",
+      "reason": "proposed by network"
+    },
+    {
+      "id": "mar-a-lago",
+      "slug": "mar-a-lago",
+      "name": "Mar-a-Lago",
+      "topic": "Mar-a-Lago is in 19 news items of 11 topics in 14 days, 2.8 times its usual share, and no topic is about it: Cuba (4), Iran Conflict (4), Taiwan Strait (2), Trump 45 & 47 (2), Gaza War (1).",
+      "firstSeen": "2027-01-01T00:00:00Z",
+      "lastSeen": "2027-01-01T00:00:00Z",
+      "sightingCount": 1,
+      "sightings": [
+        {
+          "at": "2027-01-01T00:00:00Z",
+          "source": "network",
+          "ref": "Q1262898:2026-W53",
+          "confidence": 0.5,
+          "tier12": 0
+        }
+      ],
+      "status": "queued",
+      "statusAt": "2027-01-01T10:20:21.831Z",
+      "reason": "proposed by network"
+    },
+    {
+      "id": "meta-platforms",
+      "slug": "meta-platforms",
+      "name": "Meta Platforms",
+      "topic": "Meta Platforms is in 12 news items of 7 topics in 14 days, 3.6 times its usual share, and no topic is about it: Ukraine War (5), Libya Conflict (2), Encryption Shock (1), ICE (1), SpaceX (1).",
+      "firstSeen": "2027-01-01T00:00:00Z",
+      "lastSeen": "2027-01-01T00:00:00Z",
+      "sightingCount": 1,
+      "sightings": [
+        {
+          "at": "2027-01-01T00:00:00Z",
+          "source": "network",
+          "ref": "Q380:2026-W53",
+          "confidence": 0.5,
+          "tier12": 0
+        }
+      ],
+      "status": "queued",
+      "statusAt": "2027-01-01T10:20:21.831Z",
       "reason": "proposed by network"
     }
   ],
