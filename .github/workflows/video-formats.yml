@@ -49,7 +49,7 @@ on:
       format:
         description: 'brief, progress, deepdive, or auto (brief and progress daily + deep dive Mon/Wed/Fri)'
         type: choice
-        options: [auto, brief, progress, deepdive]
+        options: [auto, brief, progress, deepdive, recap]
         default: auto
       slug:
         description: 'Deep dive only: this tracker instead of the ranked choice (still has to qualify)'
@@ -83,6 +83,7 @@ env:
 
 jobs:
   setup:
+    if: inputs.format != 'recap'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
@@ -752,6 +753,29 @@ jobs:
             fi
           fi
           exit $failed
+
+  # One time: the 2026 recap to Instagram again, whole.
+  recap:
+    if: github.event_name == 'workflow_dispatch' && inputs.format == 'recap'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci && sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: npx tsx scripts/post-recap-once.ts --dry-run
+      - if: ${{ !inputs.dry_run }}
+        env:
+          META_PAGE_ACCESS_TOKEN: ${{ secrets.META_PAGE_ACCESS_TOKEN }}
+          META_IG_USER_ID: ${{ vars.META_IG_USER_ID }}
+        run: npx tsx scripts/post-recap-once.ts
 
   # A bot's commit starts no deploy, and this run's commits are in paths the
   # deploy ignores: without this the video would wait for the next data deploy.
