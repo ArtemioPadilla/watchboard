@@ -1,0 +1,32 @@
+{
+  "timestamp": "2027-01-01T14:42:49Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "cuba-crises"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQQnlnZ2gteU41azhYZ2MyTm5TYTQ3SV8xMVoyR2ozUGwtLUNjOGp2MjNvM29pVm9TaWRZVlRVRVpja0RlYlY3NkVVVk5Va19MUnd1RkIwTDQzY2N6QXhJVFVfT1pBTml4bzdVQWpXN041aDB0VFRmWEpFRDlTZDl3bk12cHBlbnU3LTNOWXZ6M1JKNnhmVWtQXzJOU0LSAZwBQVVfeXFMTXFzRVlXdG81aHdrOXRrMGQwazRjd1FFZlREcDFrM18xY3doVm5ZUGhCTDhMbFpPMFB3a2kzOExDaGQ0VWphVzgxSDBfVHNhTDdwZHQycnYySDg0LWE1V3FnTlE5WjBVNG56NFZLbXJYRkllcGpCMEVLOXdkNEdmS085MDVlSG1wTEZMR1dtTHFpc2pFVHc0aS1Bd3R5?oc=5",
+      "kind": "aggregator",
+      "ok": true
+    }
+  ]
+}
