@@ -398,7 +398,7 @@ export function buildBlueskyPostText(meta: VideoMeta, type: VideoType = VIDEO_TY
   return buildBlueskyVideoText({ date: meta.date, trackers: meta.trackers }, briefKind(type), lexicon);
 }
 
-async function uploadAndProcessVideo(
+export async function uploadAndProcessVideo(
   agent: BskyAgent,
   videoPath: string,
   altText: string,
@@ -585,7 +585,7 @@ export function withLinkFacet(
   return [...kept, own as unknown as Facet].sort((a, b) => a.index.byteStart - b.index.byteStart);
 }
 
-async function createBlueskyPost(
+export async function createBlueskyPost(
   agent: BskyAgent,
   handle: string,
   text: string,
