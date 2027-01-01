@@ -1,0 +1,33 @@
+{
+  "timestamp": "2027-01-01T21:12:21Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "libya-conflict"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1NZndZVmdHNEt5WldMdjZ2OW5WNkY1OFNjQVVKbUtOZjJhbWlxVmZZQ242Z0NDMkRSSzl1c29EWWFHT0NLY180VnFVc2dnQ0xSa0ozczZmYVp0blQ0Rkh1Zm9NaGk4T1pHdG9ZM1lVZmRBUQ?oc=5",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
