@@ -2,11 +2,25 @@
   {
     "id": "israeli-strikes-kill-nine-gaza-jan-1",
     "year": "Jan 1, 2027",
-    "title": "Israeli strikes kill nine in Gaza, Palestinian health officials say",
+    "title": "Israeli attacks kill 15 in Gaza, including seven from one family, medics say",
     "type": "military",
-    "detail": "The deaths occurred on Friday, Jan 1, 2027, according to a Reuters report from Jerusalem that cites Palestinian health officials.",
-    "whyItMatters": "The deaths come despite the October 2025 ceasefire, since which more than 1,800 people have been killed, according to Health Ministry figures cited by the UN on Dec 31.",
+    "detail": "Al Jazeera counted 15 dead. The BBC, citing rescuers, reported 13; an earlier Reuters account had nine. Israeli shelling of a home in Gaza City's Tuffah neighborhood killed seven relatives, including two children, minutes before midnight on Dec 31. On Friday, Jan 1, a drone strike on a vehicle in Nuseirat refugee camp killed three people, medical sources said. Israeli soldiers also shot dead a Palestinian in Jabalia refugee camp. The BBC reported that a drone strike in Deir al-Balah killed two people, including a woman. The Israeli military said it carried out two strikes against \"terrorists\" but gave no details.",
+    "whyItMatters": "Israeli attacks have been near daily since Prime Minister Gadi Eisenkot took office vowing to end Hamas rule, despite the October 2025 ceasefire.",
     "sources": [
+      {
+        "name": "Al Jazeera",
+        "tier": 2,
+        "url": "https://www.aljazeera.com/news/2027/1/1/israeli-attacks-in-gaza-kill-13-including-two-children?traffic_source=rss",
+        "pole": "middle_eastern",
+        "publishedAt": "2027-01-01T08:36:29Z"
+      },
+      {
+        "name": "BBC",
+        "tier": 2,
+        "url": "https://www.bbc.co.uk/news/articles/cmzxx0gyj8k0o?at_medium=RSS&at_campaign=rss",
+        "pole": "western",
+        "publishedAt": "2027-01-01T11:03:29Z"
+      },
       {
         "name": "StreetInsider (via Google News)",
         "tier": 3,
@@ -21,11 +35,22 @@
         "pole": "western"
       }
     ],
-    "status": "unverified",
-    "eventConfidence": "unverified",
-    "confidence": "low",
-    "confidenceReason": "Neither article could be opened. Only the StreetInsider headline and a short search-feed excerpt of the Reuters copy on MSN were read. A tier 1-2 source on its own domain, or a second independent outlet, is missing.",
-    "lastUpdated": "2027-01-01T08:11:06Z",
-    "media": []
+    "eventConfidence": "verified",
+    "confidence": "medium",
+    "confidenceReason": "Al Jazeera and the BBC both report the attacks; their death tolls differ (15 and 13).",
+    "lastUpdated": "2027-01-01T11:25:11Z",
+    "media": [
+      {
+        "type": "image",
+        "url": "https://www.aljazeera.com/news/2027/1/1/israeli-attacks-in-gaza-kill-13-including-two-children?traffic_source=rss",
+        "thumbnail": "https://www.aljazeera.com/wp-content/uploads/2027/01/reuters_6b376524-1798792484.jpg?resize=1920%2C1440",
+        "caption": "Al Jazeera report on the Israeli attacks in Gaza",
+        "source": "Al Jazeera",
+        "width": 1920,
+        "height": 1440,
+        "format": "webp",
+        "bytes": 154504
+      }
+    ]
   }
 ]
