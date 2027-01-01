@@ -164,7 +164,10 @@ async function cmdPhotos(): Promise<number> {
   const { stories } = readJson<Chosen>(at('chosen.json'));
   const found: Record<string, FreePhoto[]> = {};
   const lines: string[] = [];
-  for (const { pick: p } of stories) {
+  // By importance: if Wikimedia keeps us waiting, the ones left on the map alone are the least.
+  const stop = Date.now() + 25 * 60_000;
+  for (const { pick: p } of [...stories].sort((a, b) => a.pick.rank - b.pick.rank)) {
+    if (Date.now() > stop) { console.log(`::warning::out of time for photos at ${p.id}`); break; }
     const list: FreePhoto[] = [];
     for (const q of p.photos) {
       if (list.length >= 6) break;

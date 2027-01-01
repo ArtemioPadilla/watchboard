@@ -56,6 +56,11 @@ describe('a story against the pages it cites', () => {
     const r = check(p, page(`${GOOD} The runoff vote took 13.2 mo of counting.`));
     expect('ok' in r && r.ok.noFigure).toBeFalsy();
   });
+  it('puts a dangling "at least" on the figure', () => {
+    const p = pick({ en: { ...pick().en, value: '51%', label: 'of the runoff vote, more than, against his rival' }, es: { ...pick().es, value: '51%', label: 'de los votos, más de' } });
+    const r = check(p);
+    expect(r).toMatchObject({ ok: { pick: { en: { value: '51%+', label: 'of the runoff vote, against his rival' }, es: { value: '51%+', label: 'de los votos' } } } });
+  });
   it('holds the lengths, the place and the two languages together', () => {
     expect(why(check(pick({ en: { ...pick().en, text: `${'Brazil gives Lula '.repeat(5)}.` } })))).toContain('en.text is');
     expect(why(check(pick({ lat: 48.8, lon: 2.3 })))).toContain('is not in Brazil');

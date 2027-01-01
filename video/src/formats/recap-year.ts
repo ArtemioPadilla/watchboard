@@ -166,12 +166,22 @@ const UNITS_ES: [RegExp, string][] = [[/\bmillion\b/i, 'millones'], [/\bmonths\b
 /** "13.2 months" and "16 of 20" count something the page may spell otherwise: then its number alone is looked for. */
 const numberOf = (v: string) => (/million|billion|mill|mil |%/i.test(v) ? v : v.match(/[\d.,]+/)?.[0] ?? v);
 
+/** "400 · people killed, at least, officials say" is no sentence on a card: the qualifier goes on the figure, "400+" or "~400". */
+function tidyFigure(t: { value?: string | null; label?: string | null }): void {
+  if (!t.value || !t.label || /[+~<>]/.test(t.value)) return;
+  const m = t.label.match(/,?\s*\b(?:(at least|more than|over|al menos|por lo menos|como mínimo|más de)|(about|around|nearly|almost|cerca de|casi|alrededor de|aproximadamente))(?=,|$)/i);
+  if (!m) return;
+  t.label = t.label.replace(m[0], '').replace(/^,\s*/, '');
+  t.value = m[1] ? t.value.replace(/\d[\d.,]*(?:\s?%)?/, '$&+') : `~${t.value}`;
+}
+
 const digits = (x: string) => (x.match(/\d+/g) ?? []).join('');
 
 /** What the session wrote against the pages it cites: the story as it may be told, or why not. */
 export function checkPick(raw: unknown, edition: RecapEdition, year: number, until: string, reads: ReadonlyMap<string, PageRead>, world: FeatureCollection): { ok: Verdict } | { problems: string[] } {
   const parsed = PickSchema.safeParse(raw);
   if (parsed.success) for (const lang of LANGS) parsed.data[lang].text = parsed.data[lang].text.trim().replace(/([^.?!…])$/, '$1.');
+  if (parsed.success) for (const lang of LANGS) tidyFigure(parsed.data[lang]);
   // "The same figure in both languages" was obeyed to the letter: "89 million" in Spanish.
   if (parsed.success && parsed.data.es.value) parsed.data.es.value = UNITS_ES.reduce((v, [en, es]) => v.replace(en, es), parsed.data.es.value);
   // "645 millones de personas".
@@ -215,7 +225,7 @@ export function checkPick(raw: unknown, edition: RecapEdition, year: number, unt
     const text = `${p.en.text} ${p.en.label ?? ''}`;
     const claim = SUPERLATIVES.find(([ours, theirs]) => ours.test(text) && !theirs.test(r.text));
     if (claim) { why.push(`${s.name}: does not say "${text.match(claim[0])![0]}"`); continue; }
-    const figure = !!p.en.value && LANGS.some((l) => saysFigure(p[l].value!, r.text, p[l].label) || (numberOf(p[l].value!) !== p[l].value && saysFigure(numberOf(p[l].value!), r.text, p[l].label)));
+    const figure = !!p.en.value && LANGS.some((l) => saysFigure(p[l].value!.replace(/[+~]/g, ''), r.text, p[l].label) || (numberOf(p[l].value!) !== p[l].value && saysFigure(numberOf(p[l].value!), r.text, p[l].label)));
     if (figure || !p.en.value) { told = { s, figure }; break; }
     why.push(`${s.name}: does not print ${p.en.value}`);
     told ??= { s, figure: false };
@@ -229,8 +239,8 @@ export function checkPick(raw: unknown, edition: RecapEdition, year: number, unt
 // ── What goes in ─────────────────────────────────────────────────────────────
 
 export const MAX_STORIES = 17;
-/** Room for the voice to be slower than the estimate, under Instagram's 90. */
-export const TARGET_SECONDS = 84;
+/** The estimate runs some 4 % long in English; `trim` cuts what the recorded voice does not fit under Instagram's 90. */
+export const TARGET_SECONDS = 88;
 
 /** The best of each month, then the best of the rest while they fit; in the order they happened. */
 export function choose(passed: readonly Verdict[], year: number, until: string, seconds: (v: readonly Verdict[]) => number): { chosen: Verdict[]; emptyMonths: string[] } {
@@ -245,7 +255,12 @@ export function choose(passed: readonly Verdict[], year: number, until: string, 
     // The first days of a month still running have no news of the year yet.
     else if (!until.startsWith(month) || Number(until.slice(8)) > 20) emptyMonths.push(month);
   }
-  for (const v of ranked) if (chosen.length < MAX_STORIES && other(v) && seconds([...chosen, v]) <= TARGET_SECONDS) chosen.push(v);
+  for (const v of ranked) {
+    if (!other(v)) continue;
+    // In order of importance: a lesser story does not get in because it is shorter.
+    if (chosen.length >= MAX_STORIES || seconds([...chosen, v]) > TARGET_SECONDS) break;
+    chosen.push(v);
+  }
   return { chosen: chosen.sort((a, b) => a.pick.date.localeCompare(b.pick.date)), emptyMonths };
 }
 
