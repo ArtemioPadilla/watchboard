@@ -2,11 +2,25 @@
   {
     "id": "israeli-strikes-kill-nine-gaza-health-officials-jan-1",
     "year": "Jan 1, 2027",
-    "title": "Israeli attacks kill 15 in Gaza, including two children",
+    "title": "Israeli attacks kill at least 18 in Gaza, hospital officials say",
     "type": "conflict.assault",
-    "detail": "Al Jazeera cites medical and Palestinian sources; rescuers cited by the BBC reported 13 dead. Shortly before midnight on Thursday, Dec 31, Israeli shelling of a home in Gaza City's Tuffah neighborhood killed seven members of one family, including two children. They were cousins of Al Jazeera correspondent Ibrahim el-Khalili. On Friday, a drone strike on a vehicle in the Nuseirat refugee camp killed three people, medics said, and soldiers shot dead a Palestinian in Jabalia. The Israeli military said it carried out two strikes against \"terrorists\" but gave no details.",
+    "detail": "CNN reports it was Gaza's highest daily toll since Prime Minister Gadi Eisenkot took office. Gaza's civil defense put the dead at 19, the EFE news agency reported; earlier counts ranged from 13 to 15. Shortly before midnight on Thursday, Dec 31, Israeli shelling of a home in Gaza City's Tuffah neighborhood killed seven members of one family, including two children. They were cousins of Al Jazeera correspondent Ibrahim el-Khalili. On Friday, a drone strike on a vehicle in the Nuseirat refugee camp killed three people, medics said, and soldiers shot dead a Palestinian in Jabalia. Deaths were also reported in Deir al-Balah and Khan Younis. The Israeli military told EFE it had targeted military objectives and would give details later.",
     "whyItMatters": "The deaths come despite the October 2025 ceasefire; the UN rights office said on Dec 31 that more than 1,800 Palestinians had been killed in Gaza since it took effect.",
     "sources": [
+      {
+        "name": "CNN",
+        "tier": 2,
+        "url": "https://bsky.app/profile/cnn.com/post/3n62l3h4ee62u",
+        "pole": "western",
+        "publishedAt": "2027-01-01T16:02:03Z"
+      },
+      {
+        "name": "El Comercio (EFE)",
+        "tier": 2,
+        "url": "https://elcomercio.pe/mundo/oriente-medio/israel-mata-a-19-gazaties-en-el-primer-dia-de-2027-el-maximo-desde-la-llegada-de-gadi-eisenkot-hamas-franja-de-gaza-ultimas-noticia/",
+        "pole": "western",
+        "publishedAt": "2027-01-01T15:59:35Z"
+      },
       {
         "name": "Al Jazeera",
         "tier": 2,
@@ -44,8 +58,8 @@
     ],
     "eventConfidence": "verified",
     "confidence": "medium",
-    "confidenceReason": "Al Jazeera and the BBC both report the attacks. Their tolls differ (15 and 13), and the Israeli military gave no details of its strikes.",
-    "lastUpdated": "2027-01-01T11:25:28Z",
+    "confidenceReason": "CNN, EFE, Al Jazeera and the BBC report the attacks. Tolls differ by source and time (18 from hospital officials, 19 from the civil defense, 13 and 15 earlier). The CNN article returned HTTP 451; only CNN's own post was read.",
+    "lastUpdated": "2027-01-01T17:56:32Z",
     "media": [
       {
         "type": "image",
