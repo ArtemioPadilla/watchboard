@@ -1,0 +1,39 @@
+{
+  "timestamp": "2027-01-01T21:12:08Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "cuba-crises"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 0,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://bsky.app/profile/aljazeera.com/post/3n62te4rbnl24",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPSFVCZ1d4U3R3VG1uUXJPbFItZmdDWkVtX2dBR2ZWVHVnUUp4OVltU2QyRF80WjNqeFdldkt6V1hMSHJaazI0TGRvTGlnZEY0NkpMclJzOFlmcjJxWUF1N0M1WVZxcWo1ZHEzLTlMT29seGlYb1U2U0Q0Vlp4Q2ptQ1VGQmM4c2pMazA3eUI0NVM2NVp5Vlh3Rkhtb1BQXzM0X0gzY2ozWHI4b0g1QVNF0gG0AUFVX3lxTE9OcFF4ckpjZ05HbzJDWGQxM3A3V1FFcjEwY2JVYm5CdWpNdjlTZHBCdENTaHdZMTRWZW1PenktQklaVC1fdk5kZDE3QzRZWGoxSnZyQlRXNTlmazliSnZmTHJyOVFqSHdQMG9oZm1NbXpicHRwRGRsNkdYMHF5ekVPVEpPNlNZcll1NnJ1MWVpZ3RLZHhrb2dtX2p6M05KMFNmRlpJWk1zaEFKeWFnWVJkSkRFQw?oc=5",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}

@@ -127,9 +127,9 @@
   {
     "id": "us-intelligence-did-not-assess-imminent-cuba-threat-before-strike-jan-1",
     "year": "Jan 1, 2027",
-    "title": "US intelligence did not assess an imminent Cuban threat before Trump's strike, AP reports",
+    "title": "US intelligence did not assess an imminent Cuban threat before Trump's strike",
     "type": "diplomacy.statement",
-    "detail": "US intelligence agencies have briefed Congress on Cuba's drone program, the Associated Press reported on Jan 1. In a separate account published on Dec 31, Reuters said the agencies had not determined that Cuba has a missile development program.",
+    "detail": "Four top intelligence officials described Cuba's drone program in a five-page letter dated Dec 31 to congressional intelligence leaders, Fox News reports. Cuba relies heavily on China to develop uncrewed systems, according to the declassified assessment. It has likely been testing unmanned surface and underwater vehicles for more than a year. The officials warned that Havana could put US persons, interests and property at risk if it saw its stability threatened. China's embassy said its cooperation is not directed at any third party. In a Dec 31 report, Reuters said the agencies had not determined that Cuba has a missile development program.",
     "whyItMatters": "President Donald Trump has presented Cuba's drone and missile program as a threat to justify the Dec 28 strikes.",
     "sources": [
       {
@@ -137,6 +137,20 @@
         "tier": 2,
         "url": "https://apnews.com/article/united-states-cuba-trump-b122dbcad8d8a49c6a1238245b3a7799",
         "pole": "western"
+      },
+      {
+        "name": "Al Jazeera",
+        "tier": 2,
+        "url": "https://www.aljazeera.com/news/2027/1/1/cuba-relying-on-china-to-develop-drones-us-intel-assessment-claims-report",
+        "pole": "middle_eastern",
+        "publishedAt": "2027-01-01T17:42:13Z"
+      },
+      {
+        "name": "Fox News",
+        "tier": 2,
+        "url": "https://www.foxnews.com/world/declassified-intelligence-reveals-cubas-aerial-maritime-drone-buildup-us-strikes",
+        "pole": "western",
+        "publishedAt": "2027-01-01T15:53:18Z"
       }
     ],
     "media": [
@@ -152,10 +166,9 @@
         "bytes": 51380
       }
     ],
-    "eventConfidence": "unverified",
-    "confidence": "medium",
-    "confidenceReason": "Facts are taken from AP's own post and link description; the article page could not be opened. The day of the briefing is not given, so the event is filed under the report's day.",
-    "lastUpdated": "2027-01-01T17:56:30Z",
-    "status": "unverified"
+    "eventConfidence": "verified",
+    "confidence": "high",
+    "confidenceReason": "Facts are taken from Al Jazeera's and Fox News's articles and from AP's own post; the AP article page was not opened. The letter is dated Dec 31 and was sent to lawmakers on Friday, Jan 1, per Al Jazeera.",
+    "lastUpdated": "2027-01-01T21:10:23Z"
   }
 ]
