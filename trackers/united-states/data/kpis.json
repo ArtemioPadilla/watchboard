@@ -155,11 +155,11 @@
     "label": "US National Debt",
     "value": "$40.90T",
     "color": "red",
-    "source": "US Treasury, Debt to the Penny, Dec 29, 2026",
+    "source": "US Treasury, Debt to the Penny, Dec 30, 2026",
     "contested": false,
     "trend": "up",
-    "deltaDetail": {"value":0.05,"direction":"up","period":"vs Dec 1, 2026"},
-    "lastUpdated": "2026-12-31",
+    "deltaDetail": {"value":0.05,"direction":"up","period":"vs Dec 2, 2026"},
+    "lastUpdated": "2027-01-01",
     "sourceUrl": "https://fiscaldata.treasury.gov/datasets/debt-to-the-penny/debt-to-the-penny"
   },
   {
@@ -192,7 +192,7 @@
       "direction": "down",
       "period": "vs Oct 2026"
     },
-    "lastUpdated": "2026-12-31",
+    "lastUpdated": "2027-01-01",
     "sourceUrl": "https://fred.stlouisfed.org/series/UNRATE"
   },
   {
@@ -226,7 +226,7 @@
       "direction": "up",
       "period": "vs Sep 2026"
     },
-    "lastUpdated": "2026-12-31",
+    "lastUpdated": "2027-01-01",
     "sourceUrl": "https://fred.stlouisfed.org/series/CPIAUCSL"
   },
   {
@@ -257,7 +257,8 @@
       "period": "vs the administration request"
     },
     "lastUpdated": "2026-12-31",
-    "sourceUrl": "https://www.foxnews.com/politics/trump-quietly-signs-sweeping-901b-defense-bill-bipartisan-senate-passage"
+    "sourceUrl": "https://www.foxnews.com/politics/trump-quietly-signs-sweeping-901b-defense-bill-bipartisan-senate-passage",
+    "static": true
   },
   {
     "id": "drug-overdose-deaths-2023",

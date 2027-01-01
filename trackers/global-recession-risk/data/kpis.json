@@ -110,7 +110,7 @@
     "source": "ECB deposit facility rate (ECB Data Portal), Dec 23, 2026",
     "contested": false,
     "trend": "up",
-    "lastUpdated": "2026-12-31",
+    "lastUpdated": "2027-01-01",
     "deltaDetail": {
       "value": 0.25,
       "direction": "up",
@@ -123,10 +123,13 @@
     "label": "US 10-Year Treasury Yield",
     "value": "5.06%",
     "color": "red",
-    "source": "U.S. Department of the Treasury, 2026-12-30",
+    "source": "US Treasury 10-year constant maturity (FRED), Dec 30, 2026",
     "contested": false,
     "delta": "-0.01 pp since Dec 29, +0.13 pp in 30 days, -0.18 pp in 90 days",
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2027-01-01",
+    "sourceUrl": "https://fred.stlouisfed.org/series/DGS10",
+    "deltaDetail": {"value":-0.01,"direction":"down","period":"vs Dec 2, 2026"},
+    "trend": "down"
   },
   {
     "id": "us-consumer-confidence",
