@@ -39,6 +39,7 @@ const recapMeta: CalculateMetadataFunction<RecapPlan> = ({props}) => {
 // The same pictures, measured (cli.ts check).
 const BriefProbe: React.FC<BriefPlan> = (p) => <LayoutProbe><Brief {...p} /></LayoutProbe>;
 const DeepDiveProbe: React.FC<DeepPlan> = (p) => <LayoutProbe><DeepDive {...p} /></LayoutProbe>;
+const RecapProbe: React.FC<RecapPlan> = (p) => <LayoutProbe><Recap {...p} /></LayoutProbe>;
 
 export const FormatsRoot: React.FC = () => (
   <>
@@ -47,5 +48,6 @@ export const FormatsRoot: React.FC = () => (
     <Composition id="Recap" component={Recap} defaultProps={RecapPlanSchema.parse(recapFixture)} calculateMetadata={recapMeta} durationInFrames={FPS * 80} fps={FPS} width={W} height={H} />
     <Composition id="BriefProbe" component={BriefProbe} defaultProps={BriefPlanSchema.parse(briefFixture)} calculateMetadata={briefMeta} durationInFrames={FPS * 30} fps={FPS} width={W} height={H} />
     <Composition id="DeepDiveProbe" component={DeepDiveProbe} defaultProps={DeepPlanSchema.parse(deepFixture)} calculateMetadata={deepMeta} durationInFrames={FPS * 70} fps={FPS} width={W} height={H} />
+    <Composition id="RecapProbe" component={RecapProbe} defaultProps={RecapPlanSchema.parse(recapFixture)} calculateMetadata={recapMeta} durationInFrames={FPS * 80} fps={FPS} width={W} height={H} />
   </>
 );

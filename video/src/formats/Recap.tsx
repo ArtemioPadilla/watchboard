@@ -81,7 +81,7 @@ const Body: React.FC<RecapPlan> = (plan) => {
       {slot === 'story' ? (
         <div style={{opacity: enter}}>
           <Stamp left={st.when ?? shortDate(st.date, plan.lang)} right={`${i}/${n}`} color={tint.accent} />
-          <Spoken text={st.text} highlight={st.highlight} words={segs[i].words.slice(segs[i].words.length - count(st.text))} t={t - voice[i]} top={336} color={st.tone === 'good' ? C.green : C.amber} />
+          <Spoken text={st.text} highlight={st.highlight} words={segs[i].words.slice(segs[i].words.length - count(st.text))} t={t - voice[i]} top={346} color={st.tone === 'good' ? C.green : C.amber} />
           {st.photo ? (
             <div style={{position: 'absolute', top: PHOTO.top, left: SAFE.left - 20, right: W - SAFE.right - 20, height: PHOTO.height, borderRadius: 14, overflow: 'hidden', opacity: photo, transform: `translateY(${(1 - photo) * 50}px)`, boxShadow: '0 30px 70px rgba(0,0,0,.7)'}}>
               {/* A portrait would lose its forehead and chin in a band this wide: it stands whole on a blur of itself. */}
@@ -94,9 +94,9 @@ const Body: React.FC<RecapPlan> = (plan) => {
         </div>
       ) : slot === 'hook' ? (
         <>
-          <div style={{position: 'absolute', top: plan.kicker ? 346 : 300, left: SAFE.left, fontFamily: FONT, fontWeight: 800, fontSize: 250, lineHeight: 0.95, letterSpacing: -12, color: C.ink}}>{plan.year}</div>
-          {plan.kicker ? <div style={{position: 'absolute', top: 302, left: SAFE.left + 8, fontFamily: MONO, fontWeight: 700, fontSize: 40, lineHeight: '48px', letterSpacing: 3, color: hue}}>{plan.kicker}</div> : null}
-          <Spoken text={plan.hook.say} highlight={plan.hook.highlight} words={segs[0].words} t={t - voice[0]} top={plan.kicker ? 610 : 560} size={72} color={hue} />
+          <div style={{position: 'absolute', top: plan.kicker ? 356 : 310, left: SAFE.left, fontFamily: FONT, fontWeight: 800, fontSize: 250, lineHeight: 0.95, letterSpacing: -12, color: C.ink}}>{plan.year}</div>
+          {plan.kicker ? <div style={{position: 'absolute', top: 312, left: SAFE.left + 8, fontFamily: MONO, fontWeight: 700, fontSize: 40, lineHeight: '48px', letterSpacing: 3, color: hue}}>{plan.kicker}</div> : null}
+          <Spoken text={plan.hook.say} highlight={plan.hook.highlight} words={segs[0].words} t={t - voice[0]} top={plan.kicker ? 620 : 570} size={72} color={hue} cover />
           <Wordmark top={1290} size={34} />
         </>
       ) : (
@@ -128,7 +128,7 @@ const yearAt = (plan: RecapPlan, k: number, a: number) => {
 const YearBar: React.FC<{plan: RecapPlan; at: number}> = ({plan, at}) => {
   const hue = plan.edition === 'good' ? C.green : C.amber;
   return (
-  <div style={{position: 'absolute', top: 222, left: SAFE.left, width: WIDTH, display: 'flex', gap: 6}}>
+  <div style={{position: 'absolute', top: 250, left: SAFE.left, width: WIDTH, display: 'flex', gap: 6}}>
     {[...MONTHS[plan.lang]].map((m, k) => {
       const fill = Math.max(0, Math.min(1, at - k));
       const now = at >= k && at < k + 1;
@@ -146,7 +146,7 @@ const YearBar: React.FC<{plan: RecapPlan; at: number}> = ({plan, at}) => {
 };
 
 const Stamp: React.FC<{left: string; right: string; color: string}> = ({left, right, color}) => (
-  <div style={{position: 'absolute', top: 284, left: SAFE.left, width: WIDTH, display: 'flex', alignItems: 'center', gap: 14, fontFamily: MONO, fontWeight: 700, fontSize: 34, lineHeight: '42px', letterSpacing: 2}}>
+  <div style={{position: 'absolute', top: 296, left: SAFE.left, width: WIDTH, display: 'flex', alignItems: 'center', gap: 14, fontFamily: MONO, fontWeight: 700, fontSize: 34, lineHeight: '42px', letterSpacing: 2}}>
     <span style={{width: 16, height: 16, borderRadius: 8, background: color, boxShadow: `0 0 14px ${color}`}} />
     <span style={{color: C.ink}}>{left}</span>
     <span style={{color: C.mute, marginLeft: 'auto', fontSize: 28}}>{right}</span>
@@ -154,7 +154,7 @@ const Stamp: React.FC<{left: string; right: string; color: string}> = ({left, ri
 );
 
 /** The sentence, whole from the start so it can be read ahead; each word lights as it is said. */
-const Spoken: React.FC<{text: string; highlight?: string; words: Word[]; t: number; top: number; size?: number; color: string}> = ({text, highlight, words, t, top, size, color}) => {
+const Spoken: React.FC<{text: string; highlight?: string; words: Word[]; t: number; top: number; size?: number; color: string; /** The opening is the cover the apps show: whole and bright from its first frame. */ cover?: boolean}> = ({text, highlight, words, t, top, size, color, cover}) => {
   const list = text.split(/\s+/).filter(Boolean);
   const px = size ?? (text.length <= 44 ? 86 : text.length <= 62 ? 78 : text.length <= 82 ? 68 : 60);
   const at = highlight ? text.indexOf(highlight) : -1;
@@ -165,7 +165,7 @@ const Spoken: React.FC<{text: string; highlight?: string; words: Word[]; t: numb
         const from = text.indexOf(w, pos);
         pos = from + w.length;
         const hot = at >= 0 && from >= at && from < at + highlight!.length;
-        const said = words[k] ? t >= words[k].s - 0.05 : true;
+        const said = cover || !words[k] ? true : t >= words[k].s - 0.05;
         return (
           <span key={k} style={{color: hot ? color : C.ink, opacity: said ? 1 : 0.62}}>
             {w}{k < list.length - 1 ? ' ' : ''}
@@ -224,7 +224,7 @@ const underText = (y: number, slot: string) => (slot === 'hook' ? y < 850 || (y 
 
 const Outro: React.FC<{plan: RecapPlan; t: number; t0: number}> = ({plan, t, t0}) => (
   <>
-    <div style={{position: 'absolute', top: 310, left: SAFE.left, width: WIDTH, opacity: reveal(t, t0 + 0.1, 0.4)}}>
+    <div style={{position: 'absolute', top: 320, left: SAFE.left, width: WIDTH, opacity: reveal(t, t0 + 0.1, 0.4)}}>
       <div style={{fontFamily: MONO, fontWeight: 700, fontSize: 32, letterSpacing: 2, color: plan.edition === 'good' ? C.green : C.amber}}>{plan.outro.title}</div>
       <div style={{marginTop: 16, display: 'flex', flexWrap: 'wrap', gap: '6px 30px', fontFamily: FONT, fontWeight: 800, fontSize: 58, lineHeight: 1.1, letterSpacing: -2, color: C.ink}}>
         {plan.outro.open.map((x, k) => (

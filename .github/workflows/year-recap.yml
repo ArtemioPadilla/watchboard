@@ -1,0 +1,598 @@
+name: Year recap
+
+# The recap of the year and the one of its good news, each in English and in
+# Spanish, made without a person (ADR-0007, docs/guide/video.md):
+#
+#    3 December   a rehearsal: everything but publishing, sent to the private chat
+#   30 December   the draft: kept as an artifact, sent to the private chat, and
+#                 an issue opened that stops it when it is closed
+#   31 December   a reminder with what happened since; then it publishes itself,
+#                 the year first and the good news three hours later
+#
+# A cron of GitHub's may be late or never come, and this runs on one day of the
+# year, so the draft and the publication have a second time. Each does nothing
+# when the first did its work (the draft's artifact, the post's record on main).
+
+on:
+  schedule:
+    - cron: '7 9 3 12 *'     # rehearsal
+    - cron: '7 8 30 12 *'    # draft
+    - cron: '7 15 30 12 *'   # draft, if the first is missing
+    - cron: '23 13 31 12 *'  # reminder
+    - cron: '41 17 31 12 *'  # publish the year
+    - cron: '41 20 31 12 *'  # publish the good news, and the year if it is missing
+    - cron: '41 23 31 12 *'  # whatever is missing
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'rehearsal: make both, publish nothing. draft: also open the issues. remind. publish: post the drafts of main'
+        type: choice
+        options: [rehearsal, draft, remind, publish]
+        default: rehearsal
+      edition:
+        description: 'Which of the two'
+        type: choice
+        options: [both, year, good]
+        default: both
+      year:
+        description: 'The year, e.g. 2026 (default: the one that is ending or has just ended)'
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+env:
+  CLAUDE_CODE_DISABLE_CLAUDE_MDS: '1'
+
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      mode: ${{ steps.what.outputs.mode }}
+      editions: ${{ steps.what.outputs.editions }}
+      year: ${{ steps.what.outputs.year }}
+      until: ${{ steps.what.outputs.until }}
+    steps:
+      - name: What to do today
+        id: what
+        env:
+          CRON: ${{ github.event.schedule }}
+          INPUT_MODE: ${{ inputs.mode }}
+          INPUT_EDITION: ${{ inputs.edition }}
+          INPUT_YEAR: ${{ inputs.year }}
+          REF: ${{ github.ref }}
+        run: |
+          editions='["year","good"]'
+          case "$CRON" in
+            '') mode="${INPUT_MODE:-rehearsal}" ;;
+            '7 9 3 12 *') mode=rehearsal ;;
+            '7 8 30 12 *'|'7 15 30 12 *') mode=draft ;;
+            '23 13 31 12 *') mode=remind ;;
+            '41 17 31 12 *') mode=publish; editions='["year"]' ;;
+            '41 20 31 12 *'|'41 23 31 12 *') mode=publish ;;
+            *) echo "::error::unknown cron $CRON"; exit 1 ;;
+          esac
+          case "${INPUT_EDITION:-both}" in year) editions='["year"]' ;; good) editions='["good"]' ;; esac
+          # In the first week of January the year that has just ended is still the one.
+          year="${INPUT_YEAR:-$(date -u -d '7 days ago' +%Y)}"
+          [[ "$year" =~ ^20[0-9]{2}$ ]] || { echo "::error::not a year: $year"; exit 1; }
+          until=$(date -u +%F)
+          if [[ "$until" > "$year-12-31" ]]; then until="$year-12-31"; fi
+          [[ "$until" == "$year"-* ]] || { echo "::error::$year has not begun"; exit 1; }
+          if [ "$mode" != rehearsal ] && [ "$REF" != refs/heads/main ]; then echo "::error::$mode runs on main only"; exit 1; fi
+          { echo "mode=$mode"; echo "editions=$editions"; echo "year=$year"; echo "until=$until"; } >> "$GITHUB_OUTPUT"
+          echo "$mode · $editions · $year up to $until" | tee -a "$GITHUB_STEP_SUMMARY"
+
+  make:
+    needs: setup
+    if: needs.setup.outputs.mode == 'rehearsal' || needs.setup.outputs.mode == 'draft'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read   # is there a draft already
+      issues: write   # the one that stops it
+    timeout-minutes: 200
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        edition: ${{ fromJSON(needs.setup.outputs.editions) }}
+    env:
+      EDITION: ${{ matrix.edition }}
+      MODE: ${{ needs.setup.outputs.mode }}
+      YEAR: ${{ needs.setup.outputs.year }}
+      UNTIL: ${{ needs.setup.outputs.until }}
+      NE_DIR: ${{ github.workspace }}/.cache/natural-earth
+      KOKORO_DIR: ${{ github.workspace }}/.cache/kokoro
+      QWEN_DIR: ${{ github.workspace }}/.cache/qwen
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Is the draft made already
+        id: have
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$MODE" = draft ] && [ -n "$(bash scripts/ci/recap-draft.sh run "$EDITION" "$YEAR")" ]; then
+            echo "::notice::the draft is there: nothing to do"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Install ffmpeg
+        if: steps.have.outputs.skip != 'true'
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            video/package-lock.json
+
+      - name: Install dependencies
+        if: steps.have.outputs.skip != 'true'
+        run: |
+          npm ci
+          (cd video && npm ci --legacy-peer-deps)
+
+      - name: What there is to choose from
+        id: candidates
+        if: steps.have.outputs.skip != 'true'
+        run: |
+          (cd video && npx tsx src/formats/recap-cli.ts candidates --edition "$EDITION" --year "$YEAR" --until "$UNTIL")
+          bash scripts/ci/set-output-file.sh rules "video/output/recap/$EDITION/pick-prompt.txt"
+
+      - name: Snapshot before the editor
+        id: confine_pick
+        if: steps.have.outputs.skip != 'true'
+        run: npx --yes tsx@4 scripts/ci/confine-agent-writes.ts snapshot --state "$RUNNER_TEMP/confine-pick.json" --allow "video/output/recap/$EDITION/picks.json"
+
+      # The judge reads what it left, and says so when there is nothing.
+      - name: Choose and write the stories (Claude)
+        id: pick
+        if: steps.have.outputs.skip != 'true'
+        continue-on-error: true
+        timeout-minutes: 45
+        uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23 # v1
+        with:
+          github_token: ${{ github.token }}
+          allowed_bots: "github-actions[bot]"
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          show_full_output: false
+          claude_args: >-
+            --allowedTools "Read,Edit(/video/output/recap/${{ matrix.edition }}/picks.json),WebSearch,WebFetch" --disallowedTools "Read(//proc/**)"
+            --max-turns 220 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-6' }}
+          prompt: |
+            Work alone: no sub-agents or background tasks, and read no file of the repository other than those named below.
+
+            ${{ steps.candidates.outputs.rules }}
+
+      - name: Confine the editor's writes
+        if: ${{ !cancelled() && steps.confine_pick.outcome == 'success' }}
+        env:
+          CONFINE_SHA: ${{ steps.confine_pick.outputs.sha }}
+          CONFINE_CHECKER: ${{ steps.confine_pick.outputs.checker }}
+        run: |
+          echo "$CONFINE_CHECKER  $RUNNER_TEMP/confine-pick.json.mjs" | sha256sum --check --status
+          node "$RUNNER_TEMP/confine-pick.json.mjs" check --state "$RUNNER_TEMP/confine-pick.json" --sha "$CONFINE_SHA" --allow "video/output/recap/$EDITION/picks.json"
+
+      - name: Check every story against its pages
+        id: judge
+        if: steps.have.outputs.skip != 'true'
+        run: |
+          rc=0
+          (cd video && npx tsx src/formats/recap-cli.ts judge --edition "$EDITION" --year "$YEAR" --until "$UNTIL") > judge.txt || rc=$?
+          { echo "### First check ($EDITION)"; echo '```'; cat judge.txt; echo '```'; } | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ "$rc" -eq 3 ]; then
+            echo "again=true" >> "$GITHUB_OUTPUT"
+            bash scripts/ci/set-output-file.sh rules "video/output/recap/$EDITION/repair-prompt.txt"
+          elif [ "$rc" -ne 0 ]; then exit "$rc"; fi
+
+      - name: Snapshot before the second session
+        id: confine_mend
+        if: steps.judge.outputs.again == 'true'
+        run: npx --yes tsx@4 scripts/ci/confine-agent-writes.ts snapshot --state "$RUNNER_TEMP/confine-mend.json" --allow "video/output/recap/$EDITION/picks.json"
+
+      - name: Mend what did not pass (Claude)
+        id: mend
+        if: steps.judge.outputs.again == 'true'
+        continue-on-error: true
+        timeout-minutes: 30
+        uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23 # v1
+        with:
+          github_token: ${{ github.token }}
+          allowed_bots: "github-actions[bot]"
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          show_full_output: false
+          claude_args: >-
+            --allowedTools "Read,Edit(/video/output/recap/${{ matrix.edition }}/picks.json),WebSearch,WebFetch" --disallowedTools "Read(//proc/**)"
+            --max-turns 140 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-6' }}
+          prompt: |
+            Work alone: no sub-agents or background tasks, and read no file of the repository other than those named below.
+
+            ${{ steps.judge.outputs.rules }}
+
+      - name: Confine the second session's writes
+        if: ${{ !cancelled() && steps.confine_mend.outcome == 'success' }}
+        env:
+          CONFINE_SHA: ${{ steps.confine_mend.outputs.sha }}
+          CONFINE_CHECKER: ${{ steps.confine_mend.outputs.checker }}
+        run: |
+          echo "$CONFINE_CHECKER  $RUNNER_TEMP/confine-mend.json.mjs" | sha256sum --check --status
+          node "$RUNNER_TEMP/confine-mend.json.mjs" check --state "$RUNNER_TEMP/confine-mend.json" --sha "$CONFINE_SHA" --allow "video/output/recap/$EDITION/picks.json"
+
+      - name: The stories that are told, and photos to choose from
+        id: photos
+        if: steps.have.outputs.skip != 'true'
+        run: |
+          cli() { (cd video && npx tsx src/formats/recap-cli.ts "$@" --edition "$EDITION" --year "$YEAR" --until "$UNTIL"); }
+          rc=0
+          cli judge --final > judge.txt || rc=$?
+          { echo "### Last check ($EDITION)"; echo '```'; cat judge.txt; echo '```'; } | tee -a "$GITHUB_STEP_SUMMARY"
+          [ "$rc" -eq 0 ] || { echo "::error::too few stories pass their check"; exit 1; }
+          cli photos
+          bash scripts/ci/set-output-file.sh rules "video/output/recap/$EDITION/photo-prompt.txt"
+
+      - name: Snapshot before the photo editor
+        id: confine_photos
+        if: steps.have.outputs.skip != 'true'
+        run: npx --yes tsx@4 scripts/ci/confine-agent-writes.ts snapshot --state "$RUNNER_TEMP/confine-photos.json" --allow "video/output/recap/$EDITION/photo-picks.json"
+
+      # Without its answer every story is told on the map.
+      - name: Choose the photos (Claude)
+        id: photo_pick
+        if: steps.have.outputs.skip != 'true'
+        continue-on-error: true
+        timeout-minutes: 15
+        uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23 # v1
+        with:
+          github_token: ${{ github.token }}
+          allowed_bots: "github-actions[bot]"
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          show_full_output: false
+          claude_args: >-
+            --allowedTools "Read,Edit(/video/output/recap/${{ matrix.edition }}/photo-picks.json)" --disallowedTools "Read(//proc/**)"
+            --max-turns 50 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-6' }}
+          prompt: |
+            Work alone: no sub-agents or background tasks, and read no file of the repository other than those named below.
+
+            ${{ steps.photos.outputs.rules }}
+
+      - name: Confine the photo editor's writes
+        if: ${{ !cancelled() && steps.confine_photos.outcome == 'success' }}
+        env:
+          CONFINE_SHA: ${{ steps.confine_photos.outputs.sha }}
+          CONFINE_CHECKER: ${{ steps.confine_photos.outputs.checker }}
+        run: |
+          echo "$CONFINE_CHECKER  $RUNNER_TEMP/confine-photos.json.mjs" | sha256sum --check --status
+          node "$RUNNER_TEMP/confine-photos.json.mjs" check --state "$RUNNER_TEMP/confine-photos.json" --sha "$CONFINE_SHA" --allow "video/output/recap/$EDITION/photo-picks.json"
+
+      # The files and keys of video-formats.yml, which fetch and check them.
+      - name: Restore pinned maps and voice model
+        if: steps.have.outputs.skip != 'true'
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            .cache/natural-earth
+            .cache/kokoro
+          key: video-formats-assets-ne-v5.1.2-kokoro-v1.0
+
+      - name: Restore the Spanish narrator
+        if: steps.have.outputs.skip != 'true'
+        continue-on-error: true
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .cache/qwen
+          key: video-formats-narrator-qwen3-tts-fd4b2543-whisper-536b0662
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        if: steps.have.outputs.skip != 'true'
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: video/src/formats/requirements-tts.txt
+
+      - name: Maps, photos and plans
+        if: steps.have.outputs.skip != 'true'
+        run: |
+          cd video
+          npx tsx src/formats/cli.ts fetch-assets --geo-dir "$NE_DIR" --kokoro-dir "$KOKORO_DIR"
+          npx tsx src/formats/recap-cli.ts plans --edition "$EDITION" --year "$YEAR" --until "$UNTIL" --geo-dir "$NE_DIR"
+
+      # Without him the Spanish one is read by Kokoro, and the message says so.
+      - name: Get the Spanish narrator (sha256-checked)
+        id: narrator
+        if: steps.have.outputs.skip != 'true'
+        continue-on-error: true
+        timeout-minutes: 12
+        run: |
+          python -m venv "$RUNNER_TEMP/narrator"
+          "$RUNNER_TEMP/narrator/bin/pip" install --quiet --extra-index-url https://download.pytorch.org/whl/cpu -r video/src/formats/requirements-tts-es.txt
+          (cd video && npx tsx src/formats/cli.ts fetch-assets --qwen-dir "$QWEN_DIR")
+          echo "python=$RUNNER_TEMP/narrator/bin/python" >> "$GITHUB_OUTPUT"
+
+      - name: Voices, render and check
+        if: steps.have.outputs.skip != 'true'
+        env:
+          QWEN_PYTHON: ${{ steps.narrator.outputs.python }}
+        run: |
+          python -m pip install --quiet -r video/src/formats/requirements-tts.txt
+          KOKORO_PYTHON="$(command -v python)"; export KOKORO_PYTHON
+          export RENDER_CONCURRENCY=100%
+          cd video
+          npx remotion browser ensure
+          mkdir -p output/recap/draft
+          for lang in en es; do
+            dir="output/recap/$EDITION/$lang"
+            npx tsx src/formats/cli.ts voice --dir "$dir"
+            npx tsx src/formats/recap-cli.ts trim --edition "$EDITION" --year "$YEAR" --until "$UNTIL" --dir "$dir"
+            npx tsx src/formats/cli.ts render --dir "$dir" --out "$dir/raw.mp4"
+            npx tsx src/formats/cli.ts finish --dir "$dir" --in "$dir/raw.mp4" --out "output/recap/draft/$lang.mp4" --name "recap $EDITION ($lang)"
+            npx tsx src/formats/cli.ts check --dir "$dir" --in "output/recap/draft/$lang.mp4" --name "recap $EDITION ($lang)"
+            # What the posts need of the plan: not its maps.
+            jq '{year, edition, lang, stories: [.stories[] | {id, date, text, source, figure}]}' "$dir/plan.json" > "output/recap/draft/$lang.json"
+          done
+
+      - name: Open the issue that stops it
+        id: issue
+        if: steps.have.outputs.skip != 'true' && env.MODE == 'draft'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          name="El $YEAR, mes a mes"; at="17:41 UTC (11:41 en Ciudad de México)"
+          if [ "$EDITION" = good ]; then name="Las buenas noticias del $YEAR"; at="20:41 UTC (14:41 en Ciudad de México)"; fi
+          {
+            echo "El video **$name** se publica solo el 31 de diciembre de $YEAR, desde las $at, en todas las cuentas."
+            echo
+            echo "**Para que no salga, cierra esta incidencia.** Si sigue abierta, sale."
+            echo
+            jq -r '.stories[] | "- \(.date): \(.text) ([\(.source.name)](\(.source.url)))"' video/output/recap/draft/es.json
+            echo
+            echo "Los dos videos están en el chat privado y en [esta ejecución]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID)."
+          } > issue.md
+          url=$(gh issue create --repo "$GITHUB_REPOSITORY" --title "Recap $YEAR: $name (se publica el 31 de diciembre)" --body-file issue.md)
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+          jq -n --arg year "$YEAR" --arg edition "$EDITION" --arg until "$UNTIL" --arg issue "${url##*/}" '$ARGS.named' > video/output/recap/draft/draft.json
+
+      - name: Keep the working files
+        if: ${{ !cancelled() && steps.have.outputs.skip != 'true' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: year-recap-working-${{ matrix.edition }}
+          path: |
+            video/output/recap/${{ matrix.edition }}/*.json
+            video/output/recap/${{ matrix.edition }}/*.md
+            video/output/recap/${{ matrix.edition }}/*/qa.md
+            video/output/recap/${{ matrix.edition }}/*/voice-fallback.txt
+          if-no-files-found: ignore
+          retention-days: 30
+
+      - name: Send both videos to the private chat
+        if: steps.have.outputs.skip != 'true'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+          TELEGRAM_CHANNEL_ID_ES: ${{ secrets.TELEGRAM_CHANNEL_ID_ES }}
+          STOP: ${{ steps.issue.outputs.url }}
+        run: |
+          npx tsx scripts/year-recap-post.ts preview --dir video/output/recap/draft ${STOP:+--stop "$STOP"} --publishes '31 de diciembre'
+          if [ -s "video/output/recap/$EDITION/es/voice-fallback.txt" ]; then
+            bash scripts/ci/ops-alert.sh "🎙️ El recap en español salió con la voz suplente."
+          fi
+
+      # Last: the publication takes this artifact, and only a draft its owner was sent is one.
+      - name: Keep the videos
+        if: steps.have.outputs.skip != 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: year-recap-${{ needs.setup.outputs.mode }}-${{ matrix.edition }}
+          path: video/output/recap/draft/
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Say that it failed
+        if: failure() || cancelled()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STOP: ${{ steps.issue.outputs.url }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+        run: |
+          if [ -n "$STOP" ]; then gh issue close "$STOP" --comment "El borrador no quedó completo: este no se publica." || true; fi
+          bash scripts/ci/ops-alert.sh "🎬 El recap $YEAR ($EDITION, $MODE) no se pudo hacer: míralo en la ejecución. Sin borrador no se publica nada."
+
+  remind:
+    needs: setup
+    if: needs.setup.outputs.mode == 'remind'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+      issues: read
+    timeout-minutes: 10
+    env:
+      YEAR: ${{ needs.setup.outputs.year }}
+      UNTIL: ${{ needs.setup.outputs.until }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            video/package-lock.json
+      - name: Install dependencies
+        run: |
+          npm ci
+          (cd video && npm ci --legacy-peer-deps)
+      - name: What goes out today, and what it does not have
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+        run: |
+          msg="🎬 Hoy se publican los recaps de $YEAR."
+          for e in year good; do
+            dir="$RUNNER_TEMP/$e"
+            name="El año"; if [ "$e" = good ]; then name="Las buenas noticias"; fi
+            if ! bash scripts/ci/recap-draft.sh get "$e" "$YEAR" "$dir"; then msg="$msg"$'\n'"· $name: no hay borrador, no sale."; continue; fi
+            if [ "$(bash scripts/ci/recap-draft.sh state "$dir")" = open ]; then
+              msg="$msg"$'\n'"· $name: sale. Para pararlo, cierra $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/issues/$(jq -r .issue "$dir/draft.json")"
+            else
+              msg="$msg"$'\n'"· $name: lo paraste, no sale."
+            fi
+          done
+          from=$(date -u -d yesterday +%F)
+          news=$(cd video && npx tsx src/formats/recap-cli.ts since --edition year --year "$YEAR" --until "$UNTIL" --from "$from") || news=""
+          if [ -n "$news" ]; then msg="$msg"$'\n\n'"Lo más contado desde el borrador (no está en el video):"$'\n'"$news"; fi
+          bash scripts/ci/ops-alert.sh "$msg"
+
+  publish:
+    needs: setup
+    if: needs.setup.outputs.mode == 'publish'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write   # the post record, the release asset Meta reads
+      actions: read
+      issues: write     # closes the draft's issue once it is out
+    timeout-minutes: 45
+    # It commits its record to main, like every other poster.
+    concurrency:
+      group: main-commits
+      cancel-in-progress: false
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        edition: ${{ fromJSON(needs.setup.outputs.editions) }}
+    env:
+      EDITION: ${{ matrix.edition }}
+      YEAR: ${{ needs.setup.outputs.year }}
+      RECORD: public/_social/video-post-recap-${{ needs.setup.outputs.year }}${{ matrix.edition == 'good' && '-good' || '' }}.json
+      DRAFT: video/output/recap/draft
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: May it go out
+        id: go
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          no() { echo "::notice::$1"; echo "ok=false" >> "$GITHUB_OUTPUT"; exit 0; }
+          # A record, even a partial one, is never completed by a cron: the video is public somewhere.
+          if [ -f "$RECORD" ]; then no "already posted ($RECORD)"; fi
+          bash scripts/ci/recap-draft.sh get "$EDITION" "$YEAR" "$DRAFT" || no "there is no draft of $EDITION $YEAR"
+          [ "$(bash scripts/ci/recap-draft.sh state "$DRAFT")" = open ] || no "its issue is closed: stopped by the owner"
+          echo "ok=true" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        if: steps.go.outputs.ok == 'true'
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        if: steps.go.outputs.ok == 'true'
+        run: npm ci && sudo apt-get update && sudo apt-get install -y ffmpeg
+
+      - name: Host the video for Meta (release asset)
+        id: host_video
+        if: steps.go.outputs.ok == 'true'
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cp "$DRAFT/en.mp4" "$RUNNER_TEMP/watchboard-recap-$YEAR-$EDITION.mp4"
+          URL=$(npx tsx scripts/ci/host-release-asset.ts --file "$RUNNER_TEMP/watchboard-recap-$YEAR-$EDITION.mp4" --tag daily-video --keep 14)
+          echo "url=$URL" >> "$GITHUB_OUTPUT"
+
+      - name: Post in English
+        id: en
+        if: steps.go.outputs.ok == 'true'
+        continue-on-error: true
+        env:
+          BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
+          BLUESKY_PASSWORD: ${{ secrets.BLUESKY_PASSWORD }}
+          META_PAGE_ACCESS_TOKEN: ${{ secrets.META_PAGE_ACCESS_TOKEN }}
+          META_IG_USER_ID: ${{ vars.META_IG_USER_ID }}
+          META_FB_PAGE_ID: ${{ vars.META_FB_PAGE_ID }}
+          META_VIDEO_URL: ${{ steps.host_video.outputs.url }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+          TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+        run: |
+          rc=0
+          npx tsx scripts/year-recap-post.ts post en --dir "$DRAFT" --record "$RECORD" --telegram-caption "$RUNNER_TEMP/en.txt" || rc=$?
+          npx tsx scripts/telegram-video-post.ts "$DRAFT/en.mp4" --record "$RECORD" --caption-file "$RUNNER_TEMP/en.txt" || rc=$?
+          exit "$rc"
+
+      - name: Post in Spanish
+        id: es
+        if: steps.go.outputs.ok == 'true'
+        continue-on-error: true
+        env:
+          BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
+          BLUESKY_HANDLE_ES: ${{ secrets.BLUESKY_HANDLE_ES }}
+          BLUESKY_PASSWORD_ES: ${{ secrets.BLUESKY_PASSWORD_ES }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+          TELEGRAM_CHANNEL_ID_ES: ${{ secrets.TELEGRAM_CHANNEL_ID_ES }}
+          TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+        run: |
+          rc=0
+          npx tsx scripts/year-recap-post.ts post es --dir "$DRAFT" --record "$RECORD" --telegram-caption "$RUNNER_TEMP/es.txt" || rc=$?
+          npx tsx scripts/telegram-video-post.ts "$DRAFT/es.mp4" --record "$RECORD" --caption-file "$RUNNER_TEMP/es.txt" --channel es || rc=$?
+          exit "$rc"
+
+      - name: Commit the post record
+        id: commit_state
+        if: ${{ !cancelled() && steps.go.outputs.ok == 'true' }}
+        continue-on-error: true
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ ! -f "$RECORD" ]; then echo "::error::nothing was posted anywhere"; exit 1; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git add "$RECORD"
+          git commit -m "chore(video): post record of the $YEAR recap ($EDITION)"
+          PUSH_STATE_DETAIL="The $YEAR recap ($EDITION) is already posted — DO NOT re-run; commit by hand: $RECORD" \
+            bash scripts/ci/push-state.sh "year-recap-$YEAR-$EDITION" 5
+
+      - name: Say where it is, and close its issue
+        if: ${{ !cancelled() && steps.go.outputs.ok == 'true' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+          OUTCOMES: "inglés ${{ steps.en.outcome }}, español ${{ steps.es.outcome }}, registro ${{ steps.commit_state.outcome }}"
+        run: |
+          links=""
+          if [ -f "$RECORD" ]; then
+            links=$(jq -r '.posted | to_entries[] | "\(.key): \(.value.url)"' "$RECORD")
+            gh issue close "$(jq -r .issue "$DRAFT/draft.json")" --repo "$GITHUB_REPOSITORY" --comment "Publicado."$'\n\n'"$links" || echo "::warning::the issue could not be closed"
+          fi
+          if [[ "$OUTCOMES" == *failure* ]]; then
+            bash scripts/ci/ops-alert.sh "⚠️ Recap $YEAR ($EDITION): no salió en todas partes ($OUTCOMES). NO lo vuelvas a lanzar sin mirar el registro."$'\n'"${links:-No salió en ninguna.}"
+            exit 1
+          fi
+          bash scripts/ci/ops-alert.sh "✅ Recap $YEAR ($EDITION) publicado."$'\n'"$links"

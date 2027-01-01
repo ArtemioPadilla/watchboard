@@ -46,6 +46,7 @@ import { buildPrompt } from './prompt.js';
 import { BT709_TAGS, colorProblems } from './delivery.js';
 import { PACE, paceLines, paceReport, paceSamples } from './pace.js';
 import { coverProblems, layoutProblems, readingProblems, mediaProblems, qaLines, parseLoudness, sampleTimes, PROBE, type Problem, type TextBox } from './qa.js';
+import { RECAP_TIMING, REEL_MAX, RecapPlanSchema, recapNarration, recapTimeline, type RecapPlan } from './recap.js';
 import { SFX, passSamples, tickSamples, wav } from './sfx.js';
 import { ES_PROMPT, localizePlan, slotsOf } from './localize.js';
 import { pickBrief, pickDeepDive, pickProgress, progressEvents, BRIEF_MIN } from './select.js';
@@ -73,6 +74,13 @@ const writeJson = (p: string, v: unknown, pretty = true) => {
   writeFileSync(p, JSON.stringify(v, null, pretty ? 1 : 0) + '\n');
 };
 const today = () => opt('date') ?? new Date().toISOString().slice(0, 10);
+
+/** voice, render, finish and check also make the year recap, which recap-cli.ts plans. */
+type AnyPlan = Plan | RecapPlan;
+function loadAny(): AnyPlan {
+  const raw = readJson<{ format?: string }>(file('plan.json'));
+  return raw.format === 'recap' ? RecapPlanSchema.parse(raw) : loadPlan();
+}
 
 function loadPlan(): Plan {
   const raw = readJson<{ format?: string }>(file('plan.json'));
@@ -226,35 +234,35 @@ async function cmdAssets(): Promise<number> {
 
 // ── voice ────────────────────────────────────────────────────────────────────
 
-export function narrationOf(plan: Plan): string[] {
+export function narrationOf(plan: AnyPlan): string[] {
+  if (plan.format === 'recap') return recapNarration(plan);
   return plan.format === 'brief' ? [...plan.stories.map((s) => s.say), plan.outro.say] : plan.scenes.map((s) => s.say);
 }
 
 /** Kokoro voices per language and format. The Spanish one stands in for the narrator below: a man's voice too. */
-const VOICES = { en: { brief: 'af_heart', deepdive: 'am_michael' }, es: { brief: 'em_alex', deepdive: 'em_alex' } } as const;
+const VOICES = { en: { brief: 'af_heart', deepdive: 'am_michael', recap: 'af_heart' }, es: { brief: 'em_alex', deepdive: 'em_alex', recap: 'em_alex' } } as const;
 
 /**
  * The Spanish narrator (tts_qwen.py), when QWEN_PYTHON says where his
  * packages are. False when he could not read it all, or not in time: the cut
  * then goes out with Kokoro, and `voice-fallback.txt` says so to the workflow.
  */
-const NARRATOR_MINUTES = 16;
-function narrate(texts: string[], runDir: string): boolean {
+function narrate(texts: string[], runDir: string, minutes: number): boolean {
   const py = process.env.QWEN_PYTHON;
   rmSync(file('voice-fallback.txt'), { force: true });
   if (!py) return false;
   // His own pace: the 1.1 of VOICE_SPEED is for Kokoro's.
   writeJson(file('tts.json'), { voice: 'es-narrator', speed: 1, lang: 'es-419', segments: texts });
-  const r = spawnSync(py, ['-I', join(VIDEO_DIR, 'src', 'formats', 'tts_qwen.py'), file('tts.json'), runDir], { stdio: 'inherit', timeout: NARRATOR_MINUTES * 60_000, killSignal: 'SIGKILL' });
+  const r = spawnSync(py, ['-I', join(VIDEO_DIR, 'src', 'formats', 'tts_qwen.py'), file('tts.json'), runDir], { stdio: 'inherit', timeout: minutes * 60_000, killSignal: 'SIGKILL' });
   if (r.status === 0) return true;
-  const why = r.signal ? `not done in ${NARRATOR_MINUTES} minutes` : `exit ${r.status ?? r.error?.message}`;
+  const why = r.signal ? `not done in ${minutes} minutes` : `exit ${r.status ?? r.error?.message}`;
   console.log(`::warning::The Spanish narrator failed (${why}): this cut is read by Kokoro`);
   writeFileSync(file('voice-fallback.txt'), `${why}\n`);
   return false;
 }
 
 function cmdVoice(): number {
-  const plan = loadPlan();
+  const plan = loadAny();
   const texts = narrationOf(plan);
   if (flag('silent')) {
     plan.segments = texts.map((x) => estimateSegment(x));
@@ -263,10 +271,10 @@ function cmdVoice(): number {
     return 0;
   }
   // The Spanish narration in its own folder: the English cut may still be rendering from the other.
-  const run = plan.lang === 'es' ? `${PUBLIC_RUN}/es` : PUBLIC_RUN;
+  const run = plan.format === 'recap' ? `formats/recap-${plan.year}-${plan.edition}/${plan.lang}` : plan.lang === 'es' ? `${PUBLIC_RUN}/es` : PUBLIC_RUN;
   const runDir = join(VIDEO_DIR, 'public', run);
   mkdirSync(runDir, { recursive: true });
-  const narrated = plan.lang === 'es' && narrate(texts, runDir);
+  const narrated = plan.lang === 'es' && narrate(texts, runDir, plan.format === 'recap' ? 28 : 16);
   const voice = process.env.KOKORO_VOICE || VOICES[plan.lang][plan.format];
   if (!narrated) writeJson(file('tts.json'), { voice, speed: Number(process.env.KOKORO_SPEED || VOICE_SPEED), lang: plan.lang === 'es' ? 'es-419' : 'en-us', segments: texts });
   const py = process.env.KOKORO_PYTHON || 'python3';
@@ -318,24 +326,29 @@ function cmdLocalize(): number {
 
 // ── render / finish ──────────────────────────────────────────────────────────
 
-export function durationOf(plan: Plan): number {
-  const segs = plan.segments ?? narrationOf(plan).map((x) => estimateSegment(x));
-  return (plan.format === 'brief' ? briefTimeline(segs) : deepTimeline(segs)).total;
+const TIMELINE = { brief: briefTimeline, deepdive: deepTimeline, recap: recapTimeline } as const;
+const timelineOf = (plan: AnyPlan) => TIMELINE[plan.format](plan.segments ?? narrationOf(plan).map((x) => estimateSegment(x)));
+
+export function durationOf(plan: AnyPlan): number {
+  return timelineOf(plan).total;
 }
 
+const COMPOSITION = { brief: 'Brief', deepdive: 'DeepDive', recap: 'Recap' } as const;
+
 function cmdRender(): number {
-  const plan = loadPlan();
+  const plan = loadAny();
   const out = resolve(opt('out', join(dir, `${plan.format}.mp4`))!);
   if (!plan.segments) {
     console.error('::error::the plan has no narration segments — run the voice step (or voice --silent) first');
     return 1;
   }
-  const comp = plan.format === 'brief' ? 'Brief' : 'DeepDive';
+  const comp = COMPOSITION[plan.format];
   const cli = [
     'remotion', 'render', 'src/formats/index.ts', comp, out,
     `--props=${file('plan.json')}`,
     `--concurrency=${process.env.RENDER_CONCURRENCY || '50%'}`,
-    '--crf=18', '--log=error',
+    // The recap is twice as long, all photographs: at 18 it passes what Telegram takes.
+    `--crf=${plan.format === 'recap' ? 23 : 18}`, '--log=error',
     // Limited-range BT.709, converted from PNG frames (delivery.ts): Remotion's
     // default was full-range BT.601 (yuvj420p) with no transfer or primaries.
     // `finish` adds the transfer and primaries tags and checks all of them.
@@ -412,14 +425,18 @@ const H = 1920;
 // ── check ────────────────────────────────────────────────────────────────────
 
 /** The frames of a plan worth measuring: the first one, then three per story or scene. */
-export function checkTimes(plan: Plan): number[] {
-  const segs = plan.segments ?? narrationOf(plan).map((x) => estimateSegment(x));
-  const { starts } = plan.format === 'brief' ? briefTimeline(segs) : deepTimeline(segs);
+export function checkTimes(plan: AnyPlan): number[] {
+  const { starts } = timelineOf(plan);
   return [0, ...starts.slice(1).flatMap((end, k) => sampleTimes(starts[k], end))];
 }
 
 /** What a plan puts on screen to be read, and from when to when. */
-export function readTimes(plan: Plan): { text: string; from: number; to: number }[] {
+export function readTimes(plan: AnyPlan): { text: string; from: number; to: number }[] {
+  if (plan.format === 'recap') {
+    const { starts } = timelineOf(plan);
+    // The sentence is what the voice says; the figure is only read, once the map has arrived.
+    return plan.stories.flatMap((s, k) => (s.figure ? [{ text: `${s.figure.value} ${s.figure.label}`, from: starts[k + 1] + RECAP_TIMING.hop * 0.75 + 0.35, to: starts[k + 2] }] : []));
+  }
   const segs = plan.segments ?? narrationOf(plan).map((x) => estimateSegment(x));
   if (plan.format === 'brief') {
     const { starts, voice } = briefTimeline(segs);
@@ -469,7 +486,7 @@ export function colourBehind(frame: Uint8Array, box: TextBox, width = W, height 
 }
 
 /** Renders the sample frames through the probe compositions and returns what each one shows. */
-async function layoutFrames(plan: Plan): Promise<{ t: number; boxes: TextBox[] }[]> {
+async function layoutFrames(plan: AnyPlan): Promise<{ t: number; boxes: TextBox[] }[]> {
   const { bundle } = await import('@remotion/bundler');
   const { openBrowser, renderStill, selectComposition } = await import('@remotion/renderer');
   const serveUrl = await bundle({ entryPoint: join(VIDEO_DIR, 'src', 'formats', 'index.ts'), publicDir: join(VIDEO_DIR, 'public') });
@@ -479,7 +496,7 @@ async function layoutFrames(plan: Plan): Promise<{ t: number; boxes: TextBox[] }
   const inputProps = plan as unknown as Record<string, unknown>;
   const out: { t: number; boxes: TextBox[] }[] = [];
   try {
-    const composition = await selectComposition({ serveUrl, id: plan.format === 'brief' ? 'BriefProbe' : 'DeepDiveProbe', inputProps, puppeteerInstance: browser, browserExecutable });
+    const composition = await selectComposition({ serveUrl, id: `${COMPOSITION[plan.format]}Probe`, inputProps, puppeteerInstance: browser, browserExecutable });
     for (const t of checkTimes(plan)) {
       const frame = Math.min(composition.durationInFrames - 1, Math.round(t * composition.fps));
       let boxes: TextBox[] | null = null;
@@ -527,7 +544,7 @@ function brightOf(frame: Uint8Array): number {
  * step: an unmeasured video is not a good one.
  */
 async function cmdCheck(): Promise<number> {
-  const plan = loadPlan();
+  const plan = loadAny();
   const input = resolve(opt('in')!);
   const texts = narrationOf(plan);
   const frames: { t: number; problems: Problem[] }[] = [];
@@ -541,6 +558,7 @@ async function cmdCheck(): Promise<number> {
   await attempt('the finished file', () => {
     const segs = plan.segments ?? [];
     if (segs.length !== texts.length || segs.some((s) => !s.file)) throw new Error('the plan has no recorded narration');
+    if (plan.format === 'recap' && durationOf(plan) > REEL_MAX) throw new Error(`it lasts ${durationOf(plan).toFixed(1)} s and Instagram takes ${REEL_MAX}`);
     frames.push({
       t: -1,
       problems: mediaProblems({

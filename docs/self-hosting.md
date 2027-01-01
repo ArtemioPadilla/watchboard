@@ -87,8 +87,8 @@ The table is generated from the source by `scripts/list-env-vars.ts`
 | `AUDIT_BY_MONTH` | CI scripts | `scripts/ci/kv-newsletter-audit.ts` |
 | `AWS_REGION` | CI scripts | `scripts/local-hourly.ts` |
 | `BEDROCK_MODEL` | CI scripts | `scripts/local-hourly.ts` |
-| `BLUESKY_HANDLE` | CI scripts | `scripts/bluesky-post.ts`, `scripts/post-video-social.ts` |
-| `BLUESKY_PASSWORD` | CI scripts | `scripts/bluesky-post.ts`, `scripts/post-video-social.ts` |
+| `BLUESKY_HANDLE` | CI scripts | `scripts/bluesky-post.ts`, `scripts/post-video-social.ts`, `scripts/year-recap-post.ts` |
+| `BLUESKY_PASSWORD` | CI scripts | `scripts/bluesky-post.ts`, `scripts/post-video-social.ts`, `scripts/year-recap-post.ts` |
 | `BOARD_BODY_FILE` | CI scripts | `scripts/story-queue.ts` |
 | `BOARD_FILE` | CI scripts | `scripts/story-queue.ts` |
 | `CLAUDE_MODEL` | CI scripts | `scripts/lib/model.ts` |
@@ -136,7 +136,7 @@ The table is generated from the source by `scripts/list-env-vars.ts`
 | `META_PAGE_ACCESS_TOKEN` | CI scripts | `scripts/check-video-destinations.ts`, `scripts/lib/meta-publish.ts` |
 | `META_VIDEO_URL` | CI scripts | `scripts/lib/meta-publish.ts` |
 | `NAME` | video render | `video/render.ts` |
-| `NATURAL_EARTH_DIR` | video render | `video/src/formats/cli.ts`, `video/src/formats/recap-make.ts` |
+| `NATURAL_EARTH_DIR` | video render | `video/src/formats/cli.ts`, `video/src/formats/recap-cli.ts`, `video/src/formats/recap-make.ts` |
 | `NEWSLETTER_FROM` | CI scripts | `scripts/newsletter/send.ts` |
 | `NEWSLETTER_POSTAL_ADDRESS` | CI scripts | `scripts/newsletter/build.ts`, `scripts/newsletter/send.ts` |
 | `NIGHTLY_STRUCTURED_OUTPUT` | CI scripts | `scripts/nightly-run-report.ts` |
@@ -166,10 +166,11 @@ The table is generated from the source by `scripts/list-env-vars.ts`
 | `SOCIAL_ES_ENABLED` | CI scripts | `scripts/generate-social-queue.ts` |
 | `STAMP_TODAY` | CI scripts | `scripts/stamp-provenance.ts` |
 | `STRUCTURED_OUTPUT` | CI scripts | `scripts/ci/structured-output.ts`, `scripts/ci/write-breaking-digest.ts`, `scripts/kpi-refresh-check.ts`, `scripts/ontology/statements-write.ts` |
-| `TELEGRAM_ALERT_CHAT_ID` | CI scripts | `scripts/notify-social-proposals.ts`, `scripts/telegram-channel.ts` |
-| `TELEGRAM_BOT_TOKEN` | CI scripts | `scripts/metrics/audience.ts`, `scripts/notify-social-proposals.ts`, `scripts/pin-intro.ts`, `scripts/repost-daily-telegram.ts`, `scripts/telegram-channel.ts` |
-| `TELEGRAM_CHANNEL_ID` | CI scripts | `scripts/metrics/audience.ts`, `scripts/notify-social-proposals.ts`, `scripts/repost-daily-telegram.ts`, `scripts/telegram-channel.ts` |
-| `TELEGRAM_CHANNEL_ID_ES` | CI scripts | `scripts/telegram-channel.ts` |
+| `TELEGRAM_ALERT_CHAT_ID` | CI scripts | `scripts/notify-social-proposals.ts`, `scripts/telegram-channel.ts`, `scripts/year-recap-post.ts` |
+| `TELEGRAM_API_BASE` | CI scripts | `scripts/year-recap-post.ts` |
+| `TELEGRAM_BOT_TOKEN` | CI scripts | `scripts/metrics/audience.ts`, `scripts/notify-social-proposals.ts`, `scripts/pin-intro.ts`, `scripts/repost-daily-telegram.ts`, `scripts/telegram-channel.ts`, `scripts/year-recap-post.ts` |
+| `TELEGRAM_CHANNEL_ID` | CI scripts | `scripts/metrics/audience.ts`, `scripts/notify-social-proposals.ts`, `scripts/repost-daily-telegram.ts`, `scripts/telegram-channel.ts`, `scripts/year-recap-post.ts` |
+| `TELEGRAM_CHANNEL_ID_ES` | CI scripts | `scripts/telegram-channel.ts`, `scripts/year-recap-post.ts` |
 | `TMPDIR` | CI scripts | `scripts/self-heal/cli.ts` |
 | `TRACKER_DRAFTS_PER_WEEK` | CI scripts | `scripts/story-queue.ts` |
 | `TRACKER_SLUG` | CI scripts | `scripts/ci/write-breaking-digest.ts`, `scripts/update-data.ts` |
