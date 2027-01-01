@@ -53,6 +53,13 @@ export function usable(json: unknown): FreePhoto[] {
   });
 }
 
+/** The strip of a landscape photo around the height the session gave, a little taller than the band: it moves slowly. */
+export function strip(width: number, height: number, y: unknown): { left: number; top: number; width: number; height: number } {
+  const h = Math.min(height, Math.round(width / 2.5));
+  const at = typeof y === 'number' && y >= 0 && y <= 100 ? y / 100 : 0.45;
+  return { left: 0, top: Math.round(Math.max(0, Math.min(height - h, height * at - h / 2))), width, height: h };
+}
+
 export const atWidth = (thumb: string, width: number): string => thumb.replace(/\/\d+px-/, `/${width}px-`);
 
 /** At 20 px on a band of 950 px, this many characters. */

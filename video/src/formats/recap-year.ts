@@ -286,7 +286,7 @@ export function frame(edition: RecapEdition, lang: Lang, year: number, open: str
 /** 0, 0 is how a session writes "the world": a point in the Gulf of Guinea. */
 export const nowhere = (p: Pick<RecapPick, 'lat' | 'lon' | 'country'>): boolean => !p.country && Math.abs(p.lat) < 0.5 && Math.abs(p.lon) < 0.5;
 
-export interface ChosenPhoto { src: string; credit: Record<Lang, string>; portrait?: boolean }
+export interface ChosenPhoto { src: string; credit: Record<Lang, string>; portrait?: boolean; at?: string }
 
 export function buildPlan(edition: RecapEdition, lang: Lang, year: number, asOf: string, open: string[], chosen: readonly Verdict[], photos: ReadonlyMap<string, ChosenPhoto>, world: FeatureCollection): RecapPlan {
   let month = '';
@@ -312,7 +312,7 @@ export function buildPlan(edition: RecapEdition, lang: Lang, year: number, asOf:
       cam: p.country ? keepClear(storyCam({ lon: p.lon, lat: p.lat }, feature), [[p.lon, p.lat]], photo ? 695 : 825, 660, photo ? 760 : 1080) : { lon: p.lon, lat: Math.max(-40, Math.min(40, p.lat)), scale: 620 },
       tone: edition === 'good' ? 'good' : 'news',
       ...(p.aroundTheMoon ? { moon: true } : {}),
-      ...(photo ? { photo: { src: photo.src, credit: photo.credit[lang], ...(photo.portrait ? { portrait: true } : {}) } } : {}),
+      ...(photo ? { photo: { src: photo.src, credit: photo.credit[lang], ...(photo.portrait ? { portrait: true } : {}), ...(photo.at ? { at: photo.at } : {}) } } : {}),
       source,
     };
   });

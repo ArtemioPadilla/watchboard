@@ -19,7 +19,7 @@ import { extractMeta } from '../../../scripts/lib/source-text.js';
 import { ROOT, TRACKERS_DIR, loadEvents } from './data.js';
 import { cropForCams, loadGeoSources } from './geo-crop.js';
 import { RecapPlanSchema } from './recap.js';
-import { atWidth, credit, searchUrl, usable, SHEET, type FreePhoto } from './recap-photos.js';
+import { atWidth, credit, searchUrl, usable, SHEET, strip, type FreePhoto } from './recap-photos.js';
 import { pathsOf, photoPrompt, pickPrompt, repairPrompt } from './recap-prompt.js';
 import { LANGS, PicksSchema, buildPlan, candidates, checkPick, choose, estimatedSeconds, leaveOut, nowhere, yearPage, type Candidate, type ChosenPhoto, type PageRead, type RecapEdition, type Verdict } from './recap-year.js';
 import { SFX, passSamples, tickSamples, wav } from './sfx.js';
@@ -220,7 +220,7 @@ async function cmdPhotos(): Promise<number> {
 async function photosOf(ids: string[]): Promise<Map<string, ChosenPhoto>> {
   const out = new Map<string, ChosenPhoto>();
   if (!existsSync(at('photo-picks.json')) || !existsSync(at('photo-candidates.json'))) return out;
-  let picks: Record<string, { n?: unknown; en?: unknown; es?: unknown } | null> = {};
+  let picks: Record<string, { n?: unknown; y?: unknown; en?: unknown; es?: unknown } | null> = {};
   try { picks = readJson(at('photo-picks.json')); } catch { console.log('::warning::photo-picks.json is not JSON: no photos'); }
   const found = readJson<Record<string, FreePhoto[]>>(at('photo-candidates.json'));
   const run = `formats/recap-${year}-${edition}`;
@@ -232,9 +232,15 @@ async function photosOf(ids: string[]): Promise<Map<string, ChosenPhoto>> {
     const caption = (v: unknown) => (typeof v === 'string' && v.length <= 30 && !/[<>]/.test(v) ? v : '');
     const res = await commons(atWidth(photo.thumb, photo.width > 1280 ? 1280 : 960)) ?? await commons(photo.thumb);
     const src = `${run}/${id}.jpg`;
-    const info = res && await sharp(Buffer.from(await res.arrayBuffer())).jpeg({ quality: 88 }).toFile(join(VIDEO_DIR, 'public', src)).catch(() => null);
+    const info = res && await (async () => {
+      const img = sharp(Buffer.from(await res.arrayBuffer()));
+      const { width = 0, height = 0 } = await img.metadata();
+      const portrait = width / height < 1.15;
+      await (portrait ? img : img.extract(strip(width, height, p.y))).jpeg({ quality: 88 }).toFile(join(VIDEO_DIR, 'public', src));
+      return { portrait };
+    })().catch(() => null);
     if (!info) { console.log(`[photos] ${id}: could not be downloaded`); continue; }
-    out.set(id, { src, credit: { en: credit(photo, caption(p.en), 'en'), es: credit(photo, caption(p.es), 'es') }, ...(info.width / info.height < 1.15 ? { portrait: true } : {}) });
+    out.set(id, { src, credit: { en: credit(photo, caption(p.en), 'en'), es: credit(photo, caption(p.es), 'es') }, ...(info.portrait ? { portrait: true, ...(typeof p.y === 'number' && p.y >= 0 && p.y <= 100 ? { at: `50% ${Math.round(p.y)}%` } : {}) } : {}) });
     await sleep(500);
   }
   return out;

@@ -86,8 +86,9 @@ Open every sheet and look. Choose the photo that shows the story's subject: that
 - None, only when every photo would mislead: the map tells the story alone.
 
 Write ONLY this JSON to ${p.photoPicks}, and stop. No sub-agents, no background tasks, no other file:
-{"<story id>":{"n":3,"en":"…","es":"…"},"<story id>":null}
+{"<story id>":{"n":3,"y":40,"en":"…","es":"…"},"<story id>":null}
 
+- y: how far down the photo the middle of what must be seen is, from 0 (top) to 100 (bottom): the strip is cut around it. For a person or an animal, the face.
 - en, es: what the photo shows, at most 24 characters in each language, from what its file says and you see. Empty when it is obvious.
 `.trim();
 }

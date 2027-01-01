@@ -4,7 +4,7 @@ import type { FeatureCollection } from 'geojson';
 import { describe, expect, it } from 'vitest';
 import { RecapPlanSchema, REEL_MAX, recapTimeline } from './recap';
 import { MAX_STORIES, TARGET_SECONDS, buildPlan, candidates, checkPick, choose, estimatedSeconds, frame, leaveOut, yearPage, type PageRead, type RecapPick, type Verdict } from './recap-year';
-import { atWidth, credit, usable, CREDIT_MAX } from './recap-photos';
+import { atWidth, credit, strip, usable, CREDIT_MAX } from './recap-photos';
 import { pathsOf, photoPrompt, pickPrompt, repairPrompt } from './recap-prompt';
 import type { TrackerEvent } from './data';
 
@@ -153,6 +153,12 @@ describe('the photos', () => {
     expect(usable(file({}, { Artist: { value: '' }, LicenseShortName: { value: 'CC0' } }))).toHaveLength(1);
     expect(usable({ error: {} })).toEqual([]);
     expect(atWidth(p.thumb, 1280)).toContain('/1280px-Lynx.jpg');
+  });
+  it('cuts the strip around the subject and inside the photo', () => {
+    expect(strip(1000, 800, 20)).toEqual({ left: 0, top: 0, width: 1000, height: 400 });
+    expect(strip(1000, 800, 60)).toMatchObject({ top: 280 });
+    expect(strip(1000, 800, 100)).toMatchObject({ top: 400 });
+    expect(strip(1000, 300, 'x')).toMatchObject({ top: 0, height: 300 });
   });
   it('credits author, year and licence within the band', () => {
     const [p] = usable(file());
