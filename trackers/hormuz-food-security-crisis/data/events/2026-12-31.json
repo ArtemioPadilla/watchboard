@@ -42,12 +42,19 @@
   {
     "id": "liberia-flagged-tanker-attacked-hormuz-two-indians-missing-dec-31",
     "year": "Dec 31, 2026",
-    "title": "Two Indian seafarers missing after tanker attack near Strait of Hormuz",
+    "title": "Three crew missing, two of them Indian, after tanker attack near Hormuz, India says",
     "type": "shipping",
     "active": true,
-    "detail": "India's Shipping Minister Sonowal reported the two missing after a Liberia-flagged oil tanker was attacked, according to ANI News on Dec 31, 2026. Deccan Herald reported that the tanker was carrying 13 Indians and that rescue operations were underway.",
+    "detail": "The Liberia-flagged very large crude carrier MT Al Faya, carrying 13 Indian seafarers, was struck by a projectile, Indian Shipping Minister Sarbananda Sonowal said. Three crew members are unaccounted for, including two Indians, while the rest remain on board. Sonowal said firefighting and search and rescue operations were underway. The tanker was heading toward Fujairah to transit the Strait of Hormuz.",
     "whyItMatters": "Indian seafarers have been caught in attacks near the strait before: a drone attack on a bulk carrier killed one on Dec 28.",
     "sources": [
+      {
+        "name": "The Express Tribune",
+        "tier": 2,
+        "url": "https://tribune.com.pk/story/2648403/2-indian-seafarers-missing-after-liberia-flagged-tanker-attacked-near-strait-of-hormuz",
+        "pole": "international",
+        "publishedAt": "2027-01-01T05:53:41Z"
+      },
       {
         "name": "Deccan Herald",
         "tier": 3,
@@ -74,10 +81,9 @@
         "bytes": 13587
       }
     ],
-    "confidence": "low",
-    "eventConfidence": "unverified",
-    "status": "unverified",
-    "confidenceReason": "Neither source could be read in full: the Deccan Herald page returned HTTP 403 (headline and description only) and the ANI News article did not open through its Google News link (headline only). They give no tanker name, attack date, attacker or position. The crew figures resemble the Dec 24 attack on MT Al Tarf off Shinas (13 Indians, two missing), but that tanker was reported as Nicaragua-flagged.",
+    "confidence": "medium",
+    "eventConfidence": "official_claim",
+    "confidenceReason": "The Express Tribune (tier 2, read in full) quotes India's shipping minister on the vessel, the strike and the missing crew. It also carries a UKMTO report of a tanker hit north of Sohar at 2256 GMT on Dec 31, which names no vessel and is timed after the first reports of the missing Indians, so it is not tied to this event. No attacker is identified.",
     "lastUpdated": "2027-01-01"
   }
 ]
