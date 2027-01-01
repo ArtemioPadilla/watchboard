@@ -87,8 +87,8 @@ The table is generated from the source by `scripts/list-env-vars.ts`
 | `AUDIT_BY_MONTH` | CI scripts | `scripts/ci/kv-newsletter-audit.ts` |
 | `AWS_REGION` | CI scripts | `scripts/local-hourly.ts` |
 | `BEDROCK_MODEL` | CI scripts | `scripts/local-hourly.ts` |
-| `BLUESKY_HANDLE` | CI scripts | `scripts/bluesky-post.ts`, `scripts/post-recap-once.ts`, `scripts/post-video-social.ts` |
-| `BLUESKY_PASSWORD` | CI scripts | `scripts/bluesky-post.ts`, `scripts/post-recap-once.ts`, `scripts/post-video-social.ts` |
+| `BLUESKY_HANDLE` | CI scripts | `scripts/bluesky-post.ts`, `scripts/post-video-social.ts` |
+| `BLUESKY_PASSWORD` | CI scripts | `scripts/bluesky-post.ts`, `scripts/post-video-social.ts` |
 | `BOARD_BODY_FILE` | CI scripts | `scripts/story-queue.ts` |
 | `BOARD_FILE` | CI scripts | `scripts/story-queue.ts` |
 | `CLAUDE_MODEL` | CI scripts | `scripts/lib/model.ts` |

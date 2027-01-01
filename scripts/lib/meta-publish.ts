@@ -12,13 +12,12 @@
  *     `pages_manage_posts` (Page video), reviewed;
  *   - a long-lived Page access token → META_PAGE_ACCESS_TOKEN.
  *
- * The Graph API does not accept a file upload for Reels: `video_url` must be
- * a public URL Meta's servers can fetch. daily-video.yml publishes the MP4 as
- * a GitHub release asset first (scripts/ci/host-release-asset.ts) and passes
- * that URL in META_VIDEO_URL.
+ * Instagram is sent the file itself (a resumable upload, `uploadReel`).
+ * Facebook fetches it: `file_url` must be public, so the workflow publishes
+ * the MP4 as a GitHub release asset first (scripts/ci/host-release-asset.ts)
+ * and passes that URL in META_VIDEO_URL.
  *
- * Reels constraints (Meta docs): MP4/MOV, H.264, 9:16, 3–90 s, ≤ 1 GB.
- * The daily brief is 1080×1920, ~25 s, ~12–20 MB — inside every limit.
+ * Reels constraints (Meta docs): MP4/MOV, H.264, 9:16, 3–90 s, ≤ 300 MB.
  */
 
 /** v21.0 expires on 21 Jan 2027 (Meta's changelog); v27.0 answers and is what the publishing docs use (30 Dec 2026). */
