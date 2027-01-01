@@ -53,6 +53,7 @@ const Body: React.FC<RecapPlan> = (plan) => {
   const landed = starts[i] + RECAP_TIMING.hop * 0.75;
   const photo = slot === 'story' && st.photo ? reveal(t, landed + 0.1, 0.4) : 0;
   const cy = MAP_CY - 130 * photo;
+  const hue = plan.edition === 'good' ? C.green : C.amber;
 
   return (
     <AbsoluteFill style={{backgroundColor: C.bg}}>
@@ -93,8 +94,9 @@ const Body: React.FC<RecapPlan> = (plan) => {
         </div>
       ) : slot === 'hook' ? (
         <>
-          <div style={{position: 'absolute', top: 300, left: SAFE.left, fontFamily: FONT, fontWeight: 800, fontSize: 250, lineHeight: 0.95, letterSpacing: -12, color: C.ink}}>{plan.year}</div>
-          <Spoken text={plan.hook.say} highlight={plan.hook.highlight} words={segs[0].words} t={t - voice[0]} top={560} size={72} color={C.amber} />
+          <div style={{position: 'absolute', top: plan.kicker ? 346 : 300, left: SAFE.left, fontFamily: FONT, fontWeight: 800, fontSize: 250, lineHeight: 0.95, letterSpacing: -12, color: C.ink}}>{plan.year}</div>
+          {plan.kicker ? <div style={{position: 'absolute', top: 302, left: SAFE.left + 8, fontFamily: MONO, fontWeight: 700, fontSize: 40, lineHeight: '48px', letterSpacing: 3, color: hue}}>{plan.kicker}</div> : null}
+          <Spoken text={plan.hook.say} highlight={plan.hook.highlight} words={segs[0].words} t={t - voice[0]} top={plan.kicker ? 610 : 560} size={72} color={hue} />
           <Wordmark top={1290} size={34} />
         </>
       ) : (
@@ -123,7 +125,9 @@ const yearAt = (plan: RecapPlan, k: number, a: number) => {
 };
 
 /** The twelve months, filled up to where the story is. */
-const YearBar: React.FC<{plan: RecapPlan; at: number}> = ({plan, at}) => (
+const YearBar: React.FC<{plan: RecapPlan; at: number}> = ({plan, at}) => {
+  const hue = plan.edition === 'good' ? C.green : C.amber;
+  return (
   <div style={{position: 'absolute', top: 222, left: SAFE.left, width: WIDTH, display: 'flex', gap: 6}}>
     {[...MONTHS[plan.lang]].map((m, k) => {
       const fill = Math.max(0, Math.min(1, at - k));
@@ -131,14 +135,15 @@ const YearBar: React.FC<{plan: RecapPlan; at: number}> = ({plan, at}) => (
       return (
         <div key={k} style={{flex: 1}}>
           <div style={{height: 7, borderRadius: 4, background: 'rgba(255,255,255,.18)', overflow: 'hidden'}}>
-            <div style={{width: `${(now ? Math.max(0.12, fill) : fill) * 100}%`, height: '100%', background: now ? C.amber : C.ink}} />
+            <div style={{width: `${(now ? Math.max(0.12, fill) : fill) * 100}%`, height: '100%', background: now ? hue : C.ink}} />
           </div>
-          <div style={{marginTop: 5, textAlign: 'center', fontFamily: MONO, fontWeight: 700, fontSize: 24, lineHeight: '26px', color: now ? C.amber : fill > 0 ? C.ink : C.mute}}>{m}</div>
+          <div style={{marginTop: 5, textAlign: 'center', fontFamily: MONO, fontWeight: 700, fontSize: 24, lineHeight: '26px', color: now ? hue : fill > 0 ? C.ink : C.mute}}>{m}</div>
         </div>
       );
     })}
   </div>
-);
+  );
+};
 
 const Stamp: React.FC<{left: string; right: string; color: string}> = ({left, right, color}) => (
   <div style={{position: 'absolute', top: 284, left: SAFE.left, width: WIDTH, display: 'flex', alignItems: 'center', gap: 14, fontFamily: MONO, fontWeight: 700, fontSize: 34, lineHeight: '42px', letterSpacing: 2}}>
@@ -214,13 +219,13 @@ const Moon: React.FC<{p: GeoProjection; t: number; t0: number; dur: number; from
   );
 };
 
-/** A pin under the wordmark or the closing lines makes both hard to read, so it is left out there. */
-const underText = (y: number, slot: string) => (slot === 'hook' ? y > 1262 && y < 1350 : y > 1160 && y < 1390);
+/** A pin under the opening words, the wordmark or the closing lines makes both hard to read, so it is left out there. */
+const underText = (y: number, slot: string) => (slot === 'hook' ? y < 850 || (y > 1262 && y < 1350) : y > 1160 && y < 1390);
 
 const Outro: React.FC<{plan: RecapPlan; t: number; t0: number}> = ({plan, t, t0}) => (
   <>
     <div style={{position: 'absolute', top: 310, left: SAFE.left, width: WIDTH, opacity: reveal(t, t0 + 0.1, 0.4)}}>
-      <div style={{fontFamily: MONO, fontWeight: 700, fontSize: 32, letterSpacing: 2, color: C.amber}}>{plan.outro.title}</div>
+      <div style={{fontFamily: MONO, fontWeight: 700, fontSize: 32, letterSpacing: 2, color: plan.edition === 'good' ? C.green : C.amber}}>{plan.outro.title}</div>
       <div style={{marginTop: 16, display: 'flex', flexWrap: 'wrap', gap: '6px 30px', fontFamily: FONT, fontWeight: 800, fontSize: 58, lineHeight: 1.1, letterSpacing: -2, color: C.ink}}>
         {plan.outro.open.map((x, k) => (
           <span key={x} style={{opacity: reveal(t, t0 + 0.3 + k * 0.22, 0.35)}}>{x}</span>

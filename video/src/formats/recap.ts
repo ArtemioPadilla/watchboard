@@ -38,6 +38,10 @@ export const RecapPlanSchema = z.object({
   format: z.literal('recap'),
   year: z.number().int(),
   lang: z.enum(['en', 'es']).default('en'),
+  /** 'good': only the year's good news, in green, with its name under the year. */
+  edition: z.enum(['year', 'good']).default('year'),
+  /** Under the year in the opening, when the edition has a name ("THE GOOD NEWS"). */
+  kicker: z.string().optional(),
   hook: z.object({ say: z.string(), highlight: z.string().optional() }),
   stories: z.array(RecapStorySchema).min(2).max(18),
   outro: z.object({ say: z.string(), title: z.string(), open: z.array(z.string()).min(1).max(6), foot: z.string() }),
