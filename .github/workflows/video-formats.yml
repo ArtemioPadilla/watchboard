@@ -49,7 +49,7 @@ on:
       format:
         description: 'brief, progress, deepdive, or auto (brief and progress daily + deep dive Mon/Wed/Fri)'
         type: choice
-        options: [auto, brief, progress, deepdive]
+        options: [auto, brief, progress, deepdive, recap]
         default: auto
       slug:
         description: 'Deep dive only: this tracker instead of the ranked choice (still has to qualify)'
@@ -83,6 +83,7 @@ env:
 
 jobs:
   setup:
+    if: inputs.format != 'recap'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
@@ -752,6 +753,82 @@ jobs:
             fi
           fi
           exit $failed
+
+  # One time: the good-news recap of 2026, posted from the files of this commit.
+  recap:
+    if: github.event_name == 'workflow_dispatch' && inputs.format == 'recap'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write   # the release asset Meta reads
+    env:
+      REC: public/_social/video-post-recap-2026-good.json
+      EN: recap-once/good-news-2026-en.mp4
+      ES: recap-once/good-news-2026-es.mp4
+      DRY: ${{ inputs.dry_run && '--dry-run' || '' }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+      TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci && sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Check the texts and the files
+        run: |
+          npx tsx scripts/post-recap-once.ts en "$EN" --record "$REC" --dry-run --telegram-caption /tmp/en.txt
+          npx tsx scripts/post-recap-once.ts es "$ES" --record "$REC" --dry-run --telegram-caption /tmp/es.txt
+      - name: Host the video for Meta
+        id: host
+        if: ${{ !inputs.dry_run }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: echo "url=$(npx tsx scripts/ci/host-release-asset.ts --file recap-once/good-news-2026-en-reel.mp4 --tag daily-video --keep 14)" >> "$GITHUB_OUTPUT"
+      - name: English accounts
+        id: en
+        if: ${{ !inputs.dry_run && !cancelled() }}
+        continue-on-error: true
+        env:
+          BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
+          BLUESKY_PASSWORD: ${{ secrets.BLUESKY_PASSWORD }}
+          META_PAGE_ACCESS_TOKEN: ${{ secrets.META_PAGE_ACCESS_TOKEN }}
+          META_IG_USER_ID: ${{ vars.META_IG_USER_ID }}
+          META_FB_PAGE_ID: ${{ vars.META_FB_PAGE_ID }}
+          META_VIDEO_URL: ${{ steps.host.outputs.url }}
+        run: npx tsx scripts/post-recap-once.ts en "$EN" --record "$REC"
+      - name: English Telegram channel
+        id: tg
+        if: ${{ !inputs.dry_run && !cancelled() }}
+        continue-on-error: true
+        run: npx tsx scripts/telegram-video-post.ts "$EN" --record "$REC" --caption-file /tmp/en.txt
+      - name: Spanish channels
+        id: es
+        if: ${{ !inputs.dry_run && !cancelled() }}
+        continue-on-error: true
+        env:
+          BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
+          BLUESKY_HANDLE_ES: ${{ secrets.BLUESKY_HANDLE_ES }}
+          BLUESKY_PASSWORD_ES: ${{ secrets.BLUESKY_PASSWORD_ES }}
+          TELEGRAM_CHANNEL_ID_ES: ${{ secrets.TELEGRAM_CHANNEL_ID_ES }}
+        run: |
+          rc=0
+          npx tsx scripts/post-recap-once.ts es "$ES" --record "$REC" || rc=$?
+          npx tsx scripts/telegram-video-post.ts "$ES" --record "$REC" --caption-file /tmp/es.txt --channel es || rc=$?
+          exit "$rc"
+      # A branch's run does not write to main (push-state.sh refuses it): the
+      # record is taken from here and goes in with the branch.
+      - name: Show the post record
+        if: ${{ !inputs.dry_run && !cancelled() }}
+        run: cat "$REC"
+      - name: Fail if something did not go out
+        if: ${{ !cancelled() && !inputs.dry_run }}
+        env:
+          RESULTS: ${{ steps.en.outcome }} ${{ steps.tg.outcome }} ${{ steps.es.outcome }}
+        run: '[ "$RESULTS" = "success success success" ] || { echo "::error::see the steps above ($RESULTS)"; exit 1; }'
 
   # A bot's commit starts no deploy, and this run's commits are in paths the
   # deploy ignores: without this the video would wait for the next data deploy.
