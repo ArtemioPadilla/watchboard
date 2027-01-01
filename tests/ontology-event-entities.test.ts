@@ -52,6 +52,15 @@ describe('ontology/event-entities', () => {
   });
 });
 
+/** Title and detail of an event as they are today. */
+function textOf(tracker: string, id: string): string {
+  const dir = path.join(ROOT, 'trackers', tracker, 'data');
+  const read = (f: string) => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
+  const own = [...(fs.existsSync(path.join(dir, 'events')) ? fs.readdirSync(path.join(dir, 'events')) : []).filter((f) => f.endsWith('.json')).flatMap((f) => read(`events/${f}`)), ...read('timeline.json').flatMap((era: { events: unknown[] }) => era.events)] as { id: string; title: string; detail?: string }[];
+  const ev = own.find((x) => x.id === id);
+  return ev ? `${ev.title} ${ev.detail ?? ''}` : '';
+}
+
 describe('labelled sample', () => {
   it('has the full sample, every row labelled, precision >= 90 %', () => {
     expect(sample.events).toHaveLength(SAMPLE_SIZE);
@@ -70,7 +79,9 @@ describe('labelled sample', () => {
       // since the longest name wins ("West Kordofan" for "Kordofan",
       // 2026-12-22): at most one labelled entity may go per addition, and
       // nothing outside the queue may appear.
-      const gone = labelled.filter((id) => !now.includes(id));
+      // And a text corrected since (78 old ones were rewritten from their sources on 31 Dec 2026) names only who it names.
+      const text = textOf(e.tracker, e.event);
+      const gone = e.rows.filter((r) => !now.includes(r.id) && text.includes(r.surface)).map((r) => r.id);
       expect(labelled.filter((id) => now.includes(id)), `${e.tracker}/${e.event}`).toEqual(now);
       expect(gone.length, `${e.tracker}/${e.event} lost ${gone.join(', ')}`).toBeLessThanOrEqual(committed!.entities.length - now.length);
     }
