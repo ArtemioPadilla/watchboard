@@ -1,0 +1,39 @@
+{
+  "timestamp": "2027-01-01T08:12:52Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "iran-conflict"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 0,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://www.infobae.com/america/agencias/2027/01/01/iran-convoca-una-reunion-con-pakistan-turquia-egipto-arabia-saudi-y-catar-para-abordar-la-seguridad-regional/",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOWXVTeDB1SmpjdGpxRHBUNmhGTGxhYnBBektQQ21vZHNrZ2hLd09tcWdHalRwVThSNjZzZ01RV1NpRDRJcXlrMFlGQ01XSlFlUUhXazllTWpJZF9jdnI2cVdRLWFrbG9IV2Q5RE8wdWR3SVZyeUFsNV93YUd0NjFWS2lXczRRWVFhVkUyNTBOb3ljcjRrVV9WcUdIcTRnUQ?oc=5",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
