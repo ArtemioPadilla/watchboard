@@ -67,10 +67,10 @@ const Body: React.FC<RecapPlan> = (plan) => {
         svg={(p) => (slot === 'story' && st.moon ? <Moon p={p} t={t} t0={landed} dur={Math.max(1.5, starts[i + 1] - landed - 0.6)} from={[st.place.lon, st.place.lat]} /> : null)}
         html={(p) =>
           slot === 'story' ? (
-            <Pin p={p} lon={st.place.lon} lat={st.place.lat} label={st.place.name.toUpperCase()} t={t} t0={landed} color={tint.accent} />
+            !st.whole && <Pin p={p} lon={st.place.lon} lat={st.place.lat} label={st.place.name.toUpperCase()} t={t} t0={landed} color={tint.accent} />
           ) : (
             // Every place: a promise in the opening, the year's map at the end.
-            plan.stories.map((s, k) => (visible(cam, s.place.lon, s.place.lat) && !underText(p([s.place.lon, s.place.lat])?.[1] ?? 0, slot) ? <Pin key={s.id} p={p} lon={s.place.lon} lat={s.place.lat} t={t} t0={(slot === 'hook' ? -1 : starts[i]) + k * 0.05} kind="dot" color={s.tone === 'good' ? C.green : C.red} /> : null))
+            plan.stories.map((s, k) => (!s.whole && visible(cam, s.place.lon, s.place.lat) && !underText(p([s.place.lon, s.place.lat])?.[1] ?? 0, slot) ? <Pin key={s.id} p={p} lon={s.place.lon} lat={s.place.lat} t={t} t0={(slot === 'hook' ? -1 : starts[i]) + k * 0.05} kind="dot" color={s.tone === 'good' ? C.green : C.red} /> : null))
           )
         }
       />

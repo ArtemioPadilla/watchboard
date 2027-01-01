@@ -27,7 +27,7 @@ const RULES = `
 - Never write "first", "record", "largest", "worst" or the like unless a page you cite says it.
 - highlight: one to four words copied from the text, letter by letter, that carry the news.
 - es: write it again from the facts as a Mexican newsroom would say it, never word by word from the English. "Estados Unidos", never "EE. UU."; names as the Spanish press writes them; figures with the same digits.
-- place: the town, region or sea where it happened, at most ${LIMITS.place} characters, with its latitude and longitude; "World"/"Mundo" for the whole world. country: the English name a world map gives it ("United States of America", "Dem. Rep. Congo"), or null at sea or for the whole world.
+- place: the town, region or sea where it happened, at most ${LIMITS.place} characters, with its latitude and longitude. News of the whole world has the city of who reports it ("WHO, Geneva"/"OMS, Ginebra"), and a flight its launch site. country: the English name a world map gives it ("United States of America", "Dem. Rep. Congo"), or null at sea.
 - "aroundTheMoon": true only for a flight to the Moon.
 - photos: two or three short searches, in English, for a freely licensed photo on Wikimedia Commons of the subject: first the most exact ("Floreana giant tortoise"), last the safest ("Galapagos tortoise"). People by their full name.
 `.trim();
@@ -65,7 +65,7 @@ export function repairPrompt(e: RecapEdition, year: number, until: string): stri
   return `
 You are the editor of Watchboard's year recap of ${year} (${e === 'good' ? 'its good news' : 'the news that shaped it'}). Some of the stories in ${p.picks} did not pass their check: ${p.problems} says which, why, and which months have none left.
 
-Read both. Mend each story that deserves it: find with WebSearch and open with WebFetch a page that says it and can be read, correct the text, or give another figure that the page prints. When it cannot be mended, put another story of the same month in its place. Every month that has ended needs at least one that passes. Keep the stories that passed exactly as they are, and "rank" without ties. Dates from January 1 to ${until}.
+Read both. Mend each story that deserves it: find with WebSearch and open with WebFetch a page that says it and can be read, correct the text, or give another figure that the page prints. When it cannot be mended, put another story of the same month in its place. Every month that has ended needs at least one that passes. Keep the stories that passed as they are, except for what problems.md says of them, and "rank" without ties. Dates from January 1 to ${until}.
 
 ${RULES}
 

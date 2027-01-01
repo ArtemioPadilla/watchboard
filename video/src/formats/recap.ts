@@ -23,6 +23,8 @@ export const RecapStorySchema = z.object({
   /** The figure, verbatim from its source, and what it counts (with its as-of date when it is still moving). */
   figure: z.object({ value: z.string(), label: z.string() }).optional(),
   place: PlaceSchema,
+  /** The whole world and no one place: the globe without a pin. */
+  whole: z.boolean().optional(),
   focus: z.array(z.string()),
   cam: CamSchema,
   tone: z.enum(['news', 'good']).default('news'),

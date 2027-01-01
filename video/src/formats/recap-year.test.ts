@@ -112,6 +112,8 @@ describe('which ones are told', () => {
       expect(plan.hook.say.replace('2026', '')).not.toMatch(/\d|seventeen|fourteen|diecisiete|catorce/i);
       expect(plan.stories.map((s) => s.lead)).toEqual(l === 'en' ? ['January', undefined] : [undefined, undefined]);
     }
+    const world0 = { ...verdict('2026-02-01', 3), pick: { ...verdict('2026-02-01', 3).pick, lat: 0, lon: 0, country: null } };
+    expect(buildPlan('good', 'en', 2026, UNTIL, ['A', 'B', 'C'], [world0], new Map(), world).stories[0].whole).toBe(true);
     expect(frame('year', 'es', 2026, ['Sudán', 'Irán'], UNTIL).outro.say).toContain('Sudán e Irán');
   });
 });

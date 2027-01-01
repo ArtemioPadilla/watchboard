@@ -283,6 +283,9 @@ export function frame(edition: RecapEdition, lang: Lang, year: number, open: str
     : { hook: { say: `The news that shaped ${year}, month by month.`, highlight: 'month by month.' }, outro: { say: `Still open as the year ends: ${listed(open, 'and')}. The sources are at watchboard.dev.`, title: `STILL OPEN · DEC ${day}, ${year}`, open, foot: 'Every story, with its sources' }, aiLabel };
 }
 
+/** 0, 0 is how a session writes "the world": a point in the Gulf of Guinea. */
+export const nowhere = (p: Pick<RecapPick, 'lat' | 'lon' | 'country'>): boolean => !p.country && Math.abs(p.lat) < 0.5 && Math.abs(p.lon) < 0.5;
+
 export interface ChosenPhoto { src: string; credit: Record<Lang, string>; portrait?: boolean }
 
 export function buildPlan(edition: RecapEdition, lang: Lang, year: number, asOf: string, open: string[], chosen: readonly Verdict[], photos: ReadonlyMap<string, ChosenPhoto>, world: FeatureCollection): RecapPlan {
@@ -303,6 +306,7 @@ export function buildPlan(edition: RecapEdition, lang: Lang, year: number, asOf:
       ...(t.highlight ? { highlight: t.highlight } : {}),
       ...(t.value && t.label && !noFigure ? { figure: { value: t.value, label: t.label } } : {}),
       place: { name: t.place, lon: p.lon, lat: p.lat },
+      ...(nowhere(p) ? { whole: true } : {}),
       focus: p.country ? [p.country] : [],
       // Without a country there is nothing to close in on: the sea, or the whole world.
       cam: p.country ? keepClear(storyCam({ lon: p.lon, lat: p.lat }, feature), [[p.lon, p.lat]], photo ? 695 : 825, 660, photo ? 760 : 1080) : { lon: p.lon, lat: Math.max(-40, Math.min(40, p.lat)), scale: 620 },

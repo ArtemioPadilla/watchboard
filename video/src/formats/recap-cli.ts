@@ -21,7 +21,7 @@ import { cropForCams, loadGeoSources } from './geo-crop.js';
 import { RecapPlanSchema } from './recap.js';
 import { atWidth, credit, searchUrl, usable, SHEET, type FreePhoto } from './recap-photos.js';
 import { pathsOf, photoPrompt, pickPrompt, repairPrompt } from './recap-prompt.js';
-import { LANGS, PicksSchema, buildPlan, candidates, checkPick, choose, estimatedSeconds, leaveOut, yearPage, type Candidate, type ChosenPhoto, type PageRead, type RecapEdition, type Verdict } from './recap-year.js';
+import { LANGS, PicksSchema, buildPlan, candidates, checkPick, choose, estimatedSeconds, leaveOut, nowhere, yearPage, type Candidate, type ChosenPhoto, type PageRead, type RecapEdition, type Verdict } from './recap-year.js';
 import { SFX, passSamples, tickSamples, wav } from './sfx.js';
 
 const VIDEO_DIR = resolve(import.meta.dirname ?? '.', '../..');
@@ -123,6 +123,7 @@ async function cmdJudge(): Promise<number> {
     if ('ok' in v) {
       if (passed.some((x) => x.pick.id === v.ok.pick.id)) continue;
       passed.push(v.ok);
+      if (nowhere(v.ok.pick)) lines.push(`- ${name}: passes, but "${v.ok.pick.en.place}" is no place: give the city of who reports it, or the launch site of a flight, with its country and coordinates.`);
       if (v.ok.noFigure) lines.push(`- ${name}: passes without its figure. ${v.ok.noFigure}`);
     } else {
       failed++;
@@ -141,7 +142,7 @@ async function cmdJudge(): Promise<number> {
   console.log(`${report}\n\n${chosen.map((v) => `${v.pick.date} ${v.pick.rank} ${v.pick.en.text} [${v.noFigure ? '-' : v.pick.en.value ?? '-'}] ${v.source.name}, tier ${v.source.tier}`).join('\n')}`);
   const enough = chosen.length >= Math.min(10, Number(until.slice(5, 7)));
   if (final) return enough ? 0 : 1;
-  return emptyMonths.length || !enough || failed > 4 || chosen.some((v) => v.noFigure) ? 3 : 0;
+  return emptyMonths.length || !enough || failed > 4 || chosen.some((v) => v.noFigure || nowhere(v.pick)) ? 3 : 0;
 }
 
 /** Wikimedia asks for one request at a time and says how long to wait when it is busy: it is done so, and given up without noise. */
@@ -173,9 +174,9 @@ async function cmdPhotos(): Promise<number> {
     const list: FreePhoto[] = [];
     let answered = false;
     // The exact search, the safe one when that finds little, and the place itself: it is never a lie, and it is better than no picture.
-    const place = [...new Set([p.en.place, p.country ?? ''])].join(' ').trim();
+    const place = nowhere(p) ? '' : [...new Set([p.en.place, p.country ?? ''])].join(' ').trim();
     for (const [q, upTo] of [...p.photos.slice(0, 3).map((x) => [x, SHEET - 2] as const), [place, SHEET] as const]) {
-      if (upTo < SHEET && list.length >= 4) continue;
+      if (!q || (upTo < SHEET && list.length >= 4)) continue;
       const res = await commons(searchUrl(q));
       if (!res) continue;
       answered = true;
