@@ -184,7 +184,7 @@
     "year": "Dec 30, 2026",
     "title": "Iranian state media carry a video showing Trump being assassinated",
     "type": "conflict.mobilize",
-    "detail": "The video, carried on Wednesday, shows the US president being shot by a figure resembling an Iranian military man. It is the latest Iranian video threatening Trump or his family, Reuters reports.",
+    "detail": "The video, carried on Wednesday, shows the US president being shot by a figure resembling an Iranian military man. It is the latest Iranian video threatening Trump or his family, Reuters reports. Arab News reports that Iranian media broadcast an AI-generated video of Trump's assassination on Thursday. In it, a masked figure appears to pursue him in several settings. The clip's origins have not been independently established.",
     "whyItMatters": "It appeared a day after Trump said the US was nearing a deal with Iran to end a war that began on Feb 28.",
     "sources": [
       {
@@ -192,12 +192,31 @@
         "tier": 2,
         "url": "https://www.reuters.com/world/middle-east/iranian-state-media-carry-video-threatening-trump-shooting-2026-12-30/",
         "pole": "western"
+      },
+      {
+        "name": "Arab News",
+        "tier": 2,
+        "url": "https://www.arabnews.com/media/iranian-media-airs-ai-generated-video-depicting-assassination-of-donald-trump-3018510",
+        "pole": "middle_eastern",
+        "publishedAt": "2027-01-01T16:43:05Z"
       }
     ],
     "confidence": "high",
-    "eventConfidence": "unverified",
-    "confidenceReason": "Reuters' report, taken from Reuters' own post and the article summary shown with it; the full article could not be opened. That text does not name the state media outlet or give a US response.",
-    "media": [],
-    "status": "unverified"
+    "eventConfidence": "verified",
+    "confidenceReason": "Reuters, taken from its own post and article summary, and Arab News, whose article was read. Arab News gives Thursday as the day the clip aired, Reuters Wednesday. Neither text read names the broadcaster or gives a US response.",
+    "media": [
+      {
+        "type": "image",
+        "url": "https://www.arabnews.com/media/iranian-media-airs-ai-generated-video-depicting-assassination-of-donald-trump-3018510",
+        "thumbnail": "https://assets.maestronewsroom.com/media/shared/wires/reuters/20261116/271719b30e86-2026-11-16T162019Z_1046109367_RC22POAHVYG9_RTRMADP_3_USA-TRUMP.JPG",
+        "caption": "File photo of President Trump",
+        "source": "Arab News",
+        "width": 4752,
+        "height": 3168,
+        "format": "jpeg",
+        "bytes": 1790711
+      }
+    ],
+    "lastUpdated": "2027-01-01T17:56:35Z"
   }
 ]

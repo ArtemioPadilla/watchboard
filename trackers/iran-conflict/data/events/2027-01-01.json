@@ -31,5 +31,47 @@
     "eventConfidence": "unverified",
     "status": "unverified",
     "confidenceReason": "Only Euronews' own post and link card were read; the article returned HTTP 403. No location, cause, damage or Iranian official account was available, and no second outlet was read."
+  },
+  {
+    "id": "iran-army-says-two-tankers-hit-mine-east-of-hormuz-2027-01-01",
+    "year": "Jan 1, 2027",
+    "title": "Iran's army says two tankers hit a mine and caught fire east of the Strait of Hormuz",
+    "type": "conflict.assault",
+    "detail": "Iran's Army Navy said the two oil tankers caught fire early on Friday after reportedly striking a naval mine in a restricted area. It said they had entered without coordinating with Iran's armed forces and with their identification systems switched off. The navy said the strait remains under the full management of Iran's military. It warned that ships ignoring its rules would face serious risks, and that compliant ships could transit safely.",
+    "whyItMatters": "Iran's military also reported mine strikes on tankers on Dec 30 and Dec 31, and says the Strait of Hormuz is under its full management.",
+    "sources": [
+      {
+        "name": "Tehran Times",
+        "tier": 3,
+        "url": "https://www.tehrantimes.com/news/533708/Two-tankers-catch-fire-in-eastern-part-of-Hormuz-Strait-Iranian",
+        "pole": "middle_eastern"
+      },
+      {
+        "name": "Anadolu Agency",
+        "tier": 2,
+        "url": "https://www.aa.com.tr/en/middle-east/-iran-says-2-oil-tankers-caught-fire-after-striking-naval-mine-in-strait-of-hormuz/4177853",
+        "pole": "middle_eastern"
+      }
+    ],
+    "media": [
+      {
+        "type": "image",
+        "url": "https://www.tehrantimes.com/news/533708/Two-tankers-catch-fire-in-eastern-part-of-Hormuz-Strait-Iranian",
+        "thumbnail": "https://media.mehrnews.com/d/2026/11/24/4/6276639.jpg?ts=1795537026963",
+        "caption": "Iran's army reports two tanker fires",
+        "source": "Tehran Times",
+        "width": 1023,
+        "height": 575,
+        "format": "jpeg",
+        "bytes": 81864
+      }
+    ],
+    "weaponTypes": [
+      "unknown"
+    ],
+    "confidence": "low",
+    "eventConfidence": "unverified",
+    "status": "unverified",
+    "confidenceReason": "Iranian army claim. Tehran Times, an Iranian outlet, was read. Only Anadolu's headline was available, on its own section page; the Anadolu article was not read. No independent confirmation of a mine strike was found."
   }
 ]
