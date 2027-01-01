@@ -10,6 +10,8 @@ import { peopleVisits, statusDays, statusSummary, type RunRecord, type StatusDay
 export interface StatusFiles {
   runs: readonly RunRecord[];
   problems: number;
+  /** When the watchdog last looked. */
+  checkedAt?: string;
   figures?: { live: number; stale: number };
   sample?: { day: string; checked: number; same: number };
   visits?: Parameters<typeof peopleVisits>[0];
@@ -17,6 +19,9 @@ export interface StatusFiles {
 export interface StatusPage {
   ok: boolean;
   headline: string;
+  /** The last daily update failed or never came: true whatever the watchdog has open. */
+  nightFailed: boolean;
+  checkedAt?: string;
   days: (StatusDay & { label: string })[];
   facts: { title: string; text: string }[];
 }
@@ -27,10 +32,17 @@ const plural = (x: number, one: string, many: string): string => `${n(x)} ${x ==
 const DAY_LABEL: Record<StatusDay['state'], string> = { ok: 'sin fallas', failed: 'con alguna falla', missing: 'sin la actualización diaria', none: 'sin registro' };
 const dayEs = (d: string): string => new Date(`${d.slice(0, 10)}T12:00:00Z`).toLocaleDateString('es-MX', { day: 'numeric', month: 'long', timeZone: 'UTC' });
 
+/** What the page opens with: written at the deploy, and again in the browser with the problems of this moment (status-client.ts). */
+export function statusHeadline(problems: number, nightFailed: boolean): { ok: boolean; headline: string } {
+  if (problems > 0) return { ok: false, headline: `Hay ${plural(problems, 'problema abierto', 'problemas abiertos')}` };
+  return nightFailed ? { ok: false, headline: 'La última actualización diaria falló' } : { ok: true, headline: 'El sitio se está actualizando' };
+}
+
 export function statusPage(f: StatusFiles, now: Date): StatusPage {
   const since = new Date(now.getTime() - STATUS_DAYS * 864e5).toISOString();
   const recent = f.runs.filter((r) => r.timestamp >= since);
-  const s = statusSummary(recent, now, f.problems);
+  const s = statusSummary(recent, now);
+  const nightFailed = s.failing;
   const days = statusDays(recent, now, STATUS_DAYS).map((d) => ({ ...d, label: `${dayEs(d.date)}: ${DAY_LABEL[d.state]}` }));
   const bad = days.filter((d) => d.state === 'failed' || d.state === 'missing').length;
   const last = [...recent].filter((r) => r.status === 'success').map((r) => r.timestamp).sort().at(-1);
@@ -49,8 +61,9 @@ export function statusPage(f: StatusFiles, now: Date): StatusPage {
   const v = peopleVisits(f.visits ?? null, 7);
   if (v) facts.push({ title: 'Quién nos lee', text: `En los últimos 7 días contamos ${plural(v.people, 'visita', 'visitas')} de personas. Otras ${n(v.automated)} parecen de programas automáticos y no las sumamos.` });
   return {
-    ok: !s.failing,
-    headline: s.failing ? (f.problems > 0 ? `Hay ${plural(f.problems, 'problema abierto', 'problemas abiertos')}` : 'La última actualización diaria falló') : 'El sitio se está actualizando',
+    ...statusHeadline(f.problems, nightFailed),
+    nightFailed,
+    ...(f.checkedAt ? { checkedAt: f.checkedAt } : {}),
     days,
     facts,
   };

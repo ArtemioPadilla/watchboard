@@ -409,11 +409,11 @@ jobs:
           path: ${{ runner.temp }}/sections
 
       - name: Download proposals
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         continue-on-error: true
-        with:
-          pattern: sections-*
-          path: ${{ runner.temp }}/results
+        # Not download-artifact: with one match it makes no folder (scripts/ci/download-artifacts.sh).
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/ci/download-artifacts.sh 'sections-*' "$RUNNER_TEMP/results"
 
       - name: Judge and apply
         id: apply

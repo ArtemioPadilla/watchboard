@@ -1038,6 +1038,12 @@ jobs:
     # again, and the matrix artifacts stay downloadable. The update result is
     # checked where it matters, at "Download all tracker artifacts".
     if: ${{ !cancelled() }}
+    # The workflow's own, and reading this run's artifacts.
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+      actions: read
     runs-on: ubuntu-latest
     # 20 min was hitting the wall — Astro build (95 trackers, ~6800 pages) is
     # ~10-15 min on its own, then social-queue generation adds 1-3 min. Giving
@@ -1066,10 +1072,10 @@ jobs:
 
       - name: Download all tracker artifacts
         if: needs.resolve.outputs.has_trackers == 'true' && needs.update.result != 'skipped'
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          pattern: tracker-*
-          path: /tmp/artifacts/
+        # Not download-artifact: with one match it makes no folder (scripts/ci/download-artifacts.sh).
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/ci/download-artifacts.sh 'tracker-*' "/tmp/artifacts"
 
       - name: Download run reports
         if: needs.resolve.outputs.has_trackers == 'true'
@@ -1094,6 +1100,11 @@ jobs:
             cp -r "$dir/"* "trackers/$SLUG/data/"
             CHANGED=true
           done
+          # Files that came and went nowhere are a night lost in green (31 Dec 2026).
+          if [ "$CHANGED" = false ] && [ -n "$(ls -A /tmp/artifacts 2>/dev/null)" ]; then
+            echo "::error::artifacts were downloaded and none of them is of a topic: $(ls /tmp/artifacts | head -5 | tr '\n' ' ')"
+            exit 1
+          fi
           echo "changed=$CHANGED" >> $GITHUB_OUTPUT
 
       - name: Validate JSON syntax
@@ -2253,10 +2264,10 @@ jobs:
       - name: Download quota readings
         if: always() && needs.resolve.outputs.has_trackers == 'true'
         continue-on-error: true
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          pattern: quota-*
-          path: /tmp/quota-readings/
+        # Not download-artifact: with one match it makes no folder (scripts/ci/download-artifacts.sh).
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/ci/download-artifacts.sh 'quota-*' "/tmp/quota-readings"
 
       - name: Record quota readings
         if: always() && needs.resolve.outputs.has_trackers == 'true'
