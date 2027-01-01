@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-31T18:33:01.351Z",
+  "updatedAt": "2027-01-01T05:00:20.399Z",
   "trackers": {
     "israel-palestine": {
       "lastAttempt": "2026-12-23T04:42:04.857Z",
@@ -218,6 +218,24 @@
         "curves/ph-malampaya-emergency-fund-release": "2026-12-31",
         "curves/ph-fisher-income-loss": "2026-12-31"
       }
+    },
+    "ukraine": {
+      "lastAttempt": "2027-01-01T05:00:20.399Z",
+      "failed": {
+        "quotes/trump": "2027-01-01",
+        "curves/ukraine-steel-production-halt-2026": "2027-01-01",
+        "curves/russia-novorossiysk-grain-export-halt-2026": "2027-01-01"
+      }
+    },
+    "mx-political-history": {
+      "lastAttempt": "2027-01-01T05:00:20.399Z",
+      "failed": {
+        "quotes/jorge-romero-pan": "2027-01-01",
+        "claims/judicial-election-2028-postponement-motive": "2027-01-01"
+      }
+    },
+    "artemis-2": {
+      "lastAttempt": "2027-01-01T05:00:20.399Z"
     }
   },
   "heroes": {
@@ -292,6 +310,17 @@
       "curves": 14,
       "claimsTotal": 2651,
       "historyUnlinked": 3123,
+      "historyTotal": 7588
+    },
+    {
+      "date": "2027-01-01",
+      "staleHeroes": 2,
+      "longSubtitles": 0,
+      "quotes": 135,
+      "claims": 187,
+      "curves": 14,
+      "claimsTotal": 2651,
+      "historyUnlinked": 3080,
       "historyTotal": 7588
     }
   ],
@@ -413,7 +442,9 @@
       "campus-protests-wave-2024": "2026-12-31",
       "ipc-phase5-famine-ruling": "2026-12-31",
       "aid-worker-security-record": "2026-12-31",
-      "idf-ai-targeting-system-lavender": "2026-12-31"
+      "idf-ai-targeting-system-lavender": "2026-12-31",
+      "west-bank-violence-escalation-2023": "2027-01-01",
+      "jenin-camp-operation-2025": "2027-01-01"
     },
     "haiti-collapse": {
       "first-mss-casualty": "2026-12-31",
@@ -466,7 +497,9 @@
       "china-rare-earth-export-ban-2025": "2026-12-31",
       "huawei-ascend-ai-scale": "2026-12-31",
       "china-ai-governance-2025": "2026-12-31",
-      "china-15th-fyp-ai-leadership": "2026-12-31"
+      "china-15th-fyp-ai-leadership": "2026-12-31",
+      "huawei-ascend-950pr-launch-2026": "2027-01-01",
+      "deepseek-huawei-v4-memory-alliance-2026": "2027-01-01"
     },
     "iran-conflict": {
       "iran_iraq_war": "2026-12-31",
@@ -502,7 +535,10 @@
       "ift3": "2026-12-31",
       "ift5-mechazilla-catch": "2026-12-31",
       "ift6": "2026-12-31",
-      "starlink-6000-active": "2026-12-31"
+      "starlink-6000-active": "2026-12-31",
+      "ift7": "2027-01-01",
+      "falcon9-booster-reuse-record": "2027-01-01",
+      "spacex-24-years": "2027-01-01"
     },
     "syria": {
       "mongols-sack-aleppo": "2026-12-31",
@@ -513,7 +549,11 @@
       "byzantine-syria-consolidated": "2026-12-31",
       "battle-yarmouk-arab-conquest": "2026-12-31",
       "hafez-corrective-movement-1970": "2026-12-31",
-      "isis-caliphate-declared-raqqa": "2026-12-31"
+      "isis-caliphate-declared-raqqa": "2026-12-31",
+      "hama-homs-fall-december-2024": "2027-01-01",
+      "transitional-government-formed-2025": "2027-01-01",
+      "us-lifts-sanctions-2025": "2027-01-01",
+      "refugee-return-initiative-2025": "2027-01-01"
     },
     "somalia-conflict": {
       "garissa-massacre": "2026-12-31",
@@ -533,7 +573,21 @@
       "northvolt-first-cell-production": "2026-12-31",
       "us-inflation-reduction-act-signed": "2026-12-31",
       "lithium-price-peak-2022": "2026-12-31",
-      "catl-condensed-battery-aviation": "2026-12-31"
+      "catl-condensed-battery-aviation": "2026-12-31",
+      "toyota-solid-state-ev-2027-announcement": "2027-01-01",
+      "catl-shenxing-supercharge-battery": "2027-01-01",
+      "jac-hina-sodium-ion-ev-launch": "2027-01-01",
+      "lithium-price-crash-2024": "2027-01-01",
+      "catl-shenxing-plus-1000km": "2027-01-01",
+      "quantumscape-automotive-solid-state-2024": "2027-01-01",
+      "northvolt-chapter11-bankruptcy": "2027-01-01",
+      "samsung-sdi-solid-state-prototype-2024": "2027-01-01",
+      "toyota-solid-state-pilot-production": "2027-01-01",
+      "moss-landing-phase3-3gwh": "2027-01-01",
+      "battery-pack-sub100-milestone": "2027-01-01",
+      "catl-1twh-cumulative-milestone": "2027-01-01",
+      "global-grid-storage-200gwh-annual": "2027-01-01",
+      "battery-pack-below-90kwh-2026": "2027-01-01"
     },
     "sudan-conflict": {
       "bashir-overthrown-2019": "2026-12-31",
@@ -547,16 +601,61 @@
       "ipc-famine-warning-jan2024": "2026-12-31",
       "rsf-seizes-central-darfur": "2026-12-31",
       "rsf-advances-gezira": "2026-12-31",
-      "uae-sanctions-report-2024": "2026-12-31"
+      "uae-sanctions-report-2024": "2026-12-31",
+      "saf-recaptures-bahri": "2027-01-01",
+      "saf-retakes-wad-madani": "2027-01-01",
+      "rsf-parallel-government-plans": "2027-01-01",
+      "zamzam-camp-assault-apr2025": "2027-01-01",
+      "un-security-council-sudan-vote-2025": "2027-01-01",
+      "two-rival-governments-2025": "2027-01-01"
     },
     "digital-inclusion": {
-      "starlink-ukraine-activation": "2026-12-31"
+      "starlink-ukraine-activation": "2026-12-31",
+      "google-loon-shutdown": "2027-01-01",
+      "eutelsat-oneweb-merger-announcement": "2027-01-01",
+      "india-5g-launch-october-2022": "2027-01-01",
+      "eutelsat-oneweb-merger-complete": "2027-01-01",
+      "amazon-kuiper-production-satellites-april-2024": "2027-01-01",
+      "starlink-3-million-subscribers-2024": "2027-01-01",
+      "starlink-direct-to-cell-tests-2024": "2027-01-01",
+      "amazon-kuiper-commercial-beta-2025": "2027-01-01",
+      "starlink-dtc-voice-data-commercial": "2027-01-01",
+      "starlink-4m-subscribers-2025": "2027-01-01"
+    },
+    "ukraine": {
+      "bolshevik-invasion": "2027-01-01",
+      "first-soviet-famine": "2027-01-01",
+      "holodomor-peak-1933": "2027-01-01",
+      "donbas-war-begins-2014": "2027-01-01",
+      "invasion-begins-feb24-2022": "2027-01-01",
+      "azovstal-siege-2022": "2027-01-01",
+      "sophia-cathedral-1037": "2027-01-01"
+    },
+    "mx-political-history": {
+      "tlatelolco-massacre": "2027-01-01",
+      "dirty-war-guerrillas": "2027-01-01",
+      "earthquake-1985": "2027-01-01",
+      "femospp-2001": "2027-01-01",
+      "calderon-drug-war-launch": "2027-01-01",
+      "earthquake-2017": "2027-01-01",
+      "calles-expulsion": "2027-01-01",
+      "prm-founded": "2027-01-01"
+    },
+    "southeast-asia-escalation": {
+      "china-four-sea-exercises": "2027-01-01",
+      "china-militia-whitsun-first-sighting": "2027-01-01",
+      "whitsun-reef-220-vessels": "2027-01-01",
+      "whitsun-protests-international": "2027-01-01",
+      "pla-adiz-taiwan-record-2021": "2027-01-01"
+    },
+    "argentina": {
+      "semana-tragica-1919": "2027-01-01"
     }
   },
   "historyProgress": {
     "total": 7588,
-    "unlinked": 3123,
-    "perDay": 80.3,
-    "done": "2027-02-08"
+    "unlinked": 3080,
+    "perDay": 71,
+    "done": "2027-02-14"
   }
 }
