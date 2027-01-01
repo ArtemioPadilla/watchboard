@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01T08:55:13.487Z",
+  "updatedAt": "2027-01-01T17:45:00.445Z",
   "actions": [
     {
       "at": "2026-12-21T00:50:21.352Z",
@@ -53,24 +53,6 @@
   ],
   "problems": {},
   "resolved": [
-    {
-      "key": "wf:post-social-queue.yml",
-      "since": "2026-12-30T14:49:19.236Z",
-      "at": "2026-12-30T15:49:20.983Z",
-      "detail": "social posting (post-social-queue.yml) stopped: no run for 3.0 d (expected every 8.0 h)"
-    },
-    {
-      "key": "wf:light-scan.yml",
-      "since": "2026-12-30T15:49:20.983Z",
-      "at": "2026-12-30T16:49:16.963Z",
-      "detail": "light scan (light-scan.yml) stopped: no run for 2.8 d (expected every 60 min)"
-    },
-    {
-      "key": "wf:telegram-notify.yml",
-      "since": "2026-12-30T15:49:20.983Z",
-      "at": "2026-12-30T16:49:16.963Z",
-      "detail": "Telegram updates (telegram-notify.yml) stopped: no run for 2.8 d (expected every 12.0 h)"
-    },
     {
       "key": "out:heavy-queue",
       "since": "2026-12-31T06:51:50.472Z",
