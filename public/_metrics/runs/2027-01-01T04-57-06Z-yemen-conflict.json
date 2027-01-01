@@ -1,0 +1,32 @@
+{
+  "timestamp": "2027-01-01T04:57:06Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "yemen-conflict"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 0,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPcEwwdXFQZVJ0bkFla1U5S29mNmFidGQ5bGlrRVZIaWQ1ZWtTdldGR1NxYnUxbFZOZXRabEo5TVl2c3gzU2dHUFgwNW5EdThGeDFvaUZRSHBfaTFGYm53N3VvRnJRTmNUczRjNXlOeXljZWRBWGNuZ3hYcVdDQndtVGN2TURrckFOVzM1bE5kZzVBN3BpNXNzU1NR?oc=5",
+      "kind": "aggregator",
+      "ok": true
+    }
+  ]
+}
