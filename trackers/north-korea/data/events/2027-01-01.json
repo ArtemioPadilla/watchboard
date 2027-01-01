@@ -32,5 +32,41 @@
     "eventConfidence": "official_claim",
     "confidenceReason": "North Korean state radio as reported by Yonhap and relayed by Al Jazeera (tier 2). The date of the letter is not given, so the event is filed under the report's day.",
     "lastUpdated": "2027-01-01T04:55:48Z"
+  },
+  {
+    "id": "nk-kim-nampo-shipyard-visit-2027-01-01",
+    "year": "Jan 1, 2027",
+    "title": "Kim Jong Un tours a Nampo shipyard where a large hull is under construction",
+    "type": "conflict.mobilize",
+    "active": true,
+    "detail": "Kim was shown touring the Nampo shipyard on North Korea's west coast, near Pyongyang, where a large hull is being built. The tour was reported on Jan 1, 2027, without a date for the visit. State media separately reported that Kim visited a factory building anti-air missile systems on Dec 30.",
+    "whyItMatters": "The shipyard tour was reported days after Kim told parliament that North Korea would expand its nuclear arsenal.",
+    "sources": [
+      {
+        "name": "TVB News",
+        "tier": 3,
+        "url": "https://news.tvb.com/tc/1214945-NorthKoreasKimJongUnvisitsmissilebuildingfactoryandwarship",
+        "pole": "eastern",
+        "publishedAt": "2027-01-01T12:32:00Z"
+      }
+    ],
+    "media": [
+      {
+        "type": "image",
+        "url": "https://news.tvb.com/tc/1214945-NorthKoreasKimJongUnvisitsmissilebuildingfactoryandwarship",
+        "thumbnail": "https://pro-vod-cdn.tvb.com/8961e91701334ff29440a0be692b1522/snapshots/b8dc59c5cf42414ab1fe7bc9d9793a8b-00005.jpg",
+        "caption": "TVB report on Kim's factory and shipyard visits",
+        "source": "TVB News",
+        "width": 1280,
+        "height": 720,
+        "format": "jpeg",
+        "bytes": 48423
+      }
+    ],
+    "confidence": "low",
+    "status": "unverified",
+    "eventConfidence": "unverified",
+    "confidenceReason": "Only TVB News (tier 3) was read for the shipyard tour. It gives no date for the visit, so the event is filed under the report's day. A tier 1-2 source or a second independent outlet is missing.",
+    "lastUpdated": "2027-01-01T14:41:26Z"
   }
 ]
