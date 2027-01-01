@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "pipeline": "hourly-scan",
+  "at": "2027-01-01T11:26:47.144Z",
+  "scope": "drc-conflict",
+  "method": "A proposed happening id is accepted when it names a happening of ontology/happenings/, an id other events already carry, or the id the ingest context gave one event (happeningId of ON-06), and the event shares an article (articleKey; articles cited by more than 6 events are roundups) with one of those events within 2 days: the model is one signal, the shared article the other (plan §6.3). Without a shared article, each title must be told by the other event's text (textAgreement >= 0.4). Rejected otherwise, and when the target already has an event of the same tracker, the span exceeds the window or ontology/happenings/overrides.json rejects the pair. A rejected proposal loses the field. build-happenings.ts confirms the accepted pairs at the weekly refresh.",
+  "decisions": [
+    {"event":"drc-conflict/congo-rebel-alliance-one-month-humanitarian-pause-dec-31","date":"2026-12-31","title":"Congo and rebel alliance that includes M23 agree to one-month humanitarian pause","proposed":"hp_20261231_90f30a","outcome":"accepted","rule":"candidate-pair","target":"context-id","with":["peace-processes/congo-rebels-one-month-humanitarian-pause-dec-31"],"articles":["reuters.com/world/africa/congo-rwanda-backed-rebels-announce-one-month-pause-fighting-east-2026-12-31"],"reason":"same article as peace-processes/congo-rebels-one-month-humanitarian-pause-dec-31 within 0 days"}
+  ]
+}

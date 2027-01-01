@@ -4,7 +4,7 @@
     "year": "Dec 31, 2026",
     "title": "Rwanda has expanded its military backing for Congo rebels, UN experts report",
     "type": "conflict.mobilize",
-    "detail": "A report by United Nations experts says Rwanda has expanded its military presence in the Democratic Republic of Congo, backing rebels there with more troops as well as drones. The findings cast doubt on progress by the Trump administration and others to broker an end to the fighting, Reuters reported on Dec 31, 2026.",
+    "detail": "UN experts report that at least 2,700 Rwandan soldiers crossed into South Kivu from early July to reinforce rebel positions in the highlands. They describe Rwandan drones as crucial to rebel operations. The report is dated Dec 7 and was published in late December. Its findings cast doubt on efforts by the Trump administration and others to end the fighting. Rwanda has repeatedly denied supporting the rebels and says its security concerns stem from the FDLR, a Hutu militia.",
     "whyItMatters": "The Doha peace deal target of summer 2026 passed without a deal, and UN experts now report Rwanda adding troops and drones in support of the rebels.",
     "sources": [
       {
@@ -12,6 +12,13 @@
         "tier": 2,
         "url": "https://www.reuters.com/world/africa/rwanda-deepens-role-congo-conflict-despite-peace-push-un-report-says-2026-12-31/",
         "pole": "western"
+      },
+      {
+        "name": "Arise News",
+        "tier": 3,
+        "url": "https://www.arise.tv/un-report-accuses-rwanda-of-expanding-military-presence-in-dr-congo-despite-peace-deal/",
+        "pole": "international",
+        "publishedAt": "2027-01-01T08:59:28Z"
       }
     ],
     "media": [
@@ -29,7 +36,54 @@
     ],
     "confidence": "medium",
     "eventConfidence": "official_claim",
-    "confidenceReason": "Reuters (tier 2) lead summary of its own article, read from its Bluesky post. The full article and the UN experts' report could not be opened, and the day the report was released is not given, so the event is filed under the day it was reported.",
-    "status": "unverified"
+    "confidenceReason": "The Reuters page and the UN experts' report were not opened. The details come from Arise News, which appears to carry the Reuters article, so it is not an independent second source.",
+    "status": "unverified",
+    "lastUpdated": "2027-01-01T11:25:15Z"
+  },
+  {
+    "id": "congo-rebel-alliance-one-month-humanitarian-pause-dec-31",
+    "year": "Dec 31, 2026",
+    "title": "Congo and rebel alliance that includes M23 agree to one-month humanitarian pause",
+    "type": "conflict.ceasefire",
+    "detail": "Congo's government and the Front for the Refoundation of the Nation (FRN), a rebel alliance that includes the Rwanda-backed M23, agreed to the pause during talks in Qatar. Hostilities on all active fronts in the east were to stop from 10pm local time (20:00 GMT) on Dec 31. Both sides pledged to facilitate humanitarian access and free movement of people and goods, with parts of North Kivu and South Kivu as priorities. The pause can be extended by agreement. It does not cover Ituri, which has the most Ebola cases. Government spokesman Patrick Muyaya welcomed it as relief for the population.",
+    "whyItMatters": "Aid groups say fighting has made it extremely difficult to tackle the Ebola outbreak in North Kivu, which has almost a third of the cases.",
+    "sources": [
+      {
+        "name": "Reuters",
+        "tier": 2,
+        "url": "https://www.reuters.com/world/africa/congo-rwanda-backed-rebels-announce-one-month-pause-fighting-east-2026-12-31/",
+        "pole": "western"
+      },
+      {
+        "name": "Al Jazeera",
+        "tier": 2,
+        "url": "https://www.aljazeera.com/news/2026/12/31/dr-congo-rebel-alliance-announce-humanitarian-pause-in-fighting",
+        "pole": "middle_eastern",
+        "publishedAt": "2026-12-31T23:45:46Z"
+      },
+      {
+        "name": "The Guardian",
+        "tier": 2,
+        "url": "https://www.theguardian.com/world/2027/jan/01/dr-congo-ceasefire-rebel-groups",
+        "pole": "western",
+        "publishedAt": "2027-01-01T10:45:20Z"
+      }
+    ],
+    "media": [
+      {
+        "type": "image",
+        "url": "https://www.aljazeera.com/news/2026/12/31/dr-congo-rebel-alliance-announce-humanitarian-pause-in-fighting",
+        "thumbnail": "https://www.aljazeera.com/wp-content/uploads/2025/12/getty_694543237b-1766146851.jpg?resize=1920%2C1440",
+        "caption": "Al Jazeera report on the humanitarian pause in eastern Congo",
+        "source": "Al Jazeera",
+        "width": 1920,
+        "height": 1440,
+        "format": "webp",
+        "bytes": 181774
+      }
+    ],
+    "confidence": "high",
+    "eventConfidence": "verified",
+    "lastUpdated": "2027-01-01T11:25:15Z"
   }
 ]

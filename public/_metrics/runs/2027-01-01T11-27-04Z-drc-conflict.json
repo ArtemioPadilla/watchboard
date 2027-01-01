@@ -1,0 +1,55 @@
+{
+  "timestamp": "2027-01-01T11:27:04Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "drc-conflict"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 1,
+    "sharedArticle": 1,
+    "duplicateShare": 0,
+    "sharedArticleShare": 1,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNRThLMTVvdVl0VEh1a1VQM1lMN1ZDVUJ4MUlrUERlQXVFQmc3U3NsTHZQaEZIaHNQNFhEQ2syT1VObmM3bE55YUlqbFQtOE9tRXVZOW1ZX1dVdWFuVkZZMXJkaXhjamRBanFWWWU5ZU1QejZCaGdNREttNXVTVWFLYVhKdFRpTjdFTFY3aXZ2aDVYUQ?oc=5",
+      "kind": "aggregator",
+      "ok": false
+    },
+    {
+      "url": "https://bsky.app/profile/reuters.com/post/3n5yhehzonr23",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://bsky.app/profile/aljazeera.com/post/3n5yvdbtgvi2m",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://bsky.app/profile/theguardian.com/post/3n5zzubbpxp2q",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOWFN3VVNvWnVsZjAybXdTb0x4UE5PN25oZi1icFRFMnN0MVJIUk1JMWk2Z3I5X3o0S05HNWliWXRJMlBsSWN1T0pFdlVfZXFNSWxwTGh6Y19Va1EzRWNGTnNVbVpTWXpzS3FZVXJGTEJXZDRqekY0T0ZTaVRjSmtFMnoxSEVBLVVZa3lxbEIyUm5ITXBPQlpYOU13bzE2VmFvU1JldHo5SXJlS2NJ?oc=5",
+      "kind": "aggregator",
+      "ok": true
+    }
+  ]
+}
