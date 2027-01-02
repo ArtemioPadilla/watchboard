@@ -10,16 +10,9 @@ import { describe, it, expect, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { isFramed } from '../src/lib/frame-guard';
+import { installPosthog } from '../src/lib/posthog';
 
-const layout = readFileSync(resolve(__dirname, '../src/layouts/BaseLayout.astro'), 'utf8');
 const social = readFileSync(resolve(__dirname, '../src/pages/social.astro'), 'utf8');
-
-/** Body of the inline script that loads PostHog in BaseLayout. */
-function posthogSnippet(): string {
-  const m = /<script define:vars=\{\{\s*posthogKey[\s\S]*?\}\}>([\s\S]*?)<\/script>/.exec(layout);
-  expect(m, 'PostHog snippet not found in BaseLayout.astro').not.toBeNull();
-  return m![1];
-}
 
 /** Body of social.astro's inline head script (stub + frame-buster). */
 function socialGuard(): string {
@@ -53,17 +46,21 @@ function runGuard(dom: ReturnType<typeof fakeDom>) {
   new Function('window', 'document', socialGuard())(dom.win, dom.document);
 }
 
+/** The loader every page runs (src/lib/posthog.ts), on this window and document. */
 function runPosthog(dom: ReturnType<typeof fakeDom>) {
-  const idle = (cb: () => void) => cb();
-  // The snippet reads `posthog` as a global once it has set window.posthog.
-  const body = `with (window) { ${posthogSnippet()} }`;
-  // eslint-disable-next-line no-new-func
-  new Function('window', 'document', 'requestIdleCallback', 'posthogKey', 'posthogHost', body)(
-    dom.win, dom.document, idle, 'phc_test', 'https://us.i.posthog.com',
-  );
+  vi.stubGlobal('window', dom.win);
+  vi.stubGlobal('document', dom.document);
+  vi.stubGlobal('requestIdleCallback', (cb: () => void) => cb());
+  try { installPosthog('phc_test'); } finally { vi.unstubAllGlobals(); }
 }
 
 describe('/social/ without PostHog', () => {
+  it('BaseLayout loads PostHog nowhere else', () => {
+    const layout = readFileSync(resolve(__dirname, '../src/layouts/BaseLayout.astro'), 'utf8');
+    expect(layout).toContain('installPosthog(');
+    expect(layout).not.toMatch(/posthog\.init|array\.js/);
+  });
+
   it('control: on any other page the snippet injects the PostHog library', () => {
     const dom = fakeDom();
     runPosthog(dom);

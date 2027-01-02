@@ -14,7 +14,7 @@ import { loadEditions } from './edition-node';
 import { eventPlacesFor } from './event-places-build';
 import { eventPermalink, eventToSlug } from './event-slug';
 import type { EventLocale, Place } from './event-view';
-import { ogEventCutoff } from './og-event-policy';
+import { OG_EVENT_WINDOW_DAYS_ES, ogEventCutoff } from './og-event-policy';
 import { alsoIn, onEventPages, pageGraph, placeName, type AlsoInEntry } from './ontology/page-graph';
 import { proposeRelations } from './ontology/relations';
 import { buildStoryLinks, type StoryLinks, type StoryStep } from './ontology/story-links';
@@ -140,7 +140,7 @@ export function eventPagePaths(locale: EventLocale = 'en'): EventPagePath[] {
   for (const { config, allEvents, meta } of loaded) {
     // Same input as the OG route's getStaticPaths, so both agree on which
     // events have their own card (src/lib/og-event-policy.ts).
-    const ogCutoff = ogEventCutoff(allEvents);
+    const ogCutoff = ogEventCutoff(allEvents, locale === 'es' ? OG_EVENT_WINDOW_DAYS_ES : undefined);
     allEvents.forEach((event, i) => {
       if (locale === 'es' && !spanish.has(eventPermalink(config.slug, event.resolvedDate, event.id))) return;
       const k = key(config.slug, event.id);
