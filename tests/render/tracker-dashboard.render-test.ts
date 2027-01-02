@@ -148,7 +148,9 @@ describe(`/${SLUG}/ in every locale`, () => {
       const page = clean(html.get(locale)!);
       const { meta, timeline } = loadTrackerData(SLUG, loadTrackerConfig(SLUG)!.eraLabel, locale === 'en' ? undefined : locale);
       const text = (x: string) => decodeEntities(x.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
-      const body = text(page.slice(page.indexOf('<main')).replace(/<(script|style)\b[\s\S]*?<\/\1>/g, ' '));
+      // The related topics show their own headline, and one may open as this one does (2 Jan 2027).
+      const own = page.slice(page.indexOf('<main')).replace(/<span class="related-news">[\s\S]*?<time/g, '<time');
+      const body = text(own.replace(/<(script|style)\b[\s\S]*?<\/\1>/g, ' '));
       expect(body).toContain(text(meta.heroSubtitle!).slice(0, 80));
       // It was on the screen four times: header, hero, latest events and ticker.
       // The headline may be an event's own title: the list of what is new then says it too, once.
