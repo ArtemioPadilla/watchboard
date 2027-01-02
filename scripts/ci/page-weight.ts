@@ -12,7 +12,8 @@
  *
  * The limits are the weights of 24 Dec 2026 with a margin of about a quarter.
  * /topics/ went from 6 to 11 KB of scripts on 25 Dec: what you follow, areas
- * and the search by every name of a topic.
+ * and the search by every name of a topic. The home page and the edition took 1 KB
+ * more on 2 Jan 2027: the news of the last hours, minutes after its alert.
  * Raising one is a decision: say in the pull request what the reader gets.
  */
 import { existsSync, readdirSync, readFileSync, statSync, appendFileSync } from 'node:fs';
@@ -24,13 +25,13 @@ export interface PageKind { kind: string; path: string; htmlKb: number; jsKb: nu
 
 /** A real page of each kind; the topics are the heaviest ones of theirs. `*` = the last one of the folder. */
 export const PAGE_KINDS: readonly PageKind[] = [
-  { kind: 'home', path: '/', htmlKb: 90, jsKb: 12 },
-  { kind: 'home, Spanish', path: '/es/', htmlKb: 102, jsKb: 12 },
+  { kind: 'home', path: '/', htmlKb: 90, jsKb: 13 },
+  { kind: 'home, Spanish', path: '/es/', htmlKb: 102, jsKb: 13 },
   { kind: 'topic, open', path: '/iran-conflict/', htmlKb: 113, jsKb: 200 },
   { kind: 'topic, Spanish', path: '/es/ukraine-war/', htmlKb: 88, jsKb: 200 },
   { kind: 'topic, closed', path: '/world-war-2/', htmlKb: 58, jsKb: 200 },
   { kind: 'event', path: '/ukraine-war/events/*/', htmlKb: 20, jsKb: 12 },
-  { kind: 'edition', path: '/today/', htmlKb: 20, jsKb: 14 },
+  { kind: 'edition', path: '/today/', htmlKb: 21, jsKb: 15 },
   { kind: 'topics', path: '/topics/', htmlKb: 32, jsKb: 14 },
   { kind: 'globe', path: '/iran-conflict/globe/', htmlKb: 14, jsKb: 145 },
   { kind: 'embed', path: '/embed/iran-conflict/', htmlKb: 4, jsKb: 1 },
