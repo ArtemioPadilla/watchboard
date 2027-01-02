@@ -49,6 +49,10 @@ import {
 } from '../hourly-types.js';
 import { HIGH_THRESHOLD } from '../../src/lib/keyword-match.js';
 import { SAVINGS_DISPATCH, savingsMode } from './savings-mode.js';
+import { readTriageLog } from '../../src/lib/triage-log.js';
+import type { TriageLogEntry } from '../hourly-types.js';
+import { alreadyHandled, bigStories, type BigStory } from '../lib/big-stories.js';
+import { isFrozen, type FreezerConfig } from '../lib/freezer.js';
 
 /** The workflow this module dispatches. Nothing else, whatever the input. */
 export const HEAVY_WORKFLOW = 'hourly-scan.yml';
@@ -150,6 +154,8 @@ export interface RunSummary {
   conclusion: string | null;
   created_at: string;
   event: string;
+  /** run-name of the workflow. */
+  display_title?: string;
   /** Who created the run (kept across re-runs). */
   actor?: { login?: string } | null;
   /** Who started this attempt. */
@@ -166,7 +172,7 @@ export interface RunSummary {
  * before.
  */
 export function countsAgainstCap(r: RunSummary): boolean {
-  if (r.event !== 'workflow_dispatch') return false;
+  if (r.event !== 'workflow_dispatch' || isExpress(r)) return false;
   const login = r.actor?.login ?? r.triggering_actor?.login;
   return login === undefined || login === BOT_LOGIN;
 }
@@ -210,6 +216,40 @@ export type DispatchDecision =
   | { dispatch: true; reason: DispatchReason; detail: string }
   | { dispatch: false; reason: 'empty' | 'in-flight' | 'daily-cap' | 'window-cap' | 'min-interval' | 'quota-reserve'; detail: string };
 
+/**
+ * The express lane (2027-01-02): a story five major outlets tell does not wait
+ * for the interval or the caps above. It is one session on one topic, without
+ * the triage, so it has limits of its own and does not count against theirs.
+ */
+export const EXPRESS_REASON = 'express';
+export const EXPRESS_MAX_PER_24H = 6;
+export const EXPRESS_MIN_INTERVAL_MIN = 60;
+/** hourly-scan.yml's run-name marks the run: the API does not give a run's inputs. */
+export const EXPRESS_TITLE = '(express)';
+const isExpress = (r: RunSummary): boolean => r.display_title?.includes(EXPRESS_TITLE) ?? false;
+
+/** The biggest story the heavy scan has not seen, in a topic that takes updates. */
+export function expressStory(log: readonly TriageLogEntry[], heavy: readonly TriageLogEntry[], open: (slug: string) => boolean, now: Date): BigStory | undefined {
+  return bigStories(log, now).find((s) => open(s.tracker) && !alreadyHandled(s, heavy));
+}
+
+/** Active and not frozen, as parse-triage-plan.ts asks. */
+export function openTopic(slug: string): boolean {
+  const c = readJsonSafe<FreezerConfig & { status?: string }>(`trackers/${slug}/tracker.json`);
+  return c?.status === 'active' && !isFrozen(c);
+}
+
+/** Whether an express run may start now; why not, when it may not. Pure. */
+export function expressAllowed(runs: readonly RunSummary[], now: Date, quota?: QuotaHint): { ok: boolean; detail: string } {
+  if (runs.some((r) => r.status !== 'completed')) return { ok: false, detail: 'a heavy scan is queued or in progress' };
+  const ago = runs.filter(isExpress).map((r) => pastTime(r.created_at, now)).filter((t): t is number => t !== undefined).map((t) => minutes(now.getTime() - t));
+  const today = ago.filter((m) => m < 24 * 60).length;
+  if (today >= EXPRESS_MAX_PER_24H) return { ok: false, detail: `${today} express runs in the last 24 h (cap ${EXPRESS_MAX_PER_24H})` };
+  if (ago.some((m) => m < EXPRESS_MIN_INTERVAL_MIN)) return { ok: false, detail: `an express run less than ${EXPRESS_MIN_INTERVAL_MIN} min ago` };
+  const reserve = quotaReserve(quota, now);
+  return reserve.exhausted ? { ok: false, detail: reserve.detail } : { ok: true, detail: `${today} express runs in the last 24 h` };
+}
+
 const minutes = (ms: number) => Math.floor(ms / 60_000);
 
 /** Parses an ISO time; NaN, or a time more than 5 min in the future, counts as unknown. */
@@ -251,7 +291,7 @@ export function decideDispatch(input: DispatchInput): DispatchDecision {
 
   const attempts = [
     pastTime(input.lastHeavyScan, now),
-    ...runs.filter((r) => r.conclusion && FAILED.has(r.conclusion)).map((r) => pastTime(r.created_at, now)),
+    ...runs.filter((r) => !isExpress(r) && r.conclusion && FAILED.has(r.conclusion)).map((r) => pastTime(r.created_at, now)),
   ].filter((t): t is number => t !== undefined);
   const last = attempts.length ? Math.max(...attempts) : undefined;
   const since = last === undefined ? Infinity : minutes(now.getTime() - last);
@@ -320,6 +360,8 @@ export interface CliDeps {
   legacyStatePath?: string;
   decisionsPath?: string;
   quotaPath?: string;
+  triageLogPath?: string;
+  openTopic?: (slug: string) => boolean;
 }
 
 function readJsonSafe<T>(file: string): T | undefined {
@@ -407,7 +449,17 @@ export async function runDispatch(deps: CliDeps): Promise<number> {
     readJsonSafe<{ latest?: QuotaHint }>(deps.quotaPath ?? 'public/_metrics/quota.json')?.latest,
   ]);
   const decision = decideDispatch({ waiting, lastHeavyScan: heavy.lastHeavyScan, runs, now, quota, policy: dispatchPolicyFor(deps.env) });
-  if (!decision.dispatch) {
+  let reason: string | undefined = decision.dispatch ? decision.reason : undefined;
+  let detail = decision.detail;
+  if (!decision.dispatch && decision.reason !== 'in-flight') {
+    const story = expressStory(readTriageLog(deps.triageLogPath ?? PATHS.triageLog).entries, readTriageLog(deps.decisionsPath ?? heavyDecisionsPath()).entries, deps.openTopic ?? openTopic, now);
+    if (story) {
+      const may = expressAllowed(runs, now, quota);
+      const what = `${story.tracker}, ${story.outlets} major outlets`;
+      if (may.ok) { reason = EXPRESS_REASON; detail = `${what}; ${may.detail}`; } else deps.log(`[heavy-dispatch] big story waits (${what}): ${may.detail}`);
+    }
+  }
+  if (!reason) {
     deps.log(`[heavy-dispatch] no dispatch (${decision.reason}): ${decision.detail}`);
     summary(`### Heavy scan not dispatched\n\n\`${decision.reason}\`: ${decision.detail}\n`);
     return 0;
@@ -416,17 +468,17 @@ export async function runDispatch(deps: CliDeps): Promise<number> {
   try {
     const res = await gh(deps, 'POST', `/repos/${repo}/actions/workflows/${HEAVY_WORKFLOW}/dispatches`, {
       ref: 'main',
-      inputs: { reason: decision.reason },
+      inputs: { reason },
     });
     // GitHub answers 204 No Content; newer API versions may answer 200 with the run id.
     if (res.status !== 204 && res.status !== 200) throw new Error(`HTTP ${res.status} ${(await res.text().catch(() => '')).slice(0, 200)}`);
   } catch (err) {
-    deps.log(`::error::workflow_dispatch of ${HEAVY_WORKFLOW} failed (${(err as Error).message}). ${decision.detail}. Check that the scan job has \`actions: write\`.`);
+    deps.log(`::error::workflow_dispatch of ${HEAVY_WORKFLOW} failed (${(err as Error).message}). ${detail}. Check that the scan job has \`actions: write\`.`);
     summary(`### Heavy scan dispatch FAILED\n\n${(err as Error).message}\n`);
     return 1;
   }
-  deps.log(`[heavy-dispatch] dispatched ${HEAVY_WORKFLOW} (reason=${decision.reason}): ${decision.detail}`);
-  summary(`### Heavy scan dispatched\n\nreason \`${decision.reason}\`: ${decision.detail}\n`);
+  deps.log(`[heavy-dispatch] dispatched ${HEAVY_WORKFLOW} (reason=${reason}): ${detail}`);
+  summary(`### Heavy scan dispatched\n\nreason \`${reason}\`: ${detail}\n`);
   return 0;
 }
 

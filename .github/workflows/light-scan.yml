@@ -276,6 +276,8 @@ jobs:
       # 0.85 or 240 min without, at most 10 dispatches a day) and is the only
       # place that calls workflow_dispatch; hourly-scan.yml's guard job
       # re-checks the interval in case two light runs raced a heavy commit.
+      # A story five major outlets tell goes on its own, past those limits
+      # (the express lane: one topic, no triage).
       # A refused dispatch turns the step red; an unreadable run list does not
       # dispatch blind and only warns.
       - name: Dispatch the heavy scan when the queue needs it

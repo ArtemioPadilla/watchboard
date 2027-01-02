@@ -1,0 +1,34 @@
+---
+/** "Last hours": the alerts no page tells yet (src/lib/breaking-live.ts). Hidden until there is one. */
+import { t, type Locale } from '../../i18n/translations';
+import { ALERTS_WORKER_ALLOWED_ORIGIN, alertsUrls } from '../../lib/alerts-source';
+import { getLiveLayer } from '../../lib/live-layers';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const raw = import.meta.env.BASE_URL || '/';
+const base = raw.endsWith('/') ? raw : `${raw}/`;
+const urls = alertsUrls(getLiveLayer('pending-candidates'), ALERTS_WORKER_ALLOWED_ORIGIN, base);
+---
+<section class="bn" hidden aria-labelledby="bn-h" data-testid="breaking-now" data-breaking data-locale={locale} data-base={base} data-live={urls.primary} data-copy={urls.fallback} data-written={t('breaking.written', locale)}>
+  <h2 id="bn-h">{t('breaking.title', locale)}</h2>
+  <p class="bn-note">{t('breaking.note', locale)}</p>
+  <ol></ol>
+</section>
+
+<script>
+  import { installBreaking } from '../../lib/breaking-live';
+  installBreaking(document);
+</script>
+
+<style>
+  .bn { margin: 16px 0 24px; padding: 12px 16px; border: 1px solid var(--border); border-radius: 8px; }
+  .bn h2 { margin: 0; font-family: inherit; font-size: 1rem; font-weight: 700; color: var(--accent-red); }
+  .bn-note { margin: 2px 0 0; font-size: 0.75rem; line-height: 1.4; color: var(--text-muted); }
+  .bn ol { list-style: none; margin: 0; padding: 0; }
+  .bn :global(li) { padding: 10px 0 0; }
+  .bn :global(li > a) { font-size: 1rem; line-height: 1.4; color: var(--text-primary); overflow-wrap: anywhere; text-decoration: none; }
+  .bn :global(li > a:hover) { text-decoration: underline; }
+  .bn :global(li p) { margin: 2px 0 0; font-size: 0.75rem; line-height: 1.4; color: var(--text-muted); }
+  .bn :global(li p a) { color: inherit; }
+</style>

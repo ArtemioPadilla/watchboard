@@ -104,6 +104,10 @@ import {
 } from './lib/alert-format.js';
 import { alertWorthiness, refersBack } from './lib/alert-worthiness.js';
 import { RELEVANCE_MIN, relevanceOf, reportedDeaths } from './lib/telegram-relevance.js';
+import { bigStories } from './lib/big-stories.js';
+import { breakingFeed } from './lib/breaking-feed.js';
+import { topicName } from '../src/lib/local-text.js';
+import { SUPPORTED_LOCALES } from '../src/i18n/locales.js';
 import { toldInChannel, type ChannelTold } from './lib/channel-told.js';
 import type { SentLog } from './lib/telegram-updates.js';
 import { buildPool } from '../src/lib/coverage/cluster.js';
@@ -1381,7 +1385,13 @@ async function main() {
     const hit = told.match(e.candidate, { now: new Date(e.timestamp), prefer: e.candidate.matchedTracker })?.event;
     return hit ? eventPermalink(hit.tracker, hit.date, hit.id) : null;
   };
-  const alertsFile = buildAlertsFile(readTriageLog(PATHS.triageLog).entries, new Date(), resolvedUrls, eventPathOf);
+  const logged = readTriageLog(PATHS.triageLog).entries;
+  const alertsFile = buildAlertsFile(logged, new Date(), resolvedUrls, eventPathOf);
+  const bigUrls = new Set(bigStories(logged, new Date()).flatMap((s) => s.items.map((c) => c.url)));
+  alertsFile.breaking = breakingFeed(alertsFile.entries, bigUrls, (slug) => {
+    const tr = trackers.find((x) => x.slug === slug);
+    return tr && Object.fromEntries(SUPPORTED_LOCALES.map((l) => [l, topicName(slug, tr.shortName, l)]));
+  }, new Date());
   writeFileSync(PATHS.alerts, JSON.stringify(alertsFile, null, 2), 'utf8');
   console.log(`[light-scan] alerts.json: ${alertsFile.entries.length} entries (${Buffer.byteLength(JSON.stringify(alertsFile))} bytes)`);
   state.lastScan = new Date().toISOString();

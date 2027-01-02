@@ -11,6 +11,7 @@ import type { HomeLead } from '../../lib/home-edition';
 import { homeDay } from '../../lib/home-edition';
 import { mapPath } from '../../lib/site-menu';
 import EditionPeople from './EditionPeople.astro';
+import BreakingNow from './BreakingNow.astro';
 import EditionStale from './EditionStale.astro';
 import FollowedTopics from './FollowedTopics.astro';
 import { disclosureLabel, methodologyLabel, methodologyPath } from '../../lib/ai-disclosure';
@@ -34,6 +35,7 @@ const edition = data?.kind === 'edition';
     {edition && <EditionStale date={data!.date!} locale={locale} class="he-stale" />}
   </header>
 
+  <BreakingNow locale={locale} />
   <FollowedTopics locale={locale} />
 
   {data && (

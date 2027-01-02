@@ -1,4 +1,6 @@
 name: Hourly Breaking News Scan
+# heavy-dispatch.ts tells an express run from the others by this title.
+run-name: Hourly Breaking News Scan${{ inputs.reason == 'express' && ' (express)' || '' }}
 
 # Triggers (docs/adr/0004-scan-pipeline.md). The light scan (light-scan.yml,
 # every 15 min) dispatches this workflow with reason=high|pending when its
@@ -13,9 +15,9 @@ on:
   workflow_dispatch:
     inputs:
       reason:
-        description: 'manual runs unconditionally; high/pending are what the light scan sends, and skip inside the minimum interval'
+        description: 'manual runs unconditionally; high/pending are what the light scan sends, and skip inside the minimum interval; express writes one big story, without triage'
         type: choice
-        options: [manual, high, pending]
+        options: [manual, high, pending, express]
         default: manual
 
 # One heavy run at a time, never cancelled: a cancelled run may have triaged
@@ -123,8 +125,17 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: npx tsx scripts/ci/state-branch.ts pull light-scan hourly-scan
 
+      # A story five major outlets tell (heavy-dispatch.ts): the plan is made by
+      # rule, for one topic. No poll and no triage session, so everything below
+      # that asks for `has_candidates` is skipped, and lastHeavyScan stays.
+      - name: Plan the express story
+        id: express
+        if: inputs.reason == 'express'
+        run: npx tsx scripts/ci/express-plan.ts
+
       - name: Poll news sources
         id: poll
+        if: inputs.reason != 'express'
         run: |
           npx tsx scripts/hourly-scan.ts
           if [ -f /tmp/hourly-candidates.json ]; then
@@ -464,7 +475,7 @@ jobs:
 
       - name: Parse triage results
         id: triage
-        if: steps.poll.outputs.has_candidates == 'true'
+        if: steps.poll.outputs.has_candidates == 'true' || steps.express.outputs.found == 'true'
         # Every slug in the plan comes from a model that read untrusted feed
         # content. parse-triage-plan.ts drops any that is not lowercase
         # kebab-case (S-01: `a";id;"` used to reach shell via ${{ }}), any
@@ -486,7 +497,7 @@ jobs:
 
       - name: Record triage decisions
         id: triage-log
-        if: steps.poll.outputs.has_candidates == 'true'
+        if: steps.poll.outputs.has_candidates == 'true' || steps.express.outputs.found == 'true'
         # One audit entry per candidate (update / new_tracker / discard, with
         # scanType 'heavy') in public/_hourly/heavy-triage.json; the light scan
         # folds it into triage-log.json (src/lib/triage-log.ts explains why
