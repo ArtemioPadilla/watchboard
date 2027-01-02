@@ -1,0 +1,62 @@
+{
+  "timestamp": "2027-01-02T08:29:39Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "iran-conflict"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 4,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://bsky.app/profile/kyivindependent.com/post/3n64bb7mtns2l",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOVlBkRlJOdmdLMjc0NlFTeGVMS01YeGpMU1JNTVFZeElweWdBNEQzZUpHYW41ck5wdTA3ZThmVHNWSGVveFYzYkVIYXE4M3E3bXpRYW14cW1zR29nZzVYM0tqbHh5ZndndjlCWV9YemJ1blRJckxaRDVKWkM5VWRWQjdKMDhCVWNVdzF4SXM2WEZLYTg3XzNqMHh3YUV2bEh0Si1pcjR3and6SWdyRVJDMFJzM1VpdGo4MWRYMElsd1ZPV3JP?oc=5",
+      "kind": "aggregator",
+      "ok": true
+    },
+    {
+      "url": "https://bsky.app/profile/aljazeera.com/post/3n64amisy4v2s",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://bsky.app/profile/elpais.com/post/3n64amwvtrk2i",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.jpost.com/israel-news/article-920098",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.aljazeera.com/video/newsfeed/2027/1/2/children-among-the-dead-as-us-israeli-strikes-hit-iranian-homes?traffic_source=rss",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
