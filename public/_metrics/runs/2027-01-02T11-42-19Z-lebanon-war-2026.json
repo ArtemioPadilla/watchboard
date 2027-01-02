@@ -1,0 +1,39 @@
+{
+  "timestamp": "2027-01-02T11:42:19Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "lebanon-war-2026"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 2,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://english.aawsat.com/node/5359468",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxPeUprN2Y0ZlJmR2VhX29xWW9aQ216c3NzYi1uTXFpR1RUX0taY3kxdkxvb3g3ZHFLTWVtNXhXaF9kc3lSczZnOXI1QU9kUHlVeU43RW5CZTNDZ3FzcnlQOHNsWG8zX2dmOXBORVoyclJXd3hBM05relJrQlFWQlg4VnU4MDFGaFRWYTI4anhzUmUxWjhEdWxVTW91VnMyX0ZoWnNJck9CMi15eWZSc254Q0dZMVdEX0lCNUE4aldjNnhPaFdGUTNpMGFTb3hnQVNwTGJLU0FialgxNHlRY3RpTEg5VW53WTFpZGk1RmpB?oc=5",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
