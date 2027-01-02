@@ -63,10 +63,10 @@
   {
     "id": "strikes-target-mojtaba-khamenei-mashhad-2027-01-02",
     "year": "Jan 2, 2027",
-    "title": "Israel reportedly tried to kill Supreme Leader Mojtaba Khamenei in Mashhad",
+    "title": "Trump says US strike may have killed Supreme Leader Mojtaba Khamenei",
     "type": "conflict.assault",
-    "detail": "The joint US-Israeli strikes included an attempt to kill Iran's supreme leader, Axios reported, citing three sources familiar with the matter, according to La Tercera. Khamenei was reportedly targeted in Mashhad, in northeastern Iran. The report did not say whether he was hit. Explosions struck Mashhad early on Saturday, and an Iranian state TV reporter said a residential area was targeted and three buildings were on fire.",
-    "whyItMatters": "A strike at the start of the war killed Ali Khamenei, Mojtaba Khamenei's father and predecessor, so Iran's top leader has reportedly been targeted again.",
+    "detail": "President Trump put the chance that the supreme leader and the Revolutionary Guard chief were killed at \"50-50, maybe 70-30\", Al Jazeera reports. He cited a US strike on a meeting they were believed to be attending. Israel targeted Khamenei, four people familiar with the operation told the Associated Press (AP). An official told The Intercept the Trump administration targeted him too. His status was not immediately clear. He has not been seen in public since succeeding his father. Axios earlier reported an attempt to kill him in Mashhad, according to La Tercera.",
+    "whyItMatters": "An Israeli airstrike killed his father and predecessor, Ali Khamenei, last year, so Iran's top leader has now been targeted too.",
     "sources": [
       {
         "name": "La Tercera",
@@ -80,14 +80,91 @@
         "tier": 2,
         "url": "https://www.aljazeera.com/news/liveblog/2027/1/2/iran-war-live-us-israel-launch-fresh-air-strikes-as-blasts-rock-iran",
         "pole": "middle_eastern"
+      },
+      {
+        "name": "AP",
+        "tier": 2,
+        "url": "https://apnews.com/article/iran-khamenei-supreme-leader-war-7ba4faa78d6fde8d6901edbfe75db9ff",
+        "pole": "western"
+      },
+      {
+        "name": "The Intercept",
+        "tier": 2,
+        "url": "https://theintercept.com/2027/01/01/us-israel-reignite-iran-war/",
+        "pole": "western",
+        "publishedAt": "2027-01-02T00:43:35Z"
       }
     ],
     "weaponTypes": [
       "unknown"
     ],
-    "confidence": "medium",
-    "confidenceReason": "The targeting claim comes from Axios's unnamed sources as relayed by La Tercera; no official statement from Israel, the US or Iran was read. Al Jazeera supports only the Mashhad blasts.",
-    "lastUpdated": "2027-01-02T01:43:48Z",
-    "media": []
+    "confidence": "high",
+    "eventConfidence": "official_claim",
+    "confidenceReason": "AP (its own post; the full article could not be fetched) and The Intercept report the targeting from unnamed sources. Al Jazeera carries President Trump's own estimate. No Iranian confirmation of Khamenei's status was read.",
+    "lastUpdated": "2027-01-02T04:33:03Z",
+    "media": [
+      {
+        "type": "image",
+        "url": "https://apnews.com/article/iran-khamenei-supreme-leader-war-7ba4faa78d6fde8d6901edbfe75db9ff",
+        "thumbnail": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:a67zdrt4nl2tv2qojpngogbq/bafkreigplkdugdl4v5op5sc4cz5j4gxnc6h33yohtboqnyx5klalclh3h4",
+        "caption": "Israel targeted Mojtaba Khamenei, AP reports",
+        "source": "AP",
+        "width": 1000,
+        "height": 667,
+        "format": "webp",
+        "bytes": 71946
+      }
+    ]
+  },
+  {
+    "id": "saeed-jalili-killed-us-israel-strikes-2027-01-02",
+    "year": "Jan 2, 2027",
+    "title": "Iran says former nuclear negotiator Saeed Jalili was killed in US-Israeli strikes",
+    "type": "conflict.assault",
+    "detail": "State television reported his death on Saturday without saying where he died, The Hindu reports. Jalili, 61, was Supreme Leader Mojtaba Khamenei's representative on the Supreme National Security Council, the country's highest security body. He was chief nuclear negotiator from 2007 to 2013 and ran for president in 2013, 2021 and 2024. A hardliner, he firmly opposed any deal limiting the nuclear program in exchange for sanctions relief.",
+    "whyItMatters": "Jalili represented the supreme leader on Iran's highest security body, so the strikes have reached the center of the country's security leadership.",
+    "sources": [
+      {
+        "name": "The Hindu",
+        "tier": 2,
+        "url": "https://www.thehindu.com/news/international/iran-says-ex-nuclear-negotiator-saeed-jalili-killed-in-us-israel-strikes/article71882589.ece",
+        "pole": "eastern",
+        "publishedAt": "2027-01-02T03:53:11Z"
+      },
+      {
+        "name": "The Washington Post",
+        "tier": 2,
+        "url": "https://bsky.app/profile/washingtonpost.com/post/3n63szq5gpy2n",
+        "pole": "western",
+        "publishedAt": "2027-01-02T03:56:55Z"
+      },
+      {
+        "name": "CNN",
+        "tier": 2,
+        "url": "https://www.cnn.com/2027/01/01/world/live-news/us-iran-strikes",
+        "pole": "western",
+        "publishedAt": "2027-01-01T22:58:14Z"
+      }
+    ],
+    "media": [
+      {
+        "type": "image",
+        "url": "https://bsky.app/profile/thehindu.com/post/3n63td5hxya2p",
+        "thumbnail": "https://th-i.thgim.com/public/incoming/q2t0w8/article71882594.ece/alternates/LANDSCAPE_1200/Iran_US_War_44146.jpg",
+        "caption": "Saeed Jalili, Iran's former nuclear negotiator",
+        "source": "The Hindu",
+        "width": 1200,
+        "height": 675,
+        "format": "jpeg",
+        "bytes": 73892
+      }
+    ],
+    "weaponTypes": [
+      "unknown"
+    ],
+    "confidence": "high",
+    "eventConfidence": "official_claim",
+    "confidenceReason": "Iranian state media announced the death; The Hindu, The Washington Post and CNN carry it.",
+    "lastUpdated": "2027-01-02T04:33:03Z"
   }
 ]
