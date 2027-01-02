@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-29T20:27:17Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "israel-palestine"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://punchng.com/palestinians-say-israeli-troops-kill-teen-in-occupied-west-bank/?utm_source=rss.punchng.com&utm_medium=web",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}

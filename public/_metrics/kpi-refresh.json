@@ -1,22 +1,18 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-24T08:37:23.548Z",
+  "updatedAt": "2026-12-31T18:19:25.707Z",
   "trackers": {
     "ethiopia-conflict": {
-      "lastAttempt": "2026-12-24T08:37:23.548Z",
+      "lastAttempt": "2026-12-31T18:19:25.707Z",
       "notFound": [
-        "amhara-constituencies-cancelled",
-        "amhara-drone-strikes-march",
-        "amhara-woredas-fighting-election-week",
-        "election-voters-disenfranchised",
-        "fano-attack-rate-increase",
-        "tia-council-suspension-duration"
+        "acled-drone-strikes-2026-tigray"
       ],
-      "checked": 10,
-      "found": 4,
-      "searches": 5,
-      "fetches": 3,
+      "checked": 1,
+      "found": 0,
+      "searches": 9,
+      "fetches": 7,
       "notFoundStreak": {
+        "acled-drone-strikes-2026-tigray": 1,
         "amhara-constituencies-cancelled": 1,
         "amhara-drone-strikes-march": 1,
         "amhara-woredas-fighting-election-week": 1,
@@ -26,77 +22,75 @@
       }
     },
     "afghanistan-pakistan-war": {
-      "lastAttempt": "2026-12-16T08:36:51.633Z",
+      "lastAttempt": "2026-12-28T08:43:32.663Z",
       "notFound": [
-        "afghan-civilian-casualties",
-        "afghan-security-forces-killed",
-        "coalition-troops-killed",
-        "isis-k-attacks",
-        "ttp-attacks-pakistan",
-        "us-reconstruction-spent",
-        "us-troops-killed"
-      ]
+        "afghan-refugees-displaced"
+      ],
+      "checked": 4,
+      "found": 3,
+      "searches": 22,
+      "fetches": 25,
+      "notFoundStreak": {
+        "afghan-civilian-casualties": 1,
+        "afghan-refugees-displaced": 1,
+        "afghan-security-forces-killed": 1,
+        "coalition-troops-killed": 1,
+        "isis-k-attacks": 1,
+        "ttp-attacks-pakistan": 1,
+        "us-reconstruction-spent": 1,
+        "us-troops-killed": 1
+      }
     },
     "artemis-2": {
-      "lastAttempt": "2026-12-16T08:36:51.633Z",
-      "notFound": []
+      "lastAttempt": "2026-12-31T00:00:03.393Z",
+      "notFound": [
+        "total-artemis-spend"
+      ],
+      "checked": 2,
+      "found": 1,
+      "searches": 17,
+      "fetches": 17,
+      "notFoundStreak": {
+        "total-artemis-spend": 1
+      }
     },
     "bad-bunny": {
-      "lastAttempt": "2026-12-24T08:37:23.548Z",
+      "lastAttempt": "2026-12-28T08:43:32.663Z",
       "notFound": [
         "album-sales-total",
-        "grammy-wins",
         "hot-latin-songs-entries",
-        "hot100-entries",
-        "latin-grammy-wins",
-        "songs-with-1b-streams",
-        "spotify-all-time-streams",
-        "spotify-monthly-listeners",
-        "uvst-streams"
+        "hot100-entries"
       ],
       "checked": 10,
-      "found": 1,
-      "searches": 6,
-      "fetches": 3,
+      "found": 7,
+      "searches": 32,
+      "fetches": 31,
       "notFoundStreak": {
-        "album-sales-total": 1,
-        "grammy-wins": 1,
-        "hot-latin-songs-entries": 1,
-        "hot100-entries": 1,
-        "latin-grammy-wins": 1,
-        "songs-with-1b-streams": 1,
-        "spotify-all-time-streams": 1,
-        "spotify-monthly-listeners": 1,
-        "uvst-streams": 1
+        "album-sales-total": 2,
+        "hot-latin-songs-entries": 2,
+        "hot100-entries": 2
       }
     },
     "cuba-crises": {
-      "lastAttempt": "2026-12-24T08:37:23.548Z",
+      "lastAttempt": "2026-12-31T18:19:25.707Z",
       "notFound": [
-        "bay-of-pigs-prisoners",
         "cuban-doctors-abroad",
         "cuban-emigration-total",
-        "embargo-cost-to-cuba",
-        "infant-mortality-rate-2026",
         "international-hotel-chains-2026",
-        "internet-penetration",
-        "literacy-rate",
-        "nationwide-blackouts-2026"
+        "internet-penetration"
       ],
-      "checked": 10,
-      "found": 1,
-      "searches": 10,
-      "fetches": 2,
+      "checked": 6,
+      "found": 2,
+      "searches": 25,
+      "fetches": 32,
       "notFoundStreak": {
         "bay-of-pigs-prisoners": 2,
-        "cuban-doctors-abroad": 2,
-        "cuban-emigration-total": 1,
+        "cuban-doctors-abroad": 3,
+        "cuban-emigration-total": 2,
         "embargo-cost-to-cuba": 2,
         "gdp-decline-special-period": 1,
-        "infant-mortality-rate-2026": 1,
-        "international-hotel-chains-2026": 1,
-        "internet-penetration": 2,
-        "literacy-rate": 2,
+        "international-hotel-chains-2026": 2,
+        "internet-penetration": 3,
         "mariel-boatlift-emigrants": 1,
         "missile-crisis-days": 1,
         "nationwide-blackouts-2026": 1,
@@ -109,115 +103,178 @@
       "notFound": []
     },
     "ice-history": {
-      "lastAttempt": "2026-12-16T08:36:51.633Z",
-      "notFound": []
+      "lastAttempt": "2026-12-31T00:00:03.393Z",
+      "notFound": [
+        "long-term-detainees-over-one-year",
+        "private-prison-share",
+        "weekly-ice-arrests-post-minneapolis"
+      ],
+      "checked": 5,
+      "found": 2,
+      "searches": 23,
+      "fetches": 26,
+      "notFoundStreak": {
+        "long-term-detainees-over-one-year": 1,
+        "private-prison-share": 1,
+        "weekly-ice-arrests-post-minneapolis": 1
+      }
     },
     "india-pakistan-conflict": {
-      "lastAttempt": "2026-12-16T08:36:51.633Z",
+      "lastAttempt": "2026-12-31T01:09:31.420Z",
       "notFound": [
-        "bilateral-trade-2023",
-        "displaced-1947-partition",
-        "jk-active-militants-2026",
-        "kargil-soldiers-killed-india",
         "kashmir-insurgency-deaths-since-1989",
-        "loc-incidents-2020",
-        "loc-length-km",
-        "siachen-elevation"
-      ]
+        "loc-ceasefire-violations-2024"
+      ],
+      "checked": 2,
+      "found": 0,
+      "searches": 11,
+      "fetches": 8,
+      "notFoundStreak": {
+        "bilateral-trade-2023": 1,
+        "displaced-1947-partition": 1,
+        "jk-active-militants-2026": 1,
+        "kargil-soldiers-killed-india": 1,
+        "kashmir-insurgency-deaths-since-1989": 2,
+        "loc-ceasefire-violations-2024": 1,
+        "loc-incidents-2020": 1,
+        "loc-length-km": 1,
+        "siachen-elevation": 1
+      }
     },
     "mx-political-history": {
-      "lastAttempt": "2026-12-17T08:36:03.306Z",
-      "notFound": [
-        "amlo-2018-margin",
-        "calderon-margin-2006",
-        "elections-since-1988",
-        "fox-2000-margin",
-        "judicial-election-2025-turnout",
-        "morena-founding-year",
-        "pri-hegemony-years",
-        "registered-voters-2024",
-        "women-congress-2024"
-      ]
+      "lastAttempt": "2026-12-31T00:00:03.393Z",
+      "notFound": [],
+      "checked": 1,
+      "found": 1,
+      "searches": 5,
+      "fetches": 5,
+      "notFoundStreak": {
+        "amlo-2018-margin": 1,
+        "calderon-margin-2006": 1,
+        "fox-2000-margin": 1,
+        "judicial-election-2025-turnout": 1,
+        "morena-founding-year": 1,
+        "pri-hegemony-years": 1,
+        "registered-voters-2024": 1,
+        "women-congress-2024": 1
+      }
     },
     "nato-us-tensions": {
-      "lastAttempt": "2026-12-17T08:36:03.306Z",
-      "notFound": [
-        "eu-rearm-fund",
-        "european-underinvestment-since-2014",
-        "german-defense-fund",
-        "germany-defense-spending",
-        "nato-avg-spending-pct",
-        "nato-members-at-2pct",
-        "nato-new-spending-target",
-        "nato-total-spending",
-        "poland-defense-spending"
-      ]
+      "lastAttempt": "2026-12-28T08:43:32.663Z",
+      "notFound": [],
+      "checked": 10,
+      "found": 10,
+      "searches": 17,
+      "fetches": 25,
+      "notFoundStreak": {
+        "germany-defense-spending": 1,
+        "nato-avg-spending-pct": 1,
+        "nato-members-at-2pct": 1,
+        "nato-new-spending-target": 1,
+        "nato-total-spending": 1,
+        "poland-defense-spending": 1
+      }
     },
     "sheinbaum-presidency": {
-      "lastAttempt": "2026-12-17T08:36:03.306Z",
-      "notFound": [
-        "approval-rating",
-        "fentanyl-seizure-decline",
-        "international-tourist-arrivals-h1-2026",
-        "total-homicides-2025"
-      ]
+      "lastAttempt": "2026-12-31T01:09:31.420Z",
+      "notFound": [],
+      "checked": 2,
+      "found": 2,
+      "searches": 14,
+      "fetches": 17,
+      "notFoundStreak": {
+        "approval-rating": 1,
+        "international-tourist-arrivals-h1-2026": 1,
+        "total-homicides-2025": 1
+      }
     },
     "southeast-asia-escalation": {
-      "lastAttempt": "2026-12-17T08:36:03.306Z",
+      "lastAttempt": "2026-12-28T08:43:32.663Z",
       "notFound": [
-        "brp-sierra-madre-garrison",
-        "china-artificial-island-acres",
-        "china-ccg-fleet",
-        "china-defense-budget",
-        "china-maritime-militia",
-        "fisher-displacement",
-        "ph-annual-reef-loss",
-        "ph-vfa-partners",
-        "scs-oil-reserves",
-        "scs-trade-value"
-      ]
+        "ph-diplomatic-protests",
+        "rore-missions-conducted"
+      ],
+      "checked": 10,
+      "found": 8,
+      "searches": 27,
+      "fetches": 23,
+      "notFoundStreak": {
+        "brp-sierra-madre-garrison": 1,
+        "china-artificial-island-acres": 1,
+        "china-ccg-fleet": 1,
+        "china-defense-budget": 1,
+        "china-maritime-militia": 1,
+        "fisher-displacement": 1,
+        "ph-annual-reef-loss": 1,
+        "ph-diplomatic-protests": 1,
+        "ph-vfa-partners": 1,
+        "rore-missions-conducted": 1,
+        "scs-oil-reserves": 1,
+        "scs-trade-value": 1
+      }
     },
     "spacex-history": {
-      "lastAttempt": "2026-12-17T08:36:03.306Z",
+      "lastAttempt": "2026-12-31T00:00:03.393Z",
       "notFound": [
-        "active-starlink-sats",
-        "astronauts-launched",
-        "booster-landings",
-        "company-valuation",
-        "falcon9-success-rate",
-        "launch-cost-per-kg",
-        "max-booster-reflights",
-        "total-orbital-launches"
-      ]
+        "astronauts-launched"
+      ],
+      "checked": 3,
+      "found": 2,
+      "searches": 12,
+      "fetches": 9,
+      "notFoundStreak": {
+        "active-starlink-sats": 1,
+        "astronauts-launched": 2,
+        "booster-landings": 1,
+        "company-valuation": 1,
+        "max-booster-reflights": 1,
+        "total-orbital-launches": 1
+      }
     },
     "sinaloa-fragmentation": {
-      "lastAttempt": "2026-12-17T08:36:03.306Z",
+      "lastAttempt": "2026-12-29T08:43:52.454Z",
       "notFound": [
         "cartel-factions",
         "communities-abandoned",
-        "disappeared-persons",
-        "drugs-seized-20mo",
-        "families-displaced",
-        "fentanyl-pills-seized-2025",
         "fentanyl-price-culiacan",
         "mayiza-territory-control",
-        "trafficking-routes-lost",
-        "us-overdose-fentanyl-2024"
-      ]
+        "trafficking-routes-lost"
+      ],
+      "checked": 7,
+      "found": 2,
+      "searches": 20,
+      "fetches": 20,
+      "notFoundStreak": {
+        "cartel-factions": 2,
+        "communities-abandoned": 2,
+        "drugs-seized-20mo": 1,
+        "fentanyl-pills-seized-2025": 1,
+        "fentanyl-price-culiacan": 2,
+        "mayiza-territory-control": 2,
+        "trafficking-routes-lost": 2,
+        "us-overdose-fentanyl-2024": 1
+      }
     },
     "sudan-conflict": {
-      "lastAttempt": "2026-12-17T08:36:03.306Z",
+      "lastAttempt": "2026-12-30T08:44:43.294Z",
       "notFound": [
-        "aid-workers-killed",
-        "children-displaced",
-        "children-out-of-school",
-        "famine-risk",
-        "food-insecure",
-        "healthcare-facilities-hit",
-        "humanitarian-needs",
         "mass-graves",
-        "sexual-violence-cases"
-      ]
+        "refugees-neighboring"
+      ],
+      "checked": 6,
+      "found": 4,
+      "searches": 32,
+      "fetches": 33,
+      "notFoundStreak": {
+        "aid-workers-killed": 1,
+        "children-out-of-school": 1,
+        "famine-risk": 1,
+        "food-insecure": 1,
+        "healthcare-facilities-hit": 1,
+        "humanitarian-needs": 1,
+        "mass-graves": 2,
+        "refugees-neighboring": 1
+      }
     },
     "taiwan-conflict": {
       "lastAttempt": "2026-12-17T08:36:03.306Z",
@@ -232,196 +289,283 @@
       ]
     },
     "sahel-insurgency": {
-      "lastAttempt": "2026-12-18T08:35:11.043Z",
+      "lastAttempt": "2026-12-29T08:43:52.454Z",
       "notFound": [
-        "aes-member-states",
         "burkina-faso-territory-control",
-        "fla-operations-march-2026",
-        "jnim-attack-increase-2024",
-        "minusma-total-deaths",
         "sahel-food-insecure",
         "schools-closed-burkina",
-        "total-conflict-fatalities-2024",
-        "years-of-conflict"
-      ]
+        "traore-rule-extension-2029",
+        "wagner-africa-corps-mali"
+      ],
+      "checked": 7,
+      "found": 2,
+      "searches": 31,
+      "fetches": 32,
+      "notFoundStreak": {
+        "aes-member-states": 1,
+        "burkina-faso-territory-control": 2,
+        "fla-operations-march-2026": 1,
+        "jnim-attack-increase-2024": 1,
+        "minusma-total-deaths": 1,
+        "sahel-food-insecure": 2,
+        "schools-closed-burkina": 2,
+        "total-conflict-fatalities-2024": 1,
+        "traore-rule-extension-2029": 1,
+        "wagner-africa-corps-mali": 1
+      }
     },
     "united-states": {
-      "lastAttempt": "2026-12-18T08:35:11.043Z",
-      "notFound": [
-        "artemis-ii-mission-status",
-        "doge-claimed-savings",
-        "ice-detention-population",
-        "oil-price-wti",
-        "steel-tariff-rate",
-        "us-deportations-total"
-      ]
+      "lastAttempt": "2026-12-31T00:14:44.640Z",
+      "notFound": [],
+      "checked": 3,
+      "found": 3,
+      "searches": 14,
+      "fetches": 11,
+      "notFoundStreak": {
+        "artemis-ii-mission-status": 1,
+        "doge-claimed-savings": 1,
+        "ice-detention-population": 1,
+        "oil-price-wti": 1,
+        "us-deportations-total": 1
+      }
     },
     "climate-solutions": {
-      "lastAttempt": "2026-12-18T08:35:11.043Z",
-      "notFound": [
-        "global-renewable-capacity",
-        "wind-capacity-added-2024"
-      ]
+      "lastAttempt": "2026-12-29T08:43:52.454Z",
+      "notFound": [],
+      "checked": 8,
+      "found": 8,
+      "searches": 21,
+      "fetches": 20,
+      "notFoundStreak": {
+        "wind-capacity-added-2024": 1
+      }
     },
     "crispr-gene-therapy": {
-      "lastAttempt": "2026-12-18T08:35:11.043Z",
+      "lastAttempt": "2026-12-31T00:14:44.640Z",
       "notFound": [
         "active-clinical-trials",
-        "approved-gene-therapies-count-2026",
-        "casgevy-list-price",
-        "crispr-research-publications",
-        "global-crispr-market-2024"
-      ]
+        "casgevy-list-price"
+      ],
+      "checked": 4,
+      "found": 2,
+      "searches": 24,
+      "fetches": 18,
+      "notFoundStreak": {
+        "active-clinical-trials": 2,
+        "casgevy-list-price": 2,
+        "global-crispr-market-2024": 1
+      }
     },
     "mrna-revolution": {
-      "lastAttempt": "2026-12-18T08:35:11.043Z",
+      "lastAttempt": "2026-12-31T00:00:03.393Z",
       "notFound": [
-        "biontech-pumitamig-nsclc-orr-2026",
-        "bnt116-nsclc-orr-2026",
         "countries-mrna-authorized",
-        "mrna-4157-phase2-efficacy",
-        "mrna-covid-doses-global",
         "mrna-pipeline-companies",
-        "nci-cancer-vaccine-funding-2026",
-        "non-covid-mrna-trials",
-        "peak-mrna-market-2022",
-        "time-to-first-eua"
-      ]
+        "non-covid-mrna-trials"
+      ],
+      "checked": 5,
+      "found": 2,
+      "searches": 21,
+      "fetches": 32,
+      "notFoundStreak": {
+        "biontech-pumitamig-nsclc-orr-2026": 1,
+        "bnt116-nsclc-orr-2026": 1,
+        "countries-mrna-authorized": 2,
+        "mrna-4157-phase2-efficacy": 1,
+        "mrna-covid-doses-global": 1,
+        "mrna-pipeline-companies": 2,
+        "non-covid-mrna-trials": 2,
+        "peak-mrna-market-2022": 1,
+        "time-to-first-eua": 1
+      }
     },
     "syria": {
-      "lastAttempt": "2026-12-18T08:35:11.043Z",
+      "lastAttempt": "2026-12-30T08:44:43.294Z",
       "notFound": [
         "displaced-persons",
         "hts-territory-control",
         "isis-attacks-2026-ytd",
-        "refugees-registered",
-        "sdf-integration-status",
-        "sdf-territory-control",
-        "total-war-dead",
-        "us-terrorism-designation-status"
-      ]
+        "israeli-strikes-incursions-since-assad-fall",
+        "military-depot-explosions-2026",
+        "sdf-territory-control"
+      ],
+      "checked": 6,
+      "found": 0,
+      "searches": 25,
+      "fetches": 24,
+      "notFoundStreak": {
+        "displaced-persons": 2,
+        "hts-territory-control": 2,
+        "isis-attacks-2026-ytd": 2,
+        "israeli-strikes-incursions-since-assad-fall": 1,
+        "military-depot-explosions-2026": 1,
+        "refugees-registered": 1,
+        "sdf-integration-status": 1,
+        "sdf-territory-control": 2,
+        "total-war-dead": 1,
+        "us-terrorism-designation-status": 1
+      }
     },
     "cancer-breakthroughs": {
-      "lastAttempt": "2026-12-18T08:35:11.043Z",
-      "notFound": [
-        "active-oncology-trials",
-        "adc-approvals",
-        "car-t-approvals",
-        "car-t-average-cost",
-        "compass-ai-immunotherapy-accuracy-gain",
-        "keytruda-indications",
-        "melanoma-stage4-survival",
-        "protac-first-fda-approval"
-      ]
+      "lastAttempt": "2026-12-29T08:43:52.454Z",
+      "notFound": [],
+      "checked": 7,
+      "found": 7,
+      "searches": 20,
+      "fetches": 29,
+      "notFoundStreak": {
+        "compass-ai-immunotherapy-accuracy-gain": 1,
+        "protac-first-fda-approval": 1
+      }
     },
     "super-el-nino-2026": {
-      "lastAttempt": "2026-12-18T08:35:11.043Z",
-      "notFound": [
-        "hottest-year-odds-2026",
-        "india-monsoon-deficit",
-        "india-monsoon-seasonal-deficit",
-        "peru-anchovy-catch-decline",
-        "peru-anchovy-job-losses",
-        "singapore-psi-unhealthy",
-        "uk-metoffice-el-nino-superlative",
-        "wmo-son2026-nino34-forecast"
-      ]
+      "lastAttempt": "2026-12-30T08:44:43.294Z",
+      "notFound": [],
+      "checked": 2,
+      "found": 2,
+      "searches": 16,
+      "fetches": 20,
+      "notFoundStreak": {
+        "hottest-year-odds-2026": 1,
+        "india-monsoon-deficit": 1,
+        "india-monsoon-seasonal-deficit": 1,
+        "peru-anchovy-catch-decline": 1,
+        "uk-metoffice-el-nino-superlative": 1,
+        "wmo-son2026-nino34-forecast": 1
+      }
     },
     "ecuador-narco-conflict": {
-      "lastAttempt": "2026-12-19T08:35:11.585Z",
+      "lastAttempt": "2026-12-31T01:09:31.420Z",
       "notFound": [
-        "cocaine-seized-posorja-2024",
-        "emergency-calls-jul-aug-2026",
-        "extrajudicial-killing-complaints",
-        "homicides-2024-rate",
-        "homicides-jan-jul-2026",
-        "journalist-attacks-2024",
-        "litoral-penitentiary-overcrowding",
-        "tourism-decline-2024"
-      ]
+        "gdo-membership-2026",
+        "litoral-penitentiary-overcrowding"
+      ],
+      "checked": 2,
+      "found": 0,
+      "searches": 15,
+      "fetches": 8,
+      "notFoundStreak": {
+        "cocaine-seized-posorja-2024": 1,
+        "emergency-calls-jul-aug-2026": 1,
+        "extrajudicial-killing-complaints": 1,
+        "gdo-membership-2026": 1,
+        "homicides-2024-rate": 1,
+        "homicides-jan-jul-2026": 1,
+        "journalist-attacks-2024": 1,
+        "litoral-penitentiary-overcrowding": 2,
+        "tourism-decline-2024": 1
+      }
     },
     "hormuz-food-security-crisis": {
-      "lastAttempt": "2026-12-19T08:35:11.585Z",
+      "lastAttempt": "2026-12-30T08:44:43.294Z",
       "notFound": [
-        "acute_hunger_risk",
-        "bab_el_mandeb_transits",
-        "eu_fossil_import_bill",
         "opec_spare_capacity_locked",
-        "saudi_crude_export_decline",
-        "saudi_pipeline_status",
-        "war_risk_insurance"
-      ]
+        "saudi_crude_export_decline"
+      ],
+      "checked": 4,
+      "found": 2,
+      "searches": 34,
+      "fetches": 26,
+      "notFoundStreak": {
+        "acute_hunger_risk": 1,
+        "opec_spare_capacity_locked": 2,
+        "saudi_crude_export_decline": 2,
+        "saudi_pipeline_status": 1,
+        "war_risk_insurance": 1
+      }
     },
     "libya-conflict": {
-      "lastAttempt": "2026-12-19T08:35:11.585Z",
-      "notFound": [
-        "crete-crossings-2026",
-        "dinar-devaluation",
-        "election-deadline",
-        "informal-import-ban",
-        "italy-arrivals-h1",
-        "oil-production-bpd",
-        "tripoli-depot-strike-sep3",
-        "zawiya-drone-strikes",
-        "zawiya-surman-deaths"
-      ]
+      "lastAttempt": "2026-12-31T01:09:31.420Z",
+      "notFound": [],
+      "checked": 3,
+      "found": 3,
+      "searches": 15,
+      "fetches": 12,
+      "notFoundStreak": {
+        "crete-crossings-2026": 1,
+        "dinar-devaluation": 1,
+        "election-deadline": 1,
+        "informal-import-ban": 1,
+        "italy-arrivals-h1": 1,
+        "oil-production-bpd": 1,
+        "zawiya-surman-deaths": 1
+      }
     },
     "moldova-transnistria": {
-      "lastAttempt": "2026-12-19T08:35:11.585Z",
+      "lastAttempt": "2026-12-31T00:14:44.640Z",
       "notFound": [
-        "kpi-border-crossings-struck",
-        "kpi-citizenship-applications-filed",
-        "kpi-electricity-cuciurgan-share",
-        "kpi-eu-clusters-opened",
-        "kpi-ogrf-troop-strength",
         "kpi-transnistria-russian-citizens"
-      ]
+      ],
+      "checked": 4,
+      "found": 3,
+      "searches": 14,
+      "fetches": 16,
+      "notFoundStreak": {
+        "kpi-electricity-cuciurgan-share": 1,
+        "kpi-eu-clusters-opened": 1,
+        "kpi-transnistria-russian-citizens": 2
+      }
     },
     "ceuta-schengen-crisis": {
-      "lastAttempt": "2026-12-19T08:35:11.585Z",
-      "notFound": [
-        "ceti_overcapacity",
-        "ceuta_business_losses",
-        "confirmed_deaths",
-        "el_trampolin_relocation",
-        "emergency_economic_package",
-        "eu_emergency_migration_funds_requested",
-        "eu_states_border_controls",
-        "hate_speech_incidents",
-        "voluntary_returns"
-      ]
+      "lastAttempt": "2026-12-30T08:44:43.294Z",
+      "notFound": [],
+      "checked": 10,
+      "found": 10,
+      "searches": 24,
+      "fetches": 36,
+      "notFoundStreak": {
+        "ceti_overcapacity": 1,
+        "confirmed_deaths": 1,
+        "emergency_economic_package": 1,
+        "voluntary_returns": 1
+      }
     },
     "mencho-cjng": {
-      "lastAttempt": "2026-12-19T08:35:11.585Z",
+      "lastAttempt": "2026-12-29T08:43:52.454Z",
       "notFound": [
-        "cjng-high-value-extraditions",
-        "cjng-states-presence",
-        "colima-homicide-rate",
-        "days-since-mencho-killed",
-        "mexico-national-homicide-rate"
-      ]
+        "cjng-states-presence"
+      ],
+      "checked": 1,
+      "found": 0,
+      "searches": 11,
+      "fetches": 10,
+      "notFoundStreak": {
+        "cjng-high-value-extraditions": 1,
+        "cjng-states-presence": 2,
+        "colima-homicide-rate": 1,
+        "days-since-mencho-killed": 1,
+        "mexico-national-homicide-rate": 1
+      }
     },
     "somalia-conflict": {
-      "lastAttempt": "2026-12-19T08:35:11.585Z",
-      "notFound": [
-        "aussom-troops",
-        "conflict-events-annual",
-        "food-insecure",
-        "idp-population",
-        "piracy-hostages-2026",
-        "shabaab-revenue",
-        "sna-strength",
-        "territorial-control",
-        "us-airstrikes-total"
-      ]
+      "lastAttempt": "2026-12-30T08:44:43.294Z",
+      "notFound": [],
+      "checked": 4,
+      "found": 4,
+      "searches": 19,
+      "fetches": 26,
+      "notFoundStreak": {
+        "aussom-troops": 1,
+        "food-insecure": 1,
+        "idp-population": 1,
+        "piracy-hostages-2026": 1,
+        "us-airstrikes-total": 1
+      }
     },
     "drc-conflict": {
-      "lastAttempt": "2026-12-19T08:35:11.585Z",
+      "lastAttempt": "2026-12-31T18:19:25.707Z",
       "notFound": [
-        "kpi-doha-framework-target",
-        "kpi-rubaya-status",
         "kpi-total-killed-since-2025"
-      ]
+      ],
+      "checked": 1,
+      "found": 0,
+      "searches": 8,
+      "fetches": 3,
+      "notFoundStreak": {
+        "kpi-doha-framework-target": 1,
+        "kpi-rubaya-status": 1,
+        "kpi-total-killed-since-2025": 2
+      }
     },
     "ukraine-war": {
       "lastAttempt": "2026-12-24T08:37:23.548Z",
@@ -458,126 +602,85 @@
       }
     },
     "bts": {
-      "lastAttempt": "2026-12-21T08:38:49.774Z",
+      "lastAttempt": "2026-12-31T01:09:31.420Z",
       "notFound": [
         "global-album-sales",
-        "guinness-records",
-        "love-yourself-tour-gross",
-        "un-speeches"
+        "guinness-records"
       ],
-      "checked": 10,
-      "found": 6,
-      "searches": 9,
-      "fetches": 8,
+      "checked": 3,
+      "found": 1,
+      "searches": 14,
+      "fetches": 10,
       "notFoundStreak": {
-        "global-album-sales": 1,
-        "guinness-records": 1,
+        "global-album-sales": 2,
+        "guinness-records": 2,
         "love-yourself-tour-gross": 1,
         "un-speeches": 1
       }
     },
     "china-tech-revolution": {
-      "lastAttempt": "2026-12-24T08:37:23.548Z",
+      "lastAttempt": "2026-12-28T08:43:32.663Z",
       "notFound": [
-        "bytedance-doubao-automotive",
-        "china-ai-chip-domestic-share-2026",
-        "china-ai-patents-share",
-        "china-big-fund-total",
-        "china-domestic-ai-accelerators-2026",
-        "china-us-ai-arena-gap-2026",
-        "huawei-ai-chip-revenue-2026",
-        "huawei-ascend-950pr-shipments",
-        "us-chips-act-allocated"
+        "baidu-kunlunxin-ipo-valuation",
+        "bytedance-ai-capex-2026"
       ],
       "checked": 10,
-      "found": 1,
-      "searches": 8,
-      "fetches": 3,
+      "found": 8,
+      "searches": 29,
+      "fetches": 29,
       "notFoundStreak": {
-        "bytedance-doubao-automotive": 1,
-        "china-ai-chip-domestic-share-2026": 1,
-        "china-ai-patents-share": 2,
-        "china-big-fund-total": 2,
-        "china-domestic-ai-accelerators-2026": 2,
-        "china-us-ai-arena-gap-2026": 2,
-        "huawei-ai-chip-revenue-2026": 2,
-        "huawei-ascend-950pr-shipments": 2,
-        "us-chips-act-allocated": 2
+        "baidu-kunlunxin-ipo-valuation": 1,
+        "bytedance-ai-capex-2026": 1,
+        "china-ai-chip-domestic-share-2026": 1
       }
     },
     "israel-palestine": {
-      "lastAttempt": "2026-12-24T08:37:23.548Z",
+      "lastAttempt": "2026-12-28T08:43:32.663Z",
       "notFound": [
-        "icc-warrants-active",
-        "idf-soldiers-killed-gaza",
-        "israeli-oct7-killed",
-        "un-resolutions",
-        "unrwa-refugees",
-        "west-bank-palestinians-killed",
-        "west-bank-settlers",
-        "years-of-conflict"
+        "un-resolutions"
       ],
-      "checked": 9,
-      "found": 1,
-      "searches": 8,
-      "fetches": 2,
+      "checked": 3,
+      "found": 2,
+      "searches": 14,
+      "fetches": 13,
       "notFoundStreak": {
-        "icc-warrants-active": 2,
         "idf-soldiers-killed-gaza": 2,
         "israeli-oct7-killed": 2,
-        "un-resolutions": 2,
-        "unrwa-refugees": 2,
+        "un-resolutions": 3,
         "west-bank-palestinians-killed": 2,
         "west-bank-settlers": 2,
         "years-of-conflict": 2
       }
     },
     "north-korea": {
-      "lastAttempt": "2026-12-24T08:37:23.548Z",
+      "lastAttempt": "2026-12-29T08:43:52.454Z",
       "notFound": [
-        "dprk-troops-russia",
-        "military-personnel",
-        "russia-artillery-shells-supplied",
-        "russia-earnings-cumulative",
-        "un-sc-resolutions",
-        "uranium-enrichment-sites-disclosed",
-        "weapons-tests-2026",
-        "years-kim-dynasty"
+        "uranium-enrichment-sites-disclosed"
       ],
-      "checked": 8,
-      "found": 0,
-      "searches": 6,
-      "fetches": 3,
+      "checked": 7,
+      "found": 6,
+      "searches": 39,
+      "fetches": 38,
       "notFoundStreak": {
-        "dprk-troops-russia": 2,
-        "military-personnel": 2,
-        "russia-artillery-shells-supplied": 2,
-        "russia-earnings-cumulative": 2,
-        "un-sc-resolutions": 2,
-        "uranium-enrichment-sites-disclosed": 2,
-        "weapons-tests-2026": 2,
+        "uranium-enrichment-sites-disclosed": 3,
         "years-kim-dynasty": 2
       }
     },
     "iran-conflict": {
-      "lastAttempt": "2026-12-21T08:38:49.774Z",
+      "lastAttempt": "2026-12-29T08:43:52.454Z",
       "notFound": [
         "countries_affected",
         "flights_cancelled",
-        "gulf_killed",
-        "iran_killed",
-        "israel_killed",
-        "lebanon_killed",
-        "us_killed"
+        "gulf_killed"
       ],
-      "checked": 9,
-      "found": 2,
-      "searches": 9,
-      "fetches": 3,
+      "checked": 3,
+      "found": 0,
+      "searches": 12,
+      "fetches": 6,
       "notFoundStreak": {
-        "countries_affected": 1,
-        "flights_cancelled": 1,
-        "gulf_killed": 1,
+        "countries_affected": 2,
+        "flights_cancelled": 2,
+        "gulf_killed": 2,
         "iran_killed": 1,
         "israel_killed": 1,
         "lebanon_killed": 1,
@@ -585,135 +688,96 @@
       }
     },
     "mecca-defense-pact": {
-      "lastAttempt": "2026-12-21T08:38:49.774Z",
+      "lastAttempt": "2026-12-31T00:14:44.640Z",
       "notFound": [
-        "accession_candidates",
-        "pakistani_troops_deployed"
+        "accession_candidates"
       ],
-      "checked": 9,
-      "found": 7,
-      "searches": 6,
-      "fetches": 2,
+      "checked": 2,
+      "found": 1,
+      "searches": 24,
+      "fetches": 27,
       "notFoundStreak": {
-        "accession_candidates": 1,
-        "pakistani_troops_deployed": 1
+        "accession_candidates": 2
       }
     },
     "yemen-conflict": {
-      "lastAttempt": "2026-12-22T08:36:56.764Z",
-      "notFound": [
-        "houthi-fighters-killed-marib-3days",
-        "red-sea-coalition-members",
-        "yemen-flareup-casualties-who",
-        "yemeni-govt-operations-24h"
-      ],
-      "checked": 10,
-      "found": 6,
-      "searches": 11,
+      "lastAttempt": "2026-12-28T08:43:32.663Z",
+      "notFound": [],
+      "checked": 1,
+      "found": 1,
+      "searches": 6,
       "fetches": 6,
       "notFoundStreak": {
         "houthi-fighters-killed-marib-3days": 1,
         "red-sea-coalition-members": 1,
-        "yemen-flareup-casualties-who": 1,
         "yemeni-govt-operations-24h": 1
       }
     },
     "usmca-trade-rupture": {
-      "lastAttempt": "2026-12-22T08:36:56.764Z",
+      "lastAttempt": "2026-12-31T00:14:44.640Z",
       "notFound": [
-        "canada-deal-draft-terms",
-        "canada-gdp-impact",
-        "canada-retaliation-value",
-        "canada-trade-war-job-losses",
-        "canada-worker-support-package",
-        "trump-bombardier-threat",
-        "us-household-tariff-cost"
+        "canada-gdp-impact"
       ],
-      "checked": 10,
+      "checked": 4,
       "found": 3,
-      "searches": 9,
-      "fetches": 3,
+      "searches": 20,
+      "fetches": 22,
       "notFoundStreak": {
         "canada-deal-draft-terms": 1,
-        "canada-gdp-impact": 1,
+        "canada-gdp-impact": 2,
         "canada-retaliation-value": 1,
-        "canada-trade-war-job-losses": 1,
-        "canada-worker-support-package": 1,
-        "trump-bombardier-threat": 1,
-        "us-household-tariff-cost": 1
+        "trump-bombardier-threat": 1
       }
     },
     "peace-processes": {
-      "lastAttempt": "2026-12-22T08:36:56.764Z",
+      "lastAttempt": "2026-12-31T00:00:03.393Z",
       "notFound": [
-        "accords-signed-since-1990",
         "active-peace-processes",
         "ceasefires-in-force",
         "collapsed-since-2020",
-        "idp-count",
         "implementation-rate",
-        "transitional-justice-mechanisms",
-        "un-peace-operations"
+        "transitional-justice-mechanisms"
       ],
-      "checked": 8,
+      "checked": 5,
       "found": 0,
-      "searches": 7,
-      "fetches": 4,
+      "searches": 11,
+      "fetches": 10,
       "notFoundStreak": {
         "accords-signed-since-1990": 1,
-        "active-peace-processes": 1,
-        "ceasefires-in-force": 1,
-        "collapsed-since-2020": 1,
+        "active-peace-processes": 2,
+        "ceasefires-in-force": 2,
+        "collapsed-since-2020": 2,
         "idp-count": 1,
-        "implementation-rate": 1,
-        "transitional-justice-mechanisms": 1,
+        "implementation-rate": 2,
+        "transitional-justice-mechanisms": 2,
         "un-peace-operations": 1
       }
     },
     "colombia-earthquake-2026": {
-      "lastAttempt": "2026-12-22T08:36:56.764Z",
-      "notFound": [
-        "aftershocks-recorded",
-        "buildings-destroyed",
-        "confirmed-injured",
-        "departments-affected",
-        "displaced-families",
-        "marshall-plan-pledge",
-        "missing-persons"
-      ],
-      "checked": 8,
-      "found": 1,
-      "searches": 4,
-      "fetches": 3,
+      "lastAttempt": "2026-12-31T04:57:14.555Z",
+      "notFound": [],
+      "checked": 2,
+      "found": 2,
+      "searches": 17,
+      "fetches": 12,
       "notFoundStreak": {
         "aftershocks-recorded": 1,
-        "buildings-destroyed": 1,
         "confirmed-injured": 1,
         "departments-affected": 1,
-        "displaced-families": 1,
         "marshall-plan-pledge": 1,
         "missing-persons": 1
       }
     },
     "venezuela": {
-      "lastAttempt": "2026-12-22T08:36:56.764Z",
-      "notFound": [
-        "diaspora-total",
-        "earthquake-death-toll",
-        "inflation-peak",
-        "oil-production",
-        "remittances"
-      ],
-      "checked": 7,
-      "found": 2,
-      "searches": 8,
-      "fetches": 6,
+      "lastAttempt": "2026-12-31T01:09:31.420Z",
+      "notFound": [],
+      "checked": 3,
+      "found": 3,
+      "searches": 12,
+      "fetches": 15,
       "notFoundStreak": {
-        "diaspora-total": 1,
         "earthquake-death-toll": 1,
-        "inflation-peak": 1,
-        "oil-production": 1,
-        "remittances": 1
+        "inflation-peak": 1
       }
     },
     "nato-airspace-incursions": {
@@ -761,128 +825,87 @@
       }
     },
     "myanmar-civil-war": {
-      "lastAttempt": "2026-12-22T08:36:56.764Z",
+      "lastAttempt": "2026-12-28T08:43:32.663Z",
       "notFound": [
         "airstrikes-documented",
-        "idps-total",
         "junta-territory",
         "townships-resistance"
       ],
-      "checked": 6,
-      "found": 2,
-      "searches": 5,
-      "fetches": 4,
+      "checked": 3,
+      "found": 0,
+      "searches": 15,
+      "fetches": 19,
       "notFoundStreak": {
-        "airstrikes-documented": 1,
+        "airstrikes-documented": 2,
         "idps-total": 1,
-        "junta-territory": 1,
-        "townships-resistance": 1
+        "junta-territory": 2,
+        "townships-resistance": 2
       }
     },
     "russian-fuel-crisis": {
-      "lastAttempt": "2026-12-23T08:36:25.584Z",
+      "lastAttempt": "2026-12-30T08:44:43.294Z",
       "notFound": [
         "diesel-refineries-curtailed",
-        "moscow-station-availability",
         "population-affected",
-        "refining-capacity-offline",
-        "regions-affected",
-        "regions-under-rationing",
         "states-of-emergency"
       ],
-      "checked": 10,
-      "found": 3,
-      "searches": 5,
-      "fetches": 4,
+      "checked": 9,
+      "found": 6,
+      "searches": 40,
+      "fetches": 24,
       "notFoundStreak": {
-        "diesel-refineries-curtailed": 1,
-        "moscow-station-availability": 1,
-        "population-affected": 1,
-        "refining-capacity-offline": 1,
-        "regions-affected": 1,
-        "regions-under-rationing": 1,
-        "states-of-emergency": 1
+        "diesel-refineries-curtailed": 2,
+        "population-affected": 2,
+        "states-of-emergency": 2
       }
     },
     "battery-revolution": {
-      "lastAttempt": "2026-12-23T08:36:25.584Z",
-      "notFound": [
-        "ev-max-range-wltp",
-        "lithium-carbonate-price",
-        "peak-ev-battery-charging-catl-qilin3",
-        "sodium-ion-annual-production",
-        "solid-state-energy-density-lab",
-        "world-largest-grid-battery"
-      ],
-      "checked": 6,
-      "found": 0,
-      "searches": 6,
-      "fetches": 2,
+      "lastAttempt": "2026-12-31T00:00:03.393Z",
+      "notFound": [],
+      "checked": 4,
+      "found": 4,
+      "searches": 19,
+      "fetches": 16,
       "notFoundStreak": {
-        "ev-max-range-wltp": 1,
         "lithium-carbonate-price": 1,
-        "peak-ev-battery-charging-catl-qilin3": 1,
-        "sodium-ion-annual-production": 1,
-        "solid-state-energy-density-lab": 1,
-        "world-largest-grid-battery": 1
+        "solid-state-energy-density-lab": 1
       }
     },
     "gaza-war": {
-      "lastAttempt": "2026-12-23T08:36:25.584Z",
+      "lastAttempt": "2026-12-30T08:44:43.294Z",
       "notFound": [
-        "buildings-destroyed-gaza",
-        "famine-risk-ipc",
-        "healthcare-facilities-damaged",
-        "hostages-remaining",
-        "idf-soldiers-killed",
-        "israelis-killed-oct7"
+        "healthcare-facilities-damaged"
       ],
-      "checked": 8,
-      "found": 2,
-      "searches": 7,
-      "fetches": 5,
+      "checked": 2,
+      "found": 1,
+      "searches": 34,
+      "fetches": 54,
       "notFoundStreak": {
         "buildings-destroyed-gaza": 1,
-        "famine-risk-ipc": 1,
-        "healthcare-facilities-damaged": 1,
+        "healthcare-facilities-damaged": 2,
         "hostages-remaining": 1,
         "idf-soldiers-killed": 1,
         "israelis-killed-oct7": 1
       }
     },
     "hungary-transition": {
-      "lastAttempt": "2026-12-23T08:36:25.584Z",
-      "notFound": [
-        "orban-years-democratic-backsliding"
-      ],
-      "checked": 6,
-      "found": 5,
-      "searches": 4,
+      "lastAttempt": "2026-12-31T00:14:44.640Z",
+      "notFound": [],
+      "checked": 1,
+      "found": 1,
+      "searches": 5,
       "fetches": 5,
-      "notFoundStreak": {
-        "orban-years-democratic-backsliding": 1
-      }
+      "notFoundStreak": {}
     },
     "nicaragua-ortega-crisis": {
-      "lastAttempt": "2026-12-23T08:36:25.584Z",
-      "notFound": [
-        "kpi-civil-society-orgs-closed",
-        "kpi-dioceses-without-bishop",
-        "kpi-forced-disappearances",
-        "kpi-political-prisoners",
-        "kpi-stripped-nationality",
-        "kpi-us-sanctioned-officials"
-      ],
-      "checked": 8,
-      "found": 2,
-      "searches": 8,
-      "fetches": 2,
+      "lastAttempt": "2026-12-31T00:14:44.640Z",
+      "notFound": [],
+      "checked": 4,
+      "found": 4,
+      "searches": 23,
+      "fetches": 12,
       "notFoundStreak": {
-        "kpi-civil-society-orgs-closed": 1,
-        "kpi-dioceses-without-bishop": 1,
-        "kpi-forced-disappearances": 1,
         "kpi-political-prisoners": 1,
-        "kpi-stripped-nationality": 1,
         "kpi-us-sanctioned-officials": 1
       }
     },
@@ -896,22 +919,16 @@
       "notFoundStreak": {}
     },
     "philippines-disasters-2026": {
-      "lastAttempt": "2026-12-23T08:36:25.584Z",
+      "lastAttempt": "2026-12-31T04:57:14.555Z",
       "notFound": [
-        "aftershock-count",
-        "cascade-total-deaths",
-        "energy-emergency-status",
-        "eq-economic-loss",
-        "eq-magnitude",
-        "homes-damaged-earthquake",
-        "people-affected-aug-storms"
+        "aftershock-count"
       ],
-      "checked": 8,
-      "found": 1,
-      "searches": 6,
-      "fetches": 4,
+      "checked": 1,
+      "found": 0,
+      "searches": 15,
+      "fetches": 9,
       "notFoundStreak": {
-        "aftershock-count": 1,
+        "aftershock-count": 2,
         "cascade-total-deaths": 1,
         "energy-emergency-status": 1,
         "eq-economic-loss": 1,
@@ -932,6 +949,74 @@
       "notFoundStreak": {
         "yemen-war-deaths": 1
       }
+    },
+    "haiti-collapse": {
+      "lastAttempt": "2026-12-29T08:43:52.454Z",
+      "notFound": [
+        "food-catastrophe-phase5"
+      ],
+      "checked": 3,
+      "found": 2,
+      "searches": 9,
+      "fetches": 20,
+      "notFoundStreak": {
+        "food-catastrophe-phase5": 1
+      }
+    },
+    "cdmx": {
+      "lastAttempt": "2026-12-31T00:00:03.393Z",
+      "notFound": [
+        "land_subsidence_rate"
+      ],
+      "checked": 5,
+      "found": 4,
+      "searches": 13,
+      "fetches": 15,
+      "notFoundStreak": {
+        "land_subsidence_rate": 1
+      }
+    },
+    "mexico": {
+      "lastAttempt": "2026-12-31T00:14:44.640Z",
+      "notFound": [],
+      "checked": 2,
+      "found": 2,
+      "searches": 13,
+      "fetches": 9,
+      "notFoundStreak": {}
+    },
+    "us-cyclosporiasis-outbreak": {
+      "lastAttempt": "2026-12-31T01:09:31.420Z",
+      "notFound": [
+        "kpi-states-still-publishing",
+        "kpi-total-reported-combined"
+      ],
+      "checked": 2,
+      "found": 0,
+      "searches": 5,
+      "fetches": 5,
+      "notFoundStreak": {
+        "kpi-states-still-publishing": 1,
+        "kpi-total-reported-combined": 1
+      }
+    },
+    "us-measles-resurgence": {
+      "lastAttempt": "2026-12-31T01:09:31.420Z",
+      "notFound": [],
+      "checked": 2,
+      "found": 2,
+      "searches": 2,
+      "fetches": 2,
+      "notFoundStreak": {}
+    },
+    "horn-of-africa-drought": {
+      "lastAttempt": "2026-12-31T04:57:14.555Z",
+      "notFound": [],
+      "checked": 2,
+      "found": 2,
+      "searches": 5,
+      "fetches": 5,
+      "notFoundStreak": {}
     }
   },
   "runs": [
@@ -1014,12 +1099,92 @@
       "notFound": 55,
       "rejected": 0,
       "mismatches": 0
+    },
+    {
+      "at": "2026-12-28T08:43:32.663Z",
+      "trackers": 8,
+      "checked": 51,
+      "changed": 14,
+      "verified": 25,
+      "notFound": 12,
+      "rejected": 0,
+      "mismatches": 0
+    },
+    {
+      "at": "2026-12-29T08:43:52.454Z",
+      "trackers": 8,
+      "checked": 43,
+      "changed": 17,
+      "verified": 10,
+      "notFound": 16,
+      "rejected": 0,
+      "mismatches": 0
+    },
+    {
+      "at": "2026-12-30T08:44:43.294Z",
+      "trackers": 8,
+      "checked": 43,
+      "changed": 20,
+      "verified": 9,
+      "notFound": 14,
+      "rejected": 0,
+      "mismatches": 0
+    },
+    {
+      "at": "2026-12-31T00:00:03.393Z",
+      "trackers": 8,
+      "checked": 30,
+      "changed": 13,
+      "verified": 3,
+      "notFound": 14,
+      "rejected": 0,
+      "mismatches": 0
+    },
+    {
+      "at": "2026-12-31T00:14:44.640Z",
+      "trackers": 8,
+      "checked": 24,
+      "changed": 11,
+      "verified": 8,
+      "notFound": 5,
+      "rejected": 0,
+      "mismatches": 0
+    },
+    {
+      "at": "2026-12-31T01:09:31.420Z",
+      "trackers": 8,
+      "checked": 19,
+      "changed": 4,
+      "verified": 7,
+      "notFound": 8,
+      "rejected": 0,
+      "mismatches": 0
+    },
+    {
+      "at": "2026-12-31T04:57:14.555Z",
+      "trackers": 3,
+      "checked": 5,
+      "changed": 2,
+      "verified": 2,
+      "notFound": 1,
+      "rejected": 0,
+      "mismatches": 0
+    },
+    {
+      "at": "2026-12-31T18:19:25.707Z",
+      "trackers": 3,
+      "checked": 8,
+      "changed": 1,
+      "verified": 1,
+      "notFound": 6,
+      "rejected": 0,
+      "mismatches": 0
     }
   ],
   "adaptive": {
     "count": 8,
     "changedAt": "2026-12-21T08:34:28.890Z",
-    "reason": "under 50 % in 5 days at 29.1 KPIs/day",
-    "ran": 8
+    "reason": "share 15 % is under 50 %",
+    "ran": 3
   }
 }

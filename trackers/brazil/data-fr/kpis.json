@@ -7,7 +7,7 @@
     "source": "World Bank (SP.POP.TOTL), 2025",
     "contested": false,
     "trend": "up",
-    "lastUpdated": "2026-12-25",
+    "lastUpdated": "2027-01-01",
     "deltaDetail": {"value":0.81,"direction":"up","period":"vs 2024"},
     "sourceUrl": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=BR"
   },
@@ -65,14 +65,16 @@
   {
     "id": "amazon-deforestation-2024",
     "label": "Alertes de déforestation en Amazonie (plus bas en 13 ans)",
-    "value": "2,874 km²",
+    "value": "3,335 km²",
     "color": "green",
-    "source": "INPE — Sistema DETER (Aug 2025–Jul 2026 monitoring year)",
+    "source": "INPE PRODES 2026 estimate (Oct 16, 2026)",
     "contested": false,
-    "delta": "-36%",
-    "deltaNote": "Total d'alertes de déforestation le plus bas depuis le début de DETER en 2015 ; le plus bas toutes périodes confondues depuis 2012/13",
+    "delta": "-2,396 km²",
+    "deltaNote": "Estimation officielle préliminaire pour août 2025-juillet 2026, en baisse de 41,8 % et au plus bas depuis le début de la série en 1988. Le taux consolidé est attendu au premier semestre 2027.",
     "trend": "down",
-    "lastUpdated": "2026-08-10"
+    "lastUpdated": "2026-12-29",
+    "sourceUrl": "https://www.gov.br/inpe/pt-br/assuntos/ultimas-noticias/brasil-alcanca-menores-taxas-de-desmatamento-da-serie-historica-na-amazonia-e-no-cerrado",
+    "deltaDetail": {"value":-2396,"direction":"down","period":"since PRODES 2025 (5,731 km²)"}
   },
   {
     "id": "jan8-convictions",

@@ -85,7 +85,7 @@ const PAGES: PageSpec[] = [
   { id: 'embeds', path: './es/embeds/' },
   { id: 'region', path: './geo/middle-east/' },
   { id: 'roadmap', path: './roadmap/' },
-  { id: 'entity', path: './es/entity/Q30/' },
+  { id: 'entity', path: './es/entity/Q22686/' },
 ];
 
 function readBaseline(): AxeBaseline {

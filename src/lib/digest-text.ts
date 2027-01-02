@@ -142,13 +142,28 @@ export function readerDigestText(summary: string): ReaderDigest {
 }
 
 /**
+ * A breaking title cut at 90 characters ("…the Khyber…") is the start of its
+ * own summary. The page shows the summary, which already holds the rest.
+ */
+export function wholeDigestTitle(title: string, summary: string): string {
+  const raw = title.trim();
+  if (!/[.…]$/.test(raw)) return title;
+  const breaking = /^\s*Breaking:\s*/i.test(raw);
+  const stem = raw.replace(/^\s*Breaking:\s*/i, '').replace(/[.…]+$/, '').trim();
+  const sum = summary.trim();
+  if (!stem || !sum.startsWith(stem)) return title;
+  return breaking ? `Breaking: ${sum}` : sum;
+}
+
+/**
  * The digests as pages and feeds show them. One that says nothing but "no new
  * events" keeps its entry (its date counts as a visit) with an empty summary.
  */
 export function readerDigests<T extends DigestEntry>(digests: readonly T[]): T[] {
   return digests.map((d) => {
     const { text, removed } = readerDigestText(d.summary);
-    if (isHollowDigest(d)) return d.summary ? { ...d, summary: '' } : d;
-    return removed.length ? { ...d, summary: text } : d;
+    const title = wholeDigestTitle(d.title, text || d.summary);
+    if (isHollowDigest(d)) return d.summary ? { ...d, title, summary: '' } : { ...d, title };
+    return removed.length || title !== d.title ? { ...d, title, summary: removed.length ? text : d.summary } : d;
   });
 }

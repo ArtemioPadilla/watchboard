@@ -1,17 +1,5 @@
 [
   {
-    "id": "kpi-outbreak-status",
-    "label": "Situação do surto multiestadual da Taylor Farms",
-    "value": "Declared Over",
-    "color": "green",
-    "source": "CDC / FDA",
-    "contested": false,
-    "delta": "changed",
-    "deltaNote": "CDC e FDA declararam o surto encerrado em 11 de set de 2026, com 12.883 doentes, 570 hospitalizações, 2 mortes e 21 estados; a FDA encerrou sua investigação em 2 de out sem estabelecer uma causa raiz e se comprometeu com dez ações antes da temporada de 2027",
-    "trend": "stable",
-    "lastUpdated": "2026-12-22"
-  },
-  {
     "id": "kpi-confirmed-cases-national",
     "label": "Casos confirmados em laboratório (temporada, desde 1º de maio)",
     "value": "21,642",
@@ -26,24 +14,27 @@
     },
     "deltaNote": "Atualização do CDC de 11 de dez (dados até 8 de dez): 21.642 casos confirmados em laboratório, ante 20.996 em 23 de out",
     "trend": "up",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-12-29",
+    "sourceUrl": "https://www.cdc.gov/cyclosporiasis/cases/index.html"
   },
   {
     "id": "kpi-unattributed-cases",
     "label": "Casos confirmados sem fonte identificada (toda a temporada)",
-    "value": "7,000",
+    "value": "8,584",
     "color": "amber",
-    "source": "CDC / Marler Blog",
-    "contested": false,
-    "delta": "-1,137",
+    "source": "Food Safety News column by Bill Marler, Dec 19, 2026",
+    "contested": true,
+    "contestNote": "Este é o número do advogado especializado em segurança alimentar Bill Marler, não um que o CDC publique. Ele corresponde ao total da temporada menos os surtos de alface e salsa.",
+    "delta": "+1,584",
     "deltaDetail": {
-      "value": -1137,
-      "direction": "down",
-      "period": "7d"
+      "value": 1584,
+      "direction": "up",
+      "period": "since Sep 15"
     },
-    "deltaNote": "abaixo de 8.137 na semana anterior, já que 1.137 casos foram reclassificados após entrevistas com pacientes concluídas; apenas 312 têm processo investigativo aberto na FDA",
-    "trend": "down",
-    "lastUpdated": "2026-09-15T00:00:00Z"
+    "deltaNote": "ante 7.000 em meados de setembro, quando o total da temporada era menor",
+    "trend": "up",
+    "lastUpdated": "2026-12-29",
+    "sourceUrl": "https://www.foodsafetynews.com/2026/12/publishers-platform-the-2026-food-safety-naughty-and-nice-list-santa-checks-it-twice-and-publishes-the-names-fda-take-notes/"
   },
   {
     "id": "kpi-total-reported-combined",
@@ -52,7 +43,7 @@
     "color": "red",
     "source": "CDC",
     "contested": true,
-    "contestNote": "Combina os números nacionais do CDC de 8 de set: 19.595 confirmados em laboratório, 9.355 casos adicionais confirmados em laboratório ainda aguardando classificação doméstico vs. internacional (forte alta ante 3.491 em 1º de set) e 6.149 outros casos não confirmados em laboratório/pendentes de entrevista; distinto da contagem mais restrita do surto multiestadual, de 11.458. O CDC reestruturou suas categorias de dados de casos entre as atualizações de 1º e 8 de set, então este total não é diretamente comparável ao valor anterior de 31.950 — grande parte da mudança aparente reflete casos migrando entre as categorias 'pendente de classificação' e 'pendente de entrevista', não uma mudança real no ritmo de crescimento. A contagem independente nos cinquenta estados do advogado de segurança alimentar Bill Marler era de cerca de 33.525 em 4 de set, mesmo com o CDC dizendo em 4 de set que está reduzindo a frequência das atualizações e que apenas 13 dos 41 estados que já divulgaram dados de casos ainda mantêm uma página pública.",
+    "contestNote": "Soma 19.595 casos domésticos confirmados em laboratório, 9.355 confirmados mas ainda não classificados como domésticos ou internacionais, e 6.149 pendentes. Só o surto multiestadual tem 11.458. O CDC mudou suas categorias em 8 de setembro, por isso os totais anteriores não são comparáveis.",
     "delta": "n/a",
     "deltaNote": "O CDC mudou a divisão por categorias de casos entre 1º e 8 de set; não é uma comparação equivalente ao valor anterior de 31.950",
     "trend": "up",
@@ -72,10 +63,10 @@
   },
   {
     "id": "kpi-multistate-outbreak-cases",
-    "label": "Casos do surto multiestadual (alface Taylor Farms) — surto encerrado",
+    "label": "Casos do surto multiestadual (alface da Taylor Farms)",
     "value": "12,883",
     "color": "amber",
-    "source": "CDC",
+    "source": "CDC via Food Safety Magazine, Sep 11, 2026",
     "contested": true,
     "contestNote": "O painel do próprio estado de Michigan informou separadamente 14.277 casos acumulados em 20 de ago, usando metodologia de contagem mais ampla. CDC e FDA declararam este surto multiestadual específico encerrado em 11 de set de 2026, embora o total da vigilância de toda a temporada (outro indicador) continue.",
     "delta": "+1,425",
@@ -86,14 +77,15 @@
     },
     "deltaNote": "desde 27 de ago (11.458); surto declarado encerrado em 11 de set com 21 estados, contagem final de 12.883",
     "trend": "stable",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-12-29",
+    "sourceUrl": "https://www.food-safety.com/articles/11818-cyclospora-outbreak-linked-to-taylor-farms-lettuce-ends-with-nearly-13-000-illnesses-two-deaths"
   },
   {
     "id": "kpi-hospitalizations",
     "label": "Hospitalizações (surto multiestadual) — surto encerrado",
     "value": "570",
     "color": "amber",
-    "source": "CDC",
+    "source": "CDC via Food Safety Magazine, Sep 11, 2026",
     "contested": false,
     "delta": "+75",
     "deltaDetail": {
@@ -103,7 +95,8 @@
     },
     "deltaNote": "desde 27 de ago (495); número final com o surto declarado encerrado em 11 de set",
     "trend": "stable",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-12-29",
+    "sourceUrl": "https://www.food-safety.com/articles/11818-cyclospora-outbreak-linked-to-taylor-farms-lettuce-ends-with-nearly-13-000-illnesses-two-deaths"
   },
   {
     "id": "kpi-deaths",
@@ -112,17 +105,17 @@
     "color": "red",
     "source": "Michigan Department of Health and Human Services",
     "contested": false,
-    "delta": "0",
     "deltaNote": "inalterado desde o primeiro registro em 3 de ago",
     "trend": "stable",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-12-29",
+    "sourceUrl": "https://www.michigan.gov/mdhhs/keep-mi-healthy/infectious-diseases/infectious-disease-outbreaks/"
   },
   {
     "id": "kpi-states-affected-outbreak",
     "label": "Estados no surto multiestadual — final",
     "value": "21",
     "color": "amber",
-    "source": "CDC",
+    "source": "CDC via Food Safety Magazine, Sep 11, 2026",
     "contested": false,
     "delta": "+1",
     "deltaDetail": {
@@ -132,8 +125,9 @@
     },
     "deltaNote": "acima dos 20 estados de 27 de ago; contagem final com o surto declarado encerrado em 11 de set",
     "trend": "stable",
-    "lastUpdated": "2026-12-19",
-    "static": true
+    "lastUpdated": "2026-12-29",
+    "static": true,
+    "sourceUrl": "https://www.food-safety.com/articles/11818-cyclospora-outbreak-linked-to-taylor-farms-lettuce-ends-with-nearly-13-000-illnesses-two-deaths"
   },
   {
     "id": "kpi-states-surveillance-wide",
@@ -145,29 +139,42 @@
     "delta": "+1",
     "deltaNote": "de 48 estados em 25 de ago; agora 49 estados mais DC",
     "trend": "up",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-12-29",
+    "sourceUrl": "https://www.cdc.gov/cyclosporiasis/cases/index.html"
   },
   {
     "id": "kpi-recall-distribution-states",
-    "label": "Estados que receberam a alface recolhida",
-    "value": "40",
+    "label": "Estados e territórios que podem ter recebido a alface recolhida",
+    "value": "39",
     "color": "blue",
-    "source": "FDA",
+    "source": "FDA outbreak page, current as of Oct 2, 2026",
     "contested": false,
-    "delta": "+9",
-    "deltaNote": "A FDA ampliou discretamente sua lista de distribuição em 13 de ago para incluir CA, DC, DE, ND, PR, RI, SD, VT e WA; apontado por entidades de fiscalização em 23 de ago",
-    "lastUpdated": "2026-08-23T00:00:00Z"
+    "delta": "-1",
+    "deltaDetail": {
+      "value": -1,
+      "direction": "down",
+      "period": "since Aug 23"
+    },
+    "deltaNote": "31 estados com distribuição confirmada, além de DC, Porto Rico e outros seis estados aonde pode ter chegado",
+    "trend": "stable",
+    "lastUpdated": "2026-12-25"
   },
   {
     "id": "kpi-fda-active-investigations",
     "label": "Investigações ativas da FDA sobre Cyclospora (tabela de surtos)",
-    "value": "7",
+    "value": "0",
     "color": "amber",
-    "source": "FDA / Food Safety News",
+    "source": "FDA outbreak investigations table, read Dec 25, 2026",
     "contested": false,
-    "delta": "+1",
-    "deltaNote": "acima das 6 investigações registradas em 30 de jul; a contagem combinada de casos nas sete chega a 11.739 em 3 de set, dos quais 11.458 são do surto da alface Taylor Farms",
-    "trend": "up",
-    "lastUpdated": "2026-09-03T00:00:00Z"
+    "delta": "-7",
+    "deltaDetail": {
+      "value": -7,
+      "direction": "down",
+      "period": "since Sep 3"
+    },
+    "deltaNote": "as entradas de Cyclospora na tabela agora aparecem todas como encerradas",
+    "trend": "down",
+    "lastUpdated": "2026-12-29",
+    "sourceUrl": "https://www.fda.gov/food/outbreaks-foodborne-illness/investigations-foodborne-illness-outbreaks"
   }
 ]

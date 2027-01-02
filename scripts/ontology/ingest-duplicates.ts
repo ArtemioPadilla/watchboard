@@ -17,9 +17,11 @@
  * per-run metric) and as a CLI:
  *
  *   npx tsx scripts/ontology/ingest-duplicates.ts --days 14 [--now YYYY-MM-DD]
- *       baseline: the events dated in the last N days count as new; links
- *       are ignored, because before ON-07 every `happening` field was written
- *       afterwards by the weekly refresh, not by the agent that wrote the event
+ *       the events dated in the last N days count as new. Two different
+ *       numbers: `told again` is every fact two trackers tell, on purpose or
+ *       not; `not linked` is what the < 2 % target is about (until
+ *       2026-12-30 only the first was printed, next to that target, and an
+ *       audit read 23 % as twelve times over it)
  *   npx tsx scripts/ontology/ingest-duplicates.ts --runs 14 [--now …]
  *       roll up the `ingest` block of the last N days of public/_metrics/runs/
  */
@@ -225,8 +227,10 @@ export function main(argv: string[], log: (s: string) => void = console.log, roo
   const corpus = loadCorpus({ root });
   const p = ontologyPlan(root, corpus);
   const newKeys = new Set(p.events.filter((e) => e.date && e.date >= from && e.date <= today).map(keyOf));
-  const { stats } = ingestStats(p, newKeys, { ignoreLinks: true });
-  log(formatStats(stats, `events dated ${from} … ${today}`));
+  const { stats: all } = ingestStats(p, newKeys, { ignoreLinks: true });
+  const { stats } = ingestStats(p, newKeys);
+  log(`events dated ${from} … ${today}: ${all.duplicates} of ${all.newEvents} told again by another tracker (${(all.duplicateShare * 100).toFixed(1)} %), linked or not`);
+  log(formatStats(stats, 'not linked'));
   for (const x of stats.examples) log(`  ${x.event}  ~  ${x.other}  [${x.rule}]`);
   if (argv.includes('--json')) log(JSON.stringify(stats, null, 2));
   return 0;

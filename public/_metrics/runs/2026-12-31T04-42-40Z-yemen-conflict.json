@@ -1,0 +1,45 @@
+{
+  "timestamp": "2026-12-31T04:42:40Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "yemen-conflict"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 2,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://bsky.app/profile/thehindu.com/post/3n5wrguznut2q",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://bsky.app/profile/reuters.com/post/3n5wlmikgrt2p",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNWGk1WlNHc1A4TmJKenFoM1hhWFBNd1NtS0IyZlZTRWpKdVczUEc1Yzh5WXVIVlVfbmMtdWowWGU3SXVoT0d5SkI0OU9UZTVrd0p2elgzMUJ3QUh4TTlwc3A2Q05CMHNUQXdSRnBFSHQ3Y2VfcjlhWnBzbW9TQWpkYV82S2JnbG1HSkhNZ1lZYlhPLTRzUzh6WDZlckNhWVVRNjdyMkxrVHc3SUMzZHRnMktOeFEyM25yRWtLS056S0NRMzhYU1E?oc=5",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}

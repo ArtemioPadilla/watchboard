@@ -32,6 +32,10 @@ import { execFileSync } from 'node:child_process';
 import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { loadGraph } from '../src/lib/ontology/graph-node.js';
+import { readTrackerEvents } from '../src/lib/ontology/entity-pages-node.js';
+import { drawerStories, type DrawerEvent } from './lib/drawer-stories.js';
+import { networkProposals, type Mention } from './lib/network-proposals.js';
 import { lastNightlyRun, nightlyRunsBySlug } from './lib/nightly-clock.js';
 import {
   BOARD_MARKER, BOARD_TITLE, applyBoardChecks, buildRouteContext, draftBudget, draftCandidates,
@@ -69,7 +73,7 @@ export function loadTrackers(root = ROOT): { trackers: TrackerInfo[]; lastRuns: 
     trackers.push({
       slug: c.slug ?? slug, name: c.name ?? slug, status: c.status ?? 'active', country: c.country,
       temporal: c.temporal, endDate: c.endDate, tags: Array.isArray(c.tags) ? c.tags : [],
-      searchContext: c.ai?.searchContext,
+      searchContext: c.ai?.searchContext, ...(c.catchAll === true ? { catchAll: true } : {}),
     });
     // Fold hints reach the nightly's prompt only (generate-review-manifest),
     // so a run counts when the nightly ran (scripts/lib/nightly-clock.ts).
@@ -83,6 +87,29 @@ export function loadTrackers(root = ROOT): { trackers: TrackerInfo[]; lastRuns: 
 export function heavyProposals(root = ROOT): Proposal[] {
   const entries = (p: string) => readJson<{ entries?: unknown[] }>(join(root, 'public', '_hourly', p), {}).entries ?? [];
   return proposalsFromTriage([...entries('triage-log.json'), ...entries('heavy-triage.json')]);
+}
+
+/** Names several topics tell pieces of and none is about (network-proposals.ts). */
+export function fromNetwork(root = ROOT, now = new Date()): Proposal[] {
+  const { input, graph } = loadGraph(root);
+  const mentions: Mention[] = [...graph.trackers.keys()].flatMap((tracker) => {
+    const events = readTrackerEvents(join(root, 'trackers', tracker));
+    return Object.entries(input.eventEntities[tracker] ?? {}).flatMap(([id, { entities }]) => {
+      const date = events.get(id)?.date;
+      return date?.length === 10 ? entities.map((entity) => ({ entity, tracker, date })) : [];
+    });
+  });
+  return networkProposals({ mentions, entities: input.entities, trackers: input.trackers, today: now.toISOString().slice(0, 10) });
+}
+
+/** Stories that go on in the drawer for news without a topic (drawer-stories.ts). */
+export function fromDrawer(root = ROOT, now = new Date()): Proposal[] {
+  const { input } = loadGraph(root);
+  const drawer = input.trackers.find((t) => t.catchAll)?.slug;
+  if (!drawer) return [];
+  const events = [...readTrackerEvents(join(root, 'trackers', drawer))].map(([id, e]): DrawerEvent => ({ id, date: e.date ?? '', title: e.title, tier12: 1 }));
+  const countries = new Set(input.entities.filter((e) => e.kind === 'state').flatMap((e) => Object.values(e.labels).flatMap((l) => (l ?? '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().split(/\s+/))));
+  return drawerStories(events, countries, now.toISOString().slice(0, 10));
 }
 
 function setOutput(pairs: Record<string, string>) {
@@ -154,7 +181,7 @@ function finish(state: QueueState, budget: Budget, proposed: Story[], now: Date,
 export function cmdRun(argv: string[], now = new Date(), gh: Gh = realGh): number {
   let state = loadQueue(STATE_PATH, now);
   const { trackers, lastRuns } = loadTrackers();
-  const proposals: Proposal[] = [...heavyProposals()];
+  const proposals: Proposal[] = [...heavyProposals(), ...fromNetwork(ROOT, now), ...fromDrawer(ROOT, now)];
   const scoutFile = process.env.SCOUT_OUTPUT_FILE ?? '';
   if (scoutFile && existsSync(scoutFile)) {
     const runRef = `scout:${process.env.GITHUB_RUN_ID ?? now.toISOString().slice(0, 10)}`;
@@ -177,7 +204,16 @@ export function cmdRun(argv: string[], now = new Date(), gh: Gh = realGh): numbe
       ...shocks.map((s) => `- ${s.name} (${s.slug}), ${s.sightingCount} sightings, score ${rankScore(s, now).toFixed(2)}`)].join('\n');
     writeFileSync(process.env.SHOCK_FILE ?? '/tmp/story-queue-shock.txt', text);
   }
-  setOutput({ shock: shocks.length ? 'true' : 'false' });
+  // And once for each story that goes on in Other News.
+  const goingOn = state.stories.filter((s) => s.status === 'queued' && !s.shockAlertedAt && s.sightings.some((x) => x.source === 'drawer'));
+  for (const s of goingOn) s.shockAlertedAt = now.toISOString();
+  if (goingOn.length) {
+    const board = state.boardIssue ? ` https://github.com/${process.env.GITHUB_REPOSITORY ?? ''}/issues/${state.boardIssue}` : '';
+    const text = [`Other News: a story goes on and may deserve its own topic. Nothing is created until its box is ticked on the board.${board}`,
+      ...goingOn.map((s) => `- ${s.name} (${s.slug}): ${s.topic.slice(0, 300)}`)].join('\n');
+    appendFileSync(process.env.SHOCK_FILE ?? '/tmp/story-queue-shock.txt', `${shocks.length ? '\n\n' : ''}${text}`);
+  }
+  setOutput({ shock: shocks.length + goingOn.length ? 'true' : 'false' });
 
   const budget = budgetNow(state, now);
   const proposed = draftCandidates(state, budget, trackers, now);

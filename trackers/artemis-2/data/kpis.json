@@ -38,7 +38,7 @@
       "period": "since Jul 17"
     },
     "deltaNote": "Kazakhstan signed Dec 13, 2026 in Miami Beach as the 79th signatory; NASA says 20 countries joined in 2026, a single-year record. Mauritius signed Jul 17 as the 70th.",
-    "lastUpdated": "2026-12-24",
+    "lastUpdated": "2026-12-28",
     "sourceUrl": "https://nasa.gov/news-release/kazakhstan-joins-artemis-accords-as-nasa-reaches-record-signing-year"
   },
   {
@@ -68,15 +68,15 @@
   {
     "id": "orion-distance-record",
     "label": "Human Deep Space Distance Record",
-    "value": "252,706 mi",
+    "value": "252,756 mi",
     "color": "green",
-    "source": "NASA Artemis II Mission Data, Apr 6, 2026",
+    "source": "NASA, Apr 10, 2026",
     "contested": false,
     "trend": "up",
     "delta": "Surpassed Apollo 13 crewed record (248,655 mi) at 1:56 p.m. EDT Apr 6",
     "deltaNote": "Artemis II crew — farthest humans from Earth in history (Artemis I was uncrewed at 268,563 mi)",
-    "lastUpdated": "2026-04-06T19:30:00Z",
-    "sourceUrl": "https://www.nasa.gov/blogs/missions/2026/04/06/artemis-ii-flight-day-6-crew-ready-for-lunar-flyby/",
+    "lastUpdated": "2026-12-31T00:00:00Z",
+    "sourceUrl": "https://www.nasa.gov/news-release/nasa-welcomes-record-setting-artemis-ii-moonfarers-back-to-earth/",
     "static": true
   },
   {
@@ -113,28 +113,31 @@
     "contested": true,
     "contestNote": "GAO and OIG have repeatedly flagged schedule risk; Starship HLS readiness unconfirmed",
     "trend": "down",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "lastUpdated": "2026-12-28",
+    "sourceUrl": "https://www.nasa.gov/news-release/nasa-sets-artemis-iii-short-stack-rollout-tanking-test-coverage/"
   },
   {
     "id": "starship-hls-tanker-flights",
     "label": "Tanker Flights Needed for Starship HLS",
-    "value": "14+",
+    "value": "6–22",
     "color": "red",
-    "source": "NASA / SpaceX HLS contract documentation",
+    "source": "Gizmodo, Oct 26, 2026: NASA safety panel member and Elon Musk",
     "contested": true,
-    "contestNote": "Exact number depends on propellant boiloff rates; orbital refueling not yet demonstrated ship-to-ship",
+    "contestNote": "NASA safety panel member Charlie Precourt cited about 22 flights on Oct 22; Elon Musk replied it will be 6 to 8.",
     "trend": "stable",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "lastUpdated": "2026-12-28",
+    "sourceUrl": "https://gizmodo.com/nasa-safety-panel-says-a-starship-moon-landing-needs-22-launches-musk-has-a-very-different-number-2000830441"
   },
   {
     "id": "nasa-fy2026-proposed-cut",
     "label": "Proposed FY2027 NASA Budget Cut",
     "value": "23% Overall / 47% Science",
     "color": "red",
-    "source": "White House FY2027 Budget Request; House Approp. Full Committee Markup May 13, 2026 ($24.438B); House CJS Subcommittee Apr 27; Senate CJS Apr 28 (Moran R-KS + Van Hollen D-MD)",
+    "source": "IFLScience (Apr 6, 2026), on the White House FY2027 budget request",
     "contested": true,
     "contestNote": "House Approp. full committee markup (May 13) recommends $24.438B — flat with FY2026, including $8.926B Exploration and $6B Science. Both chambers signal bipartisan rejection of the $18.8B White House request; conference reconciliation still required before final enactment.",
     "trend": "down",
-    "lastUpdated": "2026-05-13T14:00:00.000Z"
+    "lastUpdated": "2026-12-30",
+    "sourceUrl": "https://www.iflscience.com/trump-administration-proposes-23-percent-budget-cut-to-nasa-slashing-its-science-funding-by-half-83083"
   }
 ]

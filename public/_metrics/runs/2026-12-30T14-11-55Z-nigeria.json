@@ -1,0 +1,23 @@
+{
+  "timestamp": "2026-12-30T14:11:55Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "nigeria"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "sourceFetch": [
+    {
+      "url": "https://www.premiumtimesng.com/foreign/world-foreign/935758-boko-haram-kills-12-cameroonian-soldiers-in-ambush-near-nigerian-border.html",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}

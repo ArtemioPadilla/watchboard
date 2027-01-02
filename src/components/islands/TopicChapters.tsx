@@ -28,6 +28,7 @@ import { profileFeatures, type MapProfile } from '../../lib/map-profile';
 import type { MapCategory } from '../../lib/map-utils';
 import { sizedThumbnail, photoCredit, usableMedia } from '../../lib/media-utils';
 import { scrollWithin } from '../../lib/scroll-within';
+import { stateOutlet } from '../../lib/state-outlet';
 import { outletName } from '../../lib/outlet-name';
 import { paragraphs } from '../../lib/paragraphs';
 import type { TimelineEvent } from '../../lib/schemas';
@@ -206,7 +207,7 @@ export default function TopicChapters({ trackerSlug, basePath, chapters, openAt 
 
         {rows
           ? <Events rows={rows} shown={shown} onMore={() => setShown(shown + MORE)} locale={locale} pageOf={locale === 'en' || locale === 'es' ? pageOf : undefined} langOf={(ev) => fallbackLang(locale, english.event(ev.id))} />
-          : <p className="topic-map-note" role={error ? 'alert' : undefined} aria-busy={!error}>{t(error ? 'trackerData.loadError' : 'timeline.loading', locale)}</p>}
+          : <p className="topic-map-note" data-pagefind-ignore="" role={error ? 'alert' : undefined} aria-busy={!error}>{t(error ? 'trackerData.loadError' : 'timeline.loading', locale)}</p>}
 
         {total > 1 && (
           <div className="chap-turn">
@@ -269,7 +270,7 @@ function Events({ rows, shown, onMore, locale, pageOf, langOf }: {
                   {(ev.sources ?? []).length > 0 && (
                     <p className="chap-ev-sources">
                       {t('chapters.sources', locale)}: {ev.sources.map((s, i) => (
-                        <span key={i}>{i > 0 && ', '}{s.url ? <a href={s.url} target="_blank" rel="noopener noreferrer">{outletName(s.name)}</a> : outletName(s.name)} <TierPill tier={s.tier} locale={locale} />{!s.url && ` · ${t('sources.noLink', locale)}`}</span>
+                        <span key={i}>{i > 0 && ', '}{s.url ? <a href={s.url} target="_blank" rel="noopener noreferrer">{outletName(s.name)}</a> : outletName(s.name)}{stateOutlet(s, locale) && `, ${stateOutlet(s, locale)}`} <TierPill tier={s.tier} locale={locale} />{!s.url && ` · ${t('sources.noLink', locale)}`}</span>
                       ))}
                     </p>
                   )}

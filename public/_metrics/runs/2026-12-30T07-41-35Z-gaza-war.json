@@ -1,0 +1,22 @@
+{
+  "timestamp": "2026-12-30T07:41:35Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "gaza-war"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "sourceFetch": [
+    {
+      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5hd250eG9McGViTXNyQTFUUDA2NWNOM1NzUXdNc1dtbWVid2hIMk9DZk5DWWkwX2RFdkMxUzBwZUZWOHJSckFteEluR0JVNW1NREcxQg?oc=5",
+      "kind": "aggregator",
+      "ok": true
+    }
+  ]
+}

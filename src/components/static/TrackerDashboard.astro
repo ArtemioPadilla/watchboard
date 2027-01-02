@@ -44,14 +44,16 @@ import { pageGraph, trackerActors, trackerSharedHappenings } from '../../lib/ont
 import { pausedSince, pausedNote } from '../../lib/paused-tracker';
 import { globeOffered } from '../../lib/globe-offer';
 import { flattenTimelineEvents } from '../../lib/timeline-utils';
-import { withoutRepeats } from '../../lib/latest-events';
+import { keptOf } from '../../lib/latest-events';
 import { trackerDataUrl } from '../../lib/tracker-data-payload';
 import { FALLBACK_LANG, fallbackLang, metaEnglish, NO_FALLBACK } from '../../lib/fallback-lang';
 import { FRAME_NAMES, FRAME_ORDER, pageFrame, topicOpen, topicTitle } from '../../lib/page-frame';
-import { claimsNewestFirst, peopleNewestFirst, tollNewestFirst } from '../../lib/newest-first';
+import { claimsNewestFirst, peopleNewestFirst, rulersFirst, tollNewestFirst } from '../../lib/newest-first';
 import { eventPlacesFor } from '../../lib/event-places-build';
+import { topicsOfCountry } from '../../lib/country-topics-node';
 import { topicStory } from '../../lib/topic-stories';
-import { chapters } from '../../lib/chapters';
+import { siteMenu } from '../../lib/site-menu';
+import { chapters, openChapter } from '../../lib/chapters';
 import { countryName } from '../../lib/country-names';
 import { jsonLd } from '../../lib/json-ld';
 import { t, tf, type Locale } from '../../i18n/translations';
@@ -63,6 +65,9 @@ import { editionTexts } from '../../lib/edition-node';
 import { loadUpcoming } from '../../lib/upcoming-node';
 import { eventLink, spanishPagesOf } from '../../lib/event-link';
 import DateList from './DateList.astro';
+import TopicElsewhere from './TopicElsewhere.astro';
+import { fresherElsewhere } from '../../lib/elsewhere';
+import { elsewhereOf, shortNames } from '../../lib/elsewhere-node';
 import TopicStorylines from './TopicStorylines.astro';
 import { storylineDeps, storylinesOfTopic } from '../../lib/storylines-node';
 import { storylineRow } from '../../lib/storylines';
@@ -70,7 +75,7 @@ import VideoPlayer from './VideoPlayer.astro';
 import { videoOfTopic } from '../../lib/site-videos';
 import { loadSiteVideos } from '../../lib/site-videos-node';
 import { layersWithData } from '../../lib/static-layers-node';
-import { domainName, headlineEvent, latestRows, openingBlock, plain, SECTION_ANCHOR, sectionName, topicSections, TOPIC_TEXT } from '../../lib/topic-view';
+import { domainName, headlineEvent, latestRows, openingBlock, ownOpening, plain, SECTION_ANCHOR, sectionName, shownTitle, topicSections, TOPIC_TEXT } from '../../lib/topic-view';
 
 interface Props {
   config: TrackerConfig;
@@ -98,7 +103,7 @@ const english = fallback.sections ?? {};
 const graph = pageGraph();
 const sharedHappenings = trackerSharedHappenings(graph, slug);
 // The people and organisations the topic turns on; its related topics share their link to the explorer.
-const actors = trackerActors(graph, slug, locale);
+const actors = trackerActors(graph, slug, locale, undefined, config.subject);
 // The tracker's own events of those happenings, with the date of their page
 // and the title in the page locale (translated data when it is served).
 const sharedIds = new Set(sharedHappenings.map((h) => h.event));
@@ -139,6 +144,10 @@ const dates = datesAhead(loadUpcoming(slug), today).map((r) => {
 /** The stories this topic shares with others (plan 5.2), which exist in English and Spanish. */
 const storyLocale = locale === 'en' || locale === 'es' ? locale : undefined;
 const storylineRows = storyLocale ? storylinesOfTopic(slug).map((s) => storylineRow(s, storyLocale, storylineDeps(storyLocale, basePath), today)) : [];
+/** The topics of this country's public life: Mexico's page tells what Mexico City's did yesterday. */
+const homeTopics = topicsOfCountry(config).map((t) => t.slug);
+/** What other topics say of the name this one is about. */
+const toldElsewhere = live ? elsewhereOf(slug, config.subject, today, homeTopics) : [];
 /** The recent video that tells something of this topic, in the languages we make them in. */
 const video = storyLocale && videoOfTopic(loadSiteVideos(), slug, storyLocale);
 
@@ -151,9 +160,10 @@ const contents = opening === 'contents';
 const order = contents ? FRAME_ORDER[frame] : ['latest' as const, ...FRAME_ORDER[frame].filter((x) => x !== 'latest')];
 const sections = topicSections({
   latest: flatEvents.length > 0,
+  elsewhere: toldElsewhere.length > 0,
   video: Boolean(video),
   // An open topic with none says so: silence read as if nothing were due.
-  upcoming: dates.length > 0 || live,
+  upcoming: dates.length > 0 || (live && !config.catchAll),
   storylines: storylineRows.length > 0,
   // A map with nothing on it is an empty box of 500 px: three topics had one.
   map: uses('map') && (data.mapPoints.length + data.mapLines.length > 0 || eventPlacesFor(config, isEnglish ? data : loadTrackerData(slug, config.eraLabel)).length > 0),
@@ -171,8 +181,12 @@ const todayFirst = frame === 'country' && live;
 
 /** What a story that ended was; its newest rows then keep the event the headline tells. */
 const story = contents ? topicStory(slug, locale) : undefined;
-const told = story ? undefined : headlineEvent(plain(meta.heroHeadline), withoutRepeats(flatEvents));
-const latest = latestRows(flatEvents, { slug, locale, basePath, except: told?.id, english: englishEventIds, spanish: spanishPages, say: (text) => localText(text, locale), told: isEnglish ? undefined : editionTexts(slug, locale) });
+const said = { locale, english: englishEventIds, say: (text: string) => localText(text, locale), told: isEnglish ? undefined : editionTexts(slug, locale) };
+// One list for the four languages, chosen in English: by their translated titles each page dropped others as told twice.
+const kept = keptOf(isEnglish ? flatEvents : flattenTimelineEvents(loadTrackerData(slug, config.eraLabel).timeline));
+const own = !story && !isEnglish && metaEnglish(fallback, 'headline') ? ownOpening(flatEvents.filter((e) => kept.has(e.id)), said) : undefined;
+const told = story ? undefined : own?.event ?? headlineEvent(plain(meta.heroHeadline), flatEvents.filter((e) => kept.has(e.id)), (e) => shownTitle(e, said).text);
+const latest = latestRows(flatEvents, { ...said, slug, basePath, except: told?.id, spanish: spanishPages, kept });
 const latestTitle = sectionName('latest', [], locale, FRAME_NAMES[frame][locale]).label;
 const profile = resolveMapProfile(config);
 
@@ -203,12 +217,12 @@ const pageDescription = dashboardDescription({ locale, story, configDescription:
     {faqSchema && <script is:inline type="application/ld+json" set:html={jsonLd(faqSchema)} />}
   </Fragment>
 
-  <TopicBar name={name} nameLang={nameLang} sections={sections} locale={locale} frame={frame} />
+  <TopicBar name={name} nameLang={nameLang} sections={sections.filter((s) => s.id !== 'upcoming' || dates.length > 0)} locale={locale} frame={frame} search={siteMenu(locale, basePath).items.find((i) => i.id === 'search')!.href} />
   <main id="main-content" class="topic-page" data-frame={frame}>
     <TopicOpening
-      slug={slug} name={name} nameLang={nameLang} meta={meta} story={story} told={told} toldHref={told && (isEnglish || spanishPages?.has(told.id)) ? eventLink({ tracker: slug, id: told.id, day: told.resolvedDate }, locale, basePath).href : undefined} locale={locale} basePath={basePath}
+      slug={slug} name={name} nameLang={nameLang} meta={meta} story={story} told={told} toldHref={told && (isEnglish || spanishPages?.has(told.id)) ? eventLink({ tracker: slug, id: told.id, day: told.resolvedDate }, locale, basePath).href : undefined} own={own && { title: own.title, text: own.text, day: own.event.resolvedDate }} locale={locale} basePath={basePath}
       domain={domainName(config.domain, locale)} state={frozenSince ? 'paused' : live ? 'open' : config.status === 'archived' ? 'archived' : 'closed'}
-      stateNote={paused ?? (config.status === 'archived' ? w.archivedNote : undefined)} fallback={fallback} reviewDays={config.ai?.updateIntervalDays}
+      stateNote={paused ?? (config.status === 'archived' ? w.archivedNote : undefined)} fallback={fallback} reviewDays={config.ai?.updateIntervalDays} fresher={fresherElsewhere(toldElsewhere, data.meta.lastUpdated)}
     >
       {contents ? <TopicContents chapters={parts} locale={locale} /> : opening && <TopicLatest slug={slug} rows={latest} locale={locale} title={latestTitle} />}
     </TopicOpening>
@@ -218,6 +232,7 @@ const pageDescription = dashboardDescription({ locale, story, configDescription:
         case 'latest': return contents && (
           <div class="topic-section"><TopicLatest slug={slug} rows={latest} locale={locale} title={latestTitle} summary={story && meta.heroSubtitle} summaryLang={fallbackLang(locale, metaEnglish(fallback, 'summary'))} /></div>
         );
+        case 'elsewhere': return <TopicElsewhere rows={toldElsewhere} title={title.label} name={name} subject={config.subject!} home={homeTopics.length > 0} locale={locale} basePath={basePath} names={shortNames()} />;
         case 'video': return video && storyLocale && (
           <section class="topic-section" id={SECTION_ANCHOR.video} data-testid="topic-video">
             <h2>{title.label}</h2>
@@ -227,7 +242,7 @@ const pageDescription = dashboardDescription({ locale, story, configDescription:
         case 'upcoming': return (
           <section class="topic-section" id={SECTION_ANCHOR.upcoming} data-testid="topic-upcoming">
             <h2>{title.label}</h2>
-            {dates.length > 0 ? <DateList rows={dates} shown={TOPIC_DATES_SHOWN} locale={locale} /> : <p>{UPCOMING_TEXT[locale].none}</p>}
+            {dates.length > 0 ? <DateList rows={dates} shown={TOPIC_DATES_SHOWN} locale={locale} /> : <p class="topic-none">{UPCOMING_TEXT[locale].none}</p>}
           </section>
         );
         case 'storylines': return storyLocale && <TopicStorylines rows={storylineRows} title={title.label} locale={storyLocale} />;
@@ -246,26 +261,26 @@ const pageDescription = dashboardDescription({ locale, story, configDescription:
         case 'timeline': return (
           <section class="topic-section" id={SECTION_ANCHOR.timeline}>
             <h2 lang={title.lang}>{title.label}</h2>
-            <TopicChapters client:visible={{ rootMargin: '300px' }} trackerSlug={slug} basePath={basePath} chapters={parts} openAt={todayFirst ? parts.length - 1 : 0} dataUrl={dataUrl} locale={locale} allEnglish={payloadAllEnglish} categories={categories} mapBounds={config.map?.bounds} mapProfile={profile} />
+            <TopicChapters client:visible={{ rootMargin: '300px' }} trackerSlug={slug} basePath={basePath} chapters={parts} openAt={openChapter(parts, { live, country: todayFirst })} dataUrl={dataUrl} locale={locale} allEnglish={payloadAllEnglish} categories={categories} mapBounds={config.map?.bounds} mapProfile={profile} />
           </section>
         );
         case 'casualties': return <CasualtyTable casualties={todayFirst ? tollNewestFirst(data.casualties) : data.casualties} title={title} live={live} locale={locale} english={english.casualties} />;
         case 'economic': return <EconGrid econ={data.econ} title={title} live={live} locale={locale} english={english.econ} />;
         case 'claims': return <ClaimsMatrix claims={todayFirst ? claimsNewestFirst(data.claims) : data.claims} title={title} locale={locale} english={english.claims} />;
-        case 'political': return <PoliticalGrid political={todayFirst ? peopleNewestFirst(data.political) : data.political} title={title} locale={locale} english={english.political} trackerSlug={slug} closed={!live} />;
+        case 'political': return <PoliticalGrid political={todayFirst ? rulersFirst(peopleNewestFirst(data.political), config.country && countryName(config.country)) : data.political} title={title} locale={locale} english={english.political} trackerSlug={slug} closed={!live} country={live ? config.subject : undefined} />;
         case 'military': return <MilitaryLists strikeTargets={data.strikeTargets} retaliationData={data.retaliationData} assetsData={data.assetsData} tabs={config.militaryTabs} title={title} locale={locale} english={{ strikes: english.strikeTargets, retaliation: english.retaliation, assets: english.assets }} />;
       }
     })}
 
-    <RelatedTrackers config={config} locale={locale} basePath={basePath} explore={actors.length === 0} />
-    <KeyActors
+    <RelatedTrackers config={config} locale={locale} basePath={basePath} explore={actors.length === 0 && !config.catchAll} />
+    {!config.catchAll && <KeyActors
       actors={actors}
       heading={t('graph.keyActors', locale)}
       headingId="tracker-key-actors-heading"
       titleFor={(a) => (a.events ? tf('graph.actorEvents', locale, { n: a.events }) : undefined)}
       hrefFor={(id) => (hasEntityPage(id) ? entityPath(id, locale, basePath) : undefined)}
       explore={{ href: explorerPagePath(locale, basePath, { k: 't', id: slug }), label: exploreLinkLabel(locale) }}
-    />
+    />}
     <SharedHappenings trackerSlug={slug} items={sharedHappenings} ownEvents={ownSharedEvents} locale={locale} basePath={basePath} />
     {isEnglish && (
       <GeoBreadcrumb

@@ -76,6 +76,8 @@ import { eventPermalink } from '../src/lib/event-slug.js';
 import { parseGdacsRss, buildGdacsFile, gdacsToCandidates, GDACS_RSS_URL } from './lib/gdacs.js';
 import { loadAllTrackers } from './lib/load-trackers-node.js';
 import { refreshGazetteerFile } from './lib/gazetteer-node.js';
+import { loadCatalog } from './ontology/extract-entities.js';
+import { wideStories, WIDE_REASON, WIDE_SCORE } from './lib/wide-stories.js';
 import { loadEntityAnchors } from './lib/entity-anchors-node.js';
 import { collectRecentEventUrls } from './lib/event-urls-node.js';
 import { geoparse } from '../src/lib/gazetteer.js';
@@ -102,6 +104,13 @@ import {
 } from './lib/alert-format.js';
 import { alertWorthiness, refersBack } from './lib/alert-worthiness.js';
 import { RELEVANCE_MIN, relevanceOf, reportedDeaths } from './lib/telegram-relevance.js';
+import { bigStories } from './lib/big-stories.js';
+import { breakingFeed } from './lib/breaking-feed.js';
+import { topicName } from '../src/lib/local-text.js';
+import { SUPPORTED_LOCALES } from '../src/i18n/locales.js';
+import { toldInChannel, type ChannelTold } from './lib/channel-told.js';
+import type { SentLog } from './lib/telegram-updates.js';
+import { buildPool } from '../src/lib/coverage/cluster.js';
 import { buildToldIndex, loadFiledEvents, TOLD_DAYS, type ToldMatch } from './lib/told-stories.js';
 import { createPostOnce, type BskyRecordClient } from './lib/bsky-retry.js';
 import {
@@ -255,11 +264,13 @@ export const HELD_FROM_TELEGRAM = 'held from Telegram';
  * outlets the scan has seen. Below it the story is not lost: the heavy scan
  * files it with its sources, and its update has a message when it reaches the
  * bar. Replayed on the 99 alerts of 7-25 December 2026, most came hours after
- * the channel had the story, or were a statement.
+ * the channel had the story, or were a statement. `told`: the channel's own
+ * message about it (scripts/lib/channel-told.ts).
  */
 export function telegramAlertHold(
-  title: string, tracker: { slug: string; name?: string; shortName?: string }, sources: number, now: Date = new Date(),
+  title: string, tracker: { slug: string; name?: string; shortName?: string }, sources: number, now: Date = new Date(), told: ChannelTold | null = null,
 ): string | null {
+  if (told) return `${HELD_FROM_TELEGRAM} (the channel has it in message ${told.messageId ?? '?'}, ${told.key})`;
   const r = relevanceOf({ title: cleanHeadline(title), tracker, outlets: sources, now });
   return r.score >= RELEVANCE_MIN ? null : `${HELD_FROM_TELEGRAM} (relevance ${r.score} of ${RELEVANCE_MIN}: ${r.why})`;
 }
@@ -1047,13 +1058,14 @@ async function main() {
     state.telegramFailed = stillFailed;
   }
 
-  const trackers = allTrackers.filter((t) => t.status === 'active');
+  // Not the drawer for news without a topic: its words would be everybody's.
+  const trackers = allTrackers.filter((t) => t.status === 'active' && !t.catchAll);
   if (trackers.length === 0) { console.log('[light-scan] no active trackers'); return; }
 
   // Entity anchors (ontology ON-11): each tracker's focus entities from
   // ontology/, rebuilt every scan like the gazetteer. Missing ontology files
   // give none, with a warning, and routing falls back to keywords alone.
-  const anchors = loadEntityAnchors(allTrackers);
+  const anchors = loadEntityAnchors(allTrackers.filter((t) => !t.catchAll));
   console.log(`[light-scan] entity anchors: ${[...anchors.bySlug.values()].reduce((n, ids) => n + ids.length, 0)} on ${anchors.bySlug.size} trackers (${anchors.ms} ms)`);
   // Build keyword indices corpus-aware so common tokens (e.g. "history",
   // "war", "2025", "tracker") that appear across many trackers are stripped
@@ -1148,6 +1160,14 @@ async function main() {
   const filed = loadFiledEvents(PATHS.trackersDir, trackers.filter((t) => !t.frozen).map((t) => t.slug));
   const told = buildToldIndex(filed, [...readTriageLog(PATHS.triageLog).entries.map((e) => e.candidate), ...fresh]);
   console.log(`[light-scan] ${filed.length} filed events of the last days to compare with`);
+  // And what each Telegram channel was told (state/telegram, read only; missing = nothing told).
+  const channelPool = buildPool([...readTriageLog(PATHS.triageLog).entries.map((e) => e.candidate), ...fresh]
+    .map((c) => ({ title: c.title, url: c.url, seenAt: '2000-01-01T00:00:00Z', trackers: [] })));
+  const sentLogOf = (lang: AlertLang): SentLog => {
+    const log = readJson(join(PATHS.hourlyDir, lang === 'es' ? 'telegram-sent-es.json' : 'telegram-sent.json')) as SentLog | null;
+    return Array.isArray(log?.entries) ? log : { entries: [] };
+  };
+  const channelTold = { en: sentLogOf('en'), es: sentLogOf('es') };
 
   const logEntries: TriageLogEntry[] = expiredLogEntries(split.expired);
   let posted = 0, deferred = 0, discarded = 0, queued = 0, withheld = 0;
@@ -1247,7 +1267,8 @@ async function main() {
         const alert = buildPublicAlert({ ...cand, title, language: lang }, {
           score: bestScore, tracker: bestSlug, topicKey: key, sources, ...alertMeta(bestSlug, title, lang),
         });
-        const hold = telegramAlertHold(title, { slug: bestSlug, ...trackerInfo.get(bestSlug) }, sources);
+        const hold = telegramAlertHold(title, { slug: bestSlug, ...trackerInfo.get(bestSlug) }, sources, new Date(),
+          toldInChannel(title, channelTold[lang], lang, channelPool));
         const result = await alertAndRecord(
           state,
           { ...alert, holdTelegram: hold },
@@ -1327,6 +1348,27 @@ async function main() {
     state.seen.push({ url: cand.url, tracker: bestSlug || '', eventId: '', ts: new Date().toISOString() });
   }
 
+  // Big stories about none of our topics (scripts/lib/wide-stories.ts): one
+  // headline of each goes to the triage, which decides if and where it is told.
+  const kindOf = new Map(loadCatalog().entities.map((e) => [e.id, e.kind]));
+  const wide = wideStories(
+    [...readTriageLog(PATHS.triageLog).entries, ...logEntries],
+    (title) => anchors.mentions(title).map((e) => ({ id: e.id, kind: kindOf.get(e.id) ?? '' })),
+    new Date(),
+  );
+  for (const { candidate, why } of wide) {
+    if (pendingUrls.has(candidate.url)) continue;
+    pending.entries.push({ candidate, score: WIDE_SCORE, recordedAt: new Date().toISOString() });
+    pendingUrls.add(candidate.url);
+    queued++;
+    logEntries.push({
+      timestamp: new Date().toISOString(), candidate, decision: 'defer',
+      reason: `${WIDE_REASON}, no topic matched (${why}): queued for the heavy scan`,
+      confidence: WIDE_SCORE, model: null, scanType: 'light',
+    });
+  }
+  console.log(`[light-scan] wide stories: ${wide.length} queued`);
+
   savePending(pending, PATHS.pendingCandidates);
   // Append + weekly partition + prune happen in one atomic pass; entries
   // older than the current+previous ISO week are archived to
@@ -1343,7 +1385,13 @@ async function main() {
     const hit = told.match(e.candidate, { now: new Date(e.timestamp), prefer: e.candidate.matchedTracker })?.event;
     return hit ? eventPermalink(hit.tracker, hit.date, hit.id) : null;
   };
-  const alertsFile = buildAlertsFile(readTriageLog(PATHS.triageLog).entries, new Date(), resolvedUrls, eventPathOf);
+  const logged = readTriageLog(PATHS.triageLog).entries;
+  const alertsFile = buildAlertsFile(logged, new Date(), resolvedUrls, eventPathOf);
+  const bigUrls = new Set(bigStories(logged, new Date()).flatMap((s) => s.items.map((c) => c.url)));
+  alertsFile.breaking = breakingFeed(alertsFile.entries, bigUrls, (slug) => {
+    const tr = trackers.find((x) => x.slug === slug);
+    return tr && Object.fromEntries(SUPPORTED_LOCALES.map((l) => [l, topicName(slug, tr.shortName, l)]));
+  }, new Date());
   writeFileSync(PATHS.alerts, JSON.stringify(alertsFile, null, 2), 'utf8');
   console.log(`[light-scan] alerts.json: ${alertsFile.entries.length} entries (${Buffer.byteLength(JSON.stringify(alertsFile))} bytes)`);
   state.lastScan = new Date().toISOString();

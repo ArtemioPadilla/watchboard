@@ -14,15 +14,16 @@
   {
     "id": "russian-military-casualties",
     "label": "Baixas militares russas (mortos + feridos em combate)",
-    "value": "~1,698,574",
+    "value": "~1,713,144",
     "color": "red",
-    "source": "Ukrainian General Staff via La Tercera (as of Dec 21, 2026)",
+    "source": "Ukrainian General Staff figures, Ukraine's Defense Ministry (Dec 30, 2026)",
     "contested": true,
-    "contestNote": "O Ministério da Defesa russo não publica números; estimativas russas independentes sugerem 100.000–200.000 mortos; os números do Reino Unido/Ucrânia são maiores. Estado-Maior ucraniano: cerca de 1.686.822 em 14 de dez. de 2026 (+2.711 nessas 24 h). Zelensky (11 de ago.): a Rússia sofreu cerca de 225.500 perdas só em 2026 (131.000 mortos, 93.000 feridos) contra apenas cerca de 221.000 recrutados — as perdas agora superam o recrutamento, alimentando avaliações de uma próxima onda de mobilização. Kyiv Independent: julho de 2026 foi o mês de maiores perdas da Rússia no ano (mais de 42.000). Pesquisa independente da Mediazona/Meduza confirmou mais de 352.000 homens russos de 18 a 59 anos mortos por registros públicos — considerado uma subcontagem significativa. MIVD dos Países Baixos (abril de 2026): cerca de 1,2 milhão de perdas russas permanentes, mais de 500.000 mortos.",
-    "delta": "+1,950 in latest 24h (Dec 21, 2026)",
+    "contestNote": "Contagem do Estado-Maior da Ucrânia de russos mortos e feridos. A Rússia não publica números; Meduza e Mediazona estimam pelo menos 490.000 russos mortos.",
+    "delta": "+2,144 in the latest 24 hours",
     "trend": "up",
-    "lastUpdated": "2026-12-21",
-    "deltaDetail": {"value":1950,"direction":"up","period":"24h"}
+    "lastUpdated": "2026-12-30",
+    "deltaDetail": {"value":2144,"direction":"up","period":"24h"},
+    "sourceUrl": "https://mod.gov.ua/en/news/total-russian-combat-losses-in-ukraine-as-of-december-30-2026"
   },
   {
     "id": "nuclear-warheads-total",
@@ -59,7 +60,8 @@
     "deltaDetail": { "value": 1.5, "direction": "up", "period": "since Sep 7, 2026" },
     "deltaNote": "A inflação anual era de 7,8% em 14 de dez. de 2026, segundo o Banco da Rússia. O banco central manteve a taxa básica em 14% em 18 de dez., pela terceira reunião, alertou que pode não haver cortes em 2027 ou até haver alta, e disse que considerará elevar a taxa nas próximas reuniões.",
     "trend": "up",
-    "lastUpdated": "2026-12-21"
+    "lastUpdated": "2026-12-21",
+    "sourceUrl": "https://tass.com/economy/2237755"
   },
   {
     "id": "sanctions-count",
@@ -69,7 +71,7 @@
     "source": "EU Council / Castellum.AI / White House (Sep 18, 2026)",
     "contested": false,
     "delta": "Trump signs Graham Act into law (Sep 18, 2026); EU pledges new sanctions on Duma election organizers (Sep 21, 2026)",
-    "deltaNote": "A 'Lei Lindsey O. Graham de Sanções à Rússia e ao Irã de 2026' foi aprovada na Câmara por 262 a 159 em 16 de set e sancionada pelo presidente Trump em 18 de set de 2026, dando ao governo ampla nova autoridade para sancionar os setores de energia/financeiro da Rússia e impor tarifas de até 100% a países (incluindo China e Índia) que ainda compram grandes volumes de petróleo/gás russo. Separadamente, a UE prometeu novas sanções aos organizadores da eleição da Duma russa de 18 a 20 de set, incluindo candidatos que concorreram em território ucraniano ocupado.",
+    "deltaNote": "Uma lei dos EUA sancionada em 18 de setembro de 2026 permite tarifas de até 100% sobre países que ainda compram grandes volumes de petróleo ou gás russos.",
     "trend": "up",
     "lastUpdated": "2026-09-21T00:00:00.000Z"
   },

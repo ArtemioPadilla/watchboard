@@ -1,15 +1,15 @@
 [
   {
     "id": "yemen-war-total-deaths",
-    "label": "Muertes totales en la guerra de Yemen (est., acumuladas desde 2015)",
-    "value": "377,000+",
+    "label": "Muertes por la guerra de Yemen hasta fines de 2021 (estimación de la ONU)",
+    "value": "377,000",
     "color": "red",
     "source": "UN Development Programme / UN News, Dec 2021",
     "contested": true,
-    "contestNote": "~60% atribuido a causas indirectas (hambruna, enfermedades, falta de atención médica); la coalición liderada por Arabia Saudita cuestiona la metodología de causas indirectas. El conteo más estricto de violencia directa de ACLED registró por separado más de 70,000 muertes directas. La cifra es anterior a la escalada de 2026.",
-    "trend": "up",
+    "contestNote": "Cerca del 60% se atribuye a causas indirectas (hambre, enfermedades, falta de atención médica); la coalición saudí cuestiona el método con que se cuentan. ACLED, que cuenta solo la violencia directa, registró por separado más de 70,000 muertes. No incluye la escalada de 2026, que tiene aquí su propia cuenta.",
     "lastUpdated": "2026-12-25",
-    "sourceUrl": "https://www.aljazeera.com/news/2021/11/23/un-yemen-recovery-possible-in-one-generation-if-war-stops-now"
+    "sourceUrl": "https://www.aljazeera.com/news/2021/11/23/un-yemen-recovery-possible-in-one-generation-if-war-stops-now",
+    "static": true
   },
   {
     "id": "marib-hadramout-troops-killed-aug6",
@@ -62,13 +62,12 @@
   {
     "id": "brent-crude-price",
     "label": "Precio del petróleo Brent",
-    "value": "$93.05",
+    "value": "$88.09",
     "color": "amber",
-    "source": "U.S. Energy Information Administration, 2026-12-22",
+    "source": "U.S. Energy Information Administration, 2026-12-29",
     "contested": false,
-    "delta": "+1.1% since Dec 21, +0.3% in 30 days, -19.8% in 90 days",
-    "lastUpdated": "2026-12-25",
-    "sourceUrl": "https://www.eia.gov/todayInEnergy/prices.php"
+    "delta": "-2.2% since Dec 24, -11.8% in 30 days, -23.3% in 90 days",
+    "lastUpdated": "2026-12-30"
   },
   {
     "id": "red-sea-coalition-members",
@@ -152,20 +151,20 @@
   {
     "id": "yemen-flareup-casualties-who",
     "label": "Muertos o heridos en Yemen desde agosto (OMS)",
-    "value": "14,987",
+    "value": "16,395",
     "color": "red",
-    "source": "World Health Organization, via Anadolu Agency, Dec 10, 2026",
+    "source": "World Health Organization, via Anadolu Agency, Dec 28, 2026",
     "contested": false,
-    "delta": "+14,259",
+    "delta": "+1,408",
     "deltaDetail": {
-      "value": 14259,
+      "value": 1408,
       "direction": "up",
-      "period": "since Sep 8"
+      "period": "since Dec 8"
     },
-    "deltaNote": "Cuenta juntos a muertos y heridos hasta el 8 de diciembre, unos 1,063 más que el 1 de diciembre. La cifra anterior de 728 contaba desde el 23 de agosto.",
+    "deltaNote": "Cuenta juntos muertos y heridos de agosto al 20 de diciembre: 2,874 muertos y 13,521 heridos.",
     "trend": "up",
-    "lastUpdated": "2026-12-25",
-    "sourceUrl": "https://www.aa.com.tr/en/middle-east/6-houthi-drones-downed-in-yemen-as-fighting-toll-nears-15-000/4154673"
+    "lastUpdated": "2026-12-28",
+    "sourceUrl": "https://aa.com.tr/en/middle-east/5-killed-9-injured-in-houthi-shelling-and-sniper-attacks-in-yemen-s-taiz-province/4172820"
   },
   {
     "id": "saudi-civilians-wounded-sep-offensive",
@@ -182,20 +181,20 @@
   {
     "id": "yemen-displaced-since-sep1",
     "label": "Desplazados por la reanudación de los combates desde agosto",
-    "value": "400,000+",
+    "value": "~430,000",
     "color": "amber",
-    "source": "The National, Dec 24, 2026",
+    "source": "UN OCHA, via TASS, Dec 23, 2026",
     "contested": false,
-    "delta": "+22,000",
-    "deltaNote": "La mayoría de los desplazados está en Taiz. UNICEF había contado unos 378,000 del 3 de septiembre al 29 de noviembre, un periodo distinto.",
+    "delta": "+52,000",
+    "deltaNote": "Personas que huyeron de sus hogares desde principios de agosto. Taiz está entre las zonas más afectadas. Unicef había contado unas 378,000 del 3 de septiembre al 29 de noviembre, un periodo distinto.",
     "trend": "up",
-    "lastUpdated": "2026-12-25",
+    "lastUpdated": "2026-12-26",
     "deltaDetail": {
-      "value": 22000,
+      "value": 52000,
       "direction": "up",
       "period": "since Nov 29"
     },
-    "sourceUrl": "https://thenationalnews.com/news/mena/2026/12/24/one-million-trapped-by-fighting-in-yemens-taiz-says-un-chief"
+    "sourceUrl": "https://tass.com/world/2239753"
   },
   {
     "id": "houthi-fighters-killed-marib-3days",

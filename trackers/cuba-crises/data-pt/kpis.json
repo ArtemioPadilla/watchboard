@@ -17,12 +17,15 @@
   {
     "id": "embargo-cost-to-cuba",
     "label": "Custo acumulado do embargo (est. de Cuba)",
-    "value": "$150B+",
+    "value": "$178.7B+",
     "color": "red",
-    "source": "Cuban Foreign Ministry (to UN, 2023)",
+    "source": "Bernama, citing Cuba's ambassador to Malaysia (Oct 14, 2026)",
+    "sourceUrl": "https://bernama.com/es/otras.php?id=2620368",
     "contested": true,
     "contestNote": "Estimativa do governo cubano; os EUA contestam a metodologia",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "delta": "+$8.1B in damages Cuba counts for Mar 2025 to Feb 2026",
+    "deltaDetail": { "value": 8.1, "direction": "up", "period": "since Mar 2025" },
+    "lastUpdated": "2026-12-30"
   },
   {
     "id": "cuban-emigration-total",
@@ -46,20 +49,22 @@
     "trend": "up",
     "delta": "Up from 1,339 at end of August 2026 (1,353 end of October); 30 new cases added in November",
     "deltaDetail": { "value": 21, "direction": "up", "period": "since Aug 31, 2026" },
-    "lastUpdated": "2026-12-24"
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://voz.us/en/world/261209/1001245/cuba-sets-a-new-record-of-1-360-political-prisoners-and-persecutes-those-who-distribute-fo.html"
   },
   {
     "id": "infant-mortality-rate-2026",
     "label": "Taxa de mortalidade infantil",
     "value": "9.9",
     "color": "red",
-    "source": "OHCHR; UN High Commissioner for Human Rights Volker Türk (Jun 8, 2026)",
+    "source": "WHO Director-General press remarks in Havana (Nov 24, 2026)",
     "contested": true,
     "trend": "up",
     "delta": "Nearly doubled since early 2026",
-    "lastUpdated": "2026-07-16T19:40:00Z",
+    "lastUpdated": "2026-12-31",
     "deltaNote": "A sobrevida do câncer infantil também caiu de ~85% para ~65% à medida que os hospitais perderam acesso a medicamentos e equipamentos importados, segundo o ACNUDH.",
-    "contestNote": "A ONU atribui o quase dobro da mortalidade infantil diretamente às restrições de combustível e às sanções extraterritoriais dos EUA; o governo dos EUA contesta o enquadramento causal de sua política de sanções."
+    "contestNote": "A ONU atribui o quase dobro da mortalidade infantil diretamente às restrições de combustível e às sanções extraterritoriais dos EUA; o governo dos EUA contesta o enquadramento causal de sua política de sanções.",
+    "sourceUrl": "https://www.who.int/news-room/speeches/item/who-director-general-s-remarks-at-press-conference---24-november-2026"
   },
   {
     "id": "nationwide-blackouts-2026",
@@ -72,20 +77,22 @@
     "trend": "up",
     "delta": "8th collapse hit Sep 18, 2026; transmission-line failure cut power to 9M+ people nationwide",
     "deltaDetail": { "value": 2, "direction": "up", "period": "since Aug 3, 2026" },
-    "lastUpdated": "2026-09-18T18:00:00Z"
+    "lastUpdated": "2026-12-30",
+    "static": true
   },
   {
     "id": "repressive-actions-h1-2026",
     "label": "Ações repressivas documentadas (1º sem. de 2026)",
     "value": "1,949",
     "color": "red",
-    "source": "Cuban Observatory of Human Rights (OCDH) — Jul 15, 2026",
+    "source": "OCDH, via Diario Las Américas (H1 2026)",
     "contested": true,
     "contestNote": "O governo cubano contesta a caracterização do OCDH; o OCDH é sediado em Madri e Cuba nega suas conclusões",
     "trend": "up",
     "delta": "Includes 257 arbitrary detentions, 488 unlawful home confinements; 299 actions in June alone",
     "lastUpdated": "2026-07-15T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.diariolasamericas.com/america-latina/regimen-cuba-arremete-casi-2000-acciones-represivas-al-pueblo-el-primer-semestre-2026-n5398419"
   },
   {
     "id": "international-hotel-chains-2026",
@@ -100,54 +107,59 @@
   },
   {
     "id": "gdp-decline-special-period",
-    "label": "Queda do PIB — Período Especial (1990–93)",
+    "label": "Queda do PIB — Período Especial (1989–93)",
     "value": "-35%",
     "color": "red",
-    "source": "ECLAC / Cuban ONEI Statistics",
+    "source": "PBS NewsHour (1989–1993)",
     "contested": false,
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.pbs.org/newshour/politics/latin_america-july-dec01-life-in-cuba_07-02"
   },
   {
     "id": "soviet-subsidies-annual",
     "label": "Pico dos subsídios anuais soviéticos",
     "value": "$5B/yr",
     "color": "amber",
-    "source": "Wilson Center / RAND estimates (1980s)",
+    "source": "DemocracyWeb, Cuba country study",
     "contested": false,
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.democracyweb.org/study-guide/economic-freedom/cuba"
   },
   {
     "id": "bay-of-pigs-prisoners",
     "label": "Prisioneiros da Baía dos Porcos resgatados",
     "value": "1,113",
     "color": "blue",
-    "source": "State Department Archives (1962)",
+    "source": "CIA, “The Negotiator” (1962)",
     "contested": false,
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.cia.gov/stories/story/the-negotiator"
   },
   {
     "id": "missile-crisis-days",
     "label": "Duração da Crise dos Mísseis de Cuba",
     "value": "13 days",
     "color": "red",
-    "source": "Kennedy Library / National Security Archive",
+    "source": "Miller Center, University of Virginia",
     "contested": false,
     "delta": "Oct 16–28, 1962",
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://millercenter.org/the-presidency/educational-resources/jfk-and-cuban-missile-crisis"
   },
   {
     "id": "mariel-boatlift-emigrants",
     "label": "Emigrantes do êxodo de Mariel (1980)",
     "value": "125,000",
     "color": "amber",
-    "source": "INS / State Department Records",
+    "source": "U.S. National Archives (1980)",
     "contested": false,
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://text-message.blogs.archives.gov/2021/08/03/the-causes-and-effects-of-the-mariel-boatlift"
   },
   {
     "id": "cuban-doctors-abroad",
@@ -162,12 +174,14 @@
   {
     "id": "literacy-rate",
     "label": "Taxa de alfabetização (UNESCO)",
-    "value": "99.7%",
+    "value": "97.65%",
     "color": "green",
-    "source": "UNESCO Institute for Statistics",
+    "source": "UNESCO Institute for Statistics, 2019 estimate, ages 15+ (accessed Dec 31, 2026)",
+    "sourceUrl": "https://api.uis.unesco.org/api/public/data/indicators?indicator=LR.AG15T99&geoUnit=CUB",
     "contested": false,
-    "trend": "stable",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "trend": "down",
+    "deltaDetail": { "value": -2.05, "direction": "down", "period": "since 2012" },
+    "lastUpdated": "2026-12-31"
   },
   {
     "id": "internet-penetration",

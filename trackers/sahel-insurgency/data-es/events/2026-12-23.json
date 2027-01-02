@@ -2,10 +2,28 @@
   {
     "id": "tiani-succeeds-traore-aes-confederation-presidency",
     "year": "Dec 23, 2026",
-    "title": "El general nigerino Abdourahamane Tiani se convierte en presidente de la Confederación de la AES y sucede al capitán burkinés Ibrahim Traoré",
-    "type": "politics",
-    "detail": "El servicio de información del gobierno de Burkina Faso (SIG) informó el 23 de diciembre que el general nigerino Abdourahamane Tiani es el nuevo presidente de la Confederación de Estados del Sahel (AES), que agrupa a Malí, Burkina Faso y Níger. El titular también decía que se elogió la gestión del capitán Traoré al frente de la Confederación.",
+    "title": "Tiani, de Níger, sucede a Traoré, de Burkina Faso, en la presidencia de la confederación AES",
+    "type": "politics.government",
+    "detail": "El general Abdourahamane Tiani, gobernante militar de Níger, asume por un año el cargo rotatorio que ocupaba el capitán Ibrahim Traoré. Los jefes de Estado de Mali, Burkina Faso y Níger lo decidieron el 23 de diciembre en Uagadugú, en la tercera sesión de su Confederación de Estados del Sahel (AES). Asistió Assimi Goïta, de Mali. Los líderes adoptaron protocolos sobre cooperación transfronteriza, seguridad interna y un banco confederal de inversión y desarrollo. “Los diversos intentos de desestabilizar a la AES nos muestran que los próximos meses no serán un tiempo de descanso”, dijo Tiani.",
     "sources": [
+      {
+        "name": "Ahram Online (AP)",
+        "tier": 2,
+        "url": "https://english.ahram.org.eg/News/586602.aspx",
+        "pole": "middle_eastern"
+      },
+      {
+        "name": "Afrik.com",
+        "tier": 3,
+        "url": "https://www.afrik.com/aes-tiani-prend-la-presidence-un-cadre-officiel-de-negociations-avec-la-cedeao-adopte",
+        "pole": "international"
+      },
+      {
+        "name": "Sidwaya",
+        "tier": 3,
+        "url": "https://www.sidwaya.info/2026/12/23/3e-session-du-college-des-chefs-detat-de-la-confederation-aes-le-general-darmee-abdourahamane-tiani-nouveau-president-de-la-confederation-aes/",
+        "pole": "international"
+      },
       {
         "name": "SIG Burkina Faso (via Google News)",
         "tier": 3,
@@ -14,11 +32,62 @@
         "publishedAt": "2026-12-23T19:17:24Z"
       }
     ],
-    "confidence": "low",
-    "eventConfidence": "unverified",
-    "status": "unverified",
-    "confidenceReason": "Only an aggregator link (tier 4) carrying the headline of Burkina Faso's government information service was available; the original page could not be resolved or read, so the session date and details are not confirmed.",
-    "lastUpdated": "2026-12-23",
-    "media": []
+    "confidence": "high",
+    "eventConfidence": "official_claim",
+    "lastUpdated": "2026-12-25",
+    "media": [
+      {
+        "type": "image",
+        "url": "https://www.afrik.com/aes-tiani-prend-la-presidence-un-cadre-officiel-de-negociations-avec-la-cedeao-adopte",
+        "thumbnail": "https://www.afrik.com/wp-content/uploads/2026/12/abdourahamane-tiani-president-du-niger-1200x675.webp",
+        "caption": "Abdourahamane Tiani, president of Niger",
+        "source": "Afrik.com"
+      }
+    ],
+    "whyItMatters": "Tiani asume la presidencia por un año mientras los tres gobiernos militares abren un marco de conversaciones con el bloque de África Occidental que abandonaron en enero de 2025."
+  },
+  {
+    "id": "aes-leaders-vow-fight-destabilisation-ecowas-framework",
+    "year": "Dec 23, 2026",
+    "title": "Los líderes de Burkina Faso, Mali y Níger prometen combatir los intentos de desestabilizar su alianza",
+    "type": "diplomacy.statement",
+    "detail": "En su cumbre anual en Burkina Faso, el 23 de diciembre, los gobernantes militares de los tres países también anunciaron un marco de relación con la Comunidad Económica de Estados de África Occidental (CEDEAO), que abandonaron en enero de 2025. El comunicado pide a los ministros concluir lo antes posible las conversaciones, abiertas en Dakar el 17 de octubre. El capitán Ibrahim Traoré dijo a los países occidentales: “déjennos en paz y vayan a saquear a otra parte”. Analistas dicen que la fuerza unificada de la alianza aún no se ha desplegado. Cifras de la ONU citadas por Associated Press sitúan en unas 8,700 las muertes en Burkina Faso, Mali y el oeste de Níger en los primeros nueve meses de 2026.",
+    "sources": [
+      {
+        "name": "Al Jazeera",
+        "tier": 2,
+        "url": "https://www.aljazeera.com/video/newsfeed/2026/12/24/burkina-faso-mali-niger-warn-against-plots-to-destabilise-aes-alliance",
+        "pole": "middle_eastern"
+      },
+      {
+        "name": "Ahram Online (AP)",
+        "tier": 2,
+        "url": "https://english.ahram.org.eg/News/586602.aspx",
+        "pole": "middle_eastern"
+      },
+      {
+        "name": "Afrik.com",
+        "tier": 3,
+        "url": "https://www.afrik.com/aes-tiani-prend-la-presidence-un-cadre-officiel-de-negociations-avec-la-cedeao-adopte",
+        "pole": "international"
+      }
+    ],
+    "confidence": "high",
+    "eventConfidence": "verified",
+    "lastUpdated": "2026-12-25",
+    "media": [
+      {
+        "type": "image",
+        "url": "https://www.aljazeera.com/video/newsfeed/2026/12/24/burkina-faso-mali-niger-warn-against-plots-to-destabilise-aes-alliance",
+        "thumbnail": "https://www.aljazeera.com/wp-content/uploads/2026/12/reuters_6b2d092d-1798113581.jpg?resize=1600%2C1080",
+        "caption": "Burkina Faso, Mali and Niger warn against plots to destabilise the AES alliance",
+        "source": "Al Jazeera",
+        "width": 1600,
+        "height": 1080,
+        "format": "webp",
+        "bytes": 136110
+      }
+    ],
+    "whyItMatters": "Los tres países abandonaron la CEDEAO en enero de 2025, y el marco fija los términos para conversaciones formales con el bloque."
   }
 ]

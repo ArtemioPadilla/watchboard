@@ -1,20 +1,17 @@
 [
   {
     "id": "eu-hectares-burned",
-    "label": "Hectares queimados na UE (2026, até 23 de set.)",
-    "value": "678,978 ha",
+    "label": "Hectares queimados na UE (2026, até 2 dez.)",
+    "value": "704,606 ha",
     "color": "red",
-    "source": "Joint Research Centre / EFFIS (European Forest Fire Information System)",
+    "source": "Joint Research Centre / EFFIS, Dec 2, 2026",
     "contested": false,
-    "delta": "vs. 1,026,104 ha same date 2025",
-    "deltaDetail": {
-      "value": 9860,
-      "direction": "up",
-      "period": "7d"
-    },
-    "deltaNote": "A página de situação atual do JRC agora mostra 678.978 ha em 23 de setembro, ante 669.118 ha uma semana antes — 2.101 incêndios detectados até agora neste ano, pouco abaixo dos 2.125 registrados na mesma data em 2025. Ainda bem abaixo do ritmo recorde de 2025 em toda a UE, mas bem acima da média de longo prazo de 2006-2025, de 355.397 ha para este ponto da temporada. A previsão do EFFIS para 24-30 de set. sinaliza anomalias de perigo de incêndio muito extremas no sul/centro da França e partes do norte da Espanha e de Portugal, com perigo de extremo a muito alto em grande parte da Ibéria, da Itália e dos Bálcãs. Nenhum novo foco de incêndio, morte ou evacuação foi confirmado na Espanha, França, Itália, Portugal, Grécia ou Romênia até 27 de setembro.",
+    "delta": "vs. 1,034,229 ha same date 2025",
+    "deltaNote": "Abaixo do recorde de 2025, mas 81% acima da média de 2006–2025 para a mesma data.",
     "trend": "up",
-    "lastUpdated": "2026-09-27T18:00:00Z"
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://joint-research-centre.ec.europa.eu/scientific-activities/natural-and-man-made-hazards/forest-fires/current-wildfire-situation-europe_en",
+    "static": true
   },
   {
     "id": "spain-hectares-burned",
@@ -25,7 +22,8 @@
     "contested": false,
     "delta": "+198% vs. 20-yr average",
     "trend": "up",
-    "lastUpdated": "2026-08-20T00:00:00Z"
+    "lastUpdated": "2026-08-20T00:00:00Z",
+    "static": true
   },
   {
     "id": "france-hectares-burned",
@@ -36,7 +34,8 @@
     "contested": false,
     "delta": "National record",
     "trend": "up",
-    "lastUpdated": "2026-08-20T00:00:00Z"
+    "lastUpdated": "2026-08-20T00:00:00Z",
+    "static": true
   },
   {
     "id": "total-wildfire-fatalities",
@@ -80,7 +79,8 @@
     "contested": true,
     "contestNote": "Queda de quase 70% em relação à mínima recorde anterior de 33 cm, em 2018, neste medidor; outros medidores do Danúbio (Sérvia, Bulgária) relatam recordes locais diferentes.",
     "trend": "down",
-    "lastUpdated": "2026-08-20T00:00:00Z"
+    "lastUpdated": "2026-08-20T00:00:00Z",
+    "static": true
   },
   {
     "id": "europe-summer-excess-deaths",
@@ -89,10 +89,11 @@
     "color": "amber",
     "source": "The Irish Times / Euronews, citing national health agencies (Robert Koch Institute, Santé publique France, Carlos III Health Institute, Italy Health Ministry, Sciensano, et al.)",
     "contested": true,
-    "contestNote": "Uma contagem entre países que cobre pouco mais da metade do continente e exclui a maior parte de agosto (Alemanha 14.000, França 7.300, Espanha 4.947, Itália 5.000-8.000 est., Inglaterra 2.877, Bélgica 2.935, Polônia cerca de 1.070, Países Baixos mais de 900, Suíça 220) soma mais de 36.000 — o Sciensano da Bélgica revisou seu próprio número de 1.222 para 2.935 em 3 de setembro, e o total geral é provisório e deve subir ainda mais quando agosto, historicamente o mês de calor mais mortal da Europa, for totalmente contabilizado.",
+    "contestNote": "Soma de contagens nacionais que cobre apenas pouco mais da metade do continente e deixa de fora a maior parte de agosto, por isso é provisória e deve subir. A Alemanha responde por 14.000 e a França por 7.300.",
     "delta": "up from WHO's 1,300+ confirmed-attributed figure for the June heatwave alone",
     "trend": "up",
-    "lastUpdated": "2026-09-07T18:54:59Z"
+    "lastUpdated": "2026-09-07T18:54:59Z",
+    "static": true
   },
   {
     "id": "eu-gdp-impact",

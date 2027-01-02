@@ -5,26 +5,27 @@
     "title": "Rubio dice que el tráfico marítimo en Ormuz se ha recuperado a 80% de lo normal",
     "type": "shipping",
     "active": true,
-    "detail": "El secretario de Estado de EE. UU., Marco Rubio, dijo que el tráfico marítimo por el estrecho de Ormuz se había recuperado a cerca de 80% de los niveles normales, según informó Roya News el 20 de diciembre de 2026.",
+    "detail": "El secretario de Estado de EE. UU., Marco Rubio, dijo que el estrecho, una arteria vital para muchas partes del mundo, “se ha restablecido en gran medida, 80%”, informó Gulf News. Dijo a Fox News que cada noche salen entre 20 y 30 barcos con petróleo y otros productos energéticos, y que el petróleo iraní es el único que está siendo bloqueado, informó Shafaq News.",
     "sources": [
-      {
-        "name": "Roya News (via Google News)",
-        "tier": 3,
-        "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE00S3lSaEJkekFFOU9TTHNyd0JoZVlwM2lrMkRPZ1NXSXdZZkgwLUphWlBKVUJBVFB5Ull5MWloQmRpbXZsMEdITQ?oc=5&hl=en-US&gl=US&ceid=US:en",
-        "pole": "middle_eastern"
-      },
       {
         "name": "Gulf News",
         "tier": 2,
         "url": "https://gulfnews.com/world/mena/rubio-says-strait-of-hormuz-80-restored-credits-trump-and-us-military-1.500789084",
         "pole": "middle_eastern"
+      },
+      {
+        "name": "Shafaq News",
+        "tier": 2,
+        "url": "https://www.shafaq.com/en/World/Rubio-Hormuz-traffic-at-80-of-normal",
+        "pole": "middle_eastern",
+        "publishedAt": "2026-12-20T09:08:00Z"
       }
     ],
-    "confidence": "low",
-    "eventConfidence": "unverified",
+    "confidence": "medium",
+    "eventConfidence": "official_claim",
     "status": "unverified",
-    "confidenceReason": "Only an aggregator link (tier 4) could be read; the original Roya News article and any tier 1-2 source or shipping data confirming the 80% figure are missing. The only source available is a Google News aggregator link whose original article could not be opened, so the figure is unconfirmed by shipping data, and it sits against recent reports of tankers hit and on fire in the strait.",
-    "lastUpdated": "2026-12-20",
+    "confidenceReason": "The 80% figure is Rubio's own estimate; Kpler data reported by The National put clearance at about 70% of prewar in the week to Dec 22.",
+    "lastUpdated": "2026-12-26",
     "media": []
   },
   {
@@ -68,7 +69,6 @@
         "pole": "middle_eastern"
       }
     ],
-    "detail": "La Armada de la Guardia Revolucionaria de Irán dijo que dos buques cisterna de petróleo chocaron con minas navales al transitar lo que llamó “rutas no autorizadas”, lo que causó explosiones e incendios graves, informó la Agencia Anadolu el 21 de diciembre. La afirmación es del propio Irán; EE. UU. ha cuestionado antes las afirmaciones sobre minas.",
     "confidence": "medium",
     "eventConfidence": "official_claim",
     "confidenceReason": "Anadolu relays the IRGC claim; no independent confirmation of the mine strikes.",

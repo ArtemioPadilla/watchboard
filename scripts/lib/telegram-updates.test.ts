@@ -180,7 +180,7 @@ describe('formatRoundupMessage', () => {
     const { text, shown } = formatRoundupMessage(many);
     expect(visibleLength(text)).toBeLessThanOrEqual(MESSAGE_LIMIT);
     expect(shown).toBeLessThan(many.length);
-    expect(text).toContain(`And ${many.length - shown} more on <a href="https://watchboard.dev/today/?utm_source=telegram`);
+    expect(text).toContain(`And ${many.length - shown} more on <a href="https://watchboard.dev/topics/?utm_source=telegram`);
   });
 });
 
@@ -668,7 +668,9 @@ describe('runChannelUpdates', () => {
   });
 
   it('a failure to count outlets warns and falls back to the cited sources', async () => {
-    const h = harness([tracker('a', [breaking('2026-12-08T17:00:00Z', 'Strike kills 60 people in the town')])], [ok(1)], { entries: [] },
+    const h = harness([tracker('a', [{ ...breaking('2026-12-08T17:00:00Z', 'Strike kills 60 people in the town'), eventIds: ['s'] }], {
+      events: [{ id: 's', year: 'Dec 8, 2026', partitionDate: '2026-12-08', title: 'Strike kills 60 people in the town', sources: [{ name: 'AP', tier: 2, url: 'https://apnews.com/s' }] }],
+    })], [ok(1)], { entries: [] },
       { relevanceMin: undefined, countOutlets: () => { throw new Error('no log'); } });
     expect(await h.run()).toBe(0);
     expect(h.f.calls).toHaveLength(1);

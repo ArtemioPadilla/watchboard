@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { allPairs, candidatePairs, cluster, confirmRule, estimatedCoverage, happeningId, MAX_EVENTS_PER_ARTICLE, mutualRelatedPairs, parseReadPairs, titleOnlyPairs, type HpEvent } from './happenings';
+import { allPairs, candidatePairs, cluster, commonWords, confirmRule, estimatedCoverage, happeningId, MAX_EVENTS_PER_ARTICLE, mutualRelatedPairs, oneFactByTitle, parseReadPairs, titleOnlyPairs, type HpEvent } from './happenings';
+import { titleOverlap } from '../../lib/self-review';
 import { loadReadPairs } from '../build-happenings';
 
 const ev = (tracker: string, id: string, date: string, title: string, urls: string[], extra: Partial<HpEvent> = {}): HpEvent => ({
@@ -85,7 +86,8 @@ describe('title-only pairs of related trackers (2026-12-19 audit, step 6 item 6)
   const evs = [
     ev('saudi-arabia', 'a', '2026-12-03', t, ['https://www.arabnews.com/node/1']),
     ev('yemen-conflict', 'b', '2026-12-03', 'Debris From Intercepted Houthi Missile Hits Riyadh Tower, Four Injured', ['https://www.aljazeera.com/news/2']),
-    ev('iran', 'c', '2026-12-03', t, ['https://www.bbc.com/news/3']),
+    // Rule 1, a day apart: only for topics that declare each other.
+    ev('iran', 'c', '2026-12-04', t, ['https://www.bbc.com/news/3']),
     ev('yemen-conflict', 'd', '2026-12-06', t, ['https://www.reuters.com/4']),
   ];
 
@@ -98,8 +100,8 @@ describe('title-only pairs of related trackers (2026-12-19 audit, step 6 item 6)
     const pairs = titleOnlyPairs(evs, related);
     expect(pairs.map((p) => `${p.a}|${p.b}`)).toEqual(['saudi-arabia/a|yemen-conflict/b']);
     expect(pairs[0]).toMatchObject({ titleOnly: true, articles: [], days: 0 });
-    // Without the declaration there is no candidate at all (no shared article).
-    expect(cluster(evs, allPairs(evs)).happenings).toEqual([]);
+    // Nearly the same words on the same day need no declaration; a day apart they do.
+    expect(titleOnlyPairs(evs, new Set()).map((p) => `${p.a}|${p.b}`)).toEqual(['saudi-arabia/a|yemen-conflict/b']);
     const r = cluster(evs, allPairs(evs, related));
     expect(r.happenings).toHaveLength(1);
     expect(r.happenings[0].members.map((m) => `${m.tracker}/${m.event}`)).toEqual(['saudi-arabia/a', 'yemen-conflict/b']);
@@ -150,4 +152,18 @@ describe('pairs a person read (2026-12-22)', () => {
       expect(a, key).not.toBe(b);
     }
   });
+});
+
+describe('oneFactByTitle: two topics nobody declared related', () => {
+  const says = (a: string, b: string) => oneFactByTitle(a, b, Math.round(titleOverlap(a, b) * 100) / 100, commonWords(a, b));
+  it.each([
+    ['Türkiye says its Russian S-400 air-defense systems have left the country', 'Turkey says its Russian-made S-400 missile systems have left the country'],
+    ['Eisenkot says he will restore regular briefings for opposition leader Netanyahu', 'Eisenkot briefs Netanyahu and pledges regular updates for the opposition leader'],
+    ['Venezuela Frees 39 Political Prisoners After Second Round of US-Backed Talks', 'Venezuela Frees 39 Political Prisoners After Post-Maduro Transition Talks'],
+  ])('joins %s', (a, b) => expect(says(a, b)).toBe(true));
+  it.each([
+    ['Gaza death toll reaches 75,000, Health Ministry says', "Paraguay's flood death toll reaches 30, Interior Ministry says"],
+    ['Pakistan says 22 militants and five soldiers died in northwest operations', 'Pakistan says 18 soldiers died in a militant attack in Noshki, Balochistan'],
+    ['Philippine military counts 2,728 Chinese vessels in 2026, up from 1,531 in 2025', 'Taiwan counted about half as many Chinese military flights in 2026 as in 2025'],
+  ])('not %s', (a, b) => expect(says(a, b)).toBe(false));
 });

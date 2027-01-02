@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-31T00:00:15Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "chile-allende-pinochet"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://www.proceso.com.mx/internacional/2026/12/30/golpe-de-estado-en-chile-murio-oscar-soto-medico-de-salvador-allende-386407.html",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}

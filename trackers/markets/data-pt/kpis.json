@@ -1,0 +1,54 @@
+[
+  {
+    "id": "fed-rate",
+    "label": "Taxa de juros do Fed",
+    "value": "4.00–4.25%",
+    "color": "blue",
+    "source": "Federal Reserve Bank of New York, FOMC target range, 2026-12-30",
+    "contested": false,
+    "lastUpdated": "2027-01-01",
+    "sourceUrl": "https://www.newyorkfed.org/markets/reference-rates/effr"
+  },
+  {
+    "id": "ecb-rate",
+    "label": "Taxa de depósito do ECB",
+    "value": "2.75%",
+    "color": "blue",
+    "source": "ECB deposit facility rate (ECB Data Portal), Dec 23, 2026",
+    "contested": false,
+    "lastUpdated": "2027-01-01",
+    "sourceUrl": "https://data.ecb.europa.eu/data/datasets/FM/FM.B.U2.EUR.4F.KR.DFR.LEV",
+    "deltaDetail": {"value":0.25,"direction":"up","period":"since Dec 23, 2026"},
+    "trend": "up"
+  },
+  {
+    "id": "banxico-rate",
+    "label": "Taxa de juros do Banco do México",
+    "value": "6.25%",
+    "color": "blue",
+    "source": "La Crónica, on the Bank of Mexico’s decision, Dec 17, 2026",
+    "contested": false,
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://www.cronica.com.mx/nacional/2026/12/17/banxico-mantiene-la-tasa-de-interes-en-625-en-su-ultima-decision-del-ano/"
+  },
+  {
+    "id": "boj-rate",
+    "label": "Taxa de juros do Bank of Japan",
+    "value": "1.50%",
+    "color": "blue",
+    "source": "Al Jazeera, Dec 18, 2026",
+    "contested": false,
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://aljazeera.com/economy/2026/12/18/japan-hikes-interest-rates-to-highest-level-since-1995"
+  },
+  {
+    "id": "boe-rate",
+    "label": "Taxa de juros do Bank of England",
+    "value": "4.00%",
+    "color": "blue",
+    "source": "Bank of England database, Bank Rate, 2026-12-30",
+    "contested": false,
+    "lastUpdated": "2027-01-01",
+    "sourceUrl": "https://www.bankofengland.co.uk/monetary-policy/the-interest-rate-bank-rate"
+  }
+]

@@ -1,0 +1,45 @@
+{
+  "timestamp": "2026-12-31T07:57:39Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "cuba-crises"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://bsky.app/profile/reuters.com/post/3n5wxuhn2tb2o",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://bsky.app/profile/thehindu.com/post/3n5x4h453i22v",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://bsky.app/profile/lemonde.fr/post/3n5wy3ukxze2x",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}

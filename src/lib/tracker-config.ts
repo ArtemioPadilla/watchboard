@@ -192,6 +192,8 @@ export const TrackerConfigSchema = z.object({
   slug: z.string().regex(/^[a-z0-9-]+$/),
   name: z.string(),
   shortName: z.string(),
+  /** The entity (Wikidata id) the topic is about, when it is one name: Mexico, SpaceX, BTS. One name, one node and one page (ontology/subjects.ts). A story — a war, an earthquake — has none. */
+  subject: z.string().regex(/^Q\d+$/).optional(),
   description: z.string().transform(plainDescription),
   icon: z.string().optional(),
   color: z.string().optional(),
@@ -202,10 +204,26 @@ export const TrackerConfigSchema = z.object({
   /** Which of the four pages the topic gets, when the rule of src/lib/page-frame.ts picks the wrong one. */
   frame: z.enum(PAGE_FRAMES).optional(),
 
+  /**
+   * The topic for news that has none (other-news): a drawer, not a subject.
+   * It takes what the triage sends it and nothing else: no nightly research,
+   * no refresh, no pulse, no freezer, no keywords or names of its own, no dot
+   * in the network. One at most (tests/catch-all.test.ts).
+   */
+  catchAll: z.boolean().optional(),
+  /**
+   * What the topic is in the network: a `story`, with a beginning and a course
+   * (a war, an outbreak), or a `field` that has news (cancer, markets). Only
+   * where the rule of ontology/explorer.ts (`topicKind`) picks the wrong one.
+   */
+  kind: z.enum(['story', 'field']).optional(),
+
   // Tracker type classification
   trackerType: z.enum(['factual', 'institutional', 'historical']).optional(),
 
   tone: ToneSchema.optional().default('neutral'),
+  /** Its readers may have a case of their own (a deportation): About tells them to see a lawyer. */
+  legalNote: z.boolean().optional(),
 
   // Taxonomy
   domain: DomainSchema.optional(),

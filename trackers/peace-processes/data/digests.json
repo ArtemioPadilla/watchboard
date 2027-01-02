@@ -1,5 +1,130 @@
 [
   {
+    "date": "2027-01-01",
+    "title": "Breaking: DR Congo and the rebel alliance announced a humanitarian pause in fighting in the east, reported on 2027-01-01.",
+    "summary": "DR Congo and the rebel alliance announced a humanitarian pause in fighting in the east, reported on 2027-01-01.",
+    "summaryEs": "República Democrática del Congo y los rebeldes respaldados por Ruanda acordaron una pausa humanitaria de un mes en los combates en el este del país, según se informó el 1 de enero de 2027.",
+    "sectionsUpdated": [
+      "events",
+      "meta"
+    ],
+    "source": "breaking",
+    "eventIds": [
+      "congo-rebels-one-month-humanitarian-pause-dec-31"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2027-01-01T21:11:41.358Z",
+      "pipeline": "hourly-scan"
+    }
+  },
+  {
+    "date": "2027-01-01",
+    "title": "Global Peace Processes Tracker Update — Jan 1, 2027",
+    "summary": "Ukraine said on Jan 1 that Russian attacks had killed six people since the New Year truce began, after the two countries completed a swap of 700 prisoners each. The UN force in Lebanon ended its mandate on Dec 31 and starts a year-long withdrawal. Israel's defense minister said the Board of Peace has until mid-April to get Hamas to disarm.",
+    "sectionsUpdated": [
+      "events",
+      "kpis",
+      "meta",
+      "upcoming",
+      "coverage"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2027-01-01T14:21:09Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
+    "date": "2026-12-31",
+    "title": "Breaking: The Kremlin said the US is working on a new round of Russia-Ukraine peace talks in January, reported on 30 December 2026.",
+    "summary": "The Kremlin said the US is working on a new round of Russia-Ukraine peace talks in January, reported on 30 December 2026.",
+    "summaryEs": "El Congo y los rebeldes respaldados por Ruanda anunciaron una pausa de un mes en los combates, y el Kremlin dijo que EE. UU. trabaja en una nueva ronda de conversaciones entre Rusia y Ucrania, posiblemente en enero en Abu Dabi.",
+    "sectionsUpdated": [
+      "events",
+      "meta"
+    ],
+    "source": "breaking",
+    "eventIds": [
+      "congo-rebels-one-month-humanitarian-pause-dec-31",
+      "putin-aide-abu-dhabi-talks-january-dec-30"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-31T20:57:36.286Z",
+      "pipeline": "hourly-scan"
+    }
+  },
+  {
+    "date": "2026-12-30",
+    "title": "Breaking: An aide to Russian President Vladimir Putin said on Wednesday 30 December 2026 that a new round of Russia-Ukraine peace talks may be held in Abu Dhabi in January.",
+    "summary": "An aide to Russian President Vladimir Putin said on Wednesday 30 December 2026 that a new round of Russia-Ukraine peace talks may be held in Abu Dhabi in January.",
+    "summaryEs": "Un asesor del presidente ruso Vladimir Putin dijo el miércoles 30 de diciembre de 2026 que en enero podría celebrarse en Abu Dabi una nueva ronda de conversaciones de paz entre Rusia y Ucrania.",
+    "sectionsUpdated": [
+      "events",
+      "meta"
+    ],
+    "source": "breaking",
+    "eventIds": [
+      "putin-aide-abu-dhabi-talks-january-dec-30"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-30T20:43:24.099Z",
+      "pipeline": "hourly-scan"
+    }
+  },
+  {
+    "date": "2026-12-29",
+    "title": "Global Peace Processes Tracker Update — Dec 29, 2026",
+    "summary": "Russia and Ukraine agreed to swap 700 prisoners each on Dec 30 and 31, before a New Year truce. Thailand and Cambodia pledged at China-hosted talks to consolidate their border ceasefire. Myanmar's government opened preliminary peace talks that several armed groups stayed away from. In Lebanon, an Israeli strike near Beirut killed Hezbollah's military chief on Dec 26.",
+    "sectionsUpdated": [
+      "events",
+      "kpis",
+      "map-points",
+      "upcoming",
+      "meta"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-29T14:15:53Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
+    "date": "2026-12-28",
+    "title": "Global Peace Processes Tracker Update — Mon Dec 28, 2026",
+    "summary": "Chinese Premier Li Qiang met Cambodian Prime Minister Hun Manet and Thai Prime Minister Anutin Charnvirakul in Guilin. The three-day preliminary talks run to Dec 30 in nine places, among them Taunggyi, Myitkyina, Hpa-An and Sittwe.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-29T14:41:16.621Z",
+      "pipeline": "ensure-digests"
+    }
+  },
+  {
+    "date": "2026-12-26",
+    "title": "Global Peace Processes Tracker Update — Sat Dec 26, 2026",
+    "summary": "The strike in Dawhat al-Hoss, Mount Lebanon, killed Abu Issa, born Mohammad Ali Sharaf, Hezbollah's chief of staff.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-29T14:41:16.621Z",
+      "pipeline": "ensure-digests"
+    }
+  },
+  {
     "date": "2026-12-25",
     "title": "Global Peace Processes Tracker Update — Dec 25, 2026",
     "summary": "The Kremlin says the US-brokered Christmas truce with Ukraine is holding, though each side accuses the other of violations; it is due to end late on Dec 25. European leaders asked for one continuous holiday ceasefire, and Vladimir Putin says he agreed only to three separate pauses. Myanmar's president ordered a 36-hour halt to attacks before peace talks on Dec 28 to 30. On Dec 18 the UN Security Council set the terms for its peacekeepers to leave Lebanon during 2027 and renewed its mission in Congo for a year.",
@@ -33,6 +158,20 @@
     }
   },
   {
+    "date": "2026-12-23",
+    "title": "Global Peace Processes Tracker Update — Wed Dec 23, 2026",
+    "summary": "The ceasefire began at 21:01 GMT and runs until the end of Dec 25. Min Aung Hlaing said the pause runs from 6 pm on Dec 24 to 6 am on Dec 26, with the right to self-defense kept. Josh Gruenbaum, a senior adviser to the US-backed board, told Al Jazeera that deployment of the International Stabilization Force should be visible from mid-January into February 2027. The civilian coalition chaired by Abdalla Hamdok closed a two-day meeting in Addis Ababa with a call for an immediate humanitarian truce.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-26T14:33:54.353Z",
+      "pipeline": "ensure-digests"
+    }
+  },
+  {
     "date": "2026-12-22",
     "title": "Global Peace Processes Tracker Update — Tue Dec 22, 2026",
     "summary": "Board of Peace Gives Hamas Disarmament Diplomacy a 'Time-Limited' Chance After Meeting Israel's New Premier.",
@@ -43,6 +182,34 @@
     "provenance": {
       "method": "heuristic",
       "generatedAt": "2026-12-24T14:40:08.342Z",
+      "pipeline": "ensure-digests"
+    }
+  },
+  {
+    "date": "2026-12-21",
+    "title": "Global Peace Processes Tracker Update — Mon Dec 21, 2026",
+    "summary": "Government spokesman Patrick Muyaya said at a briefing in response to a US call for an initial, renewable one-month halt to hostilities.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-26T14:33:54.353Z",
+      "pipeline": "ensure-digests"
+    }
+  },
+  {
+    "date": "2026-12-18",
+    "title": "Global Peace Processes Tracker Update — Fri Dec 18, 2026",
+    "summary": "Resolution 2844, drafted by France, passed with 13 votes in favor and none against; Russia and China abstained. Resolution 2845, adopted unanimously, extends the UN mission in the Democratic Republic of the Congo to Dec 20, 2027.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-26T14:33:54.353Z",
       "pipeline": "ensure-digests"
     }
   },
@@ -581,95 +748,5 @@
       "generatedAt": "2026-09-11T19:06:35.583Z",
       "pipeline": "ensure-digests"
     }
-  },
-  {
-    "date": "2026-09-10",
-    "title": "Global Peace Processes Tracker Update — Thu Sep 10, 2026",
-    "summary": "Yemen's Four-Year Truce Collapses as Houthis Seize Mocha; Grundberg Warns UN Security Council of 'Dangerous Phase'. Quintet Concludes First-Ever Khartoum Mission, Rejects 'Parallel Governing Structures' as RSF Pursues Rival Administration. Israel Blows Up Major Hezbollah Tunnel Network Beneath Ali Taher Ridge, Triggering 4.1-Magnitude Tremor, as Rome Talks Loom.",
-    "sectionsUpdated": [
-      "events"
-    ],
-    "source": "freshness",
-    "provenance": {
-      "method": "heuristic",
-      "generatedAt": "2026-09-11T19:06:35.583Z",
-      "pipeline": "ensure-digests"
-    }
-  },
-  {
-    "date": "2026-09-09",
-    "title": "Global Peace Processes Tracker Update — Wed Sep 9, 2026",
-    "summary": "Lebanon-Israel Talks Set to Stall on 'Pilot Zones' Until October Vote, Splitting Into Rome and Florida Tracks.",
-    "sectionsUpdated": [
-      "events"
-    ],
-    "source": "freshness",
-    "provenance": {
-      "method": "heuristic",
-      "generatedAt": "2026-09-09T19:38:09.667Z",
-      "pipeline": "ensure-digests"
-    }
-  },
-  {
-    "date": "2026-09-08",
-    "title": "Global Peace Processes Tracker Update — Tue Sep 8, 2026",
-    "summary": "Trump, Putin Hold Hour-Long 'Extremely Frank' Call as Envoys' Kyiv-Moscow Trip Ends Without Breakthrough. Quintet Mediators Make First-Ever Khartoum Visit, Opening Three-Day Sudan Political Talks. Russia Resumes Kyiv Strikes as Three-Day Envoy Truce Expires, Killing at Least 5.",
-    "sectionsUpdated": [
-      "events"
-    ],
-    "source": "freshness",
-    "provenance": {
-      "method": "heuristic",
-      "generatedAt": "2026-09-09T19:38:09.667Z",
-      "pipeline": "ensure-digests"
-    }
-  },
-  {
-    "date": "2026-09-07",
-    "title": "Global Peace Processes Tracker Update — Mon Sep 7, 2026",
-    "summary": "Kremlin Says It Doesn't Rule Out Resuming Trilateral Russia-Ukraine-US Talks After Envoys' Kyiv Visit.",
-    "sectionsUpdated": [
-      "events"
-    ]
-  },
-  {
-    "date": "2026-09-06",
-    "title": "Global Peace Processes Tracker Update — Sun Sep 6, 2026",
-    "summary": "Witkoff, Kushner Hold 'Substantive' First-Ever Kyiv Talks with Zelensky, Push for Trilateral Format.",
-    "sectionsUpdated": [
-      "events"
-    ]
-  },
-  {
-    "date": "2026-09-05",
-    "title": "Global Peace Processes Tracker Update — Sat Sep 5, 2026",
-    "summary": "Witkoff, Kushner Meet Putin in Moscow for Three Hours, Carry Trump Proposal to Revive Ukraine Talks.",
-    "sectionsUpdated": [
-      "events"
-    ]
-  },
-  {
-    "date": "2026-09-04",
-    "title": "Global Peace Processes Tracker Update — Fri Sep 4, 2026",
-    "summary": "Witkoff, Kushner Confirmed for First-Ever Kyiv Visit This Weekend After Kremlin Stop.",
-    "sectionsUpdated": [
-      "events"
-    ]
-  },
-  {
-    "date": "2026-09-03",
-    "title": "Global Peace Processes Tracker Update — Thu Sep 3, 2026",
-    "summary": "IDF Declares Operational Control of Ali al-Taher Ridge, Stalling Next Rome Verification Round.",
-    "sectionsUpdated": [
-      "events"
-    ]
-  },
-  {
-    "date": "2026-09-02",
-    "title": "Global Peace Processes Tracker Update — Wed Sep 2, 2026",
-    "summary": "September 2, 2026 — Visiting an IDF outpost near Gaza's 'Yellow Line' alongside Chief of Staff Lt.",
-    "sectionsUpdated": [
-      "events"
-    ]
   }
 ]

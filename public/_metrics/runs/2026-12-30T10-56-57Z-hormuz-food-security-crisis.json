@@ -1,0 +1,38 @@
+{
+  "timestamp": "2026-12-30T10:56:57Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "hormuz-food-security-crisis"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 1,
+    "titleOnly": 1,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 1,
+    "sharedArticleShare": 0,
+    "examples": [
+      {
+        "event": "hormuz-food-security-crisis/iran-says-tankers-hit-mines-warns-shipping-firms-dec-30",
+        "other": "iran-conflict/trump-says-us-nearing-deal-with-iran-2026-12-29",
+        "rule": "titles agree (ON-06 rule 1), no shared article"
+      }
+    ]
+  },
+  "sourceFetch": [
+    {
+      "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxOQU5lZjNvbVhMYU9HOFF0Z3hUbjdiUGhoU18yUkVweGRPX2ZNbDVCTnhyNHI4anZ2WFdvQmt2RVpsdkVURkR2emtPRHU0cUx0ZnlfZVpoNEpjSGJ3UTAxWnQwcFAxMXZLX2l6c1dIcUVBUXB2UnVhdEYwQU9pZUhicTVxSEZqdmNZUjZmZWRyc09vSmJybHhhZUxBRzFaazJRLXlHRHQtZjZqMUcyUy1DaXIxcVZEUTVZdWNibGpFM3VvTkNTWl9pTV9KMUNrZ0hPbjMxdUhsM3ZxT3dwWnV6dWUyVQ?oc=5",
+      "kind": "aggregator",
+      "ok": true
+    }
+  ]
+}

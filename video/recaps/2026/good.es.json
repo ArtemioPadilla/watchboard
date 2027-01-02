@@ -1,0 +1,497 @@
+{
+ "format": "recap",
+ "year": 2026,
+ "lang": "es",
+ "edition": "good",
+ "kicker": "LAS BUENAS NOTICIAS",
+ "hook": {
+  "say": "De todo lo bueno que pasó en 2026, estas son nuestras catorce favoritas.",
+  "highlight": "nuestras catorce favoritas"
+ },
+ "stories": [
+  {
+   "id": "seas",
+   "date": "2026-01-17",
+   "text": "Entra en vigor un tratado para proteger las aguas internacionales.",
+   "highlight": "las aguas internacionales",
+   "figure": {
+    "value": "Casi la mitad",
+    "label": "de la superficie del planeta es alta mar"
+   },
+   "place": {
+    "name": "Alta mar",
+    "lon": -38,
+    "lat": 12
+   },
+   "focus": [],
+   "cam": {
+    "lon": -38,
+    "lat": 8,
+    "scale": 620
+   },
+   "tone": "good",
+   "photo": {
+    "src": "formats/recap-2026/g-seas.jpg",
+    "credit": "Foto: Eric Spenle · CC BY 3.0",
+    "at": "50% 45%"
+   },
+   "source": {
+    "name": "Euronews",
+    "tier": 2,
+    "url": "https://www.euronews.com/2026/01/17/historic-high-seas-treaty-comes-into-force-but-is-it-enough-to-save-our-oceans"
+   }
+  },
+  {
+   "id": "tortoise",
+   "date": "2026-02-20",
+   "text": "Las tortugas gigantes vuelven a la isla Floreana después de 180 años.",
+   "highlight": "tortugas gigantes",
+   "figure": {
+    "value": "158",
+    "label": "tortugas jóvenes liberadas en las Galápagos"
+   },
+   "place": {
+    "name": "Floreana",
+    "lon": -90.43,
+    "lat": -1.3
+   },
+   "focus": [
+    "Ecuador"
+   ],
+   "cam": {
+    "lon": -89.5,
+    "lat": -0.6,
+    "scale": 3400
+   },
+   "tone": "good",
+   "photo": {
+    "src": "formats/recap-2026/g-tortoise.jpg",
+    "credit": "Santa Cruz, Galápagos · Foto: C. J. Sharp, 2012 · CC BY-SA 3.0",
+    "at": "50% 40%"
+   },
+   "source": {
+    "name": "Fundación Charles Darwin",
+    "tier": 3,
+    "url": "https://www.darwinfoundation.org/en/news/all-news-stories/158-endangered-tortoises-released-onto-floreana-island-galapagos-for-first-time-in-over-180-years/"
+   }
+  },
+  {
+   "id": "rhino",
+   "date": "2026-03-17",
+   "text": "Los rinocerontes vuelven a un parque de Uganda que los perdió en 1983.",
+   "highlight": "rinocerontes",
+   "figure": {
+    "value": "4",
+    "label": "llegaron esa semana y vienen más"
+   },
+   "place": {
+    "name": "Valle de Kidepo",
+    "lon": 33.8,
+    "lat": 3.9
+   },
+   "focus": [
+    "Uganda"
+   ],
+   "cam": {
+    "lon": 33.2,
+    "lat": 2.6,
+    "scale": 3200
+   },
+   "tone": "good",
+   "photo": {
+    "src": "formats/recap-2026/g-rhino.jpg",
+    "credit": "Uganda · Foto: Rod Waddington, 2015 · CC BY-SA 2.0",
+    "at": "50% 40%"
+   },
+   "source": {
+    "name": "Africanews",
+    "tier": 2,
+    "url": "https://www.africanews.com/2026/03/20/uganda-rhinos-return-to-kidepo-valley-park-for-first-time-since-1983/"
+   }
+  },
+  {
+   "id": "artemis",
+   "date": "2026-04-06",
+   "text": "Cuatro astronautas le dan la vuelta a la Luna y vuelven a casa.",
+   "highlight": "la vuelta a la Luna",
+   "figure": {
+    "value": "+400,000",
+    "label": "km de la Tierra: nadie había llegado tan lejos"
+   },
+   "place": {
+    "name": "Florida",
+    "lon": -80.6,
+    "lat": 28.57
+   },
+   "focus": [
+    "United States of America"
+   ],
+   "cam": {
+    "lon": -82,
+    "lat": 24,
+    "scale": 560
+   },
+   "tone": "good",
+   "moon": true,
+   "photo": {
+    "src": "formats/recap-2026/artemis.jpg",
+    "credit": "Foto: NASA, 6 abr",
+    "at": "50% 62%"
+   },
+   "source": {
+    "name": "NASA",
+    "tier": 1,
+    "url": "https://www.nasa.gov/news-release/nasas-artemis-ii-crew-eclipses-record-for-farthest-human-spaceflight/"
+   }
+  },
+  {
+   "id": "deaf",
+   "date": "2026-04-23",
+   "text": "Estados Unidos aprueba la primera terapia génica contra una sordera hereditaria.",
+   "highlight": "primera terapia génica",
+   "figure": {
+    "value": "16 de 20",
+    "label": "niños alcanzaron la meta de audición en el ensayo"
+   },
+   "place": {
+    "name": "Maryland",
+    "lon": -77,
+    "lat": 38.99
+   },
+   "focus": [
+    "United States of America"
+   ],
+   "cam": {
+    "lon": -95,
+    "lat": 38,
+    "scale": 1000
+   },
+   "tone": "good",
+   "photo": {
+    "src": "formats/recap-2026/g-deaf.jpg",
+    "credit": "Células del oído, ratón · Etheridge et al., 2008 · CC BY 2.5",
+    "at": "50% 50%"
+   },
+   "source": {
+    "name": "Contemporary Pediatrics",
+    "tier": 3,
+    "url": "https://www.contemporarypediatrics.com/view/fda-approves-first-gene-therapy-for-genetic-hearing-loss"
+   }
+  },
+  {
+   "id": "wind",
+   "date": "2026-05-21",
+   "text": "Por primera vez, el sol y el viento generan más electricidad que el gas en un mes.",
+   "highlight": "el sol y el viento",
+   "figure": {
+    "value": "22%",
+    "label": "de la electricidad mundial en abril; el gas, 20%"
+   },
+   "place": {
+    "name": "Ember, Londres",
+    "lon": -0.12,
+    "lat": 51.5
+   },
+   "focus": [],
+   "cam": {
+    "lon": 15,
+    "lat": 30,
+    "scale": 470
+   },
+   "tone": "good",
+   "photo": {
+    "src": "formats/recap-2026/g-wind.jpg",
+    "credit": "Foto: hpgruesen, 2013 · CC0",
+    "at": "50% 40%"
+   },
+   "source": {
+    "name": "Ember",
+    "tier": 3,
+    "url": "https://ember-energy.org/latest-updates/for-the-first-time-wind-and-solar-generated-more-electricity-than-gas-worldwide-in-april-2026/"
+   }
+  },
+  {
+   "id": "lynx",
+   "date": "2026-06-05",
+   "text": "El lince ibérico se sigue alejando de la extinción.",
+   "highlight": "lince ibérico",
+   "figure": {
+    "value": "2,663",
+    "label": "en el último censo; en 2002 no llegaban a 100"
+   },
+   "place": {
+    "name": "Sierra Morena",
+    "lon": -4,
+    "lat": 38.3
+   },
+   "focus": [
+    "Spain",
+    "Portugal"
+   ],
+   "cam": {
+    "lon": -4.5,
+    "lat": 39.5,
+    "scale": 2900
+   },
+   "tone": "good",
+   "photo": {
+    "src": "formats/recap-2026/g-lynx.jpg",
+    "credit": "España · Foto: Yannic Matt, 2025 · CC BY 4.0",
+    "at": "50% 40%"
+   },
+   "source": {
+    "name": "Fundación Biodiversidad",
+    "tier": 3,
+    "url": "https://fundacion-biodiversidad.es/en/notas_de_prensa_mite/the-iberian-lynx-population-reached-2663-specimens-in-2025/"
+   }
+  },
+  {
+   "id": "roads",
+   "date": "2026-07-20",
+   "text": "Las calles del mundo son más seguras, aun con mil millones de vehículos más.",
+   "highlight": "más seguras",
+   "figure": {
+    "value": "−21%",
+    "label": "en la tasa de muertes desde 2011; en 2025 aún murieron 1.16 millones"
+   },
+   "place": {
+    "name": "ONU, Nueva York",
+    "lon": -73.97,
+    "lat": 40.75
+   },
+   "focus": [],
+   "cam": {
+    "lon": -45,
+    "lat": 25,
+    "scale": 480
+   },
+   "tone": "good",
+   "photo": {
+    "src": "formats/recap-2026/g-road.jpg",
+    "credit": "Quebec · Foto: Wilfredo Rodríguez, 2025 · CC0",
+    "at": "50% 60%"
+   },
+   "source": {
+    "name": "OMS",
+    "tier": 1,
+    "url": "https://www.paho.org/en/news/20-7-2026-road-deaths-fall-21-globally-stronger-action-needed-save-lives"
+   }
+  },
+  {
+   "id": "tiger",
+   "date": "2026-07-31",
+   "text": "Kazajistán libera a su primera tigresa en 70 años.",
+   "highlight": "primera tigresa",
+   "figure": {
+    "value": "1 de 4",
+    "label": "tigres de Amur traídos de Rusia en mayo"
+   },
+   "place": {
+    "name": "Ile-Balkhash",
+    "lon": 74.8,
+    "lat": 45.6
+   },
+   "focus": [
+    "Kazakhstan"
+   ],
+   "cam": {
+    "lon": 70,
+    "lat": 46.5,
+    "scale": 1700
+   },
+   "tone": "good",
+   "photo": {
+    "src": "formats/recap-2026/g-tiger.jpg",
+    "credit": "Tigre de Amur, Helsinki · Foto: A. Sorjonen, 2019 · CC BY-SA 4.0",
+    "at": "50% 35%"
+   },
+   "source": {
+    "name": "Euronews",
+    "tier": 2,
+    "url": "https://www.euronews.com/2026/08/05/first-tiger-released-into-the-wild-in-kazakhstan-70-years-after-turan-tiger-extinction"
+   }
+  },
+  {
+   "id": "pancreas",
+   "date": "2026-08-26",
+   "text": "Aprueban un fármaco que casi duplica la supervivencia en cáncer de páncreas avanzado.",
+   "highlight": "casi duplica la supervivencia",
+   "figure": {
+    "value": "13.2 meses",
+    "label": "de mediana, contra 6.7 con quimioterapia"
+   },
+   "place": {
+    "name": "Maryland",
+    "lon": -77,
+    "lat": 38.99
+   },
+   "focus": [
+    "United States of America"
+   ],
+   "cam": {
+    "lon": -95,
+    "lat": 38,
+    "scale": 1000
+   },
+   "tone": "good",
+   "photo": {
+    "src": "formats/recap-2026/g-pancreas.jpg",
+    "credit": "Células de cáncer de páncreas · Imagen: NCI, 1988",
+    "at": "50% 50%"
+   },
+   "source": {
+    "name": "Instituto Nacional del Cáncer",
+    "tier": 1,
+    "url": "https://www.cancer.gov/news-events/cancer-currents-blog/2026/taking-on-ras-challenge"
+   }
+  },
+  {
+   "id": "kakapo",
+   "date": "2026-09-01",
+   "text": "El kakapo, un loro que no vuela, tiene la mejor temporada de cría registrada.",
+   "highlight": "mejor temporada de cría",
+   "figure": {
+    "value": "325",
+    "label": "aves en total; 90 son crías de este año"
+   },
+   "place": {
+    "name": "Whenua Hou",
+    "lon": 167.63,
+    "lat": -46.77
+   },
+   "focus": [
+    "New Zealand"
+   ],
+   "cam": {
+    "lon": 171,
+    "lat": -42.5,
+    "scale": 2100
+   },
+   "tone": "good",
+   "photo": {
+    "src": "formats/recap-2026/g-kakapo.jpg",
+    "credit": "Sirocco, un kakapo · Foto: NZ DOC, 2012 · CC BY 2.0",
+    "at": "45% 40%"
+   },
+   "source": {
+    "name": "Conservación, Nueva Zelanda",
+    "tier": 1,
+    "url": "https://www.doc.govt.nz/news/media-releases/2026-media-releases/kakapo-population-reaches-new-milestone/"
+   }
+  },
+  {
+   "id": "amazon",
+   "date": "2026-10-16",
+   "text": "La deforestación en la Amazonía brasileña cae a su nivel más bajo registrado.",
+   "highlight": "nivel más bajo registrado",
+   "figure": {
+    "value": "−41.8%",
+    "label": "en un año: 3,335 km²"
+   },
+   "place": {
+    "name": "Amazonía",
+    "lon": -60.02,
+    "lat": -3.12
+   },
+   "focus": [
+    "Brazil"
+   ],
+   "cam": {
+    "lon": -58,
+    "lat": -7,
+    "scale": 1250
+   },
+   "tone": "good",
+   "photo": {
+    "src": "formats/recap-2026/g-amazon.jpg",
+    "credit": "Foto: Neil Palmer / CIAT, 2011 · CC BY-SA 2.0",
+    "at": "50% 50%"
+   },
+   "source": {
+    "name": "Euronews",
+    "tier": 2,
+    "url": "https://www.euronews.com/2026/10/19/amazon-deforestation-hits-record-low-in-brazil-but-el-nino-and-a-tight-election-threaten-t"
+   }
+  },
+  {
+   "id": "measles",
+   "date": "2026-11-27",
+   "text": "Las muertes por sarampión caen a su mínimo histórico.",
+   "highlight": "mínimo histórico",
+   "figure": {
+    "value": "−91%",
+    "label": "desde 2000, aunque en 2025 murieron 72,000"
+   },
+   "place": {
+    "name": "OMS, Ginebra",
+    "lon": 6.14,
+    "lat": 46.2
+   },
+   "focus": [],
+   "cam": {
+    "lon": 15,
+    "lat": 20,
+    "scale": 470
+   },
+   "tone": "good",
+   "photo": {
+    "src": "formats/recap-2026/g-measles.jpg",
+    "credit": "Virus del sarampión · Imagen: C. Goldsmith / CDC",
+    "at": "50% 50%",
+    "portrait": true
+   },
+   "source": {
+    "name": "OMS",
+    "tier": 1,
+    "url": "https://www.who.int/news/item/27-11-2026-historic-low-in-measles-deaths--but-immunization-gaps-threaten-progress"
+   }
+  },
+  {
+   "id": "bridge",
+   "date": "2026-12-02",
+   "text": "Abre en California el puente para animales más grande del mundo.",
+   "highlight": "puente para animales",
+   "figure": {
+    "value": "10",
+    "label": "carriles que los animales ya no tienen que cruzar"
+   },
+   "place": {
+    "name": "Agoura Hills",
+    "lon": -118.73,
+    "lat": 34.14
+   },
+   "focus": [
+    "United States of America"
+   ],
+   "cam": {
+    "lon": -117,
+    "lat": 35.2,
+    "scale": 2300
+   },
+   "tone": "good",
+   "photo": {
+    "src": "formats/recap-2026/g-bridge.jpg",
+    "credit": "En obras · Foto: AragonChristopherR17Z, 2025 · CC BY-SA 4.0",
+    "at": "50% 50%"
+   },
+   "source": {
+    "name": "Gobierno de California",
+    "tier": 1,
+    "url": "https://www.gov.ca.gov/2026/12/03/california-opens-worlds-largest-wildlife-crossing-delivering-on-governor-newsoms-promise-to-build-more-faster/"
+   }
+  }
+ ],
+ "outro": {
+  "say": "Las buenas noticias también merecen seguimiento. Síguelas en watchboard.dev.",
+  "title": "PARA SEGUIR EN 2027",
+  "open": [
+   "Alta mar",
+   "Amazonía",
+   "Sarampión",
+   "Tigres",
+   "Kakapos"
+  ],
+  "foot": "Cada historia muestra su fuente"
+ },
+ "aiLabel": "Hecho con IA a partir de fuentes citadas · voz sintética"
+}

@@ -1,0 +1,27 @@
+{
+  "timestamp": "2027-01-01T11:26:10Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "mozambique-insurgency"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "sourceFetch": [
+    {
+      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOd1lVa3d4TWFaaVRpMU5Ja3FKckg5T005b1pzclltc1JxMFR4TmdJLXgzck1JWUtvUHJOUUVvZWd4cmFYcS1vSXhNcFNNT1k0TngtUHJMTjJiLTVlaDZZcVhqazBSOUZsMnJDWm9SV2dUbzhUTkp5SGtSdUhvandDRTdJYVFvZXNQbVhqb3RUbWZlbVBFU3pLNFhxZlFQcWZ2QVpnVktCWXJMNEdfMkluUUZsRmlfVlE?oc=5",
+      "kind": "aggregator",
+      "ok": false
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQVVZ0UkNtYzVZS0RVYzg1dmxwMW42NkMwaVRPNlRaSmV3WVBPSnkzY280R0NNQ3RkZmJDX1Q0X1JFMmdCWTlxS1I3dXZ1bVFZTUg3NlQ4aXJOQzB4NmpNcXhNLTR5UFJwMk1Lemw3YWEwcEVXX1FqQ0hPeWxKek40YXRPVWpiYUhfMW15Sk02R05wTnAxUlpVWTZhTkQyV3VVc3J4NVl0VXZZYmRLd2dr?oc=5",
+      "kind": "aggregator",
+      "ok": false
+    }
+  ]
+}

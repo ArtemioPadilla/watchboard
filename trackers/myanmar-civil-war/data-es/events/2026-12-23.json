@@ -67,7 +67,8 @@
     "year": "Dec 23, 2026",
     "title": "El ejército de Myanmar anuncia un cese al fuego navideño unilateral de 36 horas contra los rebeldes",
     "type": "ceasefire",
-    "detail": "El ejército de Myanmar anunció un cese al fuego de 36 horas por Navidad contra rebeldes prodemocracia, informó el Times of India el 23 de diciembre de 2026. The Washington Post lo describió como un cese al fuego unilateral de 36 horas anunciado por el líder de Myanmar respaldado por los militares.",
+    "detail": "El presidente Min Aung Hlaing ordenó detener las operaciones ofensivas de las 6 p. m. del 24 de diciembre a las 6 a. m. del 26 de diciembre para que los cristianos pudieran celebrar la Navidad. La orden mantiene el derecho a la legítima defensa. El opositor Gobierno de Unidad Nacional dijo que el anuncio no es digno de confianza, y los principales grupos armados no habían dicho si lo respetarían.",
+    "whyItMatters": "La pausa es unilateral y corta, y excluye lo que los militares llaman legítima defensa.",
     "sources": [
       {
         "name": "The Times of India",
@@ -81,9 +82,113 @@
         "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPRE9rNGFyNks0SUNYNEYyZUZjcjR5Z0pzSnV0TUlvTzNZMTBVekxoMUphcGI1SlpLUGV5T1ZkMVRfNEphekZ5QVlfTWJRNEFJVzVPVkNEdU1lTDg1bW90cHplajZVaWlCcGgwUXZKM3A1dGhjQ0QzeE9GYk5tMmFGWUxNV0lSMWJXV1g2dS1ieFJXU2J4NGhZWXJSSDJIRUhobkE0bkFmTEUxRkgwUkNWaVFOWk5Xb2dQdjNoRVdtS2ZZdjUycWxCRjlRQjRBQQ?oc=5",
         "pole": "western",
         "publishedAt": "2026-12-23T16:25:00Z"
+      },
+      {
+        "name": "Al Jazeera",
+        "tier": 2,
+        "url": "https://www.aljazeera.com/news/2026/12/23/myanmar-to-pause-offensives-over-christmas-as-air-strikes-continue",
+        "pole": "middle_eastern",
+        "publishedAt": "2026-12-23T23:37:15Z"
+      },
+      {
+        "name": "DVB",
+        "tier": 2,
+        "url": "https://english.dvb.no/myanmar-regime-leader-orders-military-to-stop-offensive-for-two-days-during-christmas/",
+        "pole": "international",
+        "publishedAt": "2026-12-23T23:05:28Z"
+      },
+      {
+        "name": "The Nation Thailand",
+        "tier": 2,
+        "url": "https://nationthailand.com/news/asean/40075029",
+        "pole": "international",
+        "publishedAt": "2026-12-24T09:47:00Z"
       }
     ],
-    "confidence": "low",
+    "confidence": "high",
+    "eventConfidence": "verified",
+    "media": [
+      {
+        "type": "image",
+        "url": "https://english.dvb.no/myanmar-regime-leader-orders-military-to-stop-offensive-for-two-days-during-christmas/",
+        "thumbnail": "https://english.dvb.no/wp-content/uploads/2026/12/2026-12-23T133014Z_1_LOP727223122026RP1_RTRMADP_BASEIMAGE-960X540_MYANMAR-MILITARY.jpg",
+        "caption": "Min Aung Hlaing speaks on state television",
+        "source": "DVB",
+        "width": 960,
+        "height": 540,
+        "format": "jpeg",
+        "bytes": 45721
+      }
+    ]
+  },
+  {
+    "id": "myanmar-sets-preliminary-peace-talks-december-28",
+    "year": "Dec 23, 2026",
+    "title": "El gobierno de Myanmar fija conversaciones de paz para el 28 al 30 de diciembre y una conferencia en febrero",
+    "type": "diplomacy.talks",
+    "detail": "Las conversaciones preliminares encabezadas por ministros de la Unión están previstas para el 28 al 30 de diciembre en nueve estados y regiones, y se espera que asistan organizaciones armadas étnicas. Está prevista una Conferencia de Paz de la Unión, de carácter nacional, del 5 al 9 de febrero de 2027 en Naipyidó. Reuters informa que el nuevo marco podría ofrecer incentivos económicos a los grupos armados, aun cuando continúan las ofensivas.",
+    "sources": [
+      {
+        "name": "The Star",
+        "tier": 2,
+        "url": "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/12/24/myanmar-president-announces-temporary-suspension-of-military-attacks-during-christmas-perio",
+        "pole": "international",
+        "publishedAt": "2026-12-24T14:31:00Z"
+      },
+      {
+        "name": "The Nation Thailand",
+        "tier": 2,
+        "url": "https://nationthailand.com/news/asean/40075029",
+        "pole": "international",
+        "publishedAt": "2026-12-24T09:47:00Z"
+      },
+      {
+        "name": "DVB",
+        "tier": 2,
+        "url": "https://english.dvb.no/myanmar-regime-leader-orders-military-to-stop-offensive-for-two-days-during-christmas/",
+        "pole": "international",
+        "publishedAt": "2026-12-23T23:05:28Z"
+      }
+    ],
+    "confidence": "high",
+    "eventConfidence": "verified",
+    "whyItMatters": "Es el nuevo intento del gobierno respaldado por los militares de llevar a los grupos armados a las conversaciones mientras continúan los combates en varios frentes.",
     "media": []
+  },
+  {
+    "id": "china-announces-min-aung-hlaing-guilin-mekong-summit-dec-23",
+    "year": "Dec 23, 2026",
+    "title": "China dice que Min Aung Hlaing asistirá a una cumbre del Mekong en Guilin",
+    "type": "diplomacy.talks",
+    "active": true,
+    "detail": "El Ministerio de Relaciones Exteriores de China dijo que el presidente Min Aung Hlaing estará allí del 27 al 29 de diciembre para la reunión de líderes del grupo de Cooperación Lancang-Mekong. El primer ministro chino, Li Qiang, y el primer ministro tailandés, Anutin Charnvirakul, la copresidirán. También sostendrá conversaciones con autoridades chinas, dijo la vocería de su gobierno. Es su segundo viaje a China desde que asumió la presidencia en abril. Sigue excluido de las reuniones de máximo nivel de la Asociación de Naciones del Sudeste Asiático (ASEAN).",
+    "whyItMatters": "Estará en China cuando comiencen las conversaciones de paz preliminares de su gobierno con grupos armados, previstas para el 28 de diciembre.",
+    "sources": [
+      {
+        "name": "The Irrawaddy",
+        "tier": 2,
+        "url": "https://www.irrawaddy.com/news/burma/min-aung-hlaing-to-visit-china-again-for-mekong-summit.html",
+        "pole": "international"
+      },
+      {
+        "name": "DVB",
+        "tier": 2,
+        "url": "https://english.dvb.no/myanmar-regime-leader-to-visit-china-ahead-of-planned-peace-conference/",
+        "pole": "international"
+      }
+    ],
+    "eventConfidence": "verified",
+    "confidence": "high",
+    "confidenceReason": "Two outlets report the announcements by the Chinese and Myanmar governments.",
+    "lastUpdated": "2026-12-26T15:55:18Z",
+    "media": [
+      {
+        "type": "image",
+        "url": "https://www.irrawaddy.com/news/burma/min-aung-hlaing-to-visit-china-again-for-mekong-summit.html",
+        "thumbnail": "https://www.irrawaddy.com/wp-content/uploads/2026/12/Junta-boss-to-visit-China-2412261743-feat.jpg",
+        "caption": "Min Aung Hlaing",
+        "source": "The Irrawaddy"
+      }
+    ]
   }
 ]

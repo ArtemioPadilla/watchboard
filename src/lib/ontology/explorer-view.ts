@@ -16,6 +16,9 @@
  * node or connection is a new history entry so Back returns to the previous
  * one; filters replace the current one.
  */
+import { SPANS, type Span } from './activity';
+import { isIsoDay } from '../time-window';
+import { KINDS, type Depth, type Kind } from './network';
 import type {
   ExplorerArc,
   ExplorerEvent,
@@ -117,14 +120,36 @@ export interface ExplorerState {
   node?: NodeRef;
   /** The connection whose facts are open. */
   with?: NodeRef;
+  /** The other end of a tie that is not of the centre: what is open is the news of `with` and this one. */
+  and?: NodeRef;
   view: ExplorerView;
   topic?: string;
   type?: string;
   period: Period;
   arc?: string;
+  /** Steps drawn round the node. */
+  depth: Depth;
+  /** The other end: the drawing shows the ways between the two. */
+  to?: NodeRef;
+  /** Nodes whose own connections were added to the drawing. */
+  more: string[];
+  /** Kinds of node left out. */
+  hide: Kind[];
+  /** Without a node, the part of the whole graph on the screen: the region of a name… */
+  group?: string;
+  /** …or the names the reader put together (`topic` is the third: a subject). */
+  pick: string[];
+  /** …and of when: the last days up to `date` (today without it), or everything. */
+  span: Span;
+  date?: string;
 }
 
-export const DEFAULT_STATE: ExplorerState = { view: 'network', period: 'all' };
+export const DEFAULT_STATE: ExplorerState = { view: 'network', period: 'all', depth: 2, more: [], hide: [], pick: [], span: '7d' };
+const MAX_MORE = 8;
+export const MAX_PICK = 12;
+
+/** The network opens on the last week; a name's own, on all there is of it, as every link to it has always done. */
+const spanFor = (s: Pick<ExplorerState, 'node'>): Span => (s.node ? 'all' : '7d');
 
 const NODE_ID = /^[A-Za-z0-9_-]{1,120}$/;
 const KEBAB = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -145,7 +170,22 @@ export function decodeExplorerState(search: string | URLSearchParams): ExplorerS
   const node = parseNodeRef(p.get('node'));
   if (node) state.node = node;
   const other = parseNodeRef(p.get('with'));
-  if (node && other) state.with = other;
+  if (other) state.with = other;
+  const and = parseNodeRef(p.get('and'));
+  if (other && and && and.k !== 'h' && other.k !== 'h') state.and = and;
+  const to = parseNodeRef(p.get('to'));
+  if (node && to && to.k !== 'h') state.to = to;
+  const depth = Number(p.get('depth'));
+  if (depth === 1 || depth === 2 || depth === 3) state.depth = depth;
+  state.more = (p.get('more') ?? '').split(',').filter((r) => parseNodeRef(r)).slice(0, MAX_MORE);
+  state.hide = KINDS.filter((k) => (p.get('hide') ?? '').split(',').includes(k));
+  const group = parseNodeRef(p.get('group'));
+  if (!node && group) state.group = nodeRefString(group);
+  state.pick = [...new Set((p.get('pick') ?? '').split(','))].filter((r) => parseNodeRef(r)).slice(0, MAX_PICK);
+  const span = p.get('span');
+  state.span = span && (SPANS as readonly string[]).includes(span) ? (span as Span) : spanFor(state);
+  const date = p.get('date');
+  if (isIsoDay(date)) state.date = date;
   const view = p.get('view');
   if (view && (VIEWS as readonly string[]).includes(view)) state.view = view as ExplorerView;
   const period = p.get('period');
@@ -164,28 +204,39 @@ export function encodeExplorerState(state: ExplorerState): URLSearchParams {
   const p = new URLSearchParams();
   if (state.node) p.set('node', nodeRefString(state.node));
   if (state.with) p.set('with', nodeRefString(state.with));
+  if (state.with && state.and) p.set('and', nodeRefString(state.and));
   if (state.view !== DEFAULT_STATE.view) p.set('view', state.view);
   if (state.topic) p.set('topic', state.topic);
   if (state.type) p.set('type', state.type);
   if (state.period !== DEFAULT_STATE.period) p.set('period', state.period);
   if (state.arc) p.set('arc', state.arc);
+  if (state.to) p.set('to', nodeRefString(state.to));
+  if (state.depth !== DEFAULT_STATE.depth) p.set('depth', String(state.depth));
+  if (state.more.length) p.set('more', state.more.join(','));
+  if (state.hide.length) p.set('hide', state.hide.join(','));
+  if (state.group) p.set('group', state.group);
+  if (state.pick.length) p.set('pick', state.pick.join(','));
+  if (state.span !== spanFor(state)) p.set('span', state.span);
+  if (state.date) p.set('date', state.date);
   return p;
 }
 
 /** `pathname?query#hash` for `state`, other query keys left as they were. */
 export function explorerUrl(state: ExplorerState, current: { pathname: string; search: string; hash?: string }): string {
   const p = new URLSearchParams(current.search);
-  for (const k of ['node', 'with', 'view', 'topic', 'type', 'period', 'arc']) p.delete(k);
+  for (const k of ['node', 'with', 'and', 'view', 'topic', 'type', 'period', 'arc', 'to', 'depth', 'more', 'hide', 'group', 'pick', 'span', 'date']) p.delete(k);
   for (const [k, v] of encodeExplorerState(state)) p.set(k, v);
   // ':' needs no escaping in a query; `node=e:Q30` reads better than `e%3AQ30` in a shared link.
-  const q = p.toString().replace(/%3A/gi, ':');
+  const q = p.toString().replace(/%3A/gi, ':').replace(/%2C/gi, ',');
   return `${current.pathname}${q ? `?${q}` : ''}${current.hash ?? ''}`;
 }
 
 /** Whether going from `a` to `b` is a navigation (new history entry) rather than a filter change. */
 export function isNavigation(a: ExplorerState, b: ExplorerState): boolean {
-  const ref = (s: ExplorerState) => [s.node, s.with].map((n) => (n ? nodeRefString(n) : '')).join(' ');
-  return ref(a) !== ref(b) || a.view !== b.view || (a.arc ?? '') !== (b.arc ?? '');
+  const ref = (s: ExplorerState) => [s.node, s.with, s.and, s.to].map((n) => (n ? nodeRefString(n) : '')).join(' ');
+  // In the whole graph a subject is a place to go, not a filter.
+  const part = (s: ExplorerState) => (s.node ? '' : `${s.group ?? ''} ${s.topic ?? ''}`);
+  return ref(a) !== ref(b) || part(a) !== part(b) || a.view !== b.view || (a.arc ?? '') !== (b.arc ?? '');
 }
 
 // ── Filters ──
@@ -253,64 +304,6 @@ const byWeight = (a: ExplorerNeighbour, b: ExplorerNeighbour): number => b.w - a
 export function groupNeighbours(list: ExplorerNeighbour[]): Array<{ group: NeighbourGroup; items: ExplorerNeighbour[] }> {
   return GROUPS.map((group) => ({ group, items: list.filter((n) => groupOf(n) === group).sort(byWeight) })).filter((g) => g.items.length > 0);
 }
-
-/** Connections drawn; the rest are one press away. */
-export const DRAWN = 8;
-/** Named together fewer times than this is a coincidence: it never takes the place of a real link. */
-const REAL_LINK = 3;
-
-/**
- * The connections the drawing shows, in two columns: topics on the left,
- * names on the right. People go before groups and groups before places: ranked
- * by count alone every network was the same handful of countries.
- */
-export function drawnNeighbours(list: ExplorerNeighbour[]): { left: ExplorerNeighbour[]; right: ExplorerNeighbour[] } {
-  const rank = (n: ExplorerNeighbour): number => GROUPS.indexOf(groupOf(n)) + (n.w < REAL_LINK ? GROUPS.length : 0);
-  const topics = list.filter((n) => n.k === 't').sort(byWeight);
-  const names = list.filter((n) => n.k === 'e').sort((a, b) => rank(a) - rank(b) || byWeight(a, b));
-  const half = DRAWN / 2;
-  const left = topics.slice(0, Math.max(half, DRAWN - names.length));
-  const right = names.slice(0, DRAWN - left.length);
-  // Even columns: with one topic, the last names cross to its side.
-  while (right.length > left.length + 1) left.push(right.pop()!);
-  while (left.length > right.length + 1) right.push(left.pop()!);
-  return { left, right };
-}
-
-export interface DrawnNode { n: ExplorerNeighbour; side: 'left' | 'right'; row: number }
-
-/** Rows of the drawing, in rem: the node's own row stands between the upper and the lower ones, so no name meets its name. */
-export const ROW = 5;
-export const CENTRE_ROW = 5.5;
-/** From the edge of a row to the middle of its dot. */
-const DOT = 0.75;
-
-export interface NetworkLayout {
-  nodes: Array<DrawnNode & { upper: boolean; x: number; y: number }>;
-  upper: number;
-  lower: number;
-  height: number;
-  centre: { x: number; y: number };
-}
-
-/** Where each connection stands: `x` in % of the width, `y` in rem. Names sit on the side of their dot the lines do not come from. */
-export function networkLayout(list: ExplorerNeighbour[]): NetworkLayout {
-  const { left, right } = drawnNeighbours(list);
-  const rows = Math.max(left.length, right.length);
-  const upper = Math.ceil(rows / 2);
-  const lower = rows - upper;
-  const place = (items: ExplorerNeighbour[], side: 'left' | 'right') =>
-    items.map((n, row) => ({ n, side, row, upper: row < upper, x: side === 'left' ? 25 : 75, y: row < upper ? (row + 1) * ROW - DOT : row * ROW + CENTRE_ROW + DOT }));
-  return {
-    nodes: [...place(left, 'left'), ...place(right, 'right')],
-    upper,
-    lower,
-    height: rows * ROW + CENTRE_ROW,
-    centre: { x: 50, y: upper * ROW + 2 },
-  };
-}
-
-// ── Timeline strip ──
 
 export interface StripBin {
   key: string;
@@ -421,6 +414,23 @@ export function trackerPagePath(slug: string, locale: ExplorerLocale, base = '/'
 /** Entity pages exist in English and Spanish (entity-path.ts). */
 export function entityPagePath(id: string, locale: ExplorerLocale, base = '/'): string {
   return `${withSlash(base)}${locale === 'es' ? 'es/' : ''}entity/${encodeURIComponent(id)}/`;
+}
+
+/** The page of a node: a topic's, also for the name it is about; else the entity's. */
+export function nodePage(n: { k: NodeKind; id: string; page?: boolean; topic?: string }, locale: ExplorerLocale, base = '/'): { href: string; topic: boolean } | undefined {
+  const slug = n.k === 't' ? n.id : n.topic;
+  if (slug) return { href: trackerPagePath(slug, locale, base), topic: true };
+  return n.k === 'e' && n.page ? { href: entityPagePath(n.id, locale, base), topic: false } : undefined;
+}
+
+/** A topic about one name is that name's node: links from before, and from the topic's own page, say `t:mexico`. */
+export function throughSubjects(state: ExplorerState, subjects: Readonly<Record<string, string>>): ExplorerState {
+  const ref = (r: string): string => (r.startsWith('t:') && Object.hasOwn(subjects, r.slice(2)) ? `e:${subjects[r.slice(2)]}` : r);
+  const node = (n: NodeRef | undefined): NodeRef | undefined => n && parseNodeRef(ref(nodeRefString(n)));
+  const out: ExplorerState = { ...state, more: state.more.map(ref), pick: [...new Set(state.pick.map(ref))] };
+  for (const k of ['node', 'with', 'and', 'to'] as const) if (state[k]) out[k] = node(state[k]);
+  if (state.group) out.group = ref(state.group);
+  return out;
 }
 
 /** What a list says of an event: its title and page in Spanish where they exist (plan 8.4), else the English ones, marked. */

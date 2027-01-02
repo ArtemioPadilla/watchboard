@@ -66,6 +66,8 @@ video/output/*.delay-ms
 # contexts, script and render under output/formats/, its narration, photos and
 # nothing else under public/formats/ (rewritten by every run).
 video/output/formats/
+# The year recap's working files (recap-cli.ts).
+video/output/recap/
 video/public/formats/
 # The site's copies: written by `cli.ts site`, brought by deploy.yml.
 video/output/site/
@@ -93,6 +95,7 @@ scout-coverage.txt
 # the ADR removed. public/_hourly/archive/ and today-updates.json stay on main.
 public/_hourly/state.json
 public/_hourly/pending-candidates.json
+public/_hourly/triage-log-view.json
 public/_hourly/triage-log.json
 public/_hourly/triage-log-[0-9]*.json
 public/_hourly/alerts.json
@@ -109,3 +112,6 @@ public/_hourly/push-notices.json
 # Work files of the daily edition (scripts/edition/cli.ts)
 .edition/
 .sections/
+
+# Python bytecode (video/src/formats/*.py)
+__pycache__/

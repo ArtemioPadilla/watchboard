@@ -9,6 +9,7 @@ import {
   parseAnswer,
   policyB,
   shadowWindow,
+  stopBefore,
   summarize,
   type ShadowFile,
   type ShadowRow,
@@ -71,9 +72,22 @@ describe('window', () => {
     expect(w.from.toISOString()).toBe('2026-12-10T06:00:00.000Z');
     expect(w.to.toISOString()).toBe('2026-12-11T04:00:00.000Z');
   });
-  it('continues from the previous window, never further back than 48 h', () => {
+  it('continues from the previous window, never further back than the 7 days the triage log holds', () => {
     expect(shadowWindow('2026-12-11T01:00:00.000Z', now).from.toISOString()).toBe('2026-12-11T01:00:00.000Z');
-    expect(shadowWindow('2026-12-01T00:00:00.000Z', now).from.toISOString()).toBe('2026-12-09T12:00:00.000Z');
+    expect(shadowWindow('2026-12-01T00:00:00.000Z', now).from.toISOString()).toBe('2026-12-04T12:00:00.000Z');
+  });
+  it('loses nothing when runs are skipped: 30 Dec 2026, last window 50 h old', () => {
+    const last = '2026-12-28T15:31:19.559Z';
+    expect(shadowWindow(last, new Date('2026-12-30T21:47:00Z')).from.toISOString()).toBe(last);
+  });
+  it('stops at the maximum or when its time is spent, never inside a group with one timestamp', () => {
+    const c = ['01', '02', '02', '03'].map((s, i) => light(`2026-12-28T00:00:${s}.000Z`, `u${i}`, 'discard'));
+    expect(stopBefore(c, 1, 0, 1, 1000)).toBe(true);
+    expect(stopBefore(c, 1, 0, 2, 1000)).toBe(false);
+    expect(stopBefore(c, 2, 0, 2, 1000)).toBe(false); // same instant as the one before
+    expect(stopBefore(c, 3, 0, 2, 1000)).toBe(true);
+    expect(stopBefore(c, 1, 1000, 600, 1000)).toBe(true);
+    expect(stopBefore(c, 0, 5000, 600, 1000)).toBe(false); // always asks one, so it advances
   });
   it('is empty, not backwards, when a run comes inside the lag', () => {
     const w = shadowWindow('2026-12-11T05:00:00.000Z', now);

@@ -23,7 +23,8 @@
     "delta": "+12%",
     "deltaNote": "vs. 18% do número da UNCCD de 2022",
     "trend": "up",
-    "lastUpdated": "2026-05-13"
+    "lastUpdated": "2026-05-13",
+    "sourceUrl": "https://www.ipsnews.net/2026/05/ambitious-great-green-wall-shows-slow-steady-progress-in-strengthening-landscapes-improving-livelihoods/"
   },
   {
     "id": "un-decade-target",
@@ -93,15 +94,16 @@
   {
     "id": "amazon-deforestation-brazil",
     "label": "Desmatamento da Amazônia (Brasil, 12 meses ago./25–jul./26)",
-    "value": "2,874 km²",
+    "value": "3,335 km²",
     "color": "green",
-    "source": "INPE DETER alerts (Aug 9, 2026); INPE PRODES (July 10, 2026); WRI/Univ. of Maryland GLAD Lab (April 2026)",
+    "source": "INPE PRODES 2026 estimate (Oct 16, 2026)",
     "contested": false,
-    "contestNote": "Menor total anual de alertas de desmatamento desde 2013 (queda de 36% a/a, 55,6% abaixo da média da década anterior) — amplia o declínio informado no número semestral do PRODES de 10 de julho (1.295 km², jan.–jun. de 2026, -38% a/a). A melhora é atribuída ao relançamento do plano PPCDAm e à fiscalização mais intensa do IBAMA. No entanto, a degradação florestal (extração ilegal de madeira, incêndios, seca) afeta cerca de 40% da floresta restante — não captada pelas métricas de alertas de desmatamento.",
-    "delta": "-36%",
-    "deltaNote": "vs. ago./24–jul./25; o menor desde 2013",
+    "delta": "-2,396 km²",
+    "deltaNote": "Estimativa oficial preliminar para ago. 2025–jul. 2026, queda de 41,8% e o menor nível desde o início da série, em 1988. A taxa consolidada é esperada no primeiro semestre de 2027.",
     "trend": "down",
-    "lastUpdated": "2026-08-09"
+    "lastUpdated": "2026-12-29",
+    "sourceUrl": "https://www.gov.br/inpe/pt-br/assuntos/ultimas-noticias/brasil-alcanca-menores-taxas-de-desmatamento-da-serie-historica-na-amazonia-e-no-cerrado",
+    "deltaDetail": {"value":-2396,"direction":"down","period":"since PRODES 2025 (5,731 km²)"}
   },
   {
     "id": "ethiopia-green-legacy-trees",
@@ -110,7 +112,7 @@
     "color": "green",
     "source": "Government of Ethiopia / Green Legacy Initiative (concluded 2026 campaign, reported Sep 10, 2026)",
     "contested": true,
-    "contestNote": "A Etiópia encerrou sua campanha Green Legacy de 2026 ('Let Us Plant Hope') tendo superado a meta original de 50 bilhões de mudas, rumo a uma meta de 65 bilhões até 2027. O governo alega taxas de sobrevivência de 79–83%, mas pesquisadores independentes observam que não há levantamentos locais disponíveis publicamente para verificar locais de plantio ou a sobrevivência em todo o país; estudos globais mostram que cerca de metade das mudas plantadas em massa morre em 5 anos.",
+    "contestNote": "Contagem do governo. Ele alega 79% a 83% de sobrevivência, mas pesquisadores independentes observam que não há vistorias públicas dos locais para verificar isso; no mundo, cerca de metade das mudas plantadas em massa morre em até 5 anos.",
     "delta": "+8.8 B",
     "deltaNote": "total acumulado desde o relatório de ago. de 2026 (mais de 48 bi); campanha de 2026 encerrada",
     "deltaDetail": { "value": 8.8, "direction": "up", "period": "since Aug 2026" },

@@ -2,14 +2,20 @@
   {
     "id": "car-t-approvals",
     "label": "FDA-Approved CAR-T Cell Therapies",
-    "value": "7",
+    "value": "8",
     "color": "green",
-    "source": "FDA CBER, 2024",
+    "source": "FDA Approved Cellular and Gene Therapy Products list (Dec 22, 2026)",
+    "sourceUrl": "https://www.fda.gov/vaccines-blood-biologics/cellular-gene-therapy-products/approved-cellular-and-gene-therapy-products",
     "contested": false,
-    "delta": "+6 since 2017",
-    "deltaNote": "From 1 approved therapy (Kymriah, Aug 2017) to 7 by end of 2024",
+    "delta": "+7 since 2017",
+    "deltaDetail": {
+      "value": 1,
+      "direction": "up",
+      "period": "since Apr 30, 2026"
+    },
+    "deltaNote": "From 1 approved therapy (Kymriah, Aug 2017) to 8 with Zenddmya (anito-cel) in Dec 2026",
     "trend": "up",
-    "lastUpdated": "2026-04-30"
+    "lastUpdated": "2026-12-29"
   },
   {
     "id": "mrna-4157-efficacy",
@@ -47,60 +53,64 @@
   {
     "id": "active-oncology-trials",
     "label": "Active Oncology Clinical Trials (Global)",
-    "value": "~8,000",
+    "value": "18,957",
     "color": "blue",
-    "source": "ClinicalTrials.gov, 2024",
+    "source": "ClinicalTrials.gov, recruiting cancer studies (Dec 29, 2026)",
+    "sourceUrl": "https://clinicaltrials.gov/api/v2/studies?query.cond=cancer&filter.overallStatus=RECRUITING&countTotal=true&pageSize=1&fields=NCTId",
     "contested": false,
-    "delta": "+40% vs. 2018",
+    "deltaNote": "Counts studies listed as recruiting under the condition search \"cancer\", observational ones included. The earlier figure of about 8,000 used an unstated basis, so the two are not comparable.",
     "trend": "up",
-    "lastUpdated": "2026-04-30"
+    "lastUpdated": "2026-12-29"
   },
   {
     "id": "keytruda-indications",
     "label": "Pembrolizumab FDA-Approved Indications",
     "value": "40+",
     "color": "blue",
-    "source": "FDA Drug Approvals Database, 2024",
+    "source": "FDA prescribing information via DailyMed (revised Oct 2026)",
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9333c79b-d487-4538-a9f0-71b91a02b287",
     "contested": false,
     "delta": "Broadest indication portfolio in oncology history",
     "trend": "up",
-    "lastUpdated": "2026-04-30"
+    "lastUpdated": "2026-12-29"
   },
   {
     "id": "adc-approvals",
     "label": "ADC Oncology Approvals Since 2019",
     "value": "11+",
     "color": "green",
-    "source": "FDA CDER, May 2026",
+    "source": "ProteinIQ count from FDA Purple Book (Dec 6, 2026)",
+    "sourceUrl": "https://proteiniq.io/guides/how-many-monoclonal-antibodies-are-fda-approved",
     "contested": false,
     "delta": "Enhertu (T-DXd) expanded to early-stage HER2+ breast cancer May 2026 — first ADC in curative-intent setting",
     "deltaNote": "Includes T-DXd (metastatic + now early-stage), sacituzumab govitecan, mirvetuximab soravtansine, loncastuximab tesirine, and others. T-DXd early-stage approval is platform milestone — ADC now spans curative to palliative indications",
     "trend": "up",
-    "lastUpdated": "2026-05-22"
+    "lastUpdated": "2026-12-29"
   },
   {
     "id": "car-t-average-cost",
     "label": "Average CAR-T Therapy Cost (US)",
-    "value": "$400K–$500K",
+    "value": "$462K–$618K",
     "color": "amber",
-    "source": "ICER Value Assessment Reports, 2022–2023",
+    "source": "HMPI study of 2025 list prices (Feb 2026); STAT on Zenddmya's price (Dec 22, 2026)",
+    "sourceUrl": "https://hmpi.org/2026/02/18/car-t-therapy-escalating-costs-in-an-expanding-market/",
     "contested": true,
-    "contestNote": "Manufacturers argue durable remissions justify one-time cost; payers and equity advocates dispute value for money",
+    "contestNote": "List prices per therapy, not total cost of care or an average. Manufacturers argue durable remissions justify the one-time cost; payers and equity advocates dispute value for money.",
     "delta": "Major global access barrier",
-    "trend": "stable",
-    "lastUpdated": "2026-04-30"
+    "trend": "up",
+    "lastUpdated": "2026-12-29"
   },
   {
     "id": "melanoma-stage4-survival",
     "label": "Metastatic Melanoma 5-Year Survival Rate",
-    "value": "~50%",
+    "value": "34%",
     "color": "green",
-    "source": "ASCO Annual Meeting data 2023; SEER Database, NCI",
+    "source": "NCI SEER Cancer Stat Facts, diagnoses 2016–2022 (read Dec 29, 2026)",
+    "sourceUrl": "https://seer.cancer.gov/statfacts/html/melan.html",
     "contested": true,
-    "contestNote": "Was ~18% pre-immunotherapy era; ~50% with PD-1/CTLA-4 therapy, but varies by biomarker status and line of therapy",
-    "delta": "+32 pp vs. pre-immunotherapy baseline",
+    "contestNote": "Population figure for distant-stage melanoma of the skin. The earlier figure of about 50% reflected patients on combination immunotherapy, and results vary by biomarker status and line of therapy.",
     "trend": "up",
-    "lastUpdated": "2026-04-30"
+    "lastUpdated": "2026-12-29"
   },
   {
     "id": "q1-2026-fda-oncology-approvals",
@@ -133,19 +143,21 @@
   {
     "id": "fda-oncology-approvals-2026-ytd",
     "label": "FDA Oncology Approvals in 2026 (Year-to-Date)",
-    "value": "29+",
+    "value": "55",
     "color": "green",
-    "source": "FDA CDER/CBER Drug Approval Databases — cumulative through September 14, 2026",
+    "source": "FDA oncology and hematologic malignancy approval notifications (read Dec 29, 2026)",
+    "sourceUrl": "https://www.fda.gov/drugs/resources-information-approved-drugs/oncology-cancer-hematologic-malignancies-approval-notifications",
     "contested": false,
-    "delta": "Sep additions: sevabertinib (Hyrnuo) expanded to first-line HER2-mutant NSCLC (Sep 9, 75% ORR), Pixclara (floretyrosine F 18) first-ever FET-PET glioma imaging agent (Sep 14)",
-    "deltaNote": "The year has seen approvals for kidney, prostate, sarcoma, breast, melanoma, myeloma, gastroesophageal, pancreatic and blood cancers.",
+    "delta": "+21 notices since Sep 14, including anito-cel (Zenddmya)",
+    "deltaNote": "Counts FDA approval notices dated Jan 27 to Dec 21, 2026, including new uses of existing drugs. The earlier figure of 29+ was a lower bound compiled differently.",
     "deltaDetail": {
-      "value": 1,
+      "value": 21,
       "direction": "up",
-      "period": "since Sep 4"
+      "period": "since Sep 14, 2026"
     },
     "trend": "up",
-    "lastUpdated": "2026-09-14"
+    "lastUpdated": "2026-12-29",
+    "static": true
   },
   {
     "id": "zenbexus-celmod-mrd-response",

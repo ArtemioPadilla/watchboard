@@ -279,7 +279,8 @@ export function QuotaStrip({ data }: { data: QuotaFileLite | null }) {
   const r = data?.latest;
   if (!r) return null;
   const st = QUOTA_STYLE[r.level];
-  const pct = r.utilization != null ? `${Math.round(r.utilization * 100)}%` : r.level === 'ok' ? 'below 75% (no figure reported)' : 'no figure';
+  const pct = r.utilization != null ? `${Math.round(r.utilization * 100)}%` : r.level === 'ok' ? 'below 75% (no figure reported)' : 'no figure reported';
+  const windowName = r.rateLimitType === 'seven_day' ? 'seven-day window' : r.rateLimitType === 'five_hour' ? 'five-hour window' : r.rateLimitType ? r.rateLimitType.replaceAll('_', ' ') : '';
   return (
     <div data-testid="quota-strip" style={{
       display: 'flex', flexWrap: 'wrap', gap: '0.35rem 1.25rem', alignItems: 'center', padding: '0.6rem 1.25rem', marginBottom: '1rem',
@@ -287,7 +288,7 @@ export function QuotaStrip({ data }: { data: QuotaFileLite | null }) {
       fontSize: '0.75rem', color: 'var(--text-secondary)',
     }}>
       <span style={{ color: st.color, fontWeight: 700 }}>{st.icon} Claude quota: {st.label}</span>
-      <span>{pct}{r.rateLimitType ? ` of ${r.rateLimitType}` : ''}</span>
+      <span>{pct}{windowName ? ` · ${windowName}` : ''}</span>
       {r.resetsAt && <span>resets {r.resetsAt.slice(0, 16).replace('T', ' ')} UTC</span>}
       <span>read {r.observedAt.slice(0, 16).replace('T', ' ')} UTC</span>
     </div>

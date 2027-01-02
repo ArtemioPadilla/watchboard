@@ -61,7 +61,7 @@
     "contested": true,
     "contestNote": "Incluye costos directos de la guerra, reconstrucción y atención a veteranos a largo plazo; las estimaciones van de 1 billón a más de 2.3 billones de dólares",
     "trend": "up",
-    "lastUpdated": "2026-12-25",
+    "lastUpdated": "2026-12-29",
     "sourceUrl": "https://foxbusiness.com/economy/war-in-afghanistan-cost"
   },
   {
@@ -74,7 +74,7 @@
     "delta": "~45% of population in 2026; OCHA's 2027 plan (Dec 14, 2026) projects 16.3M in need, 7.5M severely (+30%), on a narrower needs assessment",
     "deltaDetail": { "value": -1.8, "direction": "down", "period": "since 2024 (23.7M)" },
     "trend": "down",
-    "lastUpdated": "2026-12-25",
+    "lastUpdated": "2026-12-29",
     "sourceUrl": "https://humanitarianaction.info/plan/1502/document/humanitarian-needs-and-response-plan-afghanistan-2026/article/glance-23"
   },
   {
@@ -122,7 +122,7 @@
     "delta": "Since Mar 2022 secondary ban; UNICEF cites 2.6M+ (Aug 14, 2026)",
     "deltaDetail": { "value": 1.3, "direction": "up", "period": "since UNESCO 2024 (~1.1M)" },
     "trend": "up",
-    "lastUpdated": "2026-12-25",
+    "lastUpdated": "2026-12-29",
     "sourceUrl": "https://www.aljazeera.com/news/2026/8/11/unesco-says-2-4-million-afghan-girls-denied-access-to-further-education"
   },
   {
@@ -141,25 +141,28 @@
   {
     "id": "ttp-drone-attacks-kp-2026",
     "label": "Ataques con drones del TTP frustrados en KP (2026)",
-    "value": "246",
+    "value": "Nearly 740",
     "color": "red",
-    "source": "KP Police / Pakistan Today / Dawn May 4, 2026",
+    "source": "KP Police report via The Nation (Dec 26, 2026)",
     "contested": false,
-    "delta": "215 in Bannu alone; avg ~1/day — TTP tactical shift to aerial warfare",
+    "contestNote": "La policía afirma que se frustraron casi la totalidad de 740 intentos de ataque con drones. El informe los atribuye a terroristas, no solo al TTP, y la cifra no se ha verificado de forma independiente.",
+    "delta": "Almost all of 740 attempts in 2026",
     "trend": "up",
-    "lastUpdated": "2026-05-04T14:35:00.000Z",
-    "sourceUrl": "https://www.pakistantoday.com.pk/2026/05/04/kp-foils-246-drone-attacks-as-terrorist-tactics-shift-to-aerial-warfare"
+    "lastUpdated": "2026-12-28",
+    "sourceUrl": "https://www.nation.com.pk/26-Dec-2026/kp-reports-1-740-terrorism-incidents-549-deaths-2026"
   },
   {
     "id": "af-pak-displaced-2026",
     "label": "Afganos desplazados por la guerra fronteriza de 2026",
-    "value": "189,000+",
+    "value": "~100,900",
     "color": "amber",
-    "source": "Afghan Economy Ministry / UNHCR April 2026",
+    "source": "UN OCHA Situation Update #4 (Apr 28, 2026)",
+    "sourceUrl": "https://www.unocha.org/publications/report/afghanistan/afghanistan-situation-update-4-humanitarian-impact-afghanistan-pakistan-military-escalation-28-april-2026",
     "contested": false,
-    "delta": "100,000 in Nuristan alone cut off from aid (Apr 7)",
-    "trend": "up",
-    "lastUpdated": "2026-04-12T12:00:00.000Z"
+    "contestNote": "Conteo de la ONU de personas desplazadas en Afganistán desde finales de febrero de 2026, a partir de evaluaciones de necesidades concluidas. Una cifra anterior de más de 189,000, atribuida al Ministerio de Economía afgano, usaba una fuente distinta.",
+    "delta": "Displaced since late Feb 2026",
+    "trend": "stable",
+    "lastUpdated": "2026-12-28"
   },
   {
     "id": "omid-airstrike-killed",
@@ -178,12 +181,13 @@
     "label": "Talibanes muertos (según Pakistán, Op Ghazab)",
     "value": "796+",
     "color": "red",
-    "source": "Pakistan Information Minister Tarar, Apr 5 2026",
+    "source": "Info Minister Tarar via The Nation (Apr 6, 2026)",
+    "sourceUrl": "https://www.nation.com.pk/06-Apr-2026/796-militants-killed-operation-ghazab-lil-haq-attaullah-tarar",
     "contested": true,
     "contestNote": "Los talibanes afganos disputan las cifras; Pakistán afirma 796 muertos, 1,043 heridos, 286 puestos de control destruidos y 81 sitios atacados con ataques aéreos",
     "delta": "Since Feb 26, 2026",
     "trend": "up",
-    "lastUpdated": "2026-04-06T10:00:00.000Z"
+    "lastUpdated": "2026-12-28"
   },
   {
     "id": "unama-q1-2026-civilian-casualties",
@@ -220,6 +224,7 @@
     "contested": false,
     "delta": "48% were forcibly deported; more than 6.7 million have returned since Sep 2023",
     "trend": "up",
-    "lastUpdated": "2026-12-25"
+    "lastUpdated": "2026-12-25",
+    "static": true
   }
 ]

@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-31T00:00:34Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "syria"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://www.middleeasteye.net/live-blog/live-blog-update/syria-receives-bodies-six-men-killed-israel-near-golan-heights",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}

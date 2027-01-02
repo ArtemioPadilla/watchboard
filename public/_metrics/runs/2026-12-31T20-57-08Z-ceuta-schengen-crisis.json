@@ -1,0 +1,23 @@
+{
+  "timestamp": "2026-12-31T20:57:08Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "ceuta-schengen-crisis"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "sourceFetch": [
+    {
+      "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQNVpWTlJXMVAza3NVWW85UE12QVdEMWtoQUtjbnJQaF94aGdEM25KRGlLWkRReXJ3aXQzR1BWbWtBOXFhUXFGRGhiZDItLXE0TGZ0MmxCM3A4Ymt5MGhRZ09rdkNNRHQxOGVZQm10a19wNld2cGFpbG54ZHllX1hLTlJZVEUxZl9WRlZrVEF2ekpDNXJxYlFIU3ZZVk5BZlBrOUlmWUFWcERuTml0X2l4Y19ISUJLN2NERkVhM1AzOTlzQ09rSEx3WVJDNXgyUEZ5WTN5ajlnSdIB3AFBVV95cUxNUkZSTUR1Q3NBZGcyTlI4TEhJeW1mQTMwbURRYjdNT3doS2J4aDBRZmhPaDFGaG9VREdnUXdIZ1hjNmFGSldXQ29TZVRlTjNmV1FxRWJGWnM4TUR4QmE5dl9jOU9zRkppaUNURW83N085VWp2eGhfMmFmQV9SZDkxOHZmNXdNcm5jbTJxZE9yUU44NTVCdFlwcVF1cW1QR3BreFBDbWgxcUE1LWlwWjZMZ294REdmcmY4S2NkRUM5cmZBTklCUDE5VFJXazd3c3JaX0x3bThOMUxZTWIz?oc=5",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}

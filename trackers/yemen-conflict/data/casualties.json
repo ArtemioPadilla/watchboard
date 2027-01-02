@@ -119,7 +119,7 @@
   {
     "id": "yemen-war-cumulative-total",
     "category": "Cumulative Yemen War Deaths (since Mar 2015)",
-    "killed": "377,000+",
+    "killed": "377,000",
     "injured": "unknown",
     "source": "Al Jazeera, citing UNDP, Nov 2021",
     "tier": 2,
@@ -157,14 +157,14 @@
   {
     "id": "yemen-who-flareup-aug23-sep8",
     "category": "Yemen War Flare-Up Killed/Wounded (Since August)",
-    "killed": "unspecified",
-    "injured": "unspecified",
-    "source": "World Health Organization, via Anadolu Agency, Dec 10, 2026",
-    "tier": 2,
+    "killed": "2,874",
+    "injured": "13,521",
+    "source": "World Health Organization, via Yemen Online, Dec 29, 2026",
+    "tier": 3,
     "contested": "no",
-    "note": "WHO counted 14,987 people killed or wounded from August through Dec 8, 2026, without separating deaths from injuries or civilians from fighters.",
+    "note": "WHO count of people killed and wounded since August, without separating civilians from fighters.",
     "lastUpdated": "2026-12-25",
-    "sourceUrl": "https://www.aa.com.tr/en/middle-east/6-houthi-drones-downed-in-yemen-as-fighting-toll-nears-15-000/4154673"
+    "sourceUrl": "http://yemenonline.info/special-reports/15071"
   },
   {
     "id": "saudi-civilians-sep14-15-offensive",
@@ -216,5 +216,31 @@
     "note": "Part of 22M+ Yemenis requiring humanitarian assistance in 2026. Displacement from Hadramawt to Marib alone rose by 1,634 households amid the August 2026 escalation. The 2026 aid appeal is barely 20% funded.",
     "lastUpdated": "2026-08-13T00:00:00.000Z",
     "sourceUrl": "https://reliefweb.int/report/yemen/yemen-humanitarian-crisis-deepens-aid-agencies-appeal-us216-billion-assist-millions-2026-enar"
+  },
+  {
+    "id": "taiz-school-displaced-dec26",
+    "category": "Displaced Civilians, Taiz School (Dec 26)",
+    "killed": "7",
+    "injured": "60",
+    "source": "Yemeni government, via South China Morning Post, Dec 26, 2026",
+    "tier": 2,
+    "contested": "partial",
+    "note": "Two medical sources gave Reuters the same number of dead. The government blames a Houthi drone; a Houthi official blamed Saudi warplanes.",
+    "lastUpdated": "2026-12-26",
+    "sourceUrl": "https://www.scmp.com/news/world/middle-east/article/3379414/houthi-drone-strike-yemen-school-kills-7-wounds-60",
+    "static": true
+  },
+  {
+    "id": "riyadh-missile-debris-dec26",
+    "category": "Civilians in Riyadh, Missile Debris (Dec 26)",
+    "killed": "2",
+    "injured": "24",
+    "source": "Saudi Civil Defense, via Arab News, Dec 26, 2026",
+    "tier": 2,
+    "contested": "no",
+    "note": "The dead were an Egyptian and a Syrian woman. Eight of the injured were Saudi citizens.",
+    "lastUpdated": "2026-12-26",
+    "sourceUrl": "https://www.arabnews.com/saudi-arabia/two-women-killed-by-falling-debris-from-intercepted-houthi-missile-in-riyadh-civil-defense-3017856",
+    "static": true
   }
 ]

@@ -117,7 +117,19 @@ export interface Verdict<P> {
 
 export const BRIEF_LIMITS = { headline: 90, context: 110, say: 280, sayMin: 30, caveat: 34, elsewhere: 84, kpiValue: 18 };
 
-/** The story built from the event alone — used when the model's text fails, or there is no model. */
+/**
+ * The headline the brief publishes. A model line that stops in the middle of
+ * the event title ("…at Kyiv an hour") is replaced by the title, cut only
+ * when the title itself is longer than the brief allows.
+ */
+export function publishedHeadline(model: string | undefined, title: string): string {
+  const full = title.replace(/\s*[.;:]+$/, '');
+  if (!model) return shortHeadline(full);
+  const clipped = full.startsWith(model) && model.length < full.length && /^[\s,;:]/.test(full.slice(model.length));
+  const chosen = clipped ? full : model;
+  return chosen.length <= BRIEF_LIMITS.headline ? chosen : shortHeadline(chosen, BRIEF_LIMITS.headline);
+}
+
 /** A long title cut at its last clause break before `max` ("…new government after violent protests" → "…new government"); unchanged when there is none. */
 export function shortHeadline(title: string, max = 72): string {
   if (title.length <= max) return title;
@@ -238,7 +250,7 @@ export function briefStory(s: StoryContext, e: BriefEntry | null, world: Feature
     tracker: s.tracker,
     eventId: s.eventId,
     eventDate: s.eventDate,
-    headline: e?.headline ?? fb.headline,
+    headline: publishedHeadline(e?.headline, s.title),
     ...(highlight ? { highlight } : {}),
     ...(e?.context ? { context: e.context } : {}),
     say: e?.say ?? fb.say,

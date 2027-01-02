@@ -1,0 +1,37 @@
+{
+  "timestamp": "2026-12-29T20:27:38Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "israel"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOOG40c3NqdzJySkRmRldvNmpGc1lSdm5zSzVuWkRIc2s5b1RQYWZzODVZQ0JUUzVVeXJITnZoamszQnhla1g5SWh0YTdzLUJESUZyMTN0Rzl4TnRLRFI2Ym1WV1RObkJWc2o3SmJmVmdGQzZuc1hKZFFIbjl5Q2hKNGhTcWMteHg0TEtmeE9Ucmxsek8zWmRoQTZuZmRCMU9aQXdHQXFYMnpBS0tN?oc=5",
+      "kind": "aggregator",
+      "ok": true
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOamVZZWtSVGRvbF9iekVFVXFIdFo4ZmFlT1MxUGl6QzlHeUloRENBSWxjbzh1OWxfTF96TnlJQVI1UEV1SmJiRWpyYXZaekFmX0VYQUZiWERZY0ZVWXI5WGJOckJUTU9qSkJ6SHpRNnJJbXl2RlJSN190MmR4TzlocWlMNDd2Q0E4VTNVRk9CZ1YwWGl1QlNMX2hOYVljbUV0Y1oyaFJXUVJrTFpRV1dNVjZRd9IBuAFBVV95cUxPZE0ydG9xZElNcDludnNxd3hKZlJ3RnpOQ1dCVGVKT1h1NU1BSThvNXVmVUc3SWRYNlFoSENLaU1nQ3VkbEVkN3E0QTJQaU5vUmtWM1h3OHRhZlFRLVRQY00xUzdxV2QwWTBFMmZqWmtvUFhtZm9TaWZXak5femprX0w5eWJFMUlWU254aC1IYy16YVNKV29saHVKcC00OEZTRkt0X09KZnR4cnY0d0NYNjRpSFBaVno5?oc=5",
+      "kind": "aggregator",
+      "ok": true
+    }
+  ]
+}

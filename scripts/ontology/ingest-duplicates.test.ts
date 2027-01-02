@@ -61,7 +61,8 @@ describe('duplicate-happening on real duplicates', () => {
     { tracker: 'saudi-arabia', date: '2026-11-08', ev: aramcoSaudi },
     { tracker: 'yemen-conflict', date: '2026-11-08', ev: aramcoYemen },
     { tracker: 'saudi-arabia', date: '2026-12-03', ev: debrisSaudi },
-    { tracker: 'yemen-conflict', date: '2026-12-03', ev: debrisYemen },
+    // The day after: of one day, titles this close are joined when they are written (happenings.ts `oneFactByTitle`).
+    { tracker: 'yemen-conflict', date: '2026-12-04', ev: debrisYemen },
   ]);
   const p = ontologyPlan(root, corpus);
   const newKeys = new Set([`yemen-conflict/${aramcoYemen.id}`, `yemen-conflict/${debrisYemen.id}`]);
@@ -75,7 +76,7 @@ describe('duplicate-happening on real duplicates', () => {
   });
 
   it('flags the copy that cites a Google News link, by its title alone', () => {
-    const issues = lintAsNew('yemen-conflict', '2026-12-03', debrisYemen, matches);
+    const issues = lintAsNew('yemen-conflict', '2026-12-04', debrisYemen, matches);
     expect(issues).toHaveLength(1);
     expect(issues[0].message).toContain('titles agree (ON-06 rule 1), no shared article');
     expect(issues[0].message).toContain(`set "happening": "${happeningId('2026-12-03', `saudi-arabia/${debrisSaudi.id}`)}"`);
@@ -83,7 +84,7 @@ describe('duplicate-happening on real duplicates', () => {
 
   it('does not flag an event that links the fact', () => {
     const link = matches.get(`yemen-conflict/${debrisYemen.id}`)![0].link!;
-    expect(lintAsNew('yemen-conflict', '2026-12-03', { ...debrisYemen, happening: link }, matches)).toEqual([]);
+    expect(lintAsNew('yemen-conflict', '2026-12-04', { ...debrisYemen, happening: link }, matches)).toEqual([]);
   });
 
   it('counts them for the run metric: a pair ON-06 groups at write time is linked (ingest-graph.ts), the title-only copy is not', () => {

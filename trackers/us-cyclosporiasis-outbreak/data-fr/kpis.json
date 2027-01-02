@@ -1,17 +1,5 @@
 [
   {
-    "id": "kpi-outbreak-status",
-    "label": "Statut de l'épidémie multi-États liée à Taylor Farms",
-    "value": "Declared Over",
-    "color": "green",
-    "source": "CDC / FDA",
-    "contested": false,
-    "delta": "changed",
-    "deltaNote": "Le CDC et la FDA ont déclaré l'épidémie terminée le 11 sept. 2026 à 12 883 cas, 570 hospitalisations, 2 décès, 21 États ; la FDA a clos son enquête le 2 oct. sans établir de cause profonde et s'est engagée à dix actions avant la saison 2027",
-    "trend": "stable",
-    "lastUpdated": "2026-12-22"
-  },
-  {
     "id": "kpi-confirmed-cases-national",
     "label": "Cas confirmés en laboratoire (saison, depuis le 1er mai)",
     "value": "21,642",
@@ -26,24 +14,27 @@
     },
     "deltaNote": "Mise à jour du CDC du 11 déc. (au 8 déc.) : 21 642 cas confirmés en laboratoire, contre 20 996 le 23 oct.",
     "trend": "up",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-12-29",
+    "sourceUrl": "https://www.cdc.gov/cyclosporiasis/cases/index.html"
   },
   {
     "id": "kpi-unattributed-cases",
     "label": "Cas confirmés sans source identifiée (sur l'ensemble de la saison)",
-    "value": "7,000",
+    "value": "8,584",
     "color": "amber",
-    "source": "CDC / Marler Blog",
-    "contested": false,
-    "delta": "-1,137",
+    "source": "Food Safety News column by Bill Marler, Dec 19, 2026",
+    "contested": true,
+    "contestNote": "Il s'agit du chiffre de Bill Marler, avocat spécialisé en sécurité alimentaire, et non d'un chiffre publié par les CDC. Il correspond au total de la saison moins les foyers liés à la laitue et au persil.",
+    "delta": "+1,584",
     "deltaDetail": {
-      "value": -1137,
-      "direction": "down",
-      "period": "7d"
+      "value": 1584,
+      "direction": "up",
+      "period": "since Sep 15"
     },
-    "deltaNote": "en baisse par rapport à 8 137 la semaine précédente, 1 137 cas ayant été reclassés grâce à des entretiens avec les patients terminés ; seuls 312 font l'objet d'un dossier d'enquête ouvert de la FDA",
-    "trend": "down",
-    "lastUpdated": "2026-09-15T00:00:00Z"
+    "deltaNote": "contre 7 000 à la mi-septembre, quand le total de la saison était plus faible",
+    "trend": "up",
+    "lastUpdated": "2026-12-29",
+    "sourceUrl": "https://www.foodsafetynews.com/2026/12/publishers-platform-the-2026-food-safety-naughty-and-nice-list-santa-checks-it-twice-and-publishes-the-names-fda-take-notes/"
   },
   {
     "id": "kpi-total-reported-combined",
@@ -52,7 +43,7 @@
     "color": "red",
     "source": "CDC",
     "contested": true,
-    "contestNote": "Combine les chiffres nationaux du CDC du 8 sept. : 19 595 cas confirmés en laboratoire, 9 355 cas supplémentaires confirmés en laboratoire en attente de classification national/international (en forte hausse par rapport à 3 491 le 1er sept.) et 6 149 autres cas non confirmés en laboratoire/en attente d'entretien ; distinct du décompte plus restreint de l'épidémie multi-États de 11 458. Le CDC a restructuré ses catégories de données de cas entre les mises à jour du 1er et du 8 sept., de sorte que ce total n'est pas directement comparable au chiffre précédent de 31 950 — une grande partie du déplacement apparent reflète des cas passant entre les catégories « classification en attente » et « entretien en attente », et non un véritable changement du rythme de croissance. Le décompte indépendant par État de l'avocat spécialisé en sécurité alimentaire Bill Marler s'établissait à environ 33 525 au 4 sept., alors que le CDC a dit le 4 sept. qu'il réduisait la fréquence de ses mises à jour et que seuls 13 des 41 États ayant jamais publié des données de cas maintiennent encore une page publique.",
+    "contestNote": "Additionne 19 595 cas domestiques confirmés en laboratoire, 9 355 confirmés mais pas encore classés comme domestiques ou internationaux, et 6 149 en attente. Le seul foyer multiétatique en compte 11 458. Les CDC ont changé leurs catégories le 8 septembre, les totaux antérieurs ne sont donc pas comparables.",
     "delta": "n/a",
     "deltaNote": "Le CDC a modifié sa ventilation des catégories de cas entre le 1er et le 8 sept. ; comparaison non équivalente avec le chiffre précédent de 31 950",
     "trend": "up",
@@ -72,10 +63,10 @@
   },
   {
     "id": "kpi-multistate-outbreak-cases",
-    "label": "Cas de l'épidémie multi-États (laitue Taylor Farms) — épidémie close",
+    "label": "Cas du foyer multiétatique (laitue Taylor Farms)",
     "value": "12,883",
     "color": "amber",
-    "source": "CDC",
+    "source": "CDC via Food Safety Magazine, Sep 11, 2026",
     "contested": true,
     "contestNote": "Le propre tableau de bord de l'État du Michigan a fait état séparément de 14 277 cas cumulés au 20 août selon une méthode de comptage plus large. Le CDC et la FDA ont déclaré cette épidémie multi-États précise terminée le 11 sept. 2026, bien que le total de la surveillance sur l'ensemble de la saison (indicateur distinct) se poursuive.",
     "delta": "+1,425",
@@ -86,14 +77,15 @@
     },
     "deltaNote": "depuis le 27 août (11 458) ; épidémie déclarée terminée le 11 sept. dans 21 États, décompte final de 12 883",
     "trend": "stable",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-12-29",
+    "sourceUrl": "https://www.food-safety.com/articles/11818-cyclospora-outbreak-linked-to-taylor-farms-lettuce-ends-with-nearly-13-000-illnesses-two-deaths"
   },
   {
     "id": "kpi-hospitalizations",
     "label": "Hospitalisations (épidémie multi-États) — épidémie close",
     "value": "570",
     "color": "amber",
-    "source": "CDC",
+    "source": "CDC via Food Safety Magazine, Sep 11, 2026",
     "contested": false,
     "delta": "+75",
     "deltaDetail": {
@@ -103,7 +95,8 @@
     },
     "deltaNote": "depuis le 27 août (495) ; chiffre final lors de la déclaration de fin d'épidémie le 11 sept.",
     "trend": "stable",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-12-29",
+    "sourceUrl": "https://www.food-safety.com/articles/11818-cyclospora-outbreak-linked-to-taylor-farms-lettuce-ends-with-nearly-13-000-illnesses-two-deaths"
   },
   {
     "id": "kpi-deaths",
@@ -112,17 +105,17 @@
     "color": "red",
     "source": "Michigan Department of Health and Human Services",
     "contested": false,
-    "delta": "0",
     "deltaNote": "inchangé depuis le premier signalement le 3 août",
     "trend": "stable",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-12-29",
+    "sourceUrl": "https://www.michigan.gov/mdhhs/keep-mi-healthy/infectious-diseases/infectious-disease-outbreaks/"
   },
   {
     "id": "kpi-states-affected-outbreak",
     "label": "États de l'épidémie multi-États — final",
     "value": "21",
     "color": "amber",
-    "source": "CDC",
+    "source": "CDC via Food Safety Magazine, Sep 11, 2026",
     "contested": false,
     "delta": "+1",
     "deltaDetail": {
@@ -132,8 +125,9 @@
     },
     "deltaNote": "en hausse par rapport à 20 États depuis le 27 août ; décompte final lors de la déclaration de fin d'épidémie le 11 sept.",
     "trend": "stable",
-    "lastUpdated": "2026-12-19",
-    "static": true
+    "lastUpdated": "2026-12-29",
+    "static": true,
+    "sourceUrl": "https://www.food-safety.com/articles/11818-cyclospora-outbreak-linked-to-taylor-farms-lettuce-ends-with-nearly-13-000-illnesses-two-deaths"
   },
   {
     "id": "kpi-states-surveillance-wide",
@@ -145,29 +139,42 @@
     "delta": "+1",
     "deltaNote": "contre 48 États au 25 août ; désormais 49 États plus le district de Columbia",
     "trend": "up",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-12-29",
+    "sourceUrl": "https://www.cdc.gov/cyclosporiasis/cases/index.html"
   },
   {
     "id": "kpi-recall-distribution-states",
-    "label": "États ayant reçu de la laitue rappelée",
-    "value": "40",
+    "label": "États et territoires susceptibles d'avoir reçu de la laitue rappelée",
+    "value": "39",
     "color": "blue",
-    "source": "FDA",
+    "source": "FDA outbreak page, current as of Oct 2, 2026",
     "contested": false,
-    "delta": "+9",
-    "deltaNote": "La FDA a discrètement élargi sa liste de distribution le 13 août pour y ajouter CA, DC, DE, ND, PR, RI, SD, VT et WA ; signalé par des organismes de surveillance le 23 août",
-    "lastUpdated": "2026-08-23T00:00:00Z"
+    "delta": "-1",
+    "deltaDetail": {
+      "value": -1,
+      "direction": "down",
+      "period": "since Aug 23"
+    },
+    "deltaNote": "31 États avec distribution confirmée, plus Washington D.C., Porto Rico et six autres États qu'elle a pu atteindre",
+    "trend": "stable",
+    "lastUpdated": "2026-12-25"
   },
   {
     "id": "kpi-fda-active-investigations",
     "label": "Enquêtes actives de la FDA sur Cyclospora (tableau des épidémies)",
-    "value": "7",
+    "value": "0",
     "color": "amber",
-    "source": "FDA / Food Safety News",
+    "source": "FDA outbreak investigations table, read Dec 25, 2026",
     "contested": false,
-    "delta": "+1",
-    "deltaNote": "en hausse par rapport aux 6 enquêtes notées le 30 juil. ; le nombre cumulé de cas des sept enquêtes atteint 11 739 au 3 sept., dont 11 458 pour l'épidémie liée à la laitue de Taylor Farms",
-    "trend": "up",
-    "lastUpdated": "2026-09-03T00:00:00Z"
+    "delta": "-7",
+    "deltaDetail": {
+      "value": -7,
+      "direction": "down",
+      "period": "since Sep 3"
+    },
+    "deltaNote": "toutes les entrées Cyclospora du tableau sont désormais indiquées comme closes",
+    "trend": "down",
+    "lastUpdated": "2026-12-29",
+    "sourceUrl": "https://www.fda.gov/food/outbreaks-foodborne-illness/investigations-foodborne-illness-outbreaks"
   }
 ]

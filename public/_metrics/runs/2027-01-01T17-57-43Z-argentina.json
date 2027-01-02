@@ -1,0 +1,33 @@
+{
+  "timestamp": "2027-01-01T17:57:43Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "argentina"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://www.infobae.com/america/agencias/2027/01/01/ataque-informatico-obliga-a-bloquear-tarjetas-de-credito-en-argentina/",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}

@@ -1,5 +1,98 @@
 [
   {
+    "date": "2027-01-01",
+    "title": "USMCA Trade Rupture Tracker Update — Jan 1, 2027",
+    "summary": "The 35% US tariff on Canadian cars and core auto parts takes effect within a week of a Commerce Department notice. Ontario Premier Doug Ford urged a matching tariff on US vehicles. A separate 15% tariff on refined copper, of which Canada is a main US supplier, applies from January 1.",
+    "sectionsUpdated": [
+      "events",
+      "map-points",
+      "meta",
+      "upcoming",
+      "coverage"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2027-01-01T14:11:31Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
+    "date": "2027-01-01",
+    "title": "Breaking: President Trump raised US tariffs on Canadian cars and auto parts from 25% to 35%, reported on 2026-12-31.",
+    "summary": "President Trump raised US tariffs on Canadian cars and auto parts from 25% to 35%, reported on 2026-12-31.",
+    "summaryEs": "El presidente Trump subió de 25% a 35% los aranceles de Estados Unidos a los autos y autopartes de Canadá, según se informó el 31 de diciembre de 2026.",
+    "sectionsUpdated": [
+      "events",
+      "meta"
+    ],
+    "source": "breaking",
+    "eventIds": [
+      "us-50pct-canada-auto-tariff-set-for-jan-1-dec-31"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2027-01-01T04:58:20.334Z",
+      "pipeline": "hourly-scan"
+    }
+  },
+  {
+    "date": "2026-12-31",
+    "title": "Breaking: New US tariffs on Canada's auto industry, including 50% duties on Canadian auto and steel goods, are due to take effect on 1 January.",
+    "summary": "New US tariffs on Canada's auto industry, including 50% duties on Canadian auto and steel goods, are due to take effect on 1 January.",
+    "summaryEs": "Los nuevos aranceles de Estados Unidos a la industria automotriz de Canadá, que incluyen gravámenes de 50% a los autos y productos de acero canadienses, están por entrar en vigor el 1 de enero.",
+    "sectionsUpdated": [
+      "events",
+      "meta"
+    ],
+    "source": "breaking",
+    "eventIds": [
+      "us-50pct-canada-auto-tariff-set-for-jan-1-dec-31"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-31T20:57:29.716Z",
+      "pipeline": "hourly-scan"
+    }
+  },
+  {
+    "date": "2026-12-30",
+    "title": "Correction: Trump's remark that he does not care about updating USMCA dates from July 28, 2026",
+    "summary": "Trump's remark that he did not care about updating USMCA, circulated on December 30, was made to Fox News on July 28, 2026, not in late December.",
+    "summaryEs": "La frase de Trump de que no le importaba actualizar el T-MEC, que circuló el 30 de diciembre, la dijo a Fox News el 28 de julio de 2026, no a fines de diciembre.",
+    "sectionsUpdated": [
+      "events",
+      "meta"
+    ],
+    "source": "breaking",
+    "eventIds": [
+      "trump-says-does-not-care-about-usmca-dec-30"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-30T17:27:33.110Z",
+      "pipeline": "hourly-scan"
+    }
+  },
+  {
+    "date": "2026-12-28",
+    "title": "USMCA Trade Rupture Tracker Update — Dec 28, 2026",
+    "summary": "Four days before the January 1 date, Trump had issued no order raising tariffs on Canadian cars and parts to 50% (CNBC). Canada's economy grew 0.2% in October, with a 0.1% decline estimated for November (Statistics Canada). An Ipsos poll found 55% of Canadians would wait until Trump leaves office before negotiating a new trade deal.",
+    "sectionsUpdated": [
+      "events",
+      "meta"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-28T14:20:42Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
     "date": "2026-12-24",
     "title": "USMCA Trade Rupture Tracker Update — Dec 24, 2026",
     "summary": "Carney told CBC on Dec 18 that Canada and the US are \"almost there, but not there yet\" on a tariff deal and expects to keep working over the holidays. The threatened Jan. 1 rise in US tariffs on Canadian cars and parts to 50% remains pending.",
@@ -11,6 +104,20 @@
       "model": "claude",
       "generatedAt": "2026-12-24T14:26:32Z",
       "pipeline": "update-data"
+    }
+  },
+  {
+    "date": "2026-12-23",
+    "title": "USMCA Trade Rupture Tracker Update — Wed Dec 23, 2026",
+    "summary": "Statistics Canada said real gross domestic product (GDP) rose 0.2% in October, after a 0.3% contraction in September. An Ipsos poll for Global News, released December 23, found that 55% of Canadians think Canada should wait until President Donald Trump leaves office before negotiating a new trade deal.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-28T14:41:22.584Z",
+      "pipeline": "ensure-digests"
     }
   },
   {
@@ -513,5 +620,19 @@
       "claims",
       "political"
     ]
+  },
+  {
+    "date": "2026-07-28",
+    "title": "USMCA Trade Rupture Tracker Update — Tue Jul 28, 2026",
+    "summary": "President Donald Trump told Fox News he did not care about updating the United States-Mexico-Canada Agreement and would \"rather be independent\".",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2027-01-01T14:47:58.417Z",
+      "pipeline": "ensure-digests"
+    }
   }
 ]

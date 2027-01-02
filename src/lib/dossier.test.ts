@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import {
-  reverseGeocode, countryFacts, trackersForCountry, eventsNear, buildDossier, withIndex, haversineKm, geocodeKey,
+  dossierTitle, reverseGeocode, countryFacts, trackersForCountry, eventsNear, buildDossier, withIndex, haversineKm, geocodeKey,
   parseNominatim, parseWikidataFacts, parseWikipediaSummary, wikipediaTitle, wikipediaExtract, countryFactsQuery,
   _internal, NOMINATIM_URL, WIKIDATA_SPARQL_URL, WIKIPEDIA_SUMMARY_URL, nearbyHref, NEARBY_ZOOM,
 } from './dossier';
@@ -246,4 +246,11 @@ describe('nearbyHref (audit round 3, web #3)', () => {
     const url = new URL(nearbyHref({ ...point, date: 'Nov 2026' }, '/'), 'https://watchboard.dev');
     expect(url.searchParams.has('date')).toBe(false);
   });
+});
+
+it('dossierTitle names the country in the language of the page, and the city as the map calls it', () => {
+  const place = { countryCode: 'UA', country: 'Ukraine', state: null, city: 'Kyiv', displayName: null };
+  expect(dossierTitle({ place, facts: null }, 'es')).toBe('Ucrania · Kyiv');
+  expect(dossierTitle({ place: { ...place, city: null }, facts: null }, 'en')).toBe('Ukraine');
+  expect(dossierTitle(null, 'fr')).toBeUndefined();
 });

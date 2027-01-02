@@ -1,0 +1,44 @@
+{
+  "timestamp": "2026-12-30T04:27:01Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "united-states"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/30/aje-onl-nf_rubio-holding-talks-with-cuba-after-us-strikes-291226?traffic_source=rss",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://bsky.app/profile/bloomberg.com/post/3n5u2bagpom2p",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNUDdXdGdMaXNHTVRBbFdUcUJxbEFWZkJTZDBhWEFoRGxPa0l3aHM1SkVFNVR5SEZYOG55SDZvV3ZsRmVPR1p5Rjh4dlRKSkZnTDFSMGhuaVpEUm40NDRCdlZuSm5mekdvdE9UT0Q1dVo2MlJQbFQxMnRxbkhLeDdaNkJ2VG9PbjkwM2dmNWtocW5VOEROS25IRGR5WHNqYjJXOF94MExzbFRMTHZyVTNSVk5iMA?oc=5",
+      "kind": "aggregator",
+      "ok": true
+    }
+  ]
+}

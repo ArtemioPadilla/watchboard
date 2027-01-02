@@ -194,7 +194,9 @@ export const OFFICIAL_HOSTS: readonly string[] = [
   'gdacs.org', // Global Disaster Alert and Coordination System: UN OCHA and the European Commission
   // Parliaments, courts, election and investigation bodies on generic domains
   'parliament.uk', 'government.se', 'electoralcommission.org.uk', 'senado.cl',
-  'prosecutionservice.nl', 'onderzoeksraad.nl', 'auswaertiges-amt.de', 'pancanal.com',
+  'prosecutionservice.nl', 'onderzoeksraad.nl', 'government.nl',
+  'cverdad.org.pe', // Peru's Truth and Reconciliation Commission, set up by the state
+  'auswaertiges-amt.de', 'pancanal.com',
   'dvidshub.net', // US military's own media distribution
   // Central banks and statistics offices outside the suffix rules
   'bankofengland.co.uk', 'banxico.org.mx', 'boj.or.jp', 'bankofcanada.ca', 'snb.ch',
@@ -212,17 +214,21 @@ export const OFFICIAL_HOSTS: readonly string[] = [
 ];
 
 /**
- * Primary research and issuers' own releases: a peer-reviewed paper is the
- * primary record of its finding, and a release on a wire service is the
- * issuer's own words.
+ * Primary research: a peer-reviewed paper is the primary record of its finding.
  */
 export const PRIMARY_PUBLICATION_HOSTS: readonly string[] = [
   'nature.com', 'science.org', 'nejm.org', 'thelancet.com', 'cell.com', 'bmj.com',
   'jamanetwork.com', 'pnas.org', 'doi.org',
-  'prnewswire.com', 'globenewswire.com', 'businesswire.com',
 ];
 
-/** Subdomains a company uses for its own releases: primary for its own announcements. */
+/**
+ * Where an issuer publishes its own releases. Until 2026-12-31 they were tier
+ * 1, "official", which readers are told means governments, courts and the UN:
+ * a company on its own trial or record is one side of the story, tier 3.
+ */
+export const RELEASE_HOSTS: readonly string[] = ['prnewswire.com', 'globenewswire.com', 'businesswire.com'];
+
+/** Subdomains a company uses for its own releases. */
 export const ISSUER_SUBDOMAINS = /^(ir|investor|investors|newsroom|press|pressroom)\./;
 
 /**
@@ -496,6 +502,7 @@ export const MAJOR_OUTLETS: readonly MajorOutlet[] = [
   { name: 'SpaceNews', hosts: ['spacenews.com'], aliases: ['spacenews', 'space news'] },
   { name: 'BNO News', hosts: ['bnonews.com'], aliases: ['bno news', 'bno'] },
   { name: 'The Intercept', hosts: ['theintercept.com'], aliases: ['the intercept'] },
+  { name: 'Billboard', hosts: ['billboard.com'], aliases: ['billboard'] },
   { name: 'Spaceflight Now', hosts: ['spaceflightnow.com'], aliases: ['spaceflight now'] },
   { name: 'SBS News (Australia)', hosts: ['sbs.com.au'], aliases: ['sbs news'] },
   { name: 'The Sydney Morning Herald', hosts: ['smh.com.au'], aliases: ['sydney morning herald', 'the sydney morning herald'] },
@@ -540,8 +547,12 @@ export function isOfficialHost(host: string): boolean {
   if (inList(host, OFFICIAL_EXCEPTIONS)) return false;
   if (inList(host, OFFICIAL_HOSTS) || inList(host, PRIMARY_PUBLICATION_HOSTS)) return true;
   if (OFFICIAL_HOST_SUFFIXES.some((s) => host.endsWith(s) || host === s.slice(1))) return true;
-  if (OFFICIAL_SECOND_LEVEL.test(host)) return true;
-  return ISSUER_SUBDOMAINS.test(host);
+  return OFFICIAL_SECOND_LEVEL.test(host);
+}
+
+/** A company's or organisation's own release, on its newsroom or a release wire. */
+export function isReleaseHost(host: string): boolean {
+  return inList(host, RELEASE_HOSTS) || (ISSUER_SUBDOMAINS.test(host) && !isOfficialHost(host));
 }
 
 export function isAggregatorHost(host: string): boolean {
@@ -643,6 +654,7 @@ export function classifySource(source: { name?: unknown; url?: unknown }): Sourc
     if (isOfficialHost(host)) return rule('official', 1, host, 'host', `${host} is on the official allowlist`);
     const outlet = majorOutletForHost(host);
     if (outlet) return rule('major-outlet', 2, host, 'host', `${outlet.name} is a news outlet: tier 2, never tier 1`);
+    if (isReleaseHost(host)) return rule('institutional', 3, host, 'host', `${host} carries the issuer's own release: tier 3, whoever issues it`);
     if (inList(host, INSTITUTIONAL_HOSTS)) return rule('institutional', 3, host, 'host', `${host} is institutional: tier 3`);
     return rule('unknown', 3, host, 'host', `${host} is not a listed outlet or official domain: tier 3 at best`);
   }

@@ -200,13 +200,34 @@ export function mutualRelatedPairs(declared: Map<string, Iterable<string>>): Set
   return out;
 }
 
+/** The names of a title: its capitalised words, "Russian-made" as "Russian", "S-400" whole. */
+const namesIn = (title: string): Set<string> => new Set((title.match(/[\p{Lu}][\p{L}’']*(?:-\d+)?/gu) ?? []).filter((w) => !/^(?:The|A|An|In|Of|On|At|As|To|After|With)$/.test(w)));
+const figuresIn = (title: string): Set<string> => new Set((title.match(/(?<![\p{L}\d-])\d[\d.,]*/gu) ?? []).map((n) => n.replace(/[.,]/g, '')));
+const shared = (a: Set<string>, b: Set<string>): number => [...a].filter((x) => b.has(x)).length;
+
 /**
- * Pairs of events of two mutually related trackers whose titles meet rule 1
- * within TITLE_ONLY_MAX_DAYS, that share no article (an article pair is
- * already a candidate: `existing`).
+ * May two topics nobody declared related be joined by their titles? Of one
+ * day, and nearly the same words; or many of them, with two names in common,
+ * no figure of one against another of the other, and one thing told in each.
+ * "Türkiye says its S-400 systems have left the country" stood twice, in
+ * Turkey and in NATO (1 Jan 2027). Read by hand over the whole corpus, 42 of
+ * 45 pairs of the first kind tell one fact and 20 of 21 of the second; with
+ * words alone the second took a toll in Gaza for one in Paraguay.
+ */
+export function oneFactByTitle(a: string, b: string, overlap: number, common: number): boolean {
+  if (overlap >= 0.75 && common >= 4) return true;
+  if (overlap < 0.6 || common < 5 || /[;—]/.test(a + b)) return false;
+  const [na, nb] = [figuresIn(a), figuresIn(b)];
+  if (na.size && nb.size && !shared(na, nb)) return false;
+  return shared(namesIn(a), namesIn(b)) >= 2;
+}
+
+/**
+ * Pairs that share no article (an article pair is already a candidate:
+ * `existing`): of two mutually related trackers, titles that meet rule 1
+ * within TITLE_ONLY_MAX_DAYS; of any two, `oneFactByTitle`.
  */
 export function titleOnlyPairs(events: HpEvent[], related: Set<string>, existing: PairSignals[] = []): PairSignals[] {
-  if (related.size === 0) return [];
   const have = new Set(existing.map((p) => `${p.a}|${p.b}`));
   const byTracker = new Map<string, HpEvent[]>();
   for (const e of events) {
@@ -240,6 +261,24 @@ export function titleOnlyPairs(events: HpEvent[], related: Set<string>, existing
           out.push({ a: ka, b: kb, articles: [], titleOnly: true, days: Math.abs(off), overlap, common, sharedTitleEntities: (b.titleEntities ?? []).filter((id) => ea.has(id)).sort() });
         }
       }
+    }
+  }
+  const byDate = new Map<string, HpEvent[]>();
+  // A whole day: "Jul 2026" says nothing of two facts being one.
+  for (const e of events) if (e.date?.length === 10) byDate.set(e.date, [...(byDate.get(e.date) ?? []), e]);
+  for (const day of byDate.values()) {
+    for (let x = 0; x < day.length; x++) for (let y = x + 1; y < day.length; y++) {
+      const [a, b] = [day[x], day[y]];
+      if (a.tracker === b.tracker) continue;
+      const [ka, kb] = [keyOf(a), keyOf(b)].sort();
+      if (have.has(`${ka}|${kb}`)) continue;
+      const overlap = Math.round(titleOverlap(a.title, b.title) * 100) / 100;
+      if (overlap < 0.6) continue;
+      const common = commonWords(a.title, b.title);
+      if (!oneFactByTitle(a.title, b.title, overlap, common)) continue;
+      have.add(`${ka}|${kb}`);
+      const ea = new Set(a.titleEntities ?? []);
+      out.push({ a: ka, b: kb, articles: [], titleOnly: true, days: 0, overlap, common, sharedTitleEntities: (b.titleEntities ?? []).filter((id) => ea.has(id)).sort() });
     }
   }
   return out;

@@ -1,4 +1,6 @@
 name: Hourly Breaking News Scan
+# heavy-dispatch.ts tells an express run from the others by this title.
+run-name: Hourly Breaking News Scan${{ inputs.reason == 'express' && ' (express)' || '' }}
 
 # Triggers (docs/adr/0004-scan-pipeline.md). The light scan (light-scan.yml,
 # every 15 min) dispatches this workflow with reason=high|pending when its
@@ -13,9 +15,9 @@ on:
   workflow_dispatch:
     inputs:
       reason:
-        description: 'manual runs unconditionally; high/pending are what the light scan sends, and skip inside the minimum interval'
+        description: 'manual runs unconditionally; high/pending are what the light scan sends, and skip inside the minimum interval; express writes one big story, without triage'
         type: choice
-        options: [manual, high, pending]
+        options: [manual, high, pending, express]
         default: manual
 
 # One heavy run at a time, never cancelled: a cancelled run may have triaged
@@ -30,6 +32,12 @@ concurrency:
 # used to inherit actions: write and issues: write from here.
 permissions:
   contents: read
+
+# The sessions here get everything they need in their prompt. CLAUDE.md is for
+# whoever edits the code: it was 90,000 tokens in each one, read again at every
+# turn (tests/ci/claude-md-off.test.ts).
+env:
+  CLAUDE_CODE_DISABLE_CLAUDE_MDS: '1'
 
 jobs:
   # Minimum interval between heavy scans, whoever triggers them. Reads
@@ -65,6 +73,7 @@ jobs:
         env:
           EVENT_NAME: ${{ github.event_name }}
           DISPATCH_REASON: ${{ inputs.reason }}
+          SAVINGS_MODE: ${{ vars.SAVINGS_MODE }}
         run: npx tsx scripts/ci/heavy-dispatch.ts guard
 
   scan:
@@ -116,8 +125,17 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: npx tsx scripts/ci/state-branch.ts pull light-scan hourly-scan
 
+      # A story five major outlets tell (heavy-dispatch.ts): the plan is made by
+      # rule, for one topic. No poll and no triage session, so everything below
+      # that asks for `has_candidates` is skipped, and lastHeavyScan stays.
+      - name: Plan the express story
+        id: express
+        if: inputs.reason == 'express'
+        run: npx tsx scripts/ci/express-plan.ts
+
       - name: Poll news sources
         id: poll
+        if: inputs.reason != 'express'
         run: |
           npx tsx scripts/hourly-scan.ts
           if [ -f /tmp/hourly-candidates.json ]; then
@@ -285,6 +303,8 @@ jobs:
           DECIDER_MODEL: ${{ steps.decider.outputs.model }}
           DECIDER_REVISION: ${{ steps.decider.outputs.revision }}
           DECIDER_SERVE_OUTCOME: ${{ steps.decider.outcome }}
+          # 'true': the server is up but too slow, so nobody is asked.
+          DECIDER_SLOW: ${{ steps.decider.outputs.slow }}
         run: npx tsx scripts/decider/prefilter.ts /tmp/hourly-candidates.json
 
       # The triage agent reads raw headlines and may write only under /tmp (its
@@ -339,7 +359,7 @@ jobs:
           # flags go first so nothing the action appends can be swallowed as
           # another tool or directory.
           claude_args: >-
-            --allowedTools "Read,Edit(//tmp/hourly-action-plan.json)" --add-dir /tmp
+            --allowedTools "Read,Edit(//tmp/hourly-action-plan.json)" --disallowedTools "Read(//proc/**)" --add-dir /tmp
             --max-turns 20 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-6' }}
           show_full_output: false
           prompt: |
@@ -349,7 +369,7 @@ jobs:
             WORK IT YOURSELF: you have Read and Write only. Do not start sub-agents (Task/Agent) or background tasks, and do not stop to "wait" for anything: when you stop, the run ends and nothing resumes.
 
             STEP 1 — read in parallel:
-            - /tmp/hourly-candidates.json — array of {title, source, matchedTracker, alsoTrackers?, feedOrigin, url, timestamp}. `timestamp` is the feed's publication time. `matchedTracker` is only a keyword guess; `alsoTrackers`, when present, lists other trackers that follow a person, group or place the headline names.
+            - /tmp/hourly-candidates.json — array of {title, source, matchedTracker, alsoTrackers?, feedOrigin, url, timestamp, wide?}. `timestamp` is the feed's publication time. `matchedTracker` is only a keyword guess; `alsoTrackers`, when present, lists other trackers that follow a person, group or place the headline names. `wide`, when present, marks a big story that no keyword matched: how many `outlets` tell it and other `headlines` of it. It often does belong to a tracker the keywords missed (a stampede in Nigeria, missiles on Kyiv): look for one first.
             - /tmp/hourly-context.json — {trackerSlug: [titles of events filed in the last 3 days]}
             - /tmp/hourly-context-urls.json — {trackerSlug: [source URLs those events cite]}
             - /tmp/tracker-catalog.json — every tracker: {slug, name, description, status, temporal, domain, region}
@@ -362,7 +382,8 @@ jobs:
 
             STEP 2 — for EACH candidate decide exactly one of:
             - "update" — a significant NEW development for an existing tracker whose status is "active". Choose the best slug from the catalog by its name and description, not just matchedTracker.
-            - "new_tracker" — a major story that no tracker in the catalog covers (check active and archived ones first). Needs suggestedSlug, suggestedDomain, suggestedRegion, suggestedName.
+            - "update" of "other-news" — news that no other active tracker covers and that a reader who follows the world would expect to find today: many deaths, a decision that affects millions, a company or a public figure known in many countries, science, a world-famous person's death. Use it for `wide` candidates and for any other of that weight. Never for local crime, sport results, celebrity private life, reviews, trailers, weather with no deaths, or a politician's remark: discard those however many outlets tell them. When the story also deserves a tracker of its own, decide "new_tracker" for it and list it under "other-news" in `updates` as well: a proposal waits for a person, the news should not.
+            - "new_tracker" — a major story that no tracker in the catalog covers (check active and archived ones first; "other-news" does not count as covering it) and that will go on for weeks. Needs suggestedSlug, suggestedDomain, suggestedRegion, suggestedName.
             - "discard" — opinion, analysis, explainer, feature, minor, duplicate, or OLD.
 
             DUPLICATE: discard when the candidate's URL is in hourly-context-urls.json, or when the same incident (same actors, place and action, in any wording) is already among that tracker's titles in hourly-context.json.
@@ -469,15 +490,20 @@ jobs:
 
       - name: Parse triage results
         id: triage
-        if: steps.poll.outputs.has_candidates == 'true'
+        if: steps.poll.outputs.has_candidates == 'true' || steps.express.outputs.found == 'true'
         # Every slug in the plan comes from a model that read untrusted feed
         # content. parse-triage-plan.ts drops any that is not lowercase
         # kebab-case (S-01: `a";id;"` used to reach shell via ${{ }}), any
         # update for a tracker that does not exist, and any new_tracker that
-        # would overwrite one that does.
+        # would overwrite one that does. In savings mode a topic few people
+        # read gets one session a day; what waits is kept in heavy-state.json.
+        env:
+          SAVINGS_MODE: ${{ vars.SAVINGS_MODE }}
         run: |
           if [ -f /tmp/hourly-action-plan.json ]; then
-            npx tsx scripts/ci/parse-triage-plan.ts /tmp/hourly-action-plan.json /tmp/triage-plan.json
+            npx tsx scripts/ci/parse-triage-plan.ts /tmp/hourly-action-plan.json /tmp/triage-plan.json \
+              --state public/_hourly/heavy-state.json --candidates /tmp/hourly-candidates.json \
+              --queue public/_hourly/pending-candidates.json
           else
             echo "has_actions=false" >> "$GITHUB_OUTPUT"
             echo "plan_json=[]" >> "$GITHUB_OUTPUT"
@@ -486,7 +512,7 @@ jobs:
 
       - name: Record triage decisions
         id: triage-log
-        if: steps.poll.outputs.has_candidates == 'true'
+        if: steps.poll.outputs.has_candidates == 'true' || steps.express.outputs.found == 'true'
         # One audit entry per candidate (update / new_tracker / discard, with
         # scanType 'heavy') in public/_hourly/heavy-triage.json; the light scan
         # folds it into triage-log.json (src/lib/triage-log.ts explains why
@@ -810,6 +836,8 @@ jobs:
           # The fixed event-type vocabulary (scripts/prompts/event-types.ts).
           npx tsx scripts/prompts/event-types.ts > /tmp/event-types.txt && bash scripts/ci/set-output-file.sh event_types /tmp/event-types.txt
           npx tsx scripts/prompts/why-it-matters.ts > /tmp/why.txt && bash scripts/ci/set-output-file.sh why /tmp/why.txt
+          # What it wrote, in Spanish too (scripts/prompts/spanish-event.ts).
+          npx tsx scripts/prompts/spanish-event.ts > /tmp/spanish.txt && bash scripts/ci/set-output-file.sh spanish /tmp/spanish.txt
           # Dates ahead: the rows there are and the rules (scripts/prompts/upcoming.ts).
           npx tsx scripts/prompts/upcoming.ts --slug "$TRACKER" > /tmp/upcoming.txt && bash scripts/ci/set-output-file.sh upcoming /tmp/upcoming.txt
 
@@ -899,9 +927,9 @@ jobs:
           # data/ only; the slug is the one "Check tracker slug" and the
           # snapshot above validated.
           claude_args: >-
-            --allowedTools "Read,Edit(/trackers/${{ matrix.entry.tracker }}/data/**/*.json),Glob,Grep,WebFetch"
+            --allowedTools "Read,Edit(/trackers/${{ matrix.entry.tracker }}/data/**/*.json),Glob,Grep,WebFetch" --disallowedTools "Read(//proc/**)"
             --max-turns 20 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-6' }}
-            --json-schema '{"type":"object","properties":{"eventIds":{"type":"array","items":{"type":"string"}},"sections":{"type":"array","items":{"type":"string","enum":["events","map-points","map-lines","kpis","meta","casualties","econ","claims","political","strike-targets","retaliation","assets","timeline"]}},"skipReason":{"type":"string"},"summaryEs":{"type":"string"},"statements":{"type":"array","items":{"type":"object","properties":{"property":{"type":"string","enum":["headOfState","headOfGovernment","policyRate"]},"subject":{"type":"string"},"value":{"type":"string"},"validFrom":{"type":"string"},"eventId":{"type":"string"}},"required":["property","subject","value","validFrom","eventId"]}}},"required":["eventIds","sections"]}'
+            --json-schema '{"type":"object","properties":{"eventIds":{"type":"array","items":{"type":"string"}},"sections":{"type":"array","items":{"type":"string","enum":["events","map-points","map-lines","kpis","meta","casualties","econ","claims","political","strike-targets","retaliation","assets","timeline"]}},"skipReason":{"type":"string"},"summaryEs":{"type":"string"},"spanish":{"type":"array","items":{"type":"object","properties":{"id":{"type":"string"},"title":{"type":"string"},"detail":{"type":"string"},"whyItMatters":{"type":"string"}},"required":["id"]}},"statements":{"type":"array","items":{"type":"object","properties":{"property":{"type":"string","enum":["headOfState","headOfGovernment","policyRate"]},"subject":{"type":"string"},"value":{"type":"string"},"validFrom":{"type":"string"},"eventId":{"type":"string"}},"required":["property","subject","value","validFrom","eventId"]}}},"required":["eventIds","sections"]}'
           prompt: |
             You are updating the Watchboard tracker "${{ matrix.entry.tracker }}" from one breaking-news item.
             Today is ${{ steps.run.outputs.today }} (UTC); now is ${{ steps.run.outputs.now }}.
@@ -965,7 +993,9 @@ jobs:
 
             ${{ steps.ctx.outputs.upcoming }}
 
-            FINALLY: return `eventIds` (the ids of events you created or updated), `sections` (only the files you actually wrote — never one you did not touch) and, when you wrote nothing, `skipReason`. Your reply is validated against a JSON schema.
+            ${{ steps.ctx.outputs.spanish }}
+
+            FINALLY: return `eventIds` (the ids of events you created or updated), `sections` (only the files you actually wrote — never one you did not touch), `spanish` (IN SPANISH above) and, when you wrote nothing, `skipReason`. Your reply is validated against a JSON schema.
             ${{ steps.es.outputs.ask == 'true' && 'When you wrote or updated an event, also return `summaryEs`: the triage item''s summary as ONE sentence in Spanish (Mexican/neutral register, sentence case, the same facts and the same figures, nothing added; "tracker" is "tema"; at most 300 characters). It is published as is in the Spanish channel; a sentence that is not Spanish or adds a figure is discarded.' || '' }}
 
       - name: Confine the update agent's writes
@@ -1053,6 +1083,16 @@ jobs:
           fi
           echo "::error::Agent step $UPDATE_RESULT and wrote nothing in $DATA_DIR — nothing to salvage"
           exit 1
+
+      # Before the steps that may edit the English: the Spanish is filed under
+      # the English as the session left it, and is not used once that changes.
+      - name: Remember the Spanish
+        if: matrix.entry.type == 'update' && steps.update_outcome.outputs.changed != '0'
+        continue-on-error: true
+        env:
+          STRUCTURED_OUTPUT: ${{ steps.update.outputs.structured_output }}
+          EXECUTION_FILE: ${{ steps.update.outputs.execution_file }}
+        run: npx tsx scripts/ci/remember-spanish.ts --tracker "$TRACKER"
 
       - name: Accept happening links
         # ON-07 (owner decision O5: automatic, audited): a `happening` the
@@ -1612,6 +1652,13 @@ jobs:
         continue-on-error: true
         run: npx tsx scripts/dedupe-event-ids.ts --tracker "$TRACKER" || echo "::warning::dedupe-event-ids failed for $TRACKER"
 
+      - name: Check what the deploy checks
+        # deploy.yml refuses more than Zod does (repeated KPI ids, a point off
+        # its place, one figure with two values), and it follows this commit.
+        # Red here costs this update; on main it would stop the whole site.
+        if: matrix.entry.type == 'update' && format('{0}', steps.update_outcome.outputs.changed) != '0'
+        run: npx tsx scripts/ci/hold-broken-trackers.ts data --tracker "$TRACKER" --check-only
+
       - name: Feed the graph
         # Entities, event types and happenings for the events this job wrote,
         # before the commit instead of at the Monday refresh
@@ -1644,6 +1691,9 @@ jobs:
           if [ -d ontology/statements/inbox ]; then git add ontology/statements/inbox; fi
           # What "Feed the graph" wrote for this tracker's events.
           git add -A ontology/event-entities ontology/happenings || true
+          # The Spanish of what it wrote; parallel jobs add to the memory and
+          # resolve-rebase-conflicts.sh joins their entries.
+          git add i18n/memory/es.json
           if git diff --cached --quiet; then
             echo "No changes to commit"
             exit 0

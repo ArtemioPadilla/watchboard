@@ -21,9 +21,9 @@ on:
   workflow_dispatch:
     inputs:
       max_candidates:
-        description: 'Candidates to re-route in this run (about 4 s each on CPU)'
+        description: 'Candidates to re-route in this run (2-4 s each on CPU; the run also stops asking after 30 minutes)'
         required: false
-        default: '150'
+        default: '600'
 
 concurrency:
   group: decider-shadow
@@ -82,12 +82,24 @@ jobs:
       # end in ten minutes of timeouts and a red run ("111 of 111 model calls
       # failed"), or in the job's 45 minutes. On such a runner nothing is
       # downloaded, asked or recorded: lastWindowEnd stays, so the next run
-      # re-routes this window.
+      # starts where the last recorded one ended (shadowWindow, up to 7 days
+      # back). A warm-up limit would not do instead: some runs that
+      # failed or ran out of time on 19-23 Dec 2026 warmed up in 5 to 7 s.
       - name: Stand down on a slow runner
         if: format('{0}', steps.decider.outputs.slow) == 'true'
+        env:
+          CPU: ${{ steps.decider.outputs.cpu }}
+          WARMUP_S: ${{ steps.decider.outputs.warmup-seconds }}
+          PROBE_S: ${{ steps.decider.outputs.probe-seconds }}
         run: |
-          echo "::notice::this runner's CPU is too slow for the decision model; skipping this run, the next one re-routes the same window"
-          echo "Skipped: this runner's CPU has no bf16 instructions, or answered a short request in more than 3 s. The window is re-routed by the next run." >> "$GITHUB_STEP_SUMMARY"
+          if [ -n "$WARMUP_S" ]; then
+            why="warm-up ${WARMUP_S} s, then ${PROBE_S} s for a short request"
+          else
+            why="no bf16 instructions, so the model was not started and there is no warm-up time"
+          fi
+          msg="decider shadow stood down: CPU ${CPU:-unknown} is too slow for the decision model (${why}). Nothing was recorded; the next run starts at the same point."
+          echo "::warning::${msg}"
+          echo "$msg" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Shadow run
         if: format('{0}', steps.decider.outputs.slow) != 'true'
@@ -97,7 +109,7 @@ jobs:
         run: npx tsx scripts/decider-shadow.ts --out "$RUNNER_TEMP/decider-shadow-rows.jsonl"
 
       - name: Upload the run's rows
-        if: always()
+        if: always() && format('{0}', steps.decider.outputs.slow) != 'true'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: decider-shadow-${{ github.run_id }}

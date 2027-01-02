@@ -30,63 +30,67 @@
   {
     "id": "russian-military-casualties",
     "label": "Baixas militares russas estimadas (mortos + feridos)",
-    "value": "~1,698,574",
+    "value": "~1,713,144",
     "color": "amber",
-    "source": "Ukrainian General Staff via La Tercera (as of Dec 21, 2026)",
+    "source": "Ukrainian General Staff via Kyiv Independent (Dec 30, 2026)",
     "contested": true,
-    "contestNote": "O Ministério da Defesa russo não publica números; estimativas russas independentes sugerem 100.000–200.000 mortos; os números do Reino Unido/Ucrânia são maiores. Estado-Maior ucraniano: cerca de 1.686.822 em 14 de dez. de 2026 (+2.711 nessas 24 h). Zelensky (11 de ago.): a Rússia sofreu cerca de 225.500 perdas só em 2026 (131.000 mortos, 93.000 feridos) contra apenas cerca de 221.000 recrutados — as perdas agora superam o recrutamento, alimentando avaliações de uma próxima onda de mobilização. Kyiv Independent: julho de 2026 foi o mês de maiores perdas da Rússia no ano (mais de 42.000). Pesquisa independente da Mediazona/Meduza confirmou mais de 352.000 homens russos de 18 a 59 anos mortos por registros públicos — considerado uma subcontagem significativa. MIVD dos Países Baixos (abril de 2026): cerca de 1,2 milhão de perdas russas permanentes, mais de 500.000 mortos.",
-    "delta": "+1,950 in latest 24h (Dec 21, 2026)",
-    "deltaDetail": {
-      "value": 1950,
-      "direction": "up",
-      "period": "24h"
-    },
+    "contestNote": "Contagem do Estado-Maior da Ucrânia de russos mortos e feridos. A Rússia não publica números; Meduza e Mediazona estimam pelo menos 490.000 russos mortos.",
+    "delta": "+2,144 in the latest 24 hours",
+    "deltaDetail": {"value":2144,"direction":"up","period":"24h"},
     "trend": "up",
-    "lastUpdated": "2026-12-21"
+    "lastUpdated": "2026-12-30",
+    "sourceUrl": "https://kyivindependent.com/general-staff-russia-has-lost-1-713-144-troops-in-ukraine-since-feb-24-2022/"
   },
   {
     "id": "ukrainian-civilian-deaths",
     "label": "Mortes confirmadas de civis ucranianos (ONU)",
-    "value": "17,994+",
+    "value": "18,342+",
     "color": "red",
-    "source": "UN Human Rights Monitoring Mission in Ukraine, since Feb 24, 2022 (UN News / Ukrainska Pravda, Nov 17, 2026)",
+    "source": "UN's DiCarlo to Security Council, via SANA (Dec 2026)",
     "contested": true,
-    "lastUpdated": "2026-12-22T00:00:00Z"
+    "lastUpdated": "2026-12-30",
+    "sourceUrl": "https://sana.sy/en/international/2368557/",
+    "delta": "+348 since the Nov 17 count",
+    "deltaDetail": {"value":348,"direction":"up","period":"since Nov 17, 2026"},
+    "trend": "up",
+    "contestNote": "A ONU diz que o número real provavelmente é bem maior. Seus observadores contaram 3.305 civis mortos de janeiro a novembro de 2026."
   },
   {
     "id": "ukrainians-displaced",
     "label": "Ucranianos deslocados pela guerra",
     "value": "~9.4 million",
     "color": "amber",
-    "source": "IOM Director General Amy Pope via Interfax-Ukraine (Dec 18, 2026)",
+    "source": "IOM Director General Amy Pope via Interfax-Ukraine, Dec 18, 2026",
     "contested": false,
-    "deltaNote": "5,7 M no exterior (última estimativa); 3,7 M deslocados internos",
+    "deltaNote": "Nossa soma: 5,7 milhões no exterior e 3,7 milhões dentro do país",
     "trend": "down",
-    "lastUpdated": "2026-12-21"
+    "lastUpdated": "2026-12-30",
+    "sourceUrl": "https://en.interfax.com.ua/news/interview/1254913.html"
   },
   {
     "id": "western-aid-total",
     "label": "Total da ajuda ocidental à Ucrânia",
-    "value": "$250B+",
+    "value": "€400 billion",
     "color": "blue",
-    "source": "Kiel Institute for World Economy – Ukraine Support Tracker",
+    "source": "PiQ Markets, citing Kiel Ukraine Support Tracker Release 32 (aid allocated to Oct 31, 2026)",
     "contested": true,
-    "contestNote": "Inclui ajuda militar, financeira e humanitária; contribuição dos EUA de cerca de US$ 110 bi (2022-2025); UE combinada com mais de US$ 100 bi",
-    "delta": "+$50B since 2024",
+    "contestNote": "Ajuda militar, financeira e humanitária alocada, não apenas prometida. As maiores fatias são dos EUA (€ 116 bilhões) e das instituições da UE (€ 110 bilhões).",
     "trend": "up",
-    "lastUpdated": "2026-04-25"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://piqmarkets.com/infographics/governments-allocated-400-billion-of-aid-to-ukraine-from-2022-to-2026"
   },
   {
     "id": "ukraine-gdp-recovery",
     "label": "Variação do PIB da Ucrânia em 2023",
-    "value": "+4.8%",
+    "value": "+5.3%",
     "color": "green",
-    "source": "World Bank / IMF",
+    "source": "State Statistics Service of Ukraine via Ukrinform, Mar 28, 2024",
     "contested": false,
     "deltaNote": "Recuperação do colapso de -29% em 2022; a guerra em curso limita o crescimento sustentado",
     "trend": "up",
-    "lastUpdated": "2026-04-25",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://www.ukrinform.net/rubric-economy/3845876-ukraines-gdp-grows-by-53-in-2023-statistics-service.html"
   },
   {
     "id": "reconstruction-cost",
@@ -103,6 +107,7 @@
       "period": "since RDNA4 (Feb 2025)"
     },
     "trend": "up",
-    "lastUpdated": "2026-12-21"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.worldbank.org/en/news/press-release/2026/02/23/updated-ukraine-recovery-and-reconstruction-needs-assessment-released"
   }
 ]

@@ -103,13 +103,13 @@ export function firstSegment(path: string): string | undefined {
 }
 
 /**
- * Routes that exist in every locale: the home page, the map, the search and the tracker dashboards
+ * Routes that exist in every locale: the home page, the map, the topics, the search and the tracker dashboards
  * (`src/pages/{,es/,fr/,pt/}[tracker]/index.astro`). Globe and
  * event pages, briefings and the rest are English-only.
  */
 export function isLocalizedRoute(path: string, localizedSlugs: ReadonlySet<string>): boolean {
   const p = normalizePagePath(path);
-  if (p === '/' || p === '/map/' || p === '/search/') return true;
+  if (p === '/' || p === '/map/' || p === '/topics/' || p === '/search/') return true;
   const m = p.match(/^\/([^/]+)\/$/);
   return !!m && localizedSlugs.has(m[1]);
 }
@@ -142,7 +142,7 @@ export function entityRoute(path: string): { id: string | undefined } | null {
 
 /** First segments of the other pages built in English and Spanish only (each has a file under `src/pages/es/`; a test checks both ways). */
 export const EN_ES_SEGMENTS: ReadonlySet<string> = new Set([
-  'today', 'topics', 'storylines', 'privacy', 'methodology', 'corrections', 'coverage', 'embeds', 'newsletter', 'graph', 'videos', 'about', 'report', 'feeds',
+  'today', 'storylines', 'privacy', 'methodology', 'corrections', 'coverage', 'embeds', 'newsletter', 'graph', 'videos', 'about', 'report', 'feeds', 'metrics',
 ]);
 
 /** The day of a `/today/{day}/` path (the daily edition), or null for any other path. */
@@ -152,7 +152,7 @@ export function editionDay(path: string): string | null {
 }
 
 /**
- * The locales a locale-less route exists in: all four for the home page, the map and
+ * The locales a locale-less route exists in: all four for the home page, the map, the list of topics and
  * the tracker dashboards, English and Spanish for the entity pages, the
  * daily edition and the event pages with a current translation, none
  * (English only, no alternates) for everything else.

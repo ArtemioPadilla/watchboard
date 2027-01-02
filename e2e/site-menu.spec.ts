@@ -54,7 +54,7 @@ test('"More" opens and closes with the keyboard and a press outside, and leads t
   await page.keyboard.press('Enter');
   await expect(panel).toBeVisible();
   await page.keyboard.press('Tab');
-  await expect(panel.locator('a').first()).toBeFocused();
+  await expect(panel.locator('a:visible').first()).toBeFocused();
   await page.keyboard.press('Escape');
   await expect(panel).toBeHidden();
   await expect(more).toBeFocused();
@@ -79,7 +79,7 @@ test.describe('without JavaScript', () => {
   test('"More" still opens, and the page has its footer', async ({ page }) => {
     await page.goto('./es/acerca/');
     await page.getByTestId('menu-more').click();
-    await expect(page.locator('#site-more a[href="/es/graph/"]')).toBeVisible();
+    await expect(page.locator('#site-more a[href="/es/entity/"]')).toBeVisible();
     await expect(page.locator('footer [data-footer-link="report"]')).toHaveAttribute('href', '/es/reportar/');
   });
 });

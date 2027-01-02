@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "pipeline": "nightly",
+  "at": "2027-01-01T14:31:50.535Z",
+  "scope": "nightly",
+  "method": "A proposed happening id is accepted when it names a happening of ontology/happenings/, an id other events already carry, or the id the ingest context gave one event (happeningId of ON-06), and the event shares an article (articleKey; articles cited by more than 6 events are roundups) with one of those events within 2 days: the model is one signal, the shared article the other (plan §6.3). Without a shared article, each title must be told by the other event's text (textAgreement >= 0.4). Rejected otherwise, and when the target already has an event of the same tracker, the span exceeds the window or ontology/happenings/overrides.json rejects the pair. A rejected proposal loses the field. build-happenings.ts confirms the accepted pairs at the weekly refresh.",
+  "decisions": [
+    {"event":"october-7-attack/idf-says-it-killed-nukhba-cell-commander-taha","date":"2026-12-30","title":"IDF says it killed a Nukhba cell commander who took part in the October 7 attack","proposed":"hp_20261230_7e29bf","outcome":"accepted","rule":"candidate-pair","target":"context-id","with":["gaza-war/israeli-attacks-kill-three-gaza-bureij-strike-dec-30"],"articles":["aa.com.tr/en/middle-east/3-palestinians-killed-11-injured-in-israeli-attacks-in-gaza-despite-ceasefire/4176171"],"reason":"same article as gaza-war/israeli-attacks-kill-three-gaza-bureij-strike-dec-30 within 0 days"},
+    {"event":"usmca-trade-rupture/us-15pct-copper-tariff-canada-supplier-dec-30","date":"2026-12-30","title":"Trump sets a 15% tariff on refined copper, of which Canada is a main US supplier","proposed":"hp_20261230_0c7ae1","outcome":"accepted","rule":"candidate-pair","target":"context-id","with":["trump-presidencies/trump-imposes-15pct-refined-copper-tariff-dec-30"],"articles":["aljazeera.com/economy/2027/1/1/trump-announces-15-percent-tariff-on-copper-imports-to-us"],"reason":"same article as trump-presidencies/trump-imposes-15pct-refined-copper-tariff-dec-30 within 0 days"}
+  ]
+}

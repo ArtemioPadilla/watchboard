@@ -2,15 +2,20 @@
   {
     "id": "global-renewable-capacity",
     "label": "Capacidad renovable mundial",
-    "value": "5,149 GW",
+    "value": "5,155 GW",
     "color": "green",
-    "source": "IRENA Renewable Capacity Statistics 2026",
+    "source": "IRENA revised data via Mercom (Aug 11, 2026)",
     "contested": false,
-    "delta": "+692 GW",
-    "deltaNote": "Agregada en 2025: nuevo récord anual (crecimiento de 15.5%); las renovables ya representan alrededor de 49% de la capacidad eléctrica mundial",
+    "delta": "+693 GW",
+    "deltaDetail": {
+      "value": 693,
+      "direction": "up",
+      "period": "during 2025"
+    },
+    "deltaNote": "Capacidad a finales de 2025 según la revisión de julio de 2026, por encima de los 5,149 GW reportados inicialmente. Las renovables representaban 49.5% de la capacidad eléctrica mundial.",
     "trend": "up",
-    "lastUpdated": "2026-04-20T12:30:00.000Z",
-    "sourceUrl": "https://www.irena.org/News/pressreleases/2026/Apr/Near-700-GW-Surge-in-2025-Proves-Renewable-Energy-Resilience"
+    "lastUpdated": "2026-12-29",
+    "sourceUrl": "https://mercomindia.com/solar-and-wind-additions-push-global-renewable-energy-capacity-to-5-2-tw"
   },
   {
     "id": "solar-lcoe",
@@ -97,14 +102,20 @@
   {
     "id": "amazon-deforestation",
     "label": "Tasa de deforestación de la Amazonía",
-    "value": "2,874 km²",
+    "value": "3,335 km²",
     "color": "green",
-    "source": "INPE — Sistema DETER (Aug 2025–Jul 2026 monitoring year)",
+    "source": "INPE PRODES 2026 estimate (Oct 16, 2026)",
     "contested": false,
-    "delta": "-36%",
-    "deltaNote": "Total de alertas de deforestación más bajo desde que DETER comenzó en 2015; el más bajo en general desde 2012/13",
+    "delta": "-2,396 km²",
+    "deltaDetail": {
+      "value": -2396,
+      "direction": "down",
+      "period": "since PRODES 2025 (5,731 km²)"
+    },
+    "deltaNote": "Estimación oficial preliminar para ago 2025–jul 2026, con una caída de 41.8% y la más baja desde que comenzó la serie en 1988. La tasa consolidada se publicará en el primer semestre de 2027.",
     "trend": "down",
-    "lastUpdated": "2026-08-10"
+    "lastUpdated": "2026-12-29",
+    "sourceUrl": "https://www.gov.br/inpe/pt-br/assuntos/ultimas-noticias/brasil-alcanca-menores-taxas-de-desmatamento-da-serie-historica-na-amazonia-e-no-cerrado"
   },
   {
     "id": "global-battery-storage-capacity",
@@ -169,83 +180,103 @@
   {
     "id": "germany-solar-capacity-128gwp",
     "label": "Capacidad solar instalada de Alemania",
-    "value": "128 GWp",
+    "value": "134.3 GW",
     "color": "green",
-    "source": "BSW-Solar / Bundesnetzagentur (Aug 20, 2026)",
+    "source": "TaiyangNews, Bundesnetzagentur data (Dec 21, 2026)",
     "contested": false,
-    "delta": "2026 EEG target met early",
-    "deltaNote": "Alemania superó antes de lo previsto su meta legal de expansión solar para 2026; ya operan más de 6 millones de instalaciones fotovoltaicas. Próximos hitos: 172 GWp en 2028 y 215 GWp en 2030, lo que exige ~20 GWp al año frente a ~17.5 GWp instalados en cada uno de los dos últimos años.",
+    "delta": "+6.3 GW",
+    "deltaDetail": {
+      "value": 6.3,
+      "direction": "up",
+      "period": "since Aug 2026"
+    },
+    "deltaNote": "Capacidad acumulada a finales de noviembre de 2026, según el registro de la Bundesnetzagentur. Alemania tiene como meta 215 GW para 2030.",
     "trend": "up",
-    "lastUpdated": "2026-08-20T00:00:00.000Z"
+    "lastUpdated": "2026-12-29",
+    "sourceUrl": "https://taiyangnews.info/markets/germany-november-2026-solar-installations"
   },
   {
     "id": "us-renewables-capacity-share",
     "label": "Participación de las renovables en la capacidad de servicios públicos de EE. UU.",
-    "value": "34.3%",
+    "value": "34.7%",
     "color": "green",
-    "source": "EIA Electric Power Monthly (data through Jun 30, 2026; released Aug 25-28, 2026)",
+    "source": "Electrek, EIA data as of Oct 1, 2026 (Nov 30, 2026)",
     "contested": false,
-    "delta": "On pace to overtake natural gas by summer 2027",
-    "deltaNote": "Casi el doble del 16.9% de hace una década. La EIA proyecta ~82.9 GW de nueva capacidad eólica, solar y de almacenamiento en baterías frente a una disminución de ~3.1 GW en la capacidad combinada de combustibles fósiles y nuclear hasta junio de 2027, lo que llevaría la participación de las renovables a 37.1%.",
+    "delta": "+0.4 pp",
+    "deltaDetail": {
+      "value": 0.4,
+      "direction": "up",
+      "period": "since Jun 2026"
+    },
+    "deltaNote": "Proporción de la capacidad a gran escala al 1 de octubre de 2026. La EIA proyecta 37.4% al 30 de septiembre de 2027.",
     "trend": "up",
-    "lastUpdated": "2026-08-28T00:00:00.000Z"
+    "lastUpdated": "2026-12-29",
+    "sourceUrl": "https://electrek.co/2026/11/30/eia-renewables-and-storage-added-20x-the-capacity-of-fossil-fuels-and-nuclear-in-2026/"
   },
   {
     "id": "byd-record-bev-sales-aug-2026",
     "label": "Récord mensual de ventas de BEV de BYD",
-    "value": "256,230 BEVs",
+    "value": "322,520 BEVs",
     "color": "blue",
-    "source": "CnEVPost / electrive.com (Sep 1-2, 2026)",
+    "source": "CnEVPost (Dec 1, 2026)",
     "contested": false,
-    "delta": "+28.4% YoY",
-    "deltaNote": "Primer mes en que BYD vende más de 250,000 vehículos eléctricos de batería. Las ventas de NEV en el extranjero alcanzaron un récord de 189,466 unidades (+134% interanual, 43% del volumen total), lo que compensó una caída interanual de 14.3% en las ventas nacionales en China.",
+    "delta": "+66,290 BEVs",
+    "deltaDetail": {
+      "value": 66290,
+      "direction": "up",
+      "period": "since Aug 2026"
+    },
+    "deltaNote": "Ventas de autos de pasajeros eléctricos de batería en noviembre de 2026, con un alza de 35.8% interanual y un cuarto récord mensual consecutivo. Las ventas en el extranjero de todos los vehículos de nueva energía fueron de 172,834, un 31% más.",
     "trend": "up",
-    "lastUpdated": "2026-09-02T00:00:00.000Z",
-    "sourceUrl": "https://cnevpost.com/2026/09/01/byd-aug-2026-sales/"
+    "lastUpdated": "2026-12-29",
+    "sourceUrl": "https://cnevpost.com/2026/12/01/byd-nev-sales-nov-2026/"
   },
   {
     "id": "china-solar-vs-coal-capacity",
     "label": "Capacidad instalada solar frente a carbón en China",
-    "value": "1,286 GW vs 1,285 GW",
+    "value": "1,310 GW vs 1,300 GW",
     "color": "green",
-    "source": "China National Energy Administration (Sep 1, 2026)",
+    "source": "China Electricity Council via China Power (Oct 2026)",
     "contested": false,
-    "delta": "Solar overtakes coal for first time",
+    "delta": "+24 GW",
     "deltaDetail": {
-      "value": 1,
+      "value": 24,
       "direction": "up",
       "period": "since Jul 2026"
     },
-    "deltaNote": "Termina un siglo en que el carbón fue la mayor fuente de energía instalada de China. La solar es ~31.5% de la capacidad instalada total de China; el carbón aún genera más electricidad real por su factor de capacidad mucho mayor.",
+    "deltaNote": "Solar frente a carbón a finales de septiembre de 2026; la variación corresponde a la capacidad solar. El regulador de energía contabiliza 1,344 GW solares a finales de noviembre, sin cifra para el carbón. El carbón aún genera más electricidad.",
     "trend": "up",
-    "lastUpdated": "2026-09-10T17:41:36.000Z"
+    "lastUpdated": "2026-12-29",
+    "sourceUrl": "https://www.chinapower.org.cn/detail/463605.html"
   },
   {
     "id": "norway-ev-market-share",
     "label": "Participación de VE en autos nuevos en Noruega",
-    "value": "98.7%",
+    "value": "97.7%",
     "color": "blue",
-    "source": "Norwegian Road Traffic Information Council (OFV), Aug 2026",
+    "source": "electrive, OFV data (Dec 2, 2026)",
     "contested": false,
-    "delta": "+1.8 pp YoY",
+    "delta": "-1.0 pp",
     "deltaDetail": {
-      "value": 1.8,
-      "direction": "up",
-      "period": "since Aug 2025"
+      "value": -1,
+      "direction": "down",
+      "period": "since Aug 2026"
     },
-    "deltaNote": "Récord mundial de participación de VE en cualquier mercado automotriz significativo, frente a 96.9% en agosto de 2025. La flota de VE de Noruega ya superó el millón de vehículos.",
-    "trend": "up",
-    "lastUpdated": "2026-09-10T17:41:36.000Z"
+    "deltaNote": "Noviembre de 2026: 20,196 de 20,669 autos de pasajeros nuevos fueron eléctricos, según el consejo de tráfico vial OFV.",
+    "trend": "down",
+    "lastUpdated": "2026-12-29",
+    "sourceUrl": "https://www.electrive.com/2026/12/02/over-20000-new-evs-norway-records-its-strongest-november-sales-to-date/"
   },
   {
     "id": "eu-ccs-sluiskil-capacity",
     "label": "La mayor instalación industrial de CCS de Europa (Sluiskil)",
     "value": "800,000 tCO₂/yr",
     "color": "amber",
-    "source": "European Commission (Sep 7, 2026)",
+    "source": "Yara (Sep 7, 2026)",
     "contested": true,
     "contestNote": "Grupos ambientalistas califican la instalación Yara Sluiskil, respaldada por la UE, de costosa distracción frente a una descarbonización más rápida; la Comisión la considera una inversión estratégica de competitividad industrial.",
     "trend": "up",
-    "lastUpdated": "2026-09-10T17:41:36.000Z"
+    "lastUpdated": "2026-12-29",
+    "sourceUrl": "https://www.yara.com/corporate-releases/europes-largest-carbon-capture-facility-officially-inaugurated-at-yara-sluiskil-in-the-netherlands/"
   }
 ]

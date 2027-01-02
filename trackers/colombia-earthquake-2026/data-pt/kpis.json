@@ -2,19 +2,20 @@
   {
     "id": "confirmed-deaths",
     "label": "Mortes confirmadas",
-    "value": "335",
+    "value": "334",
     "color": "red",
-    "source": "UNGRD",
+    "source": "UNGRD as of Oct 27, via Infobae, Dec 27, 2026",
     "contested": false,
-    "contestNote": "O balanço da UNGRD de 15 de set confirmou mais quatro mortes, elevando o total para 335 — a primeira mudança desde 25 de ago, rompendo um patamar de três semanas em 331.",
-    "trend": "up",
-    "delta": "+4 since Aug 25",
+    "contestNote": "A UNGRD contava 334 mortos até 27 de outubro, um a menos que os 335 de seu balanço anterior. Algumas reportagens de dezembro falaram em 358 mortos, mas não foi encontrado nenhum balanço da UNGRD com esse número.",
+    "trend": "down",
+    "delta": "-1 since Oct 9",
     "deltaDetail": {
-      "value": 4,
-      "direction": "up",
-      "period": "since Aug 25"
+      "value": -1,
+      "direction": "down",
+      "period": "since Oct 9"
     },
-    "lastUpdated": "2026-12-18"
+    "lastUpdated": "2026-12-31",
+    "sourceUrl": "https://www.infobae.com/colombia/2026/12/27/corte-constitucional-puso-freno-parcial-a-la-emergencia-declarada-por-abelardo-de-la-espriella-tras-terremoto-del-10-de-agosto-anulo-varios-decretos/"
   },
   {
     "id": "confirmed-injured",
@@ -31,56 +32,60 @@
       "direction": "up",
       "period": "since Sept 7"
     },
-    "lastUpdated": "2026-09-15T16:04:00.000Z"
+    "lastUpdated": "2026-12-31",
+    "sourceUrl": "https://www.infobae.com/colombia/2026/12/27/corte-constitucional-puso-freno-parcial-a-la-emergencia-declarada-por-abelardo-de-la-espriella-tras-terremoto-del-10-de-agosto-anulo-varios-decretos/"
   },
   {
     "id": "missing-persons",
     "label": "Desaparecidos",
-    "value": "105",
+    "value": "102",
     "color": "amber",
-    "source": "UNGRD",
+    "source": "UNGRD as of Oct 27, via Infobae, Dec 27, 2026",
     "contested": false,
-    "contestNote": "O balanço da UNGRD de 15 de set reduziu ainda mais os desaparecidos, para 105 — ante 111 em 7 de set — à medida que continua o trabalho de identificação.",
+    "contestNote": "A UNGRD contava 102 desaparecidos até 27 de outubro, ante 105 em 15 de setembro. Um jornal regional informou 98 em dezembro.",
     "trend": "down",
-    "delta": "-6 since Sept 7",
+    "delta": "-3 since Sept 15",
     "deltaDetail": {
-      "value": -6,
+      "value": -3,
       "direction": "down",
-      "period": "since Sept 7"
+      "period": "since Sept 15"
     },
-    "lastUpdated": "2026-09-15T16:04:00.000Z"
+    "lastUpdated": "2026-12-31",
+    "sourceUrl": "https://www.infobae.com/colombia/2026/12/27/corte-constitucional-puso-freno-parcial-a-la-emergencia-declarada-por-abelardo-de-la-espriella-tras-terremoto-del-10-de-agosto-anulo-varios-decretos/"
   },
   {
     "id": "displaced-families",
     "label": "Famílias afetadas",
-    "value": "303,934",
+    "value": "363,791",
     "color": "blue",
-    "source": "UNGRD",
+    "source": "Defensoría del Pueblo, RUD as of Nov 3 (Nov 10, 2026)",
     "contested": true,
-    "contestNote": "O balanço da UNGRD de 15 de set registrou 486.917 pessoas afetadas em 303.934 famílias, em 500 municípios e 16 departamentos — ante 296.738 famílias em 7 de set.",
-    "delta": "+7,196 since Sept 7",
+    "contestNote": "Famílias no registro de vítimas do desastre (RUD) até 3 de nov., abrangendo 776.119 pessoas, segundo a Defensoria do Povo. Já o relatório da IOM de 10 de dez. contabilizou 326.648 chefes de família e 778.281 pessoas até outubro.",
+    "delta": "+59,857 since Sept 15",
     "deltaDetail": {
-      "value": 7196,
+      "value": 59857,
       "direction": "up",
-      "period": "since Sept 7"
+      "period": "since Sept 15"
     },
-    "lastUpdated": "2026-09-15T16:04:00.000Z"
+    "lastUpdated": "2026-12-31",
+    "sourceUrl": "https://www.defensoria.gov.co/web/guest/w/a-tres-meses-del-terremoto-persisten-barreras-para-garantizar-los-derechos-de-las-comunidades-afectadas"
   },
   {
     "id": "buildings-destroyed",
     "label": "Estruturas destruídas",
-    "value": "36,478+",
+    "value": "51,778",
     "color": "red",
-    "source": "UNGRD",
+    "source": "IOM Situation Report 15 (Dec 10, 2026)",
     "contested": true,
-    "contestNote": "O balanço da UNGRD de 15 de set citou 36.478 casas destruídas (ante 36.326 em 7 de set) e 206.931 danificadas (ante 202.002), em 500 municípios, com 758 edifícios desabados e outros 6.047 danificados — além de 397 centros de saúde e 4.316 escolas afetados.",
+    "contestNote": "Casas destruídas no registro consolidado e na contagem de avaliação de danos até outubro, com mais 203.301 danificadas. Os dados do registro da Defensoria do Povo até 3 de nov. listavam bem menos destruídas: 19.149, além de 104.049 inabitáveis.",
     "trend": "up",
     "deltaDetail": {
-      "value": 152,
+      "value": 15300,
       "direction": "up",
-      "period": "since Sept 7"
+      "period": "since Sept 15"
     },
-    "lastUpdated": "2026-09-15T16:04:00.000Z"
+    "lastUpdated": "2026-12-31",
+    "sourceUrl": "https://crisisresponse.iom.int/sites/g/files/tmzbdl1481/files/appeal/documents/COL_SitRep15_101226_EN.pdf"
   },
   {
     "id": "departments-affected",
@@ -90,8 +95,9 @@
     "source": "UNGRD",
     "contested": true,
     "contestNote": "Mantém-se em 16 departamentos no balanço da UNGRD de 15 de set, mas a contagem de municípios aumentou para 500 (de 498 em 7 de set); segue sem esclarecimento qual departamento foi acrescentado além dos 15 originais do Decreto 1261.",
-    "lastUpdated": "2026-09-15T16:04:00.000Z",
-    "static": true
+    "lastUpdated": "2026-12-31",
+    "static": true,
+    "sourceUrl": "https://www.infobae.com/america/agencias/2026/09/15/colombia-suma-cuatro-muertos-mas-por-el-terremoto-y-eleva-a-335-el-total-de-fallecidos/"
   },
   {
     "id": "reconstruction-cost",
@@ -100,7 +106,7 @@
     "color": "red",
     "source": "UNGRD recovery plan via Rio Times, Nov 11",
     "contested": true,
-    "contestNote": "O Plano de Ação Específico de Recuperação da UNGRD, divulgado em 11 de nov, estima o custo programado de reconstrução em COP 58,29 tri (~US$ 18,0 bi) — um valor de planejamento, não um orçamento — com COP 15,04 tri identificados e uma lacuna de COP 43,25 tri; a Defensoria contabilizou apenas COP 8,21 tri identificados. Antes: uma avaliação conjunta de danos PNUD-UNGRD divulgada em 30 de ago estimou os danos físicos diretos totais em COP 42,1 trilhões (2,3% do PIB) — COP 37,4 tri em moradias e COP 4,8 tri em saúde, educação e infraestrutura comunitária — acima da estimativa preliminar anterior do governo, de COP 30 tri. Em 17 de set, a diretora regional do PNUD para América Latina e Caribe, Michelle Muschett, citou um valor inicial separado do PNUD, de cerca de US$ 14 bilhões — acima da própria estimativa do governo, de US$ 9,5 bi, para o esforço de reconstrução em três fases do 'Plano Milagro'. As estimativas independentes ainda vão dos US$ 1–2 bi da Oxford Economics a cerca de US$ 40 bi do USGS (7% do PIB).",
+    "contestNote": "Custo programado no plano de recuperação da UNGRD, divulgado em 11 de novembro: um valor de planejamento, não um orçamento, com COP 15,04 trilhões identificados. A Defensoria do Povo contou apenas COP 8,21 trilhões identificados. Estimativas independentes vão de US$ 1 a 2 bi, da Oxford Economics, a ~US$ 40 bi, da USGS.",
     "trend": "up",
     "delta": "+16.2T vs COP 42.1T (Aug 30)",
     "deltaDetail": {
@@ -108,18 +114,20 @@
       "direction": "up",
       "period": "since Aug 30"
     },
-    "lastUpdated": "2026-12-12"
+    "lastUpdated": "2026-12-31",
+    "sourceUrl": "https://www.riotimesonline.com/colombia-earthquake-reconstruction-cost-58-trillion-pesos-2026/"
   },
   {
     "id": "aftershocks-recorded",
     "label": "Réplicas registradas",
-    "value": "2,400+",
+    "value": "330",
     "color": "amber",
-    "source": "Servicio Geológico Colombiano",
+    "source": "Servicio Geológico Colombiano, Sep 25, 2026",
     "contested": false,
-    "contestNote": "O enxame superficial original ligado ao Chocó, perto de Istmina/Medio San Juan/Sipí/Litoral del San Juan, passou de 1.500 eventos até 25 de set (29 deles M4,0+), com outra réplica M4,0 perto de Istmina em 26 de set. Uma segunda sequência, sem relação confirmada, começou em 20 de set perto de Chaparral, Tolima — um sistema de falhas diferente que o SGC ainda investiga quanto a qualquer transferência de tensão com a ruptura Mw7,4 de 10 de ago — e havia registrado 891 de 924 eventos regionais até 26 de set, aproximando-se de 1.000 em uma semana, com um M4,5 em 26 de set e um M4,2 em 27 de set. O SGC não publicou um agregado combinado mais recente.",
+    "contestNote": "Réplicas contadas pelo Serviço Geológico Colombiano até 25 de setembro. Além delas, mais de 1.500 tremores de um enxame raso perto de Istmina, em Chocó, e uma sequência separada perto de Chaparral, em Tolima, iniciada em 20 de setembro.",
     "trend": "up",
-    "lastUpdated": "2026-09-27T00:00:00.000Z"
+    "lastUpdated": "2026-12-31",
+    "sourceUrl": "https://www2.sgc.gov.co/Noticias/Paginas/Boletin-de-actividad-sismica-destacada-del-25-de-septiembre-de-2026.aspx"
   },
   {
     "id": "marshall-plan-pledge",
@@ -132,7 +140,8 @@
     "trend": "up",
     "delta": "new, Sept 7",
     "lastUpdated": "2026-09-09T00:00:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.financecolombia.com/colombian-businesses-pledge-2-trillion-cop-marshall-plan-to-help-rebuild-earthquake-hit-choco/"
   },
   {
     "id": "reconstruction-decrees-signed",
@@ -144,6 +153,7 @@
     "contestNote": "O presidente de la Espriella assinou 11 decretos em 9 de set para acelerar a reconstrução, centrados no Decreto 1379, que cria o fundo fiduciário Fondo Patria Milagro, além de uso único da reserva de pensões Fonpet, reparos de infraestrutura de energia do Fondes, um mecanismo de abatimento de impostos 'obras por impuestos', acesso excepcional a dados do DANE e flexibilidade para a continuidade escolar.",
     "trend": "up",
     "delta": "new, Sept 9",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-12-28",
+    "sourceUrl": "https://www.infobae.com/colombia/2026/09/10/gobierno-firma-11-decretos-para-atender-emergencia-por-terremoto-en-16-departamentos/"
   }
 ]

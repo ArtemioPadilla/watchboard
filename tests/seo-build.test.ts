@@ -8,6 +8,7 @@
  * integration actually emit them.
  */
 import { describe, it, expect } from 'vitest';
+import { subjectRedirects } from '../src/lib/subjects-node';
 import fs from 'node:fs';
 import path from 'node:path';
 import { getSeoIndex } from '../src/lib/seo-index';
@@ -133,7 +134,14 @@ describe.skipIf(!hasDist)('built site SEO', () => {
       expect(fs.existsSync(path.join(DIST, 'es', 'entity', id, 'index.html')), `es/entity/${id}`).toBe(true);
     }
     const built = fs.readdirSync(path.join(DIST, 'entity')).filter((d) => fs.existsSync(path.join(DIST, 'entity', d, 'index.html')));
-    expect(built.sort()).toEqual([...ids].sort());
+    // A name we follow has its topic's page: its old address only goes there, in both languages.
+    const moved = subjectRedirects(process.cwd());
+    const followed = Object.keys(moved).filter((p) => p.startsWith('/entity/')).map((p) => p.split('/')[2]);
+    expect(built.sort()).toEqual([...ids, ...followed].sort());
+    for (const [from, to] of Object.entries(moved)) {
+      expect(fs.readFileSync(path.join(DIST, from, 'index.html'), 'utf8'), from).toMatch(new RegExp(`http-equiv="refresh" content="0;url=${to}"`));
+      expect(fs.existsSync(path.join(DIST, to, 'index.html')), to).toBe(true);
+    }
     const first = entries.get(`${SITE}/es/entity/${ids[0]}/`)!;
     expect(first).toMatch(/<lastmod>\d{4}-\d{2}-\d{2}/);
     expect(first).toMatch(/hreflang="x-default" href="https:\/\/watchboard\.dev\/entity\//);
@@ -193,9 +201,12 @@ describe.skipIf(!hasDist)('built site SEO', () => {
   it('a 2026 event page declares datePublished', () => {
     const dir = path.join(DIST, healthy, 'events');
     const recent = fs.readdirSync(dir).filter((d) => d >= SITE_LAUNCH_DAY).slice(-20);
+    const moved = new Set((JSON.parse(fs.readFileSync('src/data/moved-events.json', 'utf8')) as { tracker: string; day: string; from: string }[]).filter((m) => m.tracker === healthy).map((m) => `${m.day}-${m.from}`));
     expect(recent.length).toBeGreaterThan(0);
     for (const d of recent) {
       const html = page(`${healthy}/events/${d}/index.html`);
+      // The old address of an event merged into another (src/data/moved-events.json) only sends the reader on.
+      if (moved.has(d)) { expect(html, d).toContain('http-equiv="refresh"'); continue; }
       expect(html, d).toMatch(/"datePublished":"\d{4}-\d{2}-\d{2}/);
       expect(html, d).toMatch(/<meta property="article:published_time" content="\d{4}-\d{2}-\d{2}/);
     }

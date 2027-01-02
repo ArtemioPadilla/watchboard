@@ -102,6 +102,18 @@ export function fixedYear(year: unknown, partition: string): string | null {
   const y = year.trim();
   const [py, pm] = partition.split('-').map(Number);
   if (/^\d{4}$/.test(y)) return Number(y) === py ? formatPartitionDate(partition) : null;
+  const months = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+  const dayOnly = y.match(/^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+(\d{1,2})$/i);
+  if (dayOnly) {
+    const month = months.indexOf(dayOnly[1].slice(0, 3).toLowerCase()) + 1;
+    // The day may be the day before the file (a late report filed the next morning). The year is the partition's.
+    return month === pm ? `${dayOnly[1][0].toUpperCase()}${dayOnly[1].slice(1, 3).toLowerCase()} ${Number(dayOnly[2])}, ${py}` : null;
+  }
+  const range = y.match(/^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+(\d{1,2})\s*[–-]\s*(\d{1,2})$/i);
+  if (range) {
+    const month = months.indexOf(range[1].slice(0, 3).toLowerCase()) + 1;
+    return month === pm ? `${range[1][0].toUpperCase()}${range[1].slice(1, 3).toLowerCase()} ${Number(range[2])}–${Number(range[3])}, ${py}` : null;
+  }
   const m = y.match(/^([A-Za-z]{3,9})\.?\s+(\d{4})$/);
   if (m) {
     const idx = MONTHS.indexOf(m[1].slice(0, 3).toLowerCase());

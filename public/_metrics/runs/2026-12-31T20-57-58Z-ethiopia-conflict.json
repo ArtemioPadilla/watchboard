@@ -1,0 +1,53 @@
+{
+  "timestamp": "2026-12-31T20:57:58Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "ethiopia-conflict"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOazNMa1o4bTE1U1JpZVJfd3p0cEZpa2NNWFZqUGE0TXdja201bDNvdjhGN1dqbUt6VG1aeW1mU0lYTC1leE91dEYwZGFzYjdVb0JRbHhaWkw3bEtqTlZHOHFienA1UFBsV1FMakNjM1YwcHZzRTF6N3otSk44NW1SdFNYc01hM1ZKS0JXOTZnMDNZb3M?oc=5",
+      "kind": "aggregator",
+      "ok": false
+    },
+    {
+      "url": "https://bsky.app/profile/reuters.com/post/3n5xduuorjw24",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE15c0NUYzZvcnhLYkVfLTFKWVd4UWN5SmlYYS1MVkdBeTRxeTJoQ0UxS0NEY3JlMVpGaktEdTJDRUx2ZU5TaWc?oc=5",
+      "kind": "aggregator",
+      "ok": false
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOQmlocDJvMzlSbWNZVkNWOTh4dFZBN2ZoYXV6M3VTN2hLbnVuYkJOektXSHR5RlAycE1PeXlGWGpnQXNQeE9tUHN3aWFidnZ2VWhVeDRrNjh6NTBHWkg5VzNLUWEyM29FV01ySmRpVkx0NFFyU0NWNlNYM1FqLWdjaFZ1LU9vSzlvRUM4dUNqcDd4ZUhNRjBZX1o3X05FTFEzcFExWnNZa3g?oc=5",
+      "kind": "aggregator",
+      "ok": false
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNSFpUZ19oOU03MFdRQVctNEhtREFYM1RTN2NJWkRJdktwSHFKaEl1b0puZDY0Z0JFSDZHY2FObURqMXA5RmEzQ2ZHS09lVGpVY1V1RVlSQjNLZDA3UWY4MlhWd2JhY0M0SHd3c3F0TnF0bGhPaXBSUjIzbDFWRHYxY0Z5ZUhKcGN4OGRMTHpuUmx1aVFDb3ZhdmdKaGdfMWNGLU1DZUNsLWxsZzdsS1htdEpyUnhmMXZZX25QbWJrZW1keGNlNVVlX3pWTzI?oc=5",
+      "kind": "aggregator",
+      "ok": true
+    }
+  ]
+}

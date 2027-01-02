@@ -423,6 +423,7 @@ features look broken when they are simply switched off.
 | `CLAUDE_FALLBACK_SCAN_MAX` | **3**: the same for the updates of one heavy scan | a whole number; `0` keeps the updates off the other account (its triage still uses it) | hourly-scan |
 | `PULSE_MAX_PER_NIGHT` | **8**: the activity pulse pulls at most 8 trackers a night forward of their cadence (`scripts/self-heal/pulse.ts`; the quota guard still applies to them) | an integer 0–50. `0` turns the pulls off (cadences still adapt and prompts still get the headlines); anything else that is not an integer falls back to 8 with a `::warning::` | update-data |
 | `NIGHTLY_MAX_TRACKERS` | **45**: the nightly takes at most 45 trackers by cadence (whole intervals overdue first, then the busiest in 7 days, then the longest since a nightly, `scripts/lib/nightly-order.ts`; the rest stay due for the next night). The pulse's pulls come on top | a positive integer; anything else falls back to 45 | update-data |
+| `SAVINGS_MODE` | **on** (`SAVINGS_MODE_DEFAULT` in `scripts/ci/savings-mode.ts`): the nightly takes at most 16 trackers by cadence and 2 from the pulse, each nightly session is asked to stay within 14 searches and 16 pages, and the light scan starts the heavy scan at most 6 times a day (2 per 6 h; 3 h apart with a candidate ≥ 0.85, 5 h without) | `off` brings back the full limits (45, 8, no ceiling, 14 a day). `NIGHTLY_MAX_TRACKERS` and `PULSE_MAX_PER_NIGHT` still win when set | light-scan, hourly-scan, update-data |
 | `META_IG_USER_ID` | Instagram adapter disabled | your Instagram professional account id | daily-video |
 | `META_FB_PAGE_ID` | Facebook adapter disabled | your Facebook Page id | daily-video |
 | `ELEVENLABS_VOICE_EN` / `ELEVENLABS_VOICE_ES` | ElevenLabs default voices | a voice id, only if you dislike the defaults | daily-video |
@@ -581,9 +582,20 @@ announced; approving one only moves it ahead in X's order.
 
 1. **`X_AUTO_MODE=rules`** — X then posts by rules, ≤ 3 a day. First the
    X-side steps and the preview in "X" → "Turning it on".
-2. **`META_PAGE_ACCESS_TOKEN`** (secret) + **`META_IG_USER_ID`**,
-   **`META_FB_PAGE_ID`** (variables) — all three or Instagram and Facebook
-   stay off. Partial configuration is detected and reported, not guessed at.
+2. **`META_PAGE_ACCESS_TOKEN`** (secret) with **`META_IG_USER_ID`** (variable)
+   turns on Instagram; with **`META_FB_PAGE_ID`** (variable), the Facebook
+   Page. Either works without the other. The posts are in English.
+
+   Read in Meta's documentation on 30 Dec 2026: the Instagram account must be
+   professional (business or creator) and connected to a Facebook Page; an app
+   that serves only an account you manage needs Standard Access, so no App
+   Review; the permissions are `instagram_basic`, `instagram_content_publish`,
+   `pages_read_engagement` and `pages_show_list` (`pages_manage_posts` too for
+   the Facebook Page). Use the long-lived **Page** token, which has no
+   expiration date: a user token stops working after about 60 days.
+   Not settled by those pages: whether the app must be in Live mode for the
+   public to see the posts, and whether Meta follows the redirect of a GitHub
+   release URL. The first post answers both.
 
    After setting them, run the **Video Destinations Check** workflow
    (manual dispatch, read-only). It reports which destinations are

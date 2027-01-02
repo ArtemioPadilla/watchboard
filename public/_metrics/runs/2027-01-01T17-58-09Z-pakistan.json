@@ -1,0 +1,61 @@
+{
+  "timestamp": "2027-01-01T17:58:09Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "pakistan"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 0,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://www.aljazeera.com/news/2026/12/31/pakistan-says-23-soldiers-45-fighters-killed-in-two-provinces?traffic_source=rss",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.dw.com/en/pakistan-dozens-killed-as-baloch-rebels-target-army-post/a-80327640?maca=en-rss-en-world-4025-xml-mrss",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://bsky.app/profile/aljazeera.com/post/3n5yomp6rkj2e",
+      "kind": "bluesky",
+      "ok": false,
+      "status": 400
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOTWdHWFdEN05ELTdmb0xZbjNJS0dHR3c0cVdSclJQcE9TeXk3Vk0zb2I0VF9MNFRSNkIyUlFxUV80SUxIM0ZTaEtnOWxteEt6bkFXTTV0V3BZMFhLZm82dWJHbGx0b2stcjJIOU55bS1LUnl3bDNLM2hJX1RXc2V5TEtKcTRKWVVWQzR2T2tUUm1fWWZSWkJSeFp2MWZCXzVGbTRhWExELVVqRndaZkloR2dyNDhXeEJkaEthU2VPNi03QjduSEYxcDBnMm0yaUnSAdQBQVVfeXFMUEFka2xBdXhsSzBSdlhHUTdaaXh6UlBFTFVYNWZUZWhSN1dNVkoteXJoWl96VWRfY2owNUFxWXVyMUJ3Z2tnc3prS3ZpTWgtT2x4SzM0c2stOVRmUXpubDNsZnlTRW9JQmZPazFBMWZjVTFhUzFwZjZDU2d6bjFySUdxSmY5YXY5b284dGxtU212QzlFZnhfMWcxQUl3Y0ZkTi1oVkZPOFBUNGhyZHhPenpfR2gtakZPZDlKTnQydFJWX2l6ek5icE5LVXVnSm10cjNBT18?oc=5",
+      "kind": "aggregator",
+      "ok": false
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPTnNDTnpnclZ1cjlocDhnQm8xbmpoZ2pvN3NqdndUNHZUSUVQeVBOYWV2LS1vejRJT3oxcFB1SldyUzQ0TjNVdmpXNU44N1JQUmlCYmNMcGtsR1dMTmZxMUJWekg4N2FWWW0yRXdQWFRyTkVmRFVyTXRZaE5Id25SeUdvektscFU3VlhadW1sc3NOQVY5TWx1MlJDX2ZtZVg0MnlsWUtEcWNweEdkOWNXMnlEcWg3N05zZ2c?oc=5",
+      "kind": "aggregator",
+      "ok": false
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQWUNoUFFvVGdoV19nUE5DN3NjMTBRZGVOUjdnZzlwWjVZZGZvMDIzMlFsN2hJSjAtT0p5T1QybXl3eHc1bFBHSzdvZXJBaGRJbEpYVHM1YkQtQ3gycHoyTUVfRFAzZmpWWTFPV1MzMEp3Zl9EaTgtOWphVUNfcG9SMEt4OVNqUGRwU3dGdVV2SDVTMGN4a1dhd1FQd0lidnJTQ2JOYkRmZ1Nfc1hKTFNr?oc=5",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}

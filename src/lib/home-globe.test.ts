@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {
   altitudeBucket,
+  isNear,
   clusterByDistance,
   clusterRadiusKm,
   kmPerPixel,
@@ -151,7 +152,24 @@ describe('placeCounters', () => {
     expect(placeCounters([c('big', 100, 100, 25), c('clear', 126, 126, 3)]).size).toBe(2);
   });
 
+  it('no counter goes under a button drawn over the globe', () => {
+    const lights = { left: 290, top: 137, right: 370, bottom: 181 };
+    // The counter is drawn 16 px to the right of its marker: 260 reaches the button, 240 does not.
+    expect(placeCounters([c('under', 260, 150, 8)], undefined, [lights]).size).toBe(0);
+    expect(placeCounters([c('beside', 240, 150, 8), c('below', 300, 200, 3)], undefined, [lights]).size).toBe(2);
+  });
+
   it('measures the angle from the view centre', () => {
     expect(centralAngleDeg({ lat: 0, lon: 0 }, { lat: 0, lon: 90 })).toBeCloseTo(90, 5);
+  });
+});
+
+describe('isNear', () => {
+  it('is a group round its leader, not one that reaches Gaza from Ukraine', () => {
+    const at = (lat: number, lon: number) => ({ slug: `${lat}`, lat, lon }) as unknown as Parameters<typeof isNear>[0];
+    const [kyiv, moldova, gaza, israel] = [at(50.4, 30.5), at(47, 28.8), at(31.4, 34.3), at(31.8, 35.2)];
+    expect(isNear(kyiv, [kyiv, moldova])).toBe(true);
+    expect(isNear(kyiv, [kyiv, moldova, gaza])).toBe(false);
+    expect(isNear(israel, [israel, gaza])).toBe(true);
   });
 });

@@ -1,0 +1,32 @@
+{
+  "timestamp": "2027-01-01T08:12:37Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "india-pakistan-conflict"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNZXhUTTBMSGItd3NkXzd3N1piNE9zNjZPYjhrM2xyOXhlemdNTzRKem8tTWY4M1NLb3VtdW5GaFVfUmtHbUp1dWMwbG9ZTUtoTXNteG1MdWFfYW8tbnZBc0I0enVETXd5ckdEQ1M0TndDQjczMWdPMWpHZ1kzT0Z3NlFDemRjQjFuNzR2NmVaMDZIdlI0cEVGa3RjZ3JpYTY0MmFqNVdPUXFual81SldaQi01ZVdVY1E4TURrb19TOU5GNkJPY2FTMXlYYmZISG1xdkJWNFRB0gHWAUFVX3lxTE1leFRNMExIYi13c2RfN3c3WmI0T3M2Nk9iOGszbHI5eGV6Z01PNEp6by1NZjgzU0tvdW11bkZoVV9Sa0dtSnV1YzBsb1lNS2hNc214bUx1YV9hby1udkFzQjR6dURNd3lyR0RDUzROd0NCNzMxZ08xakdnWTNPRnc2UUN6ZGNCMW43NHY2ZVowNkh2UjRwRUZrdGNncmlhNjQyYWo1V09RcW5qXzVKV1pCLTVlV1VjUThNRGtvX1M5TkY2Qk9jYVMxeVhiZkhIbXF2QlY0VEE?oc=5",
+      "kind": "aggregator",
+      "ok": true
+    }
+  ]
+}

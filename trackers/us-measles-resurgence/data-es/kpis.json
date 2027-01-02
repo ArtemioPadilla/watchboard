@@ -2,21 +2,22 @@
   {
     "id": "kpi-2026-national-cases",
     "label": "Casos confirmados de sarampión en 2026 (EE. UU.)",
-    "value": "9,210",
+    "value": "9,934",
     "color": "red",
-    "source": "CDC data via Contagion Live, Dec 18, 2026",
+    "source": "CDC measles data as of Dec 28, 2026",
     "contested": true,
     "contestNote": "Los CDC publican solo casos confirmados por laboratorio a una fecha de corte semanal; los tableros estatales y los rastreadores independientes suelen mostrar cifras más altas.",
-    "delta": "+2,267",
-    "deltaNote": "frente a 6,943 en la actualización del 4 de diciembre",
+    "delta": "+724",
+    "deltaNote": "frente a 9,210 en la actualización del 18 de diciembre",
     "deltaDetail": {
-      "value": 2267,
+      "value": 724,
       "direction": "up",
-      "period": "since Dec 4"
+      "period": "since Dec 18"
     },
     "trend": "up",
-    "lastUpdated": "2026-12-20",
-    "sourceUrl": "https://www.contagionlive.com/view/measles-update-december-18-2026"
+    "lastUpdated": "2026-12-29",
+    "sourceUrl": "https://www.cdc.gov/measles/data-research/index.html",
+    "static": true
   },
   {
     "id": "kpi-2025-national-cases",
@@ -50,50 +51,54 @@
     "contested": false,
     "trend": "stable",
     "lastUpdated": "2026-12-20",
-    "sourceUrl": "https://www.contagionlive.com/view/measles-update-december-18-2026"
+    "sourceUrl": "https://www.contagionlive.com/view/measles-update-december-18-2026",
+    "static": true
   },
   {
     "id": "kpi-deaths-total",
     "label": "Muertes por sarampión (2026)",
-    "value": "22",
+    "value": "23",
     "color": "red",
-    "source": "CDC data via Contagion Live, Dec 18, 2026",
+    "source": "CDC measles data, Dec 29, 2026",
     "contested": true,
     "contestNote": "Pensilvania usa una clasificación amplia de “asociada al sarampión” (prueba positiva sin importar la causa inmediata). El forense del condado de Lancaster dictaminó el 9 de septiembre que solo 1 de las 2 primeras muertes en PA fue causada directamente por sarampión. Los CDC adoptaron una definición de muerte al estilo estatal el 11 de diciembre.",
-    "delta": "+5 CDC",
-    "deltaNote": "Los CDC pasaron de 17 (11 de diciembre) a 22 (18 de diciembre)",
+    "delta": "+1",
+    "deltaNote": "Los CDC subieron la cifra de 22 (18 de diciembre) a 23 (29 de diciembre)",
     "deltaDetail": {
-      "value": 5,
+      "value": 1,
       "direction": "up",
-      "period": "7d"
+      "period": "since Dec 18"
     },
     "trend": "up",
-    "lastUpdated": "2026-12-20",
-    "sourceUrl": "https://www.contagionlive.com/view/measles-update-december-18-2026"
+    "lastUpdated": "2026-12-29",
+    "sourceUrl": "https://www.cdc.gov/measles/data-research/index.html",
+    "static": true
   },
   {
     "id": "kpi-mmr-kindergarten-coverage",
     "label": "Cobertura nacional de la vacuna SRP en kínder",
     "value": "92.4%",
     "color": "amber",
-    "source": "CDC SchoolVaxView, 2025-2026 school year (released Aug 17, 2026)",
+    "source": "CDC SchoolVaxView, 2025-2026 school year (updated Aug 17, 2026)",
     "contested": false,
     "delta": "-0.1pp",
     "deltaNote": "frente a 92.5% en 2024-2025",
     "trend": "down",
-    "lastUpdated": "2026-08-20T04:28:03Z"
+    "lastUpdated": "2026-12-31",
+    "sourceUrl": "https://www.cdc.gov/schoolvaxview/data/index.html"
   },
   {
     "id": "kpi-kindergarten-exemption-rate",
     "label": "Tasa de exención de vacunas en kínder",
     "value": "4.2%",
     "color": "amber",
-    "source": "CDC SchoolVaxView, 2025-2026 school year",
+    "source": "CDC SchoolVaxView, 2025-2026 school year (updated Aug 17, 2026)",
     "contested": false,
     "delta": "+0.6pp",
     "deltaNote": "frente a 3.6% del año anterior; máximo histórico",
     "trend": "up",
-    "lastUpdated": "2026-08-20T04:28:03Z"
+    "lastUpdated": "2026-12-31",
+    "sourceUrl": "https://www.cdc.gov/schoolvaxview/data/index.html"
   },
   {
     "id": "kpi-hospitalization-rate-2026",
@@ -106,6 +111,7 @@
     "deltaNote": "930 hospitalizados al 17 de diciembre; la tasa era de 11% a principios de noviembre",
     "trend": "down",
     "lastUpdated": "2026-12-24",
-    "sourceUrl": "https://www.contagionlive.com/view/measles-update-december-18-2026"
+    "sourceUrl": "https://www.contagionlive.com/view/measles-update-december-18-2026",
+    "static": true
   }
 ]

@@ -1,0 +1,69 @@
+{
+  "timestamp": "2026-12-30T04:27:06Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "cuba-crises"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 3,
+    "duplicates": 1,
+    "titleOnly": 1,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0.3333,
+    "sharedArticleShare": 0,
+    "examples": [
+      {
+        "event": "cuba-crises/trump-got-israeli-intelligence-on-iran-drones-in-cuba-dec-29",
+        "other": "iran-conflict/trump-says-us-nearing-deal-with-iran-2026-12-29",
+        "rule": "titles agree (ON-06 rule 1), no shared article"
+      }
+    ]
+  },
+  "sourceFetch": [
+    {
+      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/30/aje-onl-nf_rubio-holding-talks-with-cuba-after-us-strikes-291226?traffic_source=rss",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://bsky.app/profile/bloomberg.com/post/3n5u2bagpom2p",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://elpais.com/us/2026-12-30/trump-se-envuelve-en-el-abrazo-de-la-ultraderecha-latinoamericana-tras-su-ataque-contra-cuba.html",
+      "kind": "page",
+      "ok": false,
+      "status": 403
+    },
+    {
+      "url": "https://bsky.app/profile/cnn.com/post/3n5u2yxksys2d",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://bsky.app/profile/reuters.com/post/3n5tmoab2r224",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://bsky.app/profile/reuters.com/post/3n5tq7mmx252p",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}

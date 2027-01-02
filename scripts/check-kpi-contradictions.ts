@@ -42,6 +42,8 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { formatValue, kpiAgrees } from '../src/lib/ontology/statements';
 import { loadStatementIndex } from '../src/lib/ontology/statements-node';
+import { loadHappenings } from './ontology/sample-happenings';
+import { twinTolls, type TwinToll } from './ontology/lib/twin-tolls';
 import { rowProblem, type DeathRow, type RowProblem } from './lib/death-rows';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -117,6 +119,9 @@ export interface ContradictionReport {
    */
   casualtyCount?: number;
   casualties?: RowProblem[];
+  /** Grouped events of two trackers whose titles count the same dead or injured differently (scripts/ontology/lib/twin-tolls.ts). */
+  twinCount?: number;
+  twins?: TwinToll[];
 }
 
 export interface StatementKpiFlag {
@@ -267,7 +272,7 @@ export function hasPeriods(sentence: string, periods: string[]): boolean {
 const num = (s: string): number => Number(s.replace(/,/g, ''));
 
 /** Words right before a figure that make it a change, not a level: "fell 20%", "up by 3%", "+0.25%". */
-const DELTA_BEFORE = /(?:\b(?:by|up|down|fell|falls?|fallen|rose|rises?|risen|jump(?:ed|s)?|surg(?:ed|es)|drop(?:ped|s)?|climb(?:ed|s)?|slid|slip(?:ped|s)?|plung(?:ed|es)|soar(?:ed|s)?|gain(?:ed|s)?|los[ te]s?|lost|cut|increase[ds]?|decrease[ds]?|another|extra|additional)\s+(?:about|around|nearly|almost|roughly|some|over|more than|less than|~)?\s*|[+±]\s?)$/i;
+const DELTA_BEFORE = /(?:\b(?:by|up|down|fell|falls?|fallen|rose|rises?|risen|jump(?:ed|s)?|surg(?:ed|es)|drop(?:ped|s)?|climb(?:ed|s)?|slid|slip(?:ped|s)?|plung(?:ed|es)|soar(?:ed|s)?|gain(?:ed|s)?|los[ te]s?|lost|cut|increase[ds]?|decrease[ds]?|another|extra|additional)\s+(?:about|around|nearly|almost|roughly|some|over|more than|less than|as much as|~)?\s*|[+±]\s?)$/i;
 /** Words right after a figure that make it a change or a comparison: "20% higher", "$2.03 lower", "76% more than". */
 const DELTA_AFTER = /^\s*(?:(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\s+)?(?:higher|lower|more|less|above|below|up|down|increase|decrease|rise|drop|fall|gain|jump|surge|plunge|cut|hike|year[- ]on[- ]year|y\/y|yoy|from|over|of (?:its|their|the) (?:peak|pre-war))\b/i;
 /** A percentage that is odds or a share of something else: "95% odds", "79% chance", "79.3% were". */
@@ -287,9 +292,15 @@ export function figures(text: string, opts: { keepDeltas?: boolean; keepForecast
     (!opts.keepForecasts && FORECAST_BEFORE.test(t.slice(Math.max(0, start - 60), start)));
   // Percent, single or range: "3.75–4.00%", "4.1 percent", "6.25%".
   const pct = new RegExp(`(?<![\\d.])(${N})(?:${SEP}(${N}))?\\s*(?:%|percent\\b|per cent\\b)`, 'gi');
+  let lastDeltaEnd = -1;
   for (const m of t.matchAll(pct)) {
     const end = m.index! + m[0].length;
-    if (isDelta(m.index!, end) || ODDS_AFTER.test(t.slice(end, end + 40))) continue;
+    // "fell as much as 2.1% and 6.6%": the second figure is the same change.
+    const joined = lastDeltaEnd >= 0 && /^\s*(?:,|and)\s*$/i.test(t.slice(lastDeltaEnd, m.index!));
+    if (isDelta(m.index!, end) || joined || ODDS_AFTER.test(t.slice(end, end + 40))) {
+      if (isDelta(m.index!, end) || joined) lastDeltaEnd = end;
+      continue;
+    }
     const lo = num(m[1]);
     const hi = m[2] ? num(m[2]) : lo;
     const ofGdp = /^\s*(?:of|of the)\s+(?:\w+\s+)?(?:gdp|economic output)\b/i.test(t.slice(end, end + 30));
@@ -578,6 +589,9 @@ export function checkAll(opts: { root?: string; now: Date; days?: number; tracke
   report.casualtyCount = report.casualties!.length;
   report.statements = statementKpiFlags(root).filter((f) => !opts.tracker || f.tracker === opts.tracker);
   report.statementCount = report.statements.length;
+  const happenings = join(root, 'ontology', 'happenings');
+  report.twins = existsSync(happenings) ? twinTolls(loadHappenings(happenings), from).filter((t) => !opts.tracker || t.a.tracker === opts.tracker || t.b.tracker === opts.tracker) : [];
+  report.twinCount = report.twins.length;
   return report;
 }
 
@@ -628,6 +642,11 @@ export function renderSummary(r: ContradictionReport): string {
     lines.push('', `**Casualty rows their own tracker denies:** ${rows.length}. A person must check.`, '', '| tracker | row | says | but |', '|---|---|---|---|');
     for (const c of rows) lines.push(`| ${c.tracker} | ${cell(c.category)} | ${cell(c.killed)} | ${cell(c.evidence)} |`);
   }
+  const twins = r.twins ?? [];
+  if (twins.length) {
+    lines.push('', `**One incident, two counts:** ${twins.length} pair(s) of events. Their trackers' next sessions are told to check them.`, '', '| date | event | says | event | says |', '|---|---|---|---|---|');
+    for (const t of twins) lines.push(`| ${t.date} | ${t.a.tracker}/${cell(t.a.event)} | ${t.a.counts.join('/')} ${t.measure} | ${t.b.tracker}/${cell(t.b.event)} | ${t.b.counts.join('/')} ${t.measure} |`);
+  }
   return lines.join('\n') + '\n';
 }
 
@@ -651,7 +670,7 @@ function main(argv: string[]): number {
   const out = resolve(ROOT, arg('--out') ?? OUT_PATH);
   mkdirSync(dirname(out), { recursive: true });
   writeFileSync(out, JSON.stringify(report, null, 2) + '\n');
-  console.log(`[kpi-contradictions] ${report.count} of ${report.kpisChecked} KPIs on ${report.trackersChecked} live trackers contradicted by a newer event (window ${days} d), ${report.heroCount} by their hero, ${report.statementCount ?? 0} by a dated statement → ${arg('--out') ?? OUT_PATH}`);
+  console.log(`[kpi-contradictions] ${report.count} of ${report.kpisChecked} KPIs on ${report.trackersChecked} live trackers contradicted by a newer event (window ${days} d), ${report.heroCount} by their hero, ${report.statementCount ?? 0} by a dated statement; ${report.twinCount ?? 0} incident(s) counted differently by two trackers → ${arg('--out') ?? OUT_PATH}`);
   if (argv.includes('--print')) {
     for (const c of [...report.contradictions, ...(report.hero ?? [])]) {
       console.log(`  ${c.tracker}/${c.kpiId}: KPI ${c.kpiFigures.join(', ')} (${c.kpiLastUpdated ?? 'undated'}) vs ${c.eventFigures.join(', ')} — ${c.event.date} ${c.event.id}\n      "${c.sentence}"`);

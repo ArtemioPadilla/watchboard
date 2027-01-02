@@ -117,11 +117,14 @@ describe('buildEntityPages', () => {
 
 describe('entityPath', () => {
   it('builds the page and index paths, English for locales without pages', () => {
-    expect(entityPath('Q30', 'en')).toBe('/entity/Q30/');
-    expect(entityPath('Q30', 'es')).toBe('/es/entity/Q30/');
-    expect(entityPath('Q30', 'fr')).toBe('/entity/Q30/');
+    expect(entityPath('Q22686', 'en')).toBe('/entity/Q22686/');
+    expect(entityPath('Q22686', 'es')).toBe('/es/entity/Q22686/');
+    expect(entityPath('Q22686', 'fr')).toBe('/entity/Q22686/');
+    // A name we follow has its topic's page, in every language.
+    expect(entityPath('Q96', 'en')).toBe('/mexico/');
+    expect(entityPath('Q96', 'fr', '/sub')).toBe('/sub/fr/mexico/');
     expect(entityPath(undefined, 'es')).toBe('/es/entity/');
-    expect(entityPath('Q30', 'es', '/sub')).toBe('/sub/es/entity/Q30/');
+    expect(entityPath('Q22686', 'es', '/sub')).toBe('/sub/es/entity/Q22686/');
   });
 });
 

@@ -121,7 +121,7 @@ describe('/embed/{slug}/ labels and freshness script', () => {
     const doc = {
       documentElement: { lang: 'en', classList: { add() {} } },
       querySelectorAll: (sel: string) => (sel === '[data-i18n]' ? i18n : sel === '.embed-kpi' ? figures : []),
-      querySelector: (sel: string) => (sel === '[data-measured]' ? badge : sel === '.embed-card' ? { get offsetHeight() { return height + 40 * figures.filter((f) => !f.hidden).length; } } : null),
+      querySelector: (sel: string) => (sel === '[data-measured]' ? badge : sel === '.embed-card' ? { classList: { add() {}, remove() {} }, get offsetHeight() { return height + 40 * figures.filter((f) => !f.hidden).length; } } : null),
     };
     const fixed = Date.parse(now);
     class FixedDate extends Date { static now() { return fixed; } }

@@ -64,8 +64,8 @@ interface Props {
   /** E5 layers (frontline / GDACS / static GeoJSON) offered on this tracker. */
   extraLayers?: { id: string; label: string; count: number; on: boolean; status: string; updatedAt: number | null; error?: string; snapshotDate?: string }[];
   onToggleExtraLayer?: (id: string) => void;
-  /** Set when a button outside already opened this column: the panel is open from the start and × calls this. */
-  onClose?: () => void;
+  /** A sheet opened by a button outside holds the panel (IntelMap): it is open and the sheet's × closes both. */
+  alwaysOpen?: boolean;
 }
 
 // ────────────────────────────────────────────
@@ -73,7 +73,7 @@ interface Props {
 // ────────────────────────────────────────────
 
 
-export default function MapLayerToggles({ layers, onToggle, counts, onShareView, statuses = {}, scopedLayerIds, hiddenLayers, extraLayers = [], onToggleExtraLayer, onClose }: Props) {
+export default function MapLayerToggles({ layers, onToggle, counts, onShareView, statuses = {}, scopedLayerIds, hiddenLayers, extraLayers = [], onToggleExtraLayer, alwaysOpen = false }: Props) {
   const locale = useLocale();
   const visibleDefs = LAYER_DEFS.filter(def => {
     if (hiddenLayers?.has(def.key)) return false;
@@ -101,7 +101,7 @@ export default function MapLayerToggles({ layers, onToggle, counts, onShareView,
 
   const activeCount = visibleDefs.filter(d => layers[d.key]).length + extraLayers.filter(l => l.on).length;
 
-  if (!expanded && !onClose) {
+  if (!expanded && !alwaysOpen) {
     return (
       <button
         className="map-layers-toggle wb-pill wb-pill--over"
@@ -151,14 +151,17 @@ export default function MapLayerToggles({ layers, onToggle, counts, onShareView,
         <span className="map-layers-title">{t('map.overlayLayers', locale)}</span>
         {(items.length + extraItems.length) > 0 && <SourceStatusSummary items={[...items, ...extraItems]} className="map-layers-sources" />}
         {onShareView && <ShareViewButton buildUrl={onShareView} compact className="map-layers-share" />}
-        <button
-          className="map-layers-close"
-          onClick={onClose ?? toggleExpanded}
-          aria-label={t('layers.closePanel', locale)}
-          title={t('layers.closePanel', locale)}
-        >
-          {'\u00D7'}
-        </button>
+        {!alwaysOpen && (
+          <button
+            type="button"
+            className="map-layers-close"
+            onClick={toggleExpanded}
+            aria-label={t('layers.closePanel', locale)}
+            title={t('layers.closePanel', locale)}
+          >
+            {'\u00D7'}
+          </button>
+        )}
       </div>
       <div className="map-layers-list">
         {groups.map(g => (

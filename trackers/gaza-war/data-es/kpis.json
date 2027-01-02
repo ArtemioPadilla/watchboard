@@ -2,33 +2,33 @@
   {
     "id": "total-palestinians-killed",
     "label": "Palestinos muertos (Gaza)",
-    "value": "74,968",
+    "value": "75,000",
     "color": "red",
-    "source": "Gaza Health Ministry, via Middle East Eye, Dec 24, 2026",
+    "source": "Gaza Health Ministry, via Al Jazeera, Dec 28, 2026",
     "contested": true,
-    "contestNote": "Cuenta acumulada del Ministerio de Salud de Gaza desde el 7 de octubre de 2023; incluye los cuerpos recuperados tras el cese del fuego de octubre de 2025. Con las muertes indirectas, el total real podría pasar de 90,000–100,000.",
-    "delta": "+6 in 24 hours, as of Dec 24",
+    "contestNote": "El conteo acumulado del Ministerio de Salud de Gaza desde el 7 de octubre de 2023; incluye cuerpos recuperados después del alto el fuego de octubre de 2025.",
+    "delta": "+18 since Dec 26",
     "trend": "up",
-    "deltaDetail": {"value":12,"direction":"up","period":"since Dec 22"},
-    "lastUpdated": "2026-12-25",
-    "sourceUrl": "https://www.middleeasteye.net/live-blog/live-blog-update/israel-kills-six-more-palestinians-gaza-death-toll-reaches-74968"
+    "deltaDetail": {"value":18,"direction":"up","period":"since Dec 26"},
+    "lastUpdated": "2026-12-30",
+    "sourceUrl": "https://www.aljazeera.com/news/2026/12/28/israeli-attacks-on-gaza-kill-one-person-as-hospital-generators-fail"
   },
   {
     "id": "palestinians-wounded",
     "label": "Palestinos heridos (Gaza)",
-    "value": "176,750",
+    "value": "176,786",
     "color": "red",
-    "source": "Gaza Health Ministry, via Middle East Eye, Dec 24, 2026",
+    "source": "Gaza Health Ministry, via Al Jazeera, Dec 26, 2026",
     "contested": true,
     "contestNote": "Cuenta acumulada del Ministerio de Salud de Gaza. Puede quedarse corta, porque el sistema de salud está rebasado.",
     "trend": "up",
-    "lastUpdated": "2026-12-25",
+    "lastUpdated": "2026-12-26T15:53:28Z",
     "deltaDetail": {
-      "value": 99,
+      "value": 36,
       "direction": "up",
-      "period": "since Dec 20"
+      "period": "since Dec 24"
     },
-    "sourceUrl": "https://www.middleeasteye.net/live-blog/live-blog-update/israel-kills-six-more-palestinians-gaza-death-toll-reaches-74968"
+    "sourceUrl": "https://www.aljazeera.com/news/2026/12/26/israeli-attacks-on-gaza-kill-at-least-four-palestinians-wound-girl"
   },
   {
     "id": "displaced-palestinians",
@@ -49,16 +49,16 @@
   },
   {
     "id": "israelis-killed-oct7",
-    "label": "Israelíes muertos (ataque del 7 de octubre)",
+    "label": "Personas muertas en Israel (ataque del 7 de octubre)",
     "value": "~1,200",
     "color": "red",
     "source": "Israeli Foreign Ministry, via Al Jazeera, Nov 10, 2023",
     "contested": false,
     "trend": "stable",
-    "lastUpdated": "2026-12-25",
+    "lastUpdated": "2026-12-30",
     "static": true,
     "delta": "Deadliest day for Jews since the Holocaust",
-    "contestNote": "Cifra confirmada por el ejército israelí; Hamás no ha cuestionado la magnitud general de las bajas.",
+    "contestNote": "Cifra redondeada de Israel, con los extranjeros incluidos. La cuenta del seguro social de diciembre de 2023 daba 1,139: 695 civiles israelíes, 373 miembros de las fuerzas de seguridad y 71 extranjeros.",
     "sourceUrl": "https://www.aljazeera.com/news/2023/11/10/israel-revises-death-toll-from-october-7-hamas-attack-to-1200-people"
   },
   {
@@ -134,13 +134,14 @@
   {
     "id": "famine-risk-ipc",
     "label": "Población en riesgo de Fase 5 de la CIF (catástrofe)",
-    "value": "~10% of population",
+    "value": "0 people",
     "color": "red",
-    "source": "OCHA oPt / IPC / FEWS NET (Aug 2026)",
+    "source": "UN OCHA, citing the IPC (Jul 31, 2026)",
     "contested": true,
-    "contestNote": "Justin Brady, de la OCHA, dijo en agosto de 2026 que cerca de 10% de la población de Gaza está al borde de la inanición. Israel rechaza que se hable de hambruna.",
-    "trend": "up",
-    "lastUpdated": "2026-08-06T00:00:00.000Z"
+    "contestNote": "Conteo de la CIF para el periodo del 16 de abril al 30 de junio de 2026, según el último análisis publicado, que situó a 212,000 personas (cerca de 10%) en la fase 4, de emergencia. La cifra anterior de ~10% corresponde a ese grupo de la fase 4, no de la fase 5. Israel ha cuestionado las conclusiones de la CIF sobre hambruna.",
+    "trend": "stable",
+    "lastUpdated": "2026-12-30",
+    "sourceUrl": "https://www.ochaopt.org/content/humanitarian-situation-report-31-july-2026"
   },
   {
     "id": "reconstruction-cost-estimate",

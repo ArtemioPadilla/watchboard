@@ -15,7 +15,7 @@
     "label": "Cruces fronterizos Ucrania-Moldavia atacados (3 semanas)",
     "value": "4",
     "color": "red",
-    "source": "Ukraine State Border Guard Service / Al Jazeera / Kyiv Independent",
+    "source": "Ukraine State Border Guard Service via Censor.net, Sep 9, 2026",
     "contested": false,
     "trend": "up",
     "delta": "Reni (Aug 20), Tabachi-Mirne (Aug 21), Vynohradivka (Aug 25), Starokozache (Sep 9) — first with fatalities: 2 killed, 3 injured",
@@ -24,7 +24,8 @@
       "direction": "up",
       "period": "since Aug 25"
     },
-    "lastUpdated": "2026-09-09T00:00:00.000Z"
+    "lastUpdated": "2026-12-31",
+    "sourceUrl": "https://censor.net/en/news/4022538/strikes-on-border-checkpoints-what-does-the-state-border-service-of-ukraine-say"
   },
   {
     "id": "kpi-romania-drones-downed-2026",
@@ -35,19 +36,21 @@
     "contested": false,
     "trend": "up",
     "deltaDetail": {"value":1,"direction":"up","period":"since Oct 19"},
-    "lastUpdated": "2026-12-24",
-    "sourceUrl": "https://informat.ro/en/current-affairs/romania-sets-record-for-air-interventions-in-2026-117-f-16-missions-153029"
+    "lastUpdated": "2026-12-31",
+    "sourceUrl": "https://informat.ro/en/current-affairs/romania-sets-record-for-air-interventions-in-2026-117-f-16-missions-153029",
+    "static": true
   },
   {
     "id": "kpi-ogrf-troop-strength",
     "label": "Efectivos del OGRF en Transnistria",
-    "value": "~1,500",
+    "value": "1,200–1,500",
     "color": "amber",
-    "source": "Operational Group of Russian Forces order of battle estimates",
+    "source": "SCEEUS Report No. 10, Dec 17, 2026",
     "contested": true,
-    "contestNote": "El núcleo es de 70-100 oficiales rusos; el resto es personal transnistrio reclutado localmente: la composición se disputa entre los planteamientos de Moldavia y de Rusia.",
+    "contestNote": "Cuenta solo el Grupo Operativo; un contingente de paz aparte tiene entre 350 y 400 soldados. Una proporción importante se recluta entre la población local.",
     "trend": "stable",
-    "lastUpdated": "2026-08-20T00:00:00.000Z"
+    "lastUpdated": "2026-12-31",
+    "sourceUrl": "https://sceeus.se/en/publications/transnistrias-reintegration-with-moldova-glass-half-full-or-half-empty/"
   },
   {
     "id": "kpi-cobasna-depot-tonnage",
@@ -80,7 +83,7 @@
       "direction": "up",
       "period": "since Sep 10"
     },
-    "lastUpdated": "2026-12-25",
+    "lastUpdated": "2026-12-31",
     "sourceUrl": "https://logos-pres.md/en/news/all-six-clusters-have-been-opened-as-part-of-the-negotiations-on-moldovas-accession-to-the-eu/"
   },
   {
@@ -134,7 +137,7 @@
     "contested": true,
     "contestNote": "Cifra autorreportada por la dirigencia de Transnistria; no se han publicado datos consulares rusos independientes.",
     "trend": "up",
-    "lastUpdated": "2026-08-21T15:01:34.000Z",
+    "lastUpdated": "2026-12-31",
     "sourceUrl": "https://meduza.io/en/news/2026/08/10/more-than-60-000-residents-of-moldovan-breakaway-republic-transnistria-applied-for-russian-citizenship-under-a-simplified-procedure"
   },
   {
@@ -152,23 +155,25 @@
     },
     "deltaNote": "Conteo de drones del primer ministro. La cifra de 39 del 22 de septiembre abarcaba los drones rusos de los primeros ocho meses.",
     "lastUpdated": "2026-12-25",
-    "sourceUrl": "https://www.moldpres.md/eng/politics/video-prime-minister-calls-for-acceleration-of-defense-industry-draft-law-after-seven-drones-flew-over-the-country-s-airspace-on-tuesday"
+    "sourceUrl": "https://www.moldpres.md/eng/politics/video-prime-minister-calls-for-acceleration-of-defense-industry-draft-law-after-seven-drones-flew-over-the-country-s-airspace-on-tuesday",
+    "static": true
   },
   {
     "id": "kpi-defense-ministry-2026-airspace-tally",
     "label": "Violaciones del espacio aéreo, de todo tipo (2026)",
-    "value": "90",
+    "value": "96",
     "color": "red",
-    "source": "Moldovan Defense Ministry (as of Dec 18) via Euromaidan Press, Dec 25, 2026",
+    "source": "Moldovan Defense Ministry via NewsMaker, Dec 30, 2026",
     "contested": false,
     "trend": "up",
-    "delta": "+1 since Dec 11",
+    "delta": "+3 since Dec 27",
     "deltaDetail": {
-      "value": 1,
+      "value": 3,
       "direction": "up",
-      "period": "since Dec 11"
+      "period": "since Dec 27"
     },
-    "lastUpdated": "2026-12-25",
-    "sourceUrl": "https://euromaidanpress.com/2026/12/25/a-drone-fell-in-a-moldovan-field-police-found-a-thermobaric-warhead-of-about-90-kg-nearby/"
+    "lastUpdated": "2026-12-31",
+    "sourceUrl": "https://newsmaker.md/ru/vesennee-teplo-v-poslednii-den-2026-goda-kakoi-budet-pogoda-v-moldove-31-dekabrya",
+    "static": true
   }
 ]

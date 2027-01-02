@@ -66,7 +66,7 @@ export function readState(root: string): SectionsState {
 
 /** Active trackers: their rows, and how far behind their opening text is. */
 export function survey(root: string, configs: readonly TrackerConfig[], now: Date): { trackers: TrackerRows[]; needs: HeroNeed[] } {
-  const active = configs.filter((t) => t.status === 'active');
+  const active = configs.filter((t) => t.status === 'active' && !t.catchAll);
   const bySlug = new Map(active.map((t) => [t.slug, t]));
   const trackers = active.map((t): TrackerRows => ({
     slug: t.slug,

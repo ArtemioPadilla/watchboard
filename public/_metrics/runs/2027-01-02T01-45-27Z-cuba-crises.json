@@ -1,0 +1,45 @@
+{
+  "timestamp": "2027-01-02T01:45:27Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "cuba-crises"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://bsky.app/profile/thehindu.com/post/3n63cljqavk2t",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://bsky.app/profile/folha.com/post/3n636zuvinz2v",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNcHA4VGMxVlJPakxXNFZzTGJMNl9HR1ZpOHRsYXBpdHhNcEhfeTQwVjhmN1gwRjN0cnB3VmxyMlFCT3ZEdkJlM19oU041clM4emw4eHdTSi1zRVNGbk1oVThuMHFUSEdBUU14dlhnbGZPY19KZ0luWVVOclZUR1FoWnU4TWRmbDRVOTJ1Z25hYWhKTGVZYnVIZF9oZllxSUZfbGNXUWR1VWo0NDZuenlSaEhB?oc=5",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}

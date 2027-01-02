@@ -2,13 +2,25 @@
   {
     "id": "chinese-researcher-openai-ecc-attack-claim",
     "year": "Dec 16, 2026",
-    "title": "Informe: un investigador chino usa un nuevo modelo de OpenAI para hallar un posible ataque teórico contra la criptografía de curva elíptica",
+    "title": "Investigador de Tsinghua dice que GPT-6.3 Astra de OpenAI le ayudó a idear un ataque teórico contra la criptografía de curva elíptica",
     "type": "research",
-    "detail": "Una publicación de un agregador de noticias en Telegram (Insider Paper) dice que el Financial Times informó el 16 de diciembre de 2026 que un investigador chino usó un nuevo modelo de OpenAI para descubrir un posible ataque teórico contra la criptografía de curva elíptica. No se localizó ni se leyó el artículo del FT, y no se ha visto ningún estudio, afiliación ni detalle técnico. La afirmación es teórica y no está verificada; no se reporta ninguna ruptura práctica de la ECC.",
+    "detail": "Kaiyi Zhang, investigador de la Universidad Tsinghua, dice que usó Codex de OpenAI con GPT-6.3 Astra para desarrollar un nuevo ataque clásico contra el problema del logaritmo discreto de curva elíptica, publicado como preimpresión con fecha del 16 de diciembre de 2026. Según su propia estimación, el método requiere unas 2^151 operaciones para una curva de 256 bits como la de Bitcoin, frente a unas 2^128 del método rho de Pollard, por lo que es más lento con los tamaños de clave actuales; lo describe como teórico y sin amenaza práctica por ahora. Decrypt y The Next Web reportan que los resultados no se han verificado de forma independiente. Chris Peikert, de la Universidad de Michigan, citado a través de Financial Times, dijo que ‘todavía no es un ataque práctico’, pero que es ‘extremadamente fuerte’ en teoría; el criptógrafo Alfred Menezes señaló que no hay por qué entrar en pánico. Zhang dice que OpenAI suspendió su cuenta el 15 de diciembre y que publicó el trabajo tras cambiar de cuenta.",
     "status": "unverified",
     "eventConfidence": "unverified",
-    "confidenceReason": "Only a tier 4 Telegram repost of an FT report; the FT article and any paper have not been seen. Needs a tier 1-2 source or two independent tier 1-3 sources.",
+    "confidenceReason": "Reported by two independent tier 3 outlets (Decrypt, The Next Web) citing the author's preprint and the FT; the preprint and the FT article were not read directly.",
     "sources": [
+      {
+        "name": "Decrypt",
+        "tier": 3,
+        "url": "https://decrypt.co/385258/chinese-researcher-uses-openai-attack-bitcoin-cryptography",
+        "pole": "western"
+      },
+      {
+        "name": "The Next Web",
+        "tier": 3,
+        "url": "https://thenextweb.com/news/gpt-6-3-astra-elliptic-curve-attack-kaiyi-zhang",
+        "pole": "western"
+      },
       {
         "name": "Insider Paper (Telegram)",
         "tier": 4,
@@ -19,10 +31,14 @@
     "media": [
       {
         "type": "image",
-        "url": "https://t.me/insiderpaper/46568",
-        "thumbnail": "https://cdn4.telesco.pe/file/sTe-0BMfY9jDuAzXPD6yXfuIzmuGaR9BeCUtRsMtcSYJKiRCXBObWKwXf_mhuW2GHMixhptcILJ2IU3SgsvuyD2AyWfZdtfn5SqjgiOxO44VdjhsaSuINAF9QZC3FPWQPbO8QYl5DxeUi2mwFfoWy0KNiddLT1rySXeYz-lIB4aVC3R-CcR-okeEafykhrnt2NF2fFkvoot6XD3aFkPaZWraJtDDWM8gLqskdVF4EiW76Pzv_5pDy8RLNMuMIQEZfucICyqlmcFeut-P-lyj6UlVaDL7uMCyyot6UXdbtOVNFkhyo0UsLBktRB-e9ov5oGlt99sbv_89qLpGFCQBWA.jpg",
-        "caption": "Insider Paper post on the reported ECC attack",
-        "source": "t.me"
+        "url": "https://decrypt.co/385258/chinese-researcher-uses-openai-attack-bitcoin-cryptography",
+        "thumbnail": "https://img.decrypt.co/insecure/rs:fit:3840:0:0:0/plain/https://cdn.decrypt.co/wp-content/uploads/2026/02/bitcoin-crack-decrypt-style-gID_7.jpg@webp",
+        "caption": "Bitcoin cracked illustration",
+        "source": "Decrypt",
+        "width": 1920,
+        "height": 1080,
+        "format": "webp",
+        "bytes": 211276
       }
     ]
   }

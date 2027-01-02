@@ -1,0 +1,23 @@
+{
+  "timestamp": "2026-12-29T20:27:02Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "sahel-insurgency"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "sourceFetch": [
+    {
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNYmZqUHUwSG1mdGcxVG1seDJibUo0M3hPSXFaekRTNWFVQ2ppd3M2elpvZWE3TElwbGtCVE5fWXAtVWVLQmJLWURZdTBKbGR1WEQ1elR4cDFpZ2JPVXNOeUFNM0c5VnowaVc5T0hCSTR3ZGpxN3NSbnRRZTZJcGJDY1dCbjVoYUpZV1hVeThNbUNDaEctanRyTFNEekM?oc=5",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}

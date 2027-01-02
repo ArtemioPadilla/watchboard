@@ -38,6 +38,12 @@ concurrency:
   group: kpi-refresh
   cancel-in-progress: false
 
+# The sessions here get everything they need in their prompt. CLAUDE.md is for
+# whoever edits the code: it was 90,000 tokens in each one, read again at every
+# turn (tests/ci/claude-md-off.test.ts).
+env:
+  CLAUDE_CODE_DISABLE_CLAUDE_MDS: '1'
+
 jobs:
   # KPIs a keyless public data API publishes (policy rates, exchange rates,
   # population, IMF projections, UNHCR refugees: scripts/kpi-data/mappings.json)
@@ -337,7 +343,7 @@ jobs:
           # tools; "/x" is relative to the checkout. This agent edits one
           # file, the kpis.json of the slug the snapshot validated.
           claude_args: >-
-            --allowedTools "Read,Edit(/trackers/${{ matrix.slug }}/data/kpis.json),Glob,Grep,WebSearch,WebFetch"
+            --allowedTools "Read,Edit(/trackers/${{ matrix.slug }}/data/kpis.json),Glob,Grep,WebSearch,WebFetch" --disallowedTools "Read(//proc/**)"
             --max-turns 40 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-6' }}
             --json-schema '{"type":"object","properties":{"kpis":{"type":"array","items":{"type":"object","properties":{"id":{"type":"string"},"outcome":{"type":"string","enum":["changed","verified","not_found"]},"sources":{"type":"array","items":{"type":"string"}},"note":{"type":"string"}},"required":["id","outcome","sources"]}},"searches":{"type":"integer","minimum":0},"fetches":{"type":"integer","minimum":0}},"required":["kpis"]}'
           prompt: |
@@ -478,11 +484,11 @@ jobs:
           path: ${{ runner.temp }}/kpi-refresh
 
       - name: Download results
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         continue-on-error: true
-        with:
-          pattern: kpi-result-*
-          path: ${{ runner.temp }}/kpi-results
+        # Not download-artifact: with one match it makes no folder (scripts/ci/download-artifacts.sh).
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/ci/download-artifacts.sh 'kpi-result-*' "$RUNNER_TEMP/kpi-results"
 
       # Per tracker: Zod (KpiSchema) on every edited KPI, the report checked
       # against the diff and the session's tool calls, edits outside

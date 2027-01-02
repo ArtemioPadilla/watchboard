@@ -28,6 +28,7 @@ import {
   policyB,
   shadowWindow,
   shortlistFor,
+  stopBefore,
   summarize,
   trackerDescriptions,
   type ShadowFile,
@@ -39,6 +40,13 @@ import {
 const TRIAGE = 'public/_hourly/triage-log.json';
 const OUT_FILE = 'public/_metrics/decider-shadow.json';
 const SHORTLIST = 8;
+/**
+ * The light scan logs 1,000-1,800 candidates a day and one run in three stands
+ * down on a slow CPU, so about four runs a day have to take them all.
+ */
+const DEFAULT_MAX_CANDIDATES = '600';
+/** Asking stops here and records what it has: the job has 45 minutes, about 5 of them to start the model. */
+const ASK_BUDGET_MS = 30 * 60_000;
 /** Consecutive failed candidates after which the server is taken as down and nobody else is asked. */
 const MAX_CONSECUTIVE_FAILURES = 3;
 
@@ -51,7 +59,7 @@ async function main() {
   const url = process.env.DECIDER_URL ?? 'http://localhost:8011';
   const model = process.env.DECIDER_MODEL ?? 'StrandsAgents/strands-decider-E2B-gemma4-v2-2611';
   const revision = process.env.DECIDER_REVISION ?? '';
-  const max = Number(process.env.DECIDER_MAX_CANDIDATES || '150');
+  const max = Number(process.env.DECIDER_MAX_CANDIDATES || DEFAULT_MAX_CANDIDATES);
   const out = arg('--out') ?? 'decider-shadow-rows.jsonl';
   const now = new Date();
 
@@ -64,11 +72,12 @@ async function main() {
   const log = JSON.parse(readFileSync(TRIAGE, 'utf8'));
   const entries: TriageEntry[] = Array.isArray(log) ? log : log.entries ?? [];
   const { from, to } = shadowWindow(file.lastWindowEnd, now);
-  let cands = lightCandidatesInWindow(entries, from, to).sort((a, b) => Date.parse(a.timestamp) - Date.parse(b.timestamp));
-  const truncated = cands.length > max;
-  if (truncated) cands = cands.slice(0, max);
-  const windowEnd = truncated ? cands[cands.length - 1].timestamp : to.toISOString();
-  console.log(`[decider-shadow] window ${from.toISOString()} → ${to.toISOString()}: ${cands.length} candidates${truncated ? ` (capped at ${max})` : ''}`);
+  const cands = lightCandidatesInWindow(entries, from, to).sort((a, b) => Date.parse(a.timestamp) - Date.parse(b.timestamp));
+  console.log(`[decider-shadow] window ${from.toISOString()} → ${to.toISOString()}: ${cands.length} candidates (at most ${max} this run)`);
+  const last = file.lastWindowEnd ? Date.parse(file.lastWindowEnd) : NaN;
+  if (from.getTime() > last) {
+    console.log(`::warning::decider shadow: the last window ended ${file.lastWindowEnd}, before the oldest this run may read; the candidates in between are not measured`);
+  }
 
   // The same corpus the light scan builds its indices from.
   const trackers = (loadAllTrackers() as any[]).filter((t) => t.status === 'active');
@@ -79,7 +88,14 @@ async function main() {
   const rows: ShadowRow[] = [];
   let failures = 0;
   let consecutive = 0;
-  for (const e of cands) {
+  let windowEnd = to.toISOString();
+  const started = Date.now();
+  for (const [i, e] of cands.entries()) {
+    if (stopBefore(cands, i, Date.now() - started, max, ASK_BUDGET_MS)) {
+      windowEnd = cands[i - 1].timestamp;
+      console.log(`[decider-shadow] stopped after ${i} of ${cands.length} candidates; the next run starts at ${windowEnd}`);
+      break;
+    }
     const c = e.candidate;
     const cand = { title: c.title, url: c.url ?? '', source: c.source ?? '', timestamp: c.timestamp ?? '', matchedTracker: null, feedOrigin: 'rss', sourceTier: c.sourceTier } as any;
     const shortlist = shortlistFor(cand, indices, SHORTLIST);
@@ -127,7 +143,7 @@ async function main() {
 
   const attempts = rows.filter((r) => r.shortlist.length).length;
   const lines = [
-    `## Decider shadow run — ${cands.length} candidates`,
+    `## Decider shadow run — ${rows.length} candidates`,
     '',
     `Window ${from.toISOString()} → ${windowEnd}; model ${model}${revision ? `@${revision.slice(0, 12)}` : ''}; asked ${run.asked} of ${attempts} with a shortlist; ${failures} failed calls.`,
     '',

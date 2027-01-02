@@ -1,0 +1,45 @@
+{
+  "timestamp": "2026-12-30T07:42:42Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "cuba-crises"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 2,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://bsky.app/profile/reuters.com/post/3n5uj35hf3q2a",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.aljazeera.com/news/liveblog/2026/12/30/us-strikes-cuba-live-trump-says-rubio-in-talks-with-cuban-leaders?traffic_source=rss",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQbThtaG9DZ29WRFFwbTd2ZUtuejk0MjlIcGZ3QkdVakd6NS1DelVGalduaUhNUWROb1hBWVhSZ2xOeGd0cmtwT1NsaUFpWnByNUQ0VlBNQ1lBMDFOTU03aTFtWGNhLTZmOVB3RTg3T3A5X1lpelFzM2lnVUtKbS1RUmdKMC1fQW5NaEVPNkhQblZBMi01OU9YVFlFdmVtT2VoRS1UYnhYbDlXUnExcXd3a1lSU00?oc=5",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}

@@ -248,3 +248,16 @@ describe('BBC hosts', () => {
   });
 });
 
+
+describe("an issuer's own release (reader, 2026-12-31)", () => {
+  it('is tier 3 on a release wire and on its newsroom, never official', () => {
+    for (const url of ['https://www.globenewswire.com/news-release/2026/x.html', 'https://ir.intelliatx.com/news/x', 'https://newsroom.ibm.com/x']) {
+      expect(classifySource({ name: 'Intellia', url }), url).toMatchObject({ kind: 'institutional', bestTier: 3 });
+    }
+  });
+  it('leaves official pages on such subdomains, and papers, at tier 1', () => {
+    for (const url of ['https://press.un.org/en/2026/x.htm', 'https://ir.usembassy.gov/x/', 'https://www.nature.com/articles/x', 'https://www.government.nl/x']) {
+      expect(classifySource({ name: 'x', url }).bestTier, url).toBe(1);
+    }
+  });
+});

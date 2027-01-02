@@ -1,17 +1,18 @@
 ---
-/** /topics/ and /es/temas/: every topic, by field, with what it says today (plan 1.4). */
+/** /topics/, /es/temas/, /fr/sujets/, /pt/temas/: every topic, by field, with what it says today (plan 1.4). */
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { loadTopicRows } from '../../lib/topics-node';
-import { topicGroups } from '../../lib/topics-page';
+import { TOPICS_TEXT, topicGroups } from '../../lib/topics-page';
 import { areasOf } from '../../lib/areas';
 import AreaChips from '../islands/shared/AreaChips';
 import FollowedTopics from './FollowedTopics.astro';
 import { storylinePath } from '../../lib/storylines';
-import { domainName, formatShortDate, t } from '../../i18n/translations';
+import FollowButton from './FollowButton.astro';
+import { domainName, formatShortDate, localePrefix, t, type Locale } from '../../i18n/translations';
 
-interface Props { locale: 'en' | 'es' }
+interface Props { locale: Locale }
 const { locale } = Astro.props;
-const es = locale === 'es';
+const w = TOPICS_TEXT[locale];
 const base = import.meta.env.BASE_URL || '/';
 const basePath = base.endsWith('/') ? base : `${base}/`;
 const rows = loadTopicRows(locale, basePath);
@@ -20,38 +21,36 @@ const areas = areasOf(rows.map((r) => ({ slug: r.slug, domain: r.domain, region:
 const live = rows.filter((r) => r.state === 'live' || r.state === 'paused').length;
 const closed = rows.length - live;
 const groupName = (id: string): string =>
-  id === 'archived' ? (es ? 'Archivo' : 'Archive') : domainName(id, locale);
+  id === 'archived' ? w.archive : domainName(id, locale);
 ---
 <BaseLayout
   locale={locale}
-  title={es ? 'Todos los temas' : 'Every topic'}
-  description={es
-    ? `Los ${rows.length} temas que sigue Watchboard: ${live} abiertos y ${closed} cerrados o archivados, cada uno con su titular de hoy y sus fuentes.`
-    : `The ${rows.length} topics Watchboard follows: ${live} open and ${closed} closed or archived, each with its headline of today and its sources.`}
+  title={w.title}
+  description={w.description({ all: rows.length, live, closed })}
 >
   <main id="main-content" class="tp">
-    <h1>{es ? 'Temas' : 'Topics'}</h1>
+    <h1>{w.h1}</h1>
     <p class="tp-lede">
-      {es ? `${live} historias abiertas y ${closed} que ya terminaron. Cada una guarda su cronología, sus cifras y sus fuentes.`
-        : `${live} open stories and ${closed} that have ended. Each keeps its timeline, its figures and its sources.`}
-      {' '}<a href={storylinePath(locale, base)}>{es ? 'Los hilos' : 'Storylines'}</a>{es ? ' cuentan en orden las que cruzan varios temas.' : ' tell in order the ones that cross several topics.'}
+      {w.lede({ live, closed })}
+      {' '}<a class="en-mark" href={storylinePath(locale === 'es' ? 'es' : 'en', base)}>{w.storylines}</a>{w.storylinesSay}
     </p>
     <details class="tp-areas" data-testid="follow-areas">
       <summary>{t('areas.button', locale)}</summary>
       <AreaChips areas={areas} follows={[]} locale={locale} />
     </details>
-    <FollowedTopics locale={locale} whole />
     <div class="tp-filter" data-topic-filter data-base={basePath} hidden>
-      <label for="topic-q">{es ? 'Filtrar por nombre' : 'Filter by name'}</label>
-      <input id="topic-q" type="search" autocomplete="off" placeholder={es ? 'México, Ucrania, clima…' : 'Mexico, Ukraine, climate…'} />
-      <p role="status" data-topic-count data-one={es ? '{n} tema' : '{n} topic'} data-many={es ? '{n} temas' : '{n} topics'}></p>
+      <label for="topic-q">{w.filter}</label>
+      <input id="topic-q" type="search" autocomplete="off" placeholder={w.example} />
+      <p role="status" data-topic-count data-one={w.one} data-many={w.many}></p>
       <p class="tp-none" data-topic-none hidden>
-        <button type="button" class="wb-pill" data-topic-meant hidden>{es ? '¿Quisiste decir' : 'Did you mean'} <strong></strong>?</button>
-        <a href={`${basePath}${es ? 'es/' : ''}search/`} data-topic-search>{es ? 'Buscar en todo el sitio' : 'Search the whole site'}</a>
+        <button type="button" class="wb-pill" data-topic-meant hidden>{w.meant[0]} <strong></strong>{w.meant[1]}</button>
+        <a href={`${basePath}${localePrefix(locale)}search/`} data-topic-search>{w.search}</a>
       </p>
     </div>
     <ul data-topic-found hidden></ul>
-    <nav class="tp-jump" aria-label={es ? 'Grupos' : 'Groups'}>
+    {/* After the box: with 25 topics followed it was five screens down. */}
+    <FollowedTopics locale={locale} whole />
+    <nav class="tp-jump" aria-label={w.groups}>
       {groups.map((g) => <a href={`#g-${g.id}`}>{groupName(g.id)} <span>{g.rows.length}</span></a>)}
     </nav>
     {groups.map((g) => (
@@ -63,9 +62,10 @@ const groupName = (id: string): string =>
               <a href={r.href}>{r.icon && <span aria-hidden="true">{r.icon}</span>}{r.name}</a>
               {r.headline && <p class="en-mark" lang={r.headline.lang}>{r.headline.text}</p>}
               <small>
-                {r.state === 'live' ? (es ? 'Actualizado' : 'Updated') : r.state === 'paused' ? (es ? 'En pausa. Actualizado' : 'Paused. Updated') : (es ? 'Revisado' : 'Reviewed')}
+                {r.state === 'live' ? w.updated : r.state === 'paused' ? w.paused : w.reviewed}
                 {' '}<time datetime={r.updated}>{formatShortDate(r.updated, locale)}</time>
               </small>
+              {(r.state === 'live' || r.state === 'paused') && <FollowButton slug={r.slug} name={r.name} locale={locale} from="list" />}
             </li>
           ))}
         </ul>
@@ -104,6 +104,7 @@ const groupName = (id: string): string =>
   .tp [data-topic-found] { margin-top: 10px; }
   .tp-none { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
   .tp-none a { color: var(--accent-blue); text-underline-offset: 3px; }
+  .tp-none [hidden] { display: none; }
   .tp-none[hidden], .tp-jump[hidden], .tp ul[hidden] { display: none; }
   .tp-jump { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; }
   .tp-jump a {
@@ -140,5 +141,7 @@ const groupName = (id: string): string =>
     line-height: 1.5;
     color: var(--text-secondary);
   }
-  .tp small { display: block; margin-top: 5px; font-size: 0.84rem; color: var(--text-muted); }
+  /* Over the row's own link, in the corner of its last line. */
+  .tp li :global(.follow) { position: relative; z-index: 1; float: right; margin-top: -4px; }
+  .tp small { display: inline-block; margin-top: 11px; font-size: 0.84rem; color: var(--text-muted); }
 </style>

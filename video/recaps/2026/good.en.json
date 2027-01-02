@@ -1,0 +1,509 @@
+{
+ "format": "recap",
+ "year": 2026,
+ "lang": "en",
+ "edition": "good",
+ "kicker": "THE GOOD NEWS",
+ "hook": {
+  "say": "Of all the good things that happened in 2026, these are our top fourteen.",
+  "highlight": "our top fourteen"
+ },
+ "stories": [
+  {
+   "id": "seas",
+   "date": "2026-01-17",
+   "lead": "January",
+   "text": "A treaty to protect the high seas takes effect.",
+   "highlight": "the high seas",
+   "figure": {
+    "value": "Almost half",
+    "label": "of the planet’s surface is high seas"
+   },
+   "place": {
+    "name": "High seas",
+    "lon": -38,
+    "lat": 12
+   },
+   "focus": [],
+   "cam": {
+    "lon": -38,
+    "lat": 8,
+    "scale": 620
+   },
+   "tone": "good",
+   "photo": {
+    "src": "formats/recap-2026/g-seas.jpg",
+    "credit": "Photo: Eric Spenle · CC BY 3.0",
+    "at": "50% 45%"
+   },
+   "source": {
+    "name": "Euronews",
+    "tier": 2,
+    "url": "https://www.euronews.com/2026/01/17/historic-high-seas-treaty-comes-into-force-but-is-it-enough-to-save-our-oceans"
+   }
+  },
+  {
+   "id": "tortoise",
+   "date": "2026-02-20",
+   "lead": "February",
+   "text": "Giant tortoises return to a Galápagos island after 180 years.",
+   "highlight": "Giant tortoises",
+   "figure": {
+    "value": "158",
+    "label": "young tortoises released on Floreana"
+   },
+   "place": {
+    "name": "Floreana",
+    "lon": -90.43,
+    "lat": -1.3
+   },
+   "focus": [
+    "Ecuador"
+   ],
+   "cam": {
+    "lon": -89.5,
+    "lat": -0.6,
+    "scale": 3400
+   },
+   "tone": "good",
+   "photo": {
+    "src": "formats/recap-2026/g-tortoise.jpg",
+    "credit": "Santa Cruz, Galápagos · Photo: C. J. Sharp, 2012 · CC BY-SA 3.0",
+    "at": "50% 40%"
+   },
+   "source": {
+    "name": "Charles Darwin Foundation",
+    "tier": 3,
+    "url": "https://www.darwinfoundation.org/en/news/all-news-stories/158-endangered-tortoises-released-onto-floreana-island-galapagos-for-first-time-in-over-180-years/"
+   }
+  },
+  {
+   "id": "rhino",
+   "date": "2026-03-17",
+   "lead": "March",
+   "text": "Rhinos are back in a Ugandan park that lost them in 1983.",
+   "highlight": "Rhinos are back",
+   "figure": {
+    "value": "4",
+    "label": "arrived that week, and more are on the way"
+   },
+   "place": {
+    "name": "Kidepo Valley",
+    "lon": 33.8,
+    "lat": 3.9
+   },
+   "focus": [
+    "Uganda"
+   ],
+   "cam": {
+    "lon": 33.2,
+    "lat": 2.6,
+    "scale": 3200
+   },
+   "tone": "good",
+   "photo": {
+    "src": "formats/recap-2026/g-rhino.jpg",
+    "credit": "Uganda · Photo: Rod Waddington, 2015 · CC BY-SA 2.0",
+    "at": "50% 40%"
+   },
+   "source": {
+    "name": "Africanews",
+    "tier": 2,
+    "url": "https://www.africanews.com/2026/03/20/uganda-rhinos-return-to-kidepo-valley-park-for-first-time-since-1983/"
+   }
+  },
+  {
+   "id": "artemis",
+   "date": "2026-04-06",
+   "lead": "April",
+   "text": "Four astronauts fly around the Moon and back.",
+   "highlight": "around the Moon",
+   "figure": {
+    "value": "400,000+",
+    "label": "km from Earth, farther than anyone before"
+   },
+   "place": {
+    "name": "Florida",
+    "lon": -80.6,
+    "lat": 28.57
+   },
+   "focus": [
+    "United States of America"
+   ],
+   "cam": {
+    "lon": -82,
+    "lat": 24,
+    "scale": 560
+   },
+   "tone": "good",
+   "moon": true,
+   "photo": {
+    "src": "formats/recap-2026/artemis.jpg",
+    "credit": "Photo: NASA, Apr 6",
+    "at": "50% 62%"
+   },
+   "source": {
+    "name": "NASA",
+    "tier": 1,
+    "url": "https://www.nasa.gov/news-release/nasas-artemis-ii-crew-eclipses-record-for-farthest-human-spaceflight/"
+   }
+  },
+  {
+   "id": "deaf",
+   "date": "2026-04-23",
+   "text": "The US approves the first gene therapy for an inherited deafness.",
+   "highlight": "first gene therapy",
+   "figure": {
+    "value": "16 of 20",
+    "label": "children reached the hearing goal in the trial"
+   },
+   "place": {
+    "name": "Maryland",
+    "lon": -77,
+    "lat": 38.99
+   },
+   "focus": [
+    "United States of America"
+   ],
+   "cam": {
+    "lon": -95,
+    "lat": 38,
+    "scale": 1000
+   },
+   "tone": "good",
+   "photo": {
+    "src": "formats/recap-2026/g-deaf.jpg",
+    "credit": "Inner-ear cells, mouse · Etheridge et al., 2008 · CC BY 2.5",
+    "at": "50% 50%"
+   },
+   "source": {
+    "name": "Contemporary Pediatrics",
+    "tier": 3,
+    "url": "https://www.contemporarypediatrics.com/view/fda-approves-first-gene-therapy-for-genetic-hearing-loss"
+   }
+  },
+  {
+   "id": "wind",
+   "date": "2026-05-21",
+   "lead": "May",
+   "text": "Wind and solar make more electricity than gas for the first month ever.",
+   "highlight": "Wind and solar",
+   "figure": {
+    "value": "22%",
+    "label": "of the world’s electricity in April, to 20% from gas"
+   },
+   "place": {
+    "name": "Ember, London",
+    "lon": -0.12,
+    "lat": 51.5
+   },
+   "focus": [],
+   "cam": {
+    "lon": 15,
+    "lat": 30,
+    "scale": 470
+   },
+   "tone": "good",
+   "photo": {
+    "src": "formats/recap-2026/g-wind.jpg",
+    "credit": "Photo: hpgruesen, 2013 · CC0",
+    "at": "50% 40%"
+   },
+   "source": {
+    "name": "Ember",
+    "tier": 3,
+    "url": "https://ember-energy.org/latest-updates/for-the-first-time-wind-and-solar-generated-more-electricity-than-gas-worldwide-in-april-2026/"
+   }
+  },
+  {
+   "id": "lynx",
+   "date": "2026-06-05",
+   "lead": "June",
+   "text": "The Iberian lynx keeps climbing back from the edge of extinction.",
+   "highlight": "Iberian lynx",
+   "figure": {
+    "value": "2,663",
+    "label": "at the last count, up from under 100 in 2002"
+   },
+   "place": {
+    "name": "Sierra Morena",
+    "lon": -4,
+    "lat": 38.3
+   },
+   "focus": [
+    "Spain",
+    "Portugal"
+   ],
+   "cam": {
+    "lon": -4.5,
+    "lat": 39.5,
+    "scale": 2900
+   },
+   "tone": "good",
+   "photo": {
+    "src": "formats/recap-2026/g-lynx.jpg",
+    "credit": "Spain · Photo: Yannic Matt, 2025 · CC BY 4.0",
+    "at": "50% 40%"
+   },
+   "source": {
+    "name": "Fundación Biodiversidad",
+    "tier": 3,
+    "url": "https://fundacion-biodiversidad.es/en/notas_de_prensa_mite/the-iberian-lynx-population-reached-2663-specimens-in-2025/"
+   }
+  },
+  {
+   "id": "roads",
+   "date": "2026-07-20",
+   "lead": "July",
+   "text": "The world’s roads get safer, even with a billion more vehicles.",
+   "highlight": "roads get safer",
+   "figure": {
+    "value": "−21%",
+    "label": "in the death rate since 2011; 1.16M still died in 2025"
+   },
+   "place": {
+    "name": "UN, New York",
+    "lon": -73.97,
+    "lat": 40.75
+   },
+   "focus": [],
+   "cam": {
+    "lon": -45,
+    "lat": 25,
+    "scale": 480
+   },
+   "tone": "good",
+   "photo": {
+    "src": "formats/recap-2026/g-road.jpg",
+    "credit": "Quebec City · Photo: Wilfredo Rodríguez, 2025 · CC0",
+    "at": "50% 60%"
+   },
+   "source": {
+    "name": "WHO",
+    "tier": 1,
+    "url": "https://www.paho.org/en/news/20-7-2026-road-deaths-fall-21-globally-stronger-action-needed-save-lives"
+   }
+  },
+  {
+   "id": "tiger",
+   "date": "2026-07-31",
+   "text": "A tiger is back in the wild in Kazakhstan after 70 years.",
+   "highlight": "back in the wild",
+   "figure": {
+    "value": "1 of 4",
+    "label": "Amur tigers brought from Russia in May"
+   },
+   "place": {
+    "name": "Ile-Balkhash",
+    "lon": 74.8,
+    "lat": 45.6
+   },
+   "focus": [
+    "Kazakhstan"
+   ],
+   "cam": {
+    "lon": 70,
+    "lat": 46.5,
+    "scale": 1700
+   },
+   "tone": "good",
+   "photo": {
+    "src": "formats/recap-2026/g-tiger.jpg",
+    "credit": "Amur tiger, Helsinki · Photo: A. Sorjonen, 2019 · CC BY-SA 4.0",
+    "at": "50% 35%"
+   },
+   "source": {
+    "name": "Euronews",
+    "tier": 2,
+    "url": "https://www.euronews.com/2026/08/05/first-tiger-released-into-the-wild-in-kazakhstan-70-years-after-turan-tiger-extinction"
+   }
+  },
+  {
+   "id": "pancreas",
+   "date": "2026-08-26",
+   "lead": "August",
+   "text": "A drug that nearly doubles survival in advanced pancreatic cancer is approved.",
+   "highlight": "nearly doubles survival",
+   "figure": {
+    "value": "13.2 months",
+    "label": "median survival, to 6.7 with chemotherapy"
+   },
+   "place": {
+    "name": "Maryland",
+    "lon": -77,
+    "lat": 38.99
+   },
+   "focus": [
+    "United States of America"
+   ],
+   "cam": {
+    "lon": -95,
+    "lat": 38,
+    "scale": 1000
+   },
+   "tone": "good",
+   "photo": {
+    "src": "formats/recap-2026/g-pancreas.jpg",
+    "credit": "Pancreatic cancer cells · Image: NCI, 1988",
+    "at": "50% 50%"
+   },
+   "source": {
+    "name": "National Cancer Institute",
+    "tier": 1,
+    "url": "https://www.cancer.gov/news-events/cancer-currents-blog/2026/taking-on-ras-challenge"
+   }
+  },
+  {
+   "id": "kakapo",
+   "date": "2026-09-01",
+   "lead": "September",
+   "text": "The kakapo, a parrot that can’t fly, has its best breeding season on record.",
+   "highlight": "best breeding season",
+   "figure": {
+    "value": "325",
+    "label": "birds in all, 90 of them this year’s chicks"
+   },
+   "place": {
+    "name": "Whenua Hou",
+    "lon": 167.63,
+    "lat": -46.77
+   },
+   "focus": [
+    "New Zealand"
+   ],
+   "cam": {
+    "lon": 171,
+    "lat": -42.5,
+    "scale": 2100
+   },
+   "tone": "good",
+   "photo": {
+    "src": "formats/recap-2026/g-kakapo.jpg",
+    "credit": "Sirocco the kakapo · Photo: NZ DOC, 2012 · CC BY 2.0",
+    "at": "45% 40%"
+   },
+   "source": {
+    "name": "NZ Dept of Conservation",
+    "tier": 1,
+    "url": "https://www.doc.govt.nz/news/media-releases/2026-media-releases/kakapo-population-reaches-new-milestone/"
+   }
+  },
+  {
+   "id": "amazon",
+   "date": "2026-10-16",
+   "lead": "October",
+   "text": "Deforestation in Brazil’s Amazon falls to its lowest on record.",
+   "highlight": "lowest on record",
+   "figure": {
+    "value": "−41.8%",
+    "label": "in a year, to 3,335 km²"
+   },
+   "place": {
+    "name": "Amazon",
+    "lon": -60.02,
+    "lat": -3.12
+   },
+   "focus": [
+    "Brazil"
+   ],
+   "cam": {
+    "lon": -58,
+    "lat": -7,
+    "scale": 1250
+   },
+   "tone": "good",
+   "photo": {
+    "src": "formats/recap-2026/g-amazon.jpg",
+    "credit": "Photo: Neil Palmer / CIAT, 2011 · CC BY-SA 2.0",
+    "at": "50% 50%"
+   },
+   "source": {
+    "name": "Euronews",
+    "tier": 2,
+    "url": "https://www.euronews.com/2026/10/19/amazon-deforestation-hits-record-low-in-brazil-but-el-nino-and-a-tight-election-threaten-t"
+   }
+  },
+  {
+   "id": "measles",
+   "date": "2026-11-27",
+   "lead": "November",
+   "text": "Measles deaths fall to a historic low.",
+   "highlight": "historic low",
+   "figure": {
+    "value": "−91%",
+    "label": "since 2000, though 72,000 still died in 2025"
+   },
+   "place": {
+    "name": "WHO, Geneva",
+    "lon": 6.14,
+    "lat": 46.2
+   },
+   "focus": [],
+   "cam": {
+    "lon": 15,
+    "lat": 20,
+    "scale": 470
+   },
+   "tone": "good",
+   "photo": {
+    "src": "formats/recap-2026/g-measles.jpg",
+    "credit": "Measles virus · Image: C. Goldsmith / CDC",
+    "at": "50% 50%",
+    "portrait": true
+   },
+   "source": {
+    "name": "WHO",
+    "tier": 1,
+    "url": "https://www.who.int/news/item/27-11-2026-historic-low-in-measles-deaths--but-immunization-gaps-threaten-progress"
+   }
+  },
+  {
+   "id": "bridge",
+   "date": "2026-12-02",
+   "lead": "December",
+   "text": "The world’s largest wildlife bridge opens over a California freeway.",
+   "highlight": "wildlife bridge",
+   "figure": {
+    "value": "10",
+    "label": "lanes that animals no longer have to cross"
+   },
+   "place": {
+    "name": "Agoura Hills",
+    "lon": -118.73,
+    "lat": 34.14
+   },
+   "focus": [
+    "United States of America"
+   ],
+   "cam": {
+    "lon": -117,
+    "lat": 35.2,
+    "scale": 2300
+   },
+   "tone": "good",
+   "photo": {
+    "src": "formats/recap-2026/g-bridge.jpg",
+    "credit": "Under construction · Photo: AragonChristopherR17Z, 2025 · CC BY-SA 4.0",
+    "at": "50% 50%"
+   },
+   "source": {
+    "name": "State of California",
+    "tier": 1,
+    "url": "https://www.gov.ca.gov/2026/12/03/california-opens-worlds-largest-wildlife-crossing-delivering-on-governor-newsoms-promise-to-build-more-faster/"
+   }
+  }
+ ],
+ "outro": {
+  "say": "Good news needs watching too. Follow it at watchboard.dev.",
+  "title": "TO WATCH IN 2027",
+  "open": [
+   "High seas",
+   "Amazon",
+   "Measles",
+   "Tigers",
+   "Kakapos"
+  ],
+  "foot": "The source of each story is on screen"
+ },
+ "aiLabel": "AI-generated summary from cited sources · synthetic voice"
+}

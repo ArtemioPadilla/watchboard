@@ -28,7 +28,7 @@ import type { FlatEvent } from '../../../lib/timeline-utils';
 import { eventsInWindow, type TimeWindow } from '../../../lib/time-window';
 import type { MissionTrajectory } from '../../../lib/schemas';
 import type { VisualMode } from './cesium-shaders';
-import { formatDistance, formatVelocity, type TelemetryState } from './mission-helpers';
+import { formatDistance, formatVelocity, type TelemetryState, phaseText } from './mission-helpers';
 import type { VectorToggles } from './useMissionVectors';
 import type { VectorSet } from './mission-vectors';
 import { firstThumbnail, SMALL_THUMB_WIDTH } from '../../../lib/media-utils';
@@ -93,6 +93,7 @@ interface Props {
 /* ── Snap points (px from bottom of viewport) ─────── */
 
 const PEEK_HEIGHT = 116;
+const LOW_WINDOW = 520;
 const HALF_RATIO = 0.50;
 const FULL_RATIO = 0.85;
 
@@ -227,7 +228,8 @@ export default function GlobeMobileSheet(props: Props) {
   const handleTabClick = useCallback((tab: TabId) => {
     setActiveTab(tab);
     if (sheetState === 'peek' && tab !== 'timeline') {
-      setSheetState('half');
+      // Half of a low window (a page at 200 %) showed one category.
+      setSheetState(vhRef.current < LOW_WINDOW ? 'full' : 'half');
     }
   }, [sheetState]);
 
@@ -474,7 +476,7 @@ function MissionCompact({
     const noData = t('source.noData', locale);
     const tick = () => {
       const tel = telemetryRef.current;
-      if (phaseRef.current) phaseRef.current.textContent = tel.currentPhase?.label ?? t('globe.preLaunch', locale);
+      if (phaseRef.current) phaseRef.current.textContent = phaseText(tel, locale);
       if (altRef.current) altRef.current.textContent = formatDistance(tel.altitudeKm, noData);
       if (velRef.current) velRef.current.textContent = formatVelocity(tel.velocityKmS, noData);
       if (moonDistRef.current) moonDistRef.current.textContent = formatDistance(tel.distToMoonKm, noData);

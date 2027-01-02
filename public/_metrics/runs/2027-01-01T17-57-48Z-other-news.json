@@ -1,0 +1,23 @@
+{
+  "timestamp": "2027-01-01T17:57:48Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "other-news"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "sourceFetch": [
+    {
+      "url": "https://bsky.app/profile/washingtonpost.com/post/3n62k54mwkv2r",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}

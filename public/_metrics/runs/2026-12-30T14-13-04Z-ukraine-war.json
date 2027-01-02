@@ -1,0 +1,39 @@
+{
+  "timestamp": "2026-12-30T14:13:04Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "ukraine-war"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 2,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQelpWRFRDNThPWV9hVklTYzhPZmtUZ1NhRTBRQVdTaHV1R3RiLW5LN19WZFFmbzdIc25BSzQ4Z3hKMVZzWDdlRWt4X096MGE0YWJmRVhkeW5ZNXQ2ZExnaW02TmNpZGRWdU9qYVIyNjN1Wk1mNDd2ZjFROWFrTkQ2T01HSUpRaGE4VEtHM0tEcEppclMtenY5a1V0NWtsRDJEaWlBZV9LcEVFaWxxbGp5V2tCYw?oc=5",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://bsky.app/profile/reuters.com/post/3n5v4vycela2o",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}

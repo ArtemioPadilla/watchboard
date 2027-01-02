@@ -2,14 +2,45 @@
   "version": 3,
   "locales": {
     "es": {
-      "lastTranslated": "2026-12-25T02:22:30.139Z",
+      "lastTranslated": "2026-12-31T19:31:13.901Z",
       "hashes": {
         "assets.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
         "casualties.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
         "claims.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "digests.json": "a5de0e138001ae71f3166274f903e5140b6ae3355c64d0df3187e03d08dbb960",
+        "digests.json": "0dca1034bb36196f4d40d9a5b6132a5e2f4e4515cc7895f62ab76c09047f876a",
         "econ.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "events/2026-05-28.json": "546f55965ef45da50429e046eed7806b0543cf8b1a2b9272766f05ad1493a36d",
+        "events/2026-12-02.json": "00e48f975d4df9bb6a65e1fb88a9cf1e5b67aacae140472add529ff3393a9fdc",
+        "events/2026-12-03.json": "d92d7a1849a357729e14ca022133e384440b92a741321293faa4f5d8c4d571c4",
+        "events/2026-12-06.json": "4649b93a285c10ac9e55a19f45091bcd77b0f7843b747cc302a9c04df7b901fd",
+        "events/2026-12-08.json": "9ab8f68c91773867b1590e390fd3b97ebddd9be2483042d1869c62d7fd610998",
+        "events/2026-12-09.json": "4a3b3a51038fd52f21ae35d5a1de8493bb251aadfda901c09350e6bed719ee43",
+        "events/2026-12-11.json": "c7b9e5eb6e048bd271d6b7314a259be832ca79d08f2d5c4df5daa4b25894f24f",
+        "events/2026-12-12.json": "e4120d7fc05a3a9c38dbb83393287e87357eef6970d9095d22dac4c40ca56855",
         "events/2026-12-14.json": "7c28ae832aabebcb7c83b9e85b0df369b73b8132c1db301a426020053ab12073",
+        "events/2026-12-15.json": "672f80824fc5cb76444415ce25754981e1d27df22f656e647d9322cf06c9a649",
+        "events/2026-12-17.json": "ce0e0efd789b4494087ce715e17958cd16cfe6cc010157108a8a26e72650ff4c",
+        "events/2026-12-21.json": "ce8314dd28fa0c9a64d36d9fc64f521d5e681324b34c0fadc7c50ca917d1a6fa",
+        "events/2026-12-26.json": "aeb557e9248aa3407782c183e75d6bab18013ae09d8c939743bbb4407c171545",
+        "kpis.json": "9168eb0e98e815f01a783335897d462e10800db7efdf9b72f31b94fd47786357",
+        "map-points.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "meta.json": "d7b13c38a1d1befb12dad32dda01da1bb4b7e0eff73133a62d8052f25377bac1",
+        "retaliation.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "strike-targets.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      }
+    },
+    "fr": {
+      "lastTranslated": "2026-12-31T04:00:53.813Z",
+      "hashes": {
+        "assets.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "casualties.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "claims.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "digests.json": "eae44e3ff327c895c691d283228714cf3043e05855a702c9795b5fde81c32e5b",
+        "econ.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "events/2026-12-11.json": "c7b9e5eb6e048bd271d6b7314a259be832ca79d08f2d5c4df5daa4b25894f24f",
+        "events/2026-12-12.json": "e4120d7fc05a3a9c38dbb83393287e87357eef6970d9095d22dac4c40ca56855",
+        "events/2026-12-14.json": "7c28ae832aabebcb7c83b9e85b0df369b73b8132c1db301a426020053ab12073",
+        "events/2026-12-15.json": "672f80824fc5cb76444415ce25754981e1d27df22f656e647d9322cf06c9a649",
         "events/2026-12-17.json": "ce0e0efd789b4494087ce715e17958cd16cfe6cc010157108a8a26e72650ff4c",
         "events/2026-12-21.json": "ce8314dd28fa0c9a64d36d9fc64f521d5e681324b34c0fadc7c50ca917d1a6fa",
         "kpis.json": "9168eb0e98e815f01a783335897d462e10800db7efdf9b72f31b94fd47786357",
@@ -19,33 +50,22 @@
         "strike-targets.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
       }
     },
-    "fr": {
-      "lastTranslated": "2026-12-25T02:22:32.677Z",
-      "hashes": {
-        "assets.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "casualties.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "claims.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "digests.json": "eae44e3ff327c895c691d283228714cf3043e05855a702c9795b5fde81c32e5b",
-        "econ.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "events/2026-12-17.json": "67ea50d5ccabda5ad410fced2b86741529f5774080b2fe52e88cec31927d2f38",
-        "events/2026-12-21.json": "2701420f282fdd542c6ced5d86d6e53ba4484a372b8bc41383060dc63f3199a5",
-        "kpis.json": "9168eb0e98e815f01a783335897d462e10800db7efdf9b72f31b94fd47786357",
-        "map-points.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "meta.json": "44156aaa2a301fa5dfb56f2995c44a4458220e4ea875b949d1d04ab622335d08",
-        "retaliation.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "strike-targets.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
-      }
-    },
     "pt": {
-      "lastTranslated": "2026-12-25T02:22:35.689Z",
+      "lastTranslated": "2026-12-31T22:08:13.285Z",
       "hashes": {
         "assets.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
         "casualties.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
         "claims.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
         "econ.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "events/2026-12-12.json": "e4120d7fc05a3a9c38dbb83393287e87357eef6970d9095d22dac4c40ca56855",
+        "events/2026-12-14.json": "7c28ae832aabebcb7c83b9e85b0df369b73b8132c1db301a426020053ab12073",
+        "events/2026-12-15.json": "672f80824fc5cb76444415ce25754981e1d27df22f656e647d9322cf06c9a649",
+        "events/2026-12-17.json": "ce0e0efd789b4494087ce715e17958cd16cfe6cc010157108a8a26e72650ff4c",
+        "events/2026-12-21.json": "ce8314dd28fa0c9a64d36d9fc64f521d5e681324b34c0fadc7c50ca917d1a6fa",
+        "events/2026-12-26.json": "aeb557e9248aa3407782c183e75d6bab18013ae09d8c939743bbb4407c171545",
         "kpis.json": "9168eb0e98e815f01a783335897d462e10800db7efdf9b72f31b94fd47786357",
         "map-points.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "meta.json": "44156aaa2a301fa5dfb56f2995c44a4458220e4ea875b949d1d04ab622335d08",
+        "meta.json": "d7b13c38a1d1befb12dad32dda01da1bb4b7e0eff73133a62d8052f25377bac1",
         "retaliation.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
         "strike-targets.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
       }

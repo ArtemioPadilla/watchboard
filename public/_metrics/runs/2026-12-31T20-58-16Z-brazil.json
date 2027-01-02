@@ -1,0 +1,63 @@
+{
+  "timestamp": "2026-12-31T20:58:16Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "brazil"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 2,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://www.scmp.com/news/world/americas/article/3379871/top-brazil-court-rejects-sentence-reduction-bolsonaro-over-coup-plot",
+      "kind": "page",
+      "ok": false,
+      "status": 403
+    },
+    {
+      "url": "https://bsky.app/profile/reuters.com/post/3n5wafqxedi2q",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.aljazeera.com/news/2026/12/31/brazil-supreme-court-justice-rejects-bolsonaros-sentence-reduction-request?traffic_source=rss",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://www1.folha.uol.com.br/poder/2026/12/fundador-do-prerro-amigo-de-lula-sera-ministro-da-justica-apos-oposicao-a-lava-jato-e-desconfianca-do-stf.shtml",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://bsky.app/profile/aljazeera.com/post/3n5wqluxiph2l",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://elcomercio.pe/mundo/latinoamerica/un-ciclon-deja-dos-muertos-cuatro-heridos-y-mas-de-un-millon-sin-luz-en-el-sur-de-brasil-ultimas-noticia/",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}

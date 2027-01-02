@@ -201,3 +201,13 @@ describe('Bluesky video aspect ratio (audit round 3, social #7)', () => {
     }
   });
 });
+
+describe('shownShort', () => {
+  it('names a copy that lost its end, and nothing else', async () => {
+    const { shownShort } = await import('./post-video-social');
+    expect(shownShort(84, 6)).toBe('6 of 84 seconds');
+    expect(shownShort(50, 50)).toBeNull();
+    expect(shownShort(84, 83)).toBeNull();
+    expect(shownShort(84, 0)).toBeNull();
+  });
+});

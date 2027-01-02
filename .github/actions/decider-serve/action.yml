@@ -38,6 +38,15 @@ outputs:
   slow:
     description: "'true' when this runner cannot serve the model in time: its CPU has no bf16 instructions (nothing was installed or downloaded), or a short request after the warm-up took longer than 3 s"
     value: ${{ steps.cpu.outputs.fit != 'true' && 'true' || steps.serve.outputs.slow }}
+  cpu:
+    description: The runner's CPU model name
+    value: ${{ steps.cpu.outputs.cpu }}
+  warmup-seconds:
+    description: How long the warm-up request took; empty when the CPU has no bf16 instructions, because nothing was served
+    value: ${{ steps.serve.outputs.warmup_seconds }}
+  probe-seconds:
+    description: How long the short request after the warm-up took; empty as above
+    value: ${{ steps.serve.outputs.probe_seconds }}
 
 runs:
   using: composite

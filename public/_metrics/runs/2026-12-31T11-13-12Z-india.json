@@ -1,0 +1,50 @@
+{
+  "timestamp": "2026-12-31T11:13:12Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "india"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE90aHBkYjEwQ25vbXJJZFE0NUJzRmVuVzcxWGlmSTliMjdhcVNyZUxmRzgwa2syaW1UcTZRM0IzNlZBZVhvQVY1Mm9jX1NLVG5BeUFUUHJ3a0JObUVnOXJz?oc=5",
+      "kind": "aggregator",
+      "ok": false
+    },
+    {
+      "url": "https://bsky.app/profile/reuters.com/post/3n5x74wrw5q2q",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.aljazeera.com/news/liveblog/2026/12/31/live-about-60-feared-dead-as-avalanche-hits-india-administered-kashmir?traffic_source=rss",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://bsky.app/profile/cnn.com/post/3n5xflcewja2d",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}

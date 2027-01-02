@@ -1,0 +1,38 @@
+{
+  "timestamp": "2026-12-31T20:57:31Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "afghanistan-pakistan-war"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 0,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://bsky.app/profile/thehindu.com/post/3n5ycye6h2i25",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPN2FoNmJFSjcyOG9tblV1TEwyS0Ewb013ZHJxd1dBcWFneVcxTEVjMDR2UlRFbElPMy12TVRmUVFIWVJ5SnZDeWNiUnlXbW93c0VobkZIa3psb2VlWTZLRlYyeUs1a0pPdGhyVHdla0o2WVg2RF9lNHJwSE90X0FMM1dYcFd4TFJRT3BscDhTdnAxaWxaOGJEaDFxQ2tvVkRFcjFMR2xuZEVVR2xoUWJOUEp0eXNzcTBuVDNRWUpn?oc=5",
+      "kind": "aggregator",
+      "ok": true
+    }
+  ]
+}

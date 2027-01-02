@@ -52,7 +52,7 @@ map 12, what is made to be read 16. Nothing is under 12.
 margin (`--page-pad`), so they start on the same line. A page's title is `--font-page`,
 a headline that opens its own page `--font-article`, a section `--font-section`. A line
 to read is `--measure` wide: 80 letters at most. A page of text is `.reading-page`. What
-you write in has the `--field-border` outline.
+you write in has the `--field-border` outline, what you press `--pill-border`.
 
 **Source tier.** One drawing, `TierPill` ("tier 2" in a pill of the tier's colour), and one
 name per tier (`src/lib/tier-utils.ts`). Never "T2".

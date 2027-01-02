@@ -14,14 +14,18 @@ import type { Locale } from '../i18n/translations';
 import { flattenTimelineEvents, type FlatEvent } from './timeline-utils';
 import type { EnglishFallback } from './fallback-lang';
 import type { EventPlaceRecord } from './event-places-view';
+import { apiDisclaimer, type ApiDisclaimer } from './ai-disclosure';
 import type { MapAlsoIn } from './also-in';
+import { withEnglish, type InEnglish } from './map-english';
 
 export interface TrackerDataPayload {
-  mapPoints: TrackerData['mapPoints'];
-  mapLines: TrackerData['mapLines'];
+  mapPoints: InEnglish<TrackerData['mapPoints'][number]>[];
+  mapLines: InEnglish<TrackerData['mapLines'][number]>[];
   timeline: TrackerData['timeline'];
   kpis: TrackerData['kpis'];
   meta: TrackerData['meta'];
+  /** What these texts are and their terms, as in every file of /api/v1. */
+  disclaimer?: ApiDisclaimer;
   /**
    * Recent events placed on the map from their titles (event-places.ts):
    * live trackers only, from the English data in every locale.
@@ -74,6 +78,7 @@ export function buildTrackerDataPayload(
     ? data.timeline.map((era) => ({ ...era, events: era.events.map((ev) => (spanishPages.has(ev.id) ? { ...ev, esPage: true as const } : ev)) }))
     : data.timeline;
   const payload: TrackerDataPayload = {
+    disclaimer: apiDisclaimer(),
     mapPoints: data.mapPoints,
     mapLines: data.mapLines,
     timeline,
@@ -82,6 +87,12 @@ export function buildTrackerDataPayload(
   };
   if (opts.eventPlaces?.length) payload.eventPlaces = opts.eventPlaces;
   if (opts.alsoIn && Object.keys(opts.alsoIn).length) payload.alsoIn = opts.alsoIn;
+  if (opts.englishFallback && data.englishFallback?.mapText) {
+    const { labels, notes, lines } = data.englishFallback.mapText;
+    const [names, texts, vectors] = [new Set(labels), new Set(notes), new Set(lines)];
+    payload.mapPoints = data.mapPoints.map((p) => withEnglish(p, names.has(p.id), texts.has(p.id)));
+    payload.mapLines = data.mapLines.map((l) => withEnglish(l, vectors.has(l.id), vectors.has(l.id)));
+  }
   if (opts.englishFallback && data.englishFallback) {
     const english = new Set(data.englishFallback.eventIds);
     const allEvents = payload.timeline.every((era) => era.events.every((ev) => english.has(ev.id)));

@@ -286,3 +286,11 @@ the viewport a desktop reader has.**
 
 Verify the artefact, not the exit code. Re-read the file, count the entries,
 load the page, render the frame. A green step is a claim, not evidence.
+
+### A night that did nothing, recorded as a success (26 and 27 Dec 2026)
+
+The weekly quota was spent: 43 sessions ended at once, no file changed, and the untouched files passed validation, so the run went down as `success` and the status page said that all was well. Looking at the validation alone cannot tell "nothing broke" from "nothing happened": `nothingDone` (`scripts/metrics/metrics-index.ts`) reads how much was searched and written.
+
+### One artifact, no folder (31 Dec 2026)
+
+`actions/download-artifact` with `pattern:` puts each artifact in a folder of its name when two or more match, and the files straight in `path` when only one does. "Apply tracker changes" looped over `/tmp/artifacts/tracker-*`, found nothing, and every update dispatched for a single topic ended green with its session's work thrown away: the first update of each new topic among them. `scripts/ci/download-artifacts.sh` always makes the folder, and files that match no topic now fail the job.

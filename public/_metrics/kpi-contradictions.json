@@ -1,31 +1,30 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-25T15:24:35.547Z",
+  "generatedAt": "2027-01-01T14:50:41.802Z",
   "windowDays": 45,
-  "trackersChecked": 84,
-  "kpisChecked": 961,
+  "trackersChecked": 86,
+  "kpisChecked": 967,
   "count": 1,
   "contradictions": [
     {
-      "tracker": "china-tech-revolution",
-      "kpiId": "china-ai-chip-domestic-share-2026",
-      "label": "China High-End AI Chip Domestic Market Share (2026E)",
-      "value": "~90%",
-      "kpiLastUpdated": "2026-08-31",
-      "kind": "percent",
+      "tracker": "gaza-war",
+      "kpiId": "total-palestinians-killed",
+      "label": "Palestinians Killed (Gaza)",
+      "value": "75,000",
+      "kpiLastUpdated": "2026-12-30",
+      "kind": "count",
       "kpiFigures": [
-        "90%"
+        "75,000"
       ],
       "eventFigures": [
-        "2.1%",
-        "6.6%"
+        "15 dead"
       ],
       "event": {
-        "id": "japan-chip-equipment-stocks-fall-us-export-curbs",
-        "date": "2026-12-21",
-        "title": "Japan chip-equipment stocks fall on worries over US export curbs on China"
+        "id": "israeli-strikes-kill-nine-gaza-jan-1",
+        "date": "2027-01-01",
+        "title": "Israeli attacks kill 15 in Gaza, including seven from one family, medics say"
       },
-      "sentence": "Shares of Tokyo Electron and Kokusai Electric, chip equipment makers with high exposure to China, fell as much as 2.1% and 6.6% respectively, on concern that Japanese firms will come under pressure to limit shipments to China after the US Senate passed new export control legislation on advanced …"
+      "sentence": "Al Jazeera counted 15 dead."
     }
   ],
   "heroCount": 0,
@@ -33,5 +32,50 @@
   "casualtyCount": 0,
   "casualties": [],
   "statements": [],
-  "statementCount": 0
+  "statementCount": 0,
+  "twins": [
+    {
+      "happening": "hp_20261219_b06a19",
+      "date": "2026-12-19",
+      "measure": "killed",
+      "a": {
+        "tracker": "ukraine-war",
+        "event": "russian-airstrikes-zaporizhzhia-three-killed-dec-19-2026",
+        "title": "Russian airstrikes kill 3, injure 20 in Zaporizhzhia",
+        "counts": [
+          3
+        ]
+      },
+      "b": {
+        "tracker": "ukraine",
+        "event": "russian-strikes-zaporizhzhia-kill-one-injure-three-dec-19-2026",
+        "title": "Early Russian strikes on Zaporizhzhia kill one and injure at least three",
+        "counts": [
+          1
+        ]
+      }
+    },
+    {
+      "happening": "hp_20261219_b06a19",
+      "date": "2026-12-19",
+      "measure": "injured",
+      "a": {
+        "tracker": "ukraine-war",
+        "event": "russian-airstrikes-zaporizhzhia-three-killed-dec-19-2026",
+        "title": "Russian airstrikes kill 3, injure 20 in Zaporizhzhia",
+        "counts": [
+          20
+        ]
+      },
+      "b": {
+        "tracker": "ukraine",
+        "event": "russian-strikes-zaporizhzhia-kill-one-injure-three-dec-19-2026",
+        "title": "Early Russian strikes on Zaporizhzhia kill one and injure at least three",
+        "counts": [
+          3
+        ]
+      }
+    }
+  ],
+  "twinCount": 2
 }

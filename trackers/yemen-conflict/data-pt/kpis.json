@@ -1,26 +1,26 @@
 [
   {
     "id": "yemen-war-total-deaths",
-    "label": "Total de mortes na guerra do Iêmen (est., acumulado desde 2015)",
-    "value": "377,000+",
+    "label": "Mortes na guerra do Iêmen até o fim de 2021 (estimativa da ONU)",
+    "value": "377,000",
     "color": "red",
     "source": "UN Development Programme / UN News, Dec 2021",
     "contested": true,
-    "contestNote": "Cerca de 60% atribuídas a causas indiretas (fome, doenças, falta de assistência médica); a coalizão liderada pela Arábia Saudita contesta a metodologia de causas indiretas. A contagem mais restrita de violência direta da ACLED registrou separadamente mais de 70.000 mortes diretas. O número é anterior à escalada de 2026.",
-    "trend": "up",
-    "lastUpdated": "2026-12-22"
+    "contestNote": "~60% atribuídas a causas indiretas (fome, doenças, falta de atendimento médico); a coalizão liderada pela Arábia Saudita contesta a metodologia das causas indiretas. O balanço mais restrito da ACLED, de violência direta, registrou separadamente mais de 70.000 mortes diretas. Não inclui a escalada de 2026, que tem contagem própria aqui.",
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.aljazeera.com/news/2021/11/23/un-yemen-recovery-possible-in-one-generation-if-war-stops-now",
+    "static": true
   },
   {
     "id": "marib-hadramout-troops-killed-aug6",
     "label": "Soldados do governo mortos, Marib/Hadramout (6 de ago.)",
-    "value": "30–58",
+    "value": "38–58",
     "color": "red",
-    "source": "Yemeni government / AFP military source / Houthi claim",
+    "source": "AFP via Hürriyet Daily News, Aug 7, 2026",
     "contested": true,
-    "contestNote": "O governo confirmou 30 mortos e 50 feridos; uma fonte militar não identificada disse à AFP que o total pode chegar a 58; os houthis afirmam 45 mortos. O episódio isolado mais mortal do conflito em anos.",
-    "delta": "+30",
-    "trend": "up",
-    "lastUpdated": "2026-12-22"
+    "contestNote": "Fontes médicas contaram 38 mortos e uma fonte militar disse à AFP que eram pelo menos 58; o governo havia informado inicialmente 30. Os Houthis reivindicaram 45.",
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.hurriyetdailynews.com/houthi-attacks-kill-at-least-58-yemeni-government-troops-225327"
   },
   {
     "id": "tihamah-shipping-deaths",
@@ -32,7 +32,8 @@
     "delta": "+6",
     "deltaNote": "4 tripulantes (3 paquistaneses, 1 indonésio) e 2 socorristas da guarda costeira iemenita mortos no cargueiro Tihamah. Primeiro ataque houthi fatal contra a navegação desde o início da guerra do Irã em 28 de fev.",
     "trend": "up",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.aljazeera.com/news/2026/8/12/six-killed-in-houthi-attack-on-bab-al-mandeb-ship-yemens-government-says"
   },
   {
     "id": "najran-civilians-wounded",
@@ -43,7 +44,8 @@
     "contested": false,
     "deltaNote": "7 sauditas (incluindo uma criança de 4 anos com queimaduras de segundo grau), 1 iemenita, 2 egípcios, 1 paquistanês. O maior número de civis atingidos dentro da Arábia Saudita em mais de quatro anos.",
     "trend": "stable",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://gulfnews.com/world/mena/houthi-attack-injures-11-civilians-in-saudi-riyadh-led-coalition-1.500633184"
   },
   {
     "id": "yemen-humanitarian-need",
@@ -54,47 +56,49 @@
     "contested": false,
     "deltaNote": "Inclui 5,2 milhões de deslocados internos, 329.000 migrantes e 63.000 refugiados/solicitantes de asilo. O apelo de 2026 está 23,5% financiado (US$ 508,1 milhões de US$ 2,16 bi em 6 de dez., segundo a OCHA via Al Jazeera).",
     "trend": "up",
-    "lastUpdated": "2026-12-20"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://yemen.un.org/en/312711-ocha-yemen-yemen-humanitarian-needs-and-response-plan-2026-march-2026"
   },
   {
     "id": "brent-crude-price",
     "label": "Preço do petróleo Brent",
-    "value": "$90.57/bbl",
+    "value": "$88.09",
     "color": "amber",
-    "source": "Nation Thailand (Brent, early Asian trading), Dec 21, 2026",
+    "source": "U.S. Energy Information Administration, 2026-12-29",
     "contested": false,
-    "delta": "+7.40",
-    "deltaNote": "Subiu 0,6% para US$ 90,57 em 21 de dez. no início da sessão asiática, após ganho de 6,2% na semana anterior; acima do fechamento de US$ 83,17 de 15 de dez. Não é preço de liquidação.",
-    "trend": "up",
-    "lastUpdated": "2026-12-23",
-    "deltaDetail": {
-      "value": 7.4,
-      "direction": "up",
-      "period": "since Dec 15"
-    }
+    "delta": "-2.2% since Dec 24, -11.8% in 30 days, -23.3% in 90 days",
+    "lastUpdated": "2026-12-30"
   },
   {
     "id": "red-sea-coalition-members",
     "label": "Signatários da Coalizão de Defesa Marítima do Mar Vermelho",
-    "value": "14 nations",
+    "value": "15 nations",
     "color": "blue",
-    "source": "Al Jazeera / The Hill",
+    "source": "Saudi Defence Ministry via Al Jazeera, Aug 14, 2026",
     "contested": false,
-    "deltaNote": "43 dos 51 Estados convidados mais a UE compareceram à cúpula de Riade de 30 de jul.; 14 assinaram a declaração fundadora, incluindo Turquia, Egito, Paquistão, Jordânia e Bangladesh. EAU e Omã não aderiram.",
-    "trend": "stable",
-    "lastUpdated": "2026-08-10T00:00:00.000Z"
+    "delta": "+1 nation",
+    "deltaDetail": {
+      "value": 1,
+      "direction": "up",
+      "period": "since Jul 30"
+    },
+    "deltaNote": "15 países haviam assinado a declaração conjunta e 13 haviam aderido formalmente, informou o Ministério da Defesa saudita em 13 de agosto. Os Emirados Árabes Unidos e Omã não aderiram no lançamento.",
+    "trend": "up",
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.aljazeera.com/news/2026/8/14/saudi-arabia-announces-start-of-red-sea-defence-alliance-will-it-work"
   },
   {
     "id": "us-strikes-civilian-toll-2025",
     "label": "Civis mortos/feridos, ataques dos EUA (campanha de 2025)",
-    "value": "153 killed / ~250 wounded",
+    "value": "153 killed / 243 wounded",
     "color": "red",
-    "source": "Pentagon review via Washington Post, Aug 11, 2026",
+    "source": "Al Jazeera, citing the Pentagon review, Aug 12, 2026",
     "contested": true,
     "contestNote": "Primeiro reconhecimento público do governo Trump de danos significativos a civis causados por operações dos EUA. O Pentágono concluiu que 3 ataques de abril de 2025 'provavelmente' causaram danos a civis, mas negou pagamentos de condolências; outros 15 incidentes continuam sob investigação.",
     "trend": "stable",
-    "lastUpdated": "2026-08-11T00:00:00.000Z",
-    "static": true
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://www.aljazeera.com/news/2026/8/12/us-strikes-in-yemen-killed-153-civilians-in-2025-says-pentagon-review"
   },
   {
     "id": "yemen-food-insecurity",
@@ -105,13 +109,14 @@
     "contested": false,
     "deltaNote": "Citado junto de um alerta de que o Iêmen corre o risco de voltar a um conflito em grande escala; distinto do número mais amplo, de mais de 22 milhões, para a necessidade humanitária total.",
     "trend": "up",
-    "lastUpdated": "2026-12-20",
+    "lastUpdated": "2026-12-25",
     "deltaDetail": {
       "value": 0.3,
       "direction": "up",
       "period": "since Aug 17"
     },
-    "delta": "+0.3M"
+    "delta": "+0.3M",
+    "sourceUrl": "https://www.aljazeera.com/news/2026/12/12/why-have-they-cut-aid-hungry-yemenis-struggle-to-feed-families-amid-war"
   },
   {
     "id": "yemeni-govt-operations-24h",
@@ -122,7 +127,9 @@
     "contested": true,
     "contestNote": "Contagem de operações e baixas ('neutralizados', combatentes/comandantes) informada pelo governo; não verificada de forma independente. Seguiu-se a 181 operações alegadas em 16 de ago.",
     "trend": "stable",
-    "lastUpdated": "2026-08-20T00:00:00.000Z"
+    "lastUpdated": "2026-08-20T00:00:00.000Z",
+    "static": true,
+    "sourceUrl": "https://www.aljazeera.com/news/2026/8/20/houthis-and-government-trade-attacks-as-yemen-slides-back-to-full-scale-war"
   },
   {
     "id": "jazan-refinery-strikes-count",
@@ -137,64 +144,70 @@
       "direction": "up",
       "period": "since Sep 8"
     },
-    "deltaNote": "Ataques de 27 de jul., 9 de ago., 8 de set. e 26 de nov. de 2026 confirmados pelas autoridades sauditas; o projétil de 26 de nov. matou um trabalhador e interrompeu algumas operações.",
+    "deltaNote": "Relatados em 27 de julho, 9 de agosto, 8 de setembro e 26 de novembro de 2026; o último matou um trabalhador e interrompeu algumas operações. A contagem é nossa; a Arábia Saudita não confirmou todos eles.",
     "trend": "up",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-12-25"
   },
   {
     "id": "yemen-flareup-casualties-who",
-    "label": "Mortos/feridos no Iêmen desde 23 de ago. (OMS)",
-    "value": "728",
+    "label": "Mortos ou feridos no Iêmen desde agosto (WHO)",
+    "value": "16,395",
     "color": "red",
-    "source": "World Health Organization, via Al Jazeera, Sep 8, 2026",
+    "source": "World Health Organization, via Anadolu Agency, Dec 28, 2026",
     "contested": false,
+    "delta": "+1,408",
+    "deltaDetail": {
+      "value": 1408,
+      "direction": "up",
+      "period": "since Dec 8"
+    },
+    "deltaNote": "Conta mortos e feridos em conjunto de agosto até 20 de dezembro: 2.874 mortos e 13.521 feridos.",
     "trend": "up",
-    "lastUpdated": "2026-09-08T00:00:00.000Z",
-    "sourceUrl": "https://www.aljazeera.com/news/2026/9/8/saudi-houthi-fighting-in-yemen-escalates-what-happened-and-whats-next"
+    "lastUpdated": "2026-12-28",
+    "sourceUrl": "https://aa.com.tr/en/middle-east/5-killed-9-injured-in-houthi-shelling-and-sniper-attacks-in-yemen-s-taiz-province/4172820"
   },
   {
     "id": "saudi-civilians-wounded-sep-offensive",
-    "label": "Civis sauditas feridos, ofensiva de set. de 2026 (8 de set. + 14-15 de set.)",
-    "value": "86",
+    "label": "Civis sauditas feridos nos ataques de 8 de setembro de 2026",
+    "value": "73",
     "color": "red",
-    "source": "Saudi-led Coalition Joint Forces Command / Al Jazeera",
+    "source": "Al Jazeera, Sep 8, 2026",
     "contested": false,
-    "delta": "+86",
-    "deltaDetail": {
-      "value": 86,
-      "direction": "up",
-      "period": "Sep 8–15"
-    },
-    "deltaNote": "73 feridos no ataque em massa de 8 de set. contra Abha, Khamis Mushait, Jazan e Najran; mais 13 feridos nos ataques de 14-15 de set. contra Khamis Mushait, Abha e Taif.",
-    "trend": "up",
-    "lastUpdated": "2026-12-22"
+    "deltaNote": "Mísseis e drones atingiram Abha, Khamis Mushait, Jazan e Najran. Ataques posteriores no mesmo mês feriram mais pessoas.",
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.aljazeera.com/news/2026/9/8/houthi-attacks-on-saudi-arabia-have-wounded-73-civilians-official-says",
+    "static": true
   },
   {
     "id": "yemen-displaced-since-sep1",
     "label": "Deslocados pela retomada dos combates desde agosto",
-    "value": "378,000+",
+    "value": "~430,000",
     "color": "amber",
-    "source": "UNICEF Yemen flash update (Sep 3–Nov 29, 2026); The National, Nov 26, 2026",
+    "source": "UN OCHA, via TASS, Dec 23, 2026",
     "contested": false,
-    "deltaNote": "O UNICEF contabiliza cerca de 378.000 pessoas (63.000 domicílios) deslocadas de 3 de set. a 29 de nov., 87% acolhidas em Taiz, Lahj e Aden; a OIM havia indicado antes mais de 340.000 desde agosto. Os períodos diferem, então os totais não são estritamente comparáveis.",
+    "delta": "+52,000",
+    "deltaNote": "Pessoas que fugiram de casa desde o início de agosto. Taiz está entre as áreas mais afetadas. O UNICEF havia contado cerca de 378.000 de 3 de setembro a 29 de novembro, um período diferente.",
     "trend": "up",
-    "lastUpdated": "2026-12-16",
+    "lastUpdated": "2026-12-26",
     "deltaDetail": {
-      "value": 38000,
+      "value": 52000,
       "direction": "up",
-      "period": "since Nov 15"
-    }
+      "period": "since Nov 29"
+    },
+    "sourceUrl": "https://tass.com/world/2239753"
   },
   {
     "id": "houthi-fighters-killed-marib-3days",
     "label": "Combatentes houthis mortos, frente de Marib (19-21 de set., 3 dias)",
     "value": "50+",
     "color": "amber",
-    "source": "Yemeni military sources / AFP",
+    "source": "Keystone-SDA via Bluewin, Sep 21, 2026",
     "contested": true,
     "contestNote": "Alegação do governo/milícias aliadas a partir das frentes de Al-Mashjah e Kahboub; sem confirmação independente ou do lado houthi do total.",
     "trend": "up",
-    "lastUpdated": "2026-09-21T00:00:00.000Z"
+    "lastUpdated": "2026-09-21T00:00:00.000Z",
+    "static": true,
+    "sourceUrl": "https://www.bluewin.ch/en/news/fighting-in-yemen-s-oil-rich-marib-province-li.3607785"
   },
   {
     "id": "days-since-truce-broken",

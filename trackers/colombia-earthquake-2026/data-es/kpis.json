@@ -2,20 +2,20 @@
   {
     "id": "confirmed-deaths",
     "label": "Muertes confirmadas",
-    "value": "335",
+    "value": "334",
     "color": "red",
-    "source": "UNGRD via Vanguardia, Oct 10, 2026",
+    "source": "UNGRD as of Oct 27, via Infobae, Dec 27, 2026",
     "contested": false,
-    "contestNote": "El balance de la UNGRD del 15 de septiembre confirmó cuatro muertes más y elevó la cifra a 335: el primer cambio desde el 25 de agosto, que rompe una meseta de tres semanas en 331. Un diario regional dio 358 muertos y 98 desaparecidos el 10 de diciembre; no se halló un informe de la UNGRD con esas cifras.",
-    "trend": "up",
-    "delta": "+4 since Aug 25",
+    "contestNote": "La UNGRD contaba 334 muertos al 27 de octubre, uno menos que los 335 de su balance anterior. Algunos reportes de diciembre dieron 358 muertos, pero no se ha encontrado ningún balance de la UNGRD con esa cifra.",
+    "trend": "down",
+    "delta": "-1 since Oct 9",
     "deltaDetail": {
-      "value": 4,
-      "direction": "up",
-      "period": "since Aug 25"
+      "value": -1,
+      "direction": "down",
+      "period": "since Oct 9"
     },
-    "lastUpdated": "2026-12-18",
-    "sourceUrl": "https://www.vanguardia.com/colombia/2026/10/10/terremoto-en-colombia-estas-son-las-cifras-de-muertos-heridos-y-viviendas-afectadas-tras-dos-meses/"
+    "lastUpdated": "2026-12-31",
+    "sourceUrl": "https://www.infobae.com/colombia/2026/12/27/corte-constitucional-puso-freno-parcial-a-la-emergencia-declarada-por-abelardo-de-la-espriella-tras-terremoto-del-10-de-agosto-anulo-varios-decretos/"
   },
   {
     "id": "confirmed-injured",
@@ -32,56 +32,60 @@
       "direction": "up",
       "period": "since Sept 7"
     },
-    "lastUpdated": "2026-09-15T16:04:00.000Z"
+    "lastUpdated": "2026-12-31",
+    "sourceUrl": "https://www.infobae.com/colombia/2026/12/27/corte-constitucional-puso-freno-parcial-a-la-emergencia-declarada-por-abelardo-de-la-espriella-tras-terremoto-del-10-de-agosto-anulo-varios-decretos/"
   },
   {
     "id": "missing-persons",
     "label": "Desaparecidos",
-    "value": "105",
+    "value": "102",
     "color": "amber",
-    "source": "UNGRD",
+    "source": "UNGRD as of Oct 27, via Infobae, Dec 27, 2026",
     "contested": false,
-    "contestNote": "El balance de la UNGRD del 15 de septiembre redujo aún más los desaparecidos a 105, desde 111 el 7 de septiembre, mientras continúa el trabajo de identificación.",
+    "contestNote": "La UNGRD contaba 102 desaparecidos al 27 de octubre, frente a 105 el 15 de septiembre. Un periódico regional dio 98 en diciembre.",
     "trend": "down",
-    "delta": "-6 since Sept 7",
+    "delta": "-3 since Sept 15",
     "deltaDetail": {
-      "value": -6,
+      "value": -3,
       "direction": "down",
-      "period": "since Sept 7"
+      "period": "since Sept 15"
     },
-    "lastUpdated": "2026-09-15T16:04:00.000Z"
+    "lastUpdated": "2026-12-31",
+    "sourceUrl": "https://www.infobae.com/colombia/2026/12/27/corte-constitucional-puso-freno-parcial-a-la-emergencia-declarada-por-abelardo-de-la-espriella-tras-terremoto-del-10-de-agosto-anulo-varios-decretos/"
   },
   {
     "id": "displaced-families",
     "label": "Familias afectadas",
-    "value": "303,934",
+    "value": "363,791",
     "color": "blue",
-    "source": "UNGRD",
+    "source": "Defensoría del Pueblo, RUD as of Nov 3 (Nov 10, 2026)",
     "contested": true,
-    "contestNote": "El balance de la UNGRD del 15 de septiembre registró 486,917 personas afectadas en 303,934 familias en 500 municipios y 16 departamentos, frente a 296,738 familias el 7 de septiembre.",
-    "delta": "+7,196 since Sept 7",
+    "contestNote": "Familias en el Registro Único de Damnificados (RUD) al 3 de noviembre, que abarcan 776,119 personas, según la Defensoría del Pueblo. El informe de la OIM del 10 de diciembre, en cambio, contó 326,648 jefes de hogar y 778,281 personas a octubre.",
+    "delta": "+59,857 since Sept 15",
     "deltaDetail": {
-      "value": 7196,
+      "value": 59857,
       "direction": "up",
-      "period": "since Sept 7"
+      "period": "since Sept 15"
     },
-    "lastUpdated": "2026-09-15T16:04:00.000Z"
+    "lastUpdated": "2026-12-31",
+    "sourceUrl": "https://www.defensoria.gov.co/web/guest/w/a-tres-meses-del-terremoto-persisten-barreras-para-garantizar-los-derechos-de-las-comunidades-afectadas"
   },
   {
     "id": "buildings-destroyed",
     "label": "Estructuras destruidas",
-    "value": "36,478+",
+    "value": "51,778",
     "color": "red",
-    "source": "UNGRD",
+    "source": "IOM Situation Report 15 (Dec 10, 2026)",
     "contested": true,
-    "contestNote": "El balance de la UNGRD del 15 de septiembre citó 36,478 viviendas destruidas (frente a 36,326 el 7 de septiembre) y 206,931 dañadas (frente a 202,002), en 500 municipios, con 758 edificios colapsados y 6,047 edificios más dañados, además de 397 centros de salud y 4,316 escuelas afectados.",
+    "contestNote": "Viviendas destruidas según el registro consolidado y el recuento de evaluación de daños a octubre, con otras 203,301 dañadas. Las cifras del registro citadas por la Defensoría del Pueblo al 3 de noviembre incluían muchas menos destruidas: 19,149, más 104,049 inhabitables.",
     "trend": "up",
     "deltaDetail": {
-      "value": 152,
+      "value": 15300,
       "direction": "up",
-      "period": "since Sept 7"
+      "period": "since Sept 15"
     },
-    "lastUpdated": "2026-09-15T16:04:00.000Z"
+    "lastUpdated": "2026-12-31",
+    "sourceUrl": "https://crisisresponse.iom.int/sites/g/files/tmzbdl1481/files/appeal/documents/COL_SitRep15_101226_EN.pdf"
   },
   {
     "id": "departments-affected",
@@ -91,7 +95,7 @@
     "source": "UNGRD",
     "contested": true,
     "contestNote": "Se mantiene en 16 departamentos en el balance de la UNGRD del 15 de septiembre, pero el número de municipios se amplió a 500 (desde 498 el 7 de septiembre); sigue sin aclararse qué departamento se sumó a los 15 originales del Decreto 1261.",
-    "lastUpdated": "2026-09-15T16:04:00.000Z",
+    "lastUpdated": "2026-12-31",
     "static": true,
     "sourceUrl": "https://www.infobae.com/america/agencias/2026/09/15/colombia-suma-cuatro-muertos-mas-por-el-terremoto-y-eleva-a-335-el-total-de-fallecidos/"
   },
@@ -110,7 +114,7 @@
       "direction": "up",
       "period": "since Aug 30"
     },
-    "lastUpdated": "2026-12-12",
+    "lastUpdated": "2026-12-31",
     "sourceUrl": "https://www.riotimesonline.com/colombia-earthquake-reconstruction-cost-58-trillion-pesos-2026/"
   },
   {
@@ -122,7 +126,7 @@
     "contested": false,
     "contestNote": "Réplicas contadas por el Servicio Geológico Colombiano al 25 de septiembre. Aparte van más de 1,500 sismos de un enjambre superficial cerca de Istmina, en el Chocó, y otra secuencia cerca de Chaparral, Tolima, que empezó el 20 de septiembre.",
     "trend": "up",
-    "lastUpdated": "2026-12-24",
+    "lastUpdated": "2026-12-31",
     "sourceUrl": "https://www2.sgc.gov.co/Noticias/Paginas/Boletin-de-actividad-sismica-destacada-del-25-de-septiembre-de-2026.aspx"
   },
   {
@@ -149,7 +153,7 @@
     "contestNote": "El presidente De la Espriella firmó 11 decretos el 9 de septiembre para acelerar la reconstrucción, centrados en el Decreto 1379 que crea el fideicomiso Fondo Patria Milagro, además del uso único de la reserva pensional del Fonpet, reparaciones de infraestructura energética del Fondes, un mecanismo de “obras por impuestos”, acceso excepcional a datos del DANE y flexibilidad para la continuidad escolar.",
     "trend": "up",
     "delta": "new, Sept 9",
-    "lastUpdated": "2026-12-22",
+    "lastUpdated": "2026-12-28",
     "sourceUrl": "https://www.infobae.com/colombia/2026/09/10/gobierno-firma-11-decretos-para-atender-emergencia-por-terremoto-en-16-departamentos/"
   }
 ]

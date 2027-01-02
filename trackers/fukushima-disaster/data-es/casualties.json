@@ -1,0 +1,74 @@
+[
+  {
+    "id": "direct-disaster-deaths-fukushima",
+    "category": "Muertes directas del terremoto y tsunami (prefectura de Fukushima)",
+    "killed": "1,614",
+    "injured": "~180",
+    "source": "National Police Agency via Jiji, Mar 2026",
+    "tier": 1,
+    "contested": "no",
+    "note": "Muertes causadas directamente por el sismo y tsunami del 11 de marzo de 2011 en la prefectura de Fukushima. Menos que en las prefecturas vecinas de Iwate y Miyagi por razones geográficas.",
+    "lastUpdated": "2026-03-17",
+    "static": true
+  },
+  {
+    "id": "disaster-related-deaths-evacuation",
+    "category": "Muertes relacionadas (estrés de la evacuación, falta de atención médica)",
+    "killed": "2,350",
+    "injured": "n/a",
+    "source": "Reconstruction Agency, Dec 31, 2025",
+    "tier": 1,
+    "contested": "partial",
+    "note": "Muertes causadas por las penurias de la evacuación, la interrupción de la atención médica, el estrés psicológico y enfermedades relacionadas, no por radiación ni traumatismos directos. Superan las muertes directas del desastre en Fukushima e incluyen las de pacientes hospitalizados durante la evacuación de emergencia. Parte de la clasificación se disputa.",
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.reconstruction.go.jp/files/user/topics/main-cat2/sub-cat2-6/20260213_kanrenshi.pdf"
+  },
+  {
+    "id": "radiation-workers-overdose",
+    "category": "Trabajadores de TEPCO y contratistas con más de 100 mSv (de por vida, período del accidente)",
+    "killed": "0 confirmed (1 radiation-related death recognized 2018)",
+    "injured": "~170 workers received >100 mSv during acute phase",
+    "source": "TEPCO / Japan NRA / Ministry of Health, Labour and Welfare",
+    "tier": 1,
+    "contested": "partial",
+    "note": "En 2018, un trabajador de una subcontratista de TEPCO que desarrolló cáncer de pulmón tras acumular 195 mSv en las labores de limpieza se convirtió en la primera muerte por radiación reconocida oficialmente del accidente nuclear de Fukushima (de origen laboral). Varios trabajadores sufrieron quemaduras de piel por radiación beta y dos fueron hospitalizados en 2011 por lesiones por radiación en los pies. No hubo muertes por síndrome de irradiación aguda.",
+    "lastUpdated": "2026-03-17"
+  },
+  {
+    "id": "hospital-evacuation-deaths",
+    "category": "Muertes en la evacuación del hospital Futaba y su residencia",
+    "killed": "45+",
+    "injured": "n/a",
+    "source": "Tansa, 2021",
+    "tier": 3,
+    "contested": "partial",
+    "note": "Al menos 45 pacientes del hospital Futaba y de su residencia murieron durante la evacuación de emergencia o justo después. También murieron pacientes de otras residencias en evacuaciones apresuradas. Las cifras exactas están en disputa y algunas muertes se cuentan en el total de muertes relacionadas con el desastre.",
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://en.tansajp.org/investigativejournal/7591/"
+  },
+  {
+    "id": "tohoku-overall-deaths",
+    "category": "Total de muertes del terremoto y tsunami de 2011 (país)",
+    "killed": "15,900+",
+    "injured": "6,155+",
+    "source": "National Police Agency via Newsis, Mar 2026",
+    "tier": 3,
+    "contested": "no",
+    "note": "Víctimas totales en las prefecturas de Iwate, Miyagi y Fukushima y otras zonas por el sismo de magnitud 9.0 y el tsunami que provocó. Unas 2,523 seguían oficialmente desaparecidas en 2024. El desastre nuclear fue un componente del triple desastre más amplio.",
+    "lastUpdated": "2026-03-17",
+    "static": true,
+    "sourceUrl": "https://www.newsis.com/view/NISX20260311_0003544421"
+  },
+  {
+    "id": "thyroid-cancer-cohort",
+    "category": "Cáncer de tiroides detectado en la encuesta de salud de Fukushima (~380,000 menores)",
+    "killed": "0 confirmed from radiation (disputed)",
+    "injured": "295+ surgically treated cancers",
+    "source": "UCA News, Mar 2026",
+    "tier": 1,
+    "contested": "heavily",
+    "note": "El UNSCEAR y el gobierno japonés atribuyen los casos sobre todo a que se buscaron con ecografías. Una minoría de investigadores sostiene que no se puede descartar la radiación. No hay muertes por cáncer confirmadas y atribuidas a la exposición.",
+    "lastUpdated": "2026-03-17"
+  }
+]

@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import '../styles/site-header.css';
 import '../styles/print.css';
 import CriticalCSS from '../components/static/CriticalCSS.astro';
 import SiteHeader from '../components/static/SiteHeader.astro';
@@ -36,11 +37,13 @@ interface Props {
   menuPerLocale?: boolean;
   /** `false` leaves out the footer: the map fills the screen. */
   footer?: boolean;
+  /** The title a shared link shows, whole: a card has room for what a search result cuts. */
+  ogTitle?: string;
   /** og:type, "website" unless the page says otherwise (event pages: "article"). */
   ogType?: string;
 }
 
-const { title, description, trackerSlug, locale = 'en', noindex = false, canonical = true, ogImage, ogType = 'website', menu = true, menuPerLocale = false, footer = true } = Astro.props;
+const { title, ogTitle = Astro.props.title, description, trackerSlug, locale = 'en', noindex = false, canonical = true, ogImage, ogType = 'website', menu = true, menuPerLocale = false, footer = true } = Astro.props;
 const siteUrl = import.meta.env.SITE || 'https://watchboard.dev';
 const base = import.meta.env.BASE_URL || '/';
 const basePath = base.endsWith('/') ? base : `${base}/`;
@@ -75,7 +78,7 @@ const ogImageUrl = ogImage ?? (trackerSlug
   <meta name="description" content={desc}>
   {robotsNoindex && <meta name="robots" content="noindex, follow">}
   <meta property="og:site_name" content="Watchboard">
-  <meta property="og:title" content={title}>
+  <meta property="og:title" content={ogTitle}>
   <meta property="og:description" content={desc}>
   <meta property="og:type" content={ogType}>
   <meta property="og:url" content={pageUrl}>
@@ -89,7 +92,7 @@ const ogImageUrl = ogImage ?? (trackerSlug
   {locale !== 'en' && <meta property="og:locale:alternate" content="en_US" />}
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content={ogImageUrl} />
-  <meta name="twitter:title" content={title} />
+  <meta name="twitter:title" content={ogTitle} />
   <meta name="twitter:description" content={desc} />
   <meta name="theme-color" content="#0d1117">
   <meta http-equiv="X-Content-Type-Options" content="nosniff">
@@ -317,7 +320,7 @@ const ogImageUrl = ogImage ?? (trackerSlug
   {/* The bell is in the menu; without one, in the corner. */}
   {!menu && <AlertsBell locale={locale as Locale} />}
   {/* A page of a topic with no other language of its own offers the topic's. */}
-  {menuPerLocale && SUPPORTED_LOCALES.map((l) => <div data-missing-lang={l} hidden={l !== 'en'}><SiteHeader locale={l} fallbackPath="/" /></div>)}
+  {menuPerLocale && SUPPORTED_LOCALES.map((l) => <div data-missing-lang={l} hidden={l !== 'en'}><SiteHeader locale={l} fallbackPath="/" panelId={`site-more-${l}`} /></div>)}
   {menu && !menuPerLocale && <SiteHeader locale={locale as Locale} fallbackPath={trackerSlug ? `/${trackerSlug}/` : undefined} />}
   {menu && !menuPerLocale && locale === 'en' && <LocaleOffer />}
   <slot />

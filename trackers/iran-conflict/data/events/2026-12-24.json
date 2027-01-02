@@ -75,9 +75,9 @@
   {
     "id": "kuwait-air-defences-responding-drone-attacks-army-says-2026-12-24",
     "year": "Dec 24, 2026",
-    "title": "Kuwait's air defences are responding to drone attacks, army says",
+    "title": "Drones from Iraq target Kuwait; Kataib Hezbollah says it aimed at a US base",
     "type": "conflict.assault",
-    "detail": "Kuwait's army said its air defences were responding to drone attacks, The National reported in its live coverage of the Iran war on 24 December 2026. The report gave no attacker, location or damage.",
+    "detail": "Kuwait's army said on Thursday that its air defenses were responding to drone attacks. Kuwait condemned the strikes as \"heinous\" and said groups based in Iraq had launched them. It gave no location, damage or casualties. On Friday Kataib Hezbollah, an Iran-backed Iraqi armed group, said it had targeted a US military base in Kuwait in response to recent US strikes in Iraq. The claim could not be immediately verified, the Associated Press reported.",
     "sources": [
       {
         "name": "The National",
@@ -85,11 +85,25 @@
         "url": "https://www.thenationalnews.com/news/mena/2026/12/24/live-iran-war-oman-tanker/",
         "pole": "middle_eastern",
         "publishedAt": "2026-12-24T17:19:19Z"
+      },
+      {
+        "name": "Al Jazeera",
+        "tier": 2,
+        "url": "https://www.aljazeera.com/news/2026/12/26/iraq-tightens-security-as-kataib-hezbollah-warns-people-to-avoid-us-embassy",
+        "pole": "middle_eastern",
+        "publishedAt": "2026-12-26T12:38:46Z"
+      },
+      {
+        "name": "CP24 (AP)",
+        "tier": 3,
+        "url": "https://www.cp24.com/news/world/2026/12/25/an-iran-backed-militia-in-iraq-claims-it-targeted-a-us-base-in-kuwait-and-other-mideast-news/",
+        "pole": "western",
+        "publishedAt": "2026-12-25T15:56:00Z"
       }
     ],
     "confidence": "medium",
     "eventConfidence": "official_claim",
-    "confidenceReason": "One tier 2 live-blog headline relaying a Kuwaiti army statement; the entry's detail was not available, so no attacker, damage or casualties are stated.",
+    "confidenceReason": "Kuwait's statement and the group's claim are reported by several outlets; what was hit is not known.",
     "media": [
       {
         "type": "image",
@@ -100,7 +114,8 @@
         "format": "avif",
         "bytes": 54187
       }
-    ]
+    ],
+    "whyItMatters": "Kataib Hezbollah links the attack to US strikes in Iraq, where a drone strike on a car near Nasiriyah killed four people days earlier."
   },
   {
     "id": "trump-warns-iran-better-behave-christmas-eve-remarks-2026-12-24",

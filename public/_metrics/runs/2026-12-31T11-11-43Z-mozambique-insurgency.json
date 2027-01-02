@@ -1,0 +1,23 @@
+{
+  "timestamp": "2026-12-31T11:11:43Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "mozambique-insurgency"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "sourceFetch": [
+    {
+      "url": "https://www.theafricareport.com/440868/international-outcry-after-deadly-mozambique-attacks-on-christians/",
+      "kind": "page",
+      "ok": false,
+      "status": 403
+    }
+  ]
+}

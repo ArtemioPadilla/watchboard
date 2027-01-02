@@ -20,21 +20,26 @@
   {
     "id": "unsc-approves-unifil-drawdown-conditions-dec-18",
     "year": "Dec 18, 2026",
-    "title": "El Consejo de Seguridad de la ONU aprueba las condiciones para la reducción de la FINUL, según un reporte de un agregador",
-    "type": "diplomatic",
-    "detail": "El Consejo de Seguridad de la ONU aprobó las condiciones para la reducción de la fuerza de paz de la FINUL en el Líbano, que tiene casi 50 años, según un titular hallado el 18 de diciembre de 2026.",
+    "title": "El Consejo de Seguridad de la ONU fija las condiciones para que los cascos azules salgan del sur de Líbano antes de que termine 2027",
+    "type": "diplomacy.agreement",
+    "detail": "La resolución aprobada el viernes 18 de diciembre de 2026 confirma que el mandato de la FINUL, la fuerza de paz de la ONU en Líbano, vence definitivamente el 31 de diciembre. La fuerza debe retirarse de manera ordenada a más tardar el 31 de diciembre de 2027, con sus actividades limitadas a unas pocas tareas, entre ellas el apoyo al desminado. El texto también señala que el gobierno libanés tiene la plena responsabilidad de desarmar a Hezbolá, reportó The Jerusalem Post.",
     "sources": [
       {
-        "name": "Google News (aggregator)",
-        "tier": 4,
-        "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQSV9COExZenBBMFZDVnFVNW5TVlRBaXZSVUVJMmFyQnYtY2hVOUdEcklUb0I4b19uVDVia29QQkFNSUttdlhHOGV3T09UZUJhbjhFcE9nd0RkLUxCaUFQSWNJWE0wdDRzRkNwd3hoNlpxUlI3TTc0NjltU0V2RjZZRlh2ajMzdjFDZjFqZURrbXY5SE9aeU8zeXYyMkdvcWxOX0lLdG00M3ptR2U2ZW9zaVpRYXRwTGQ4RHhSa19YRjk2MTlVM0NuMmI5NGE1REw2dm1EZGRkQ2h6QmVE0gHqAUFVX3lxTE81NXJCRGRzSk14QjliNjlzXzFGRFlzQkd5cmMwd05nTDZzNlJnZkZ3d1lhYk9vdk1sbXp2eHc3N29YN2F6LTlCWF9icERmR3FzZXVCOUFaQmViUVVyVEFheHpySHhfTjdZZnB6cEVsbmV2ZlVHR3dHbUdwSWNSTlF1OFBHVTBjZjV6ZjFUQkU0ckQ4NWdhcGMxLWZ0Y1pkaWtmTWZZREZWNUZsUHVKZGVQQS1ITktSTFBMaHJHaHlJNzhFV00xUXdoa1FYSXVoNDNRNnBEbGNLX0MxanFlbjFpbE83bExaX1hpQQ?oc=5&hl=en-US&gl=US&ceid=US:en",
-        "pole": "international"
+        "name": "The Jerusalem Post",
+        "tier": 2,
+        "url": "https://www.jpost.com/middle-east/article-918665",
+        "pole": "western"
+      },
+      {
+        "name": "Al Jazeera",
+        "tier": 2,
+        "url": "https://www.aljazeera.com/news/2026/12/18/lebanon-cautiously-welcomes-un-resolution-on-phased-peacekeeper-withdrawal",
+        "pole": "middle_eastern"
       }
     ],
-    "status": "unverified",
-    "eventConfidence": "unverified",
-    "confidenceReason": "Only an aggregator link (tier 4) was available; the original outlet could not be resolved, so no tier 1-3 source backs it. The original outlet could not be resolved and the details (vote, timetable, conditions) are not confirmed.",
-    "confidence": "low",
+    "eventConfidence": "verified",
+    "confidence": "medium",
+    "whyItMatters": "Fija el calendario de salida de los cascos azules de la ONU y deja el desarme de Hezbolá en manos del gobierno libanés.",
     "media": []
   },
   {
@@ -60,5 +65,48 @@
     "eventConfidence": "official_claim",
     "confidence": "medium",
     "media": []
+  },
+  {
+    "id": "israeli-strike-south-lebanon-kills-two-dec-19",
+    "year": "Dec 18, 2026",
+    "title": "Ataque israelí con dron deja dos muertos en el sur de Líbano",
+    "type": "conflict.assault",
+    "detail": "Un dron israelí atacó un auto en la carretera entre Jarmaq y Aishiyeh el viernes 18 de diciembre de 2026 y mató a dos personas, informaron medios estatales libaneses. Los rescatistas recuperaron los cuerpos a la mañana siguiente. El ejército israelí dijo que su objetivo eran dos miembros de Hezbolá que viajaban en una motocicleta cerca de una zona que controlan sus fuerzas. Fue el primer ataque israelí mortal reportado en semanas.",
+    "sources": [
+      {
+        "name": "Al Jazeera",
+        "tier": 2,
+        "url": "https://www.aljazeera.com/news/2026/12/19/two-killed-by-israeli-strike-on-southern-lebanon-as-un-peacekeepers-to-exit",
+        "pole": "middle_eastern"
+      },
+      {
+        "name": "Arab News (AFP)",
+        "tier": 2,
+        "url": "https://www.arabnews.com/middle-east/israeli-strike-kills-two-in-southern-lebanon-state-media-3017068",
+        "pole": "middle_eastern"
+      },
+      {
+        "name": "Al Jazeera (Bluesky)",
+        "tier": 2,
+        "url": "https://bsky.app/profile/aljazeera.com/post/3n4zuvxqgi725",
+        "pole": "middle_eastern"
+      }
+    ],
+    "eventConfidence": "verified",
+    "confidence": "medium",
+    "whyItMatters": "Fue el primer ataque israelí mortal reportado en semanas, mientras la fuerza de paz de la ONU se prepara para salir del sur.",
+    "media": [
+      {
+        "type": "image",
+        "url": "https://bsky.app/profile/aljazeera.com/post/3n4zuvxqgi725",
+        "thumbnail": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:2lofqead276vtc5647ye7sl2/bafkreifpls2qeb4vcwkspz6zsgy6ury7rnplgl6qigydpvtrtcflayjm3i",
+        "caption": "Al Jazeera post on the strike in southern Lebanon",
+        "source": "Al Jazeera (Bluesky)",
+        "width": 1000,
+        "height": 663,
+        "format": "webp",
+        "bytes": 62074
+      }
+    ]
   }
 ]

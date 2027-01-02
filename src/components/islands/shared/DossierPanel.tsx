@@ -1,7 +1,8 @@
 import { useEffect, useId, useRef } from 'react';
 import { t, localePrefix } from '../../../i18n/translations';
 import { useLocale } from '../../../i18n/useLocale';
-import { nearbyHref, type Dossier } from '../../../lib/dossier';
+import { dossierTitle, nearbyHref, type Dossier } from '../../../lib/dossier';
+import { englishText } from '../../../lib/map-english';
 import { usePanelFocus } from './usePanelFocus';
 
 interface Props {
@@ -44,7 +45,8 @@ export default function DossierPanel({ loading, error, dossier, onClose, onSelec
   const facts = dossier?.facts;
   // Not read yet, or not to be had: neither is "none here".
   const unread = <div className="dossier-note">{t(dossier?.degraded.includes('index') ? 'dossier.noIndex' : 'dossier.loading', locale)}</div>;
-  const title = place?.city && place.country ? `${place.country} · ${place.city}` : place?.country ?? (facts?.name ?? t('dossier.unknownPlace', locale));
+  const title = dossierTitle(dossier, locale) ?? t('dossier.unknownPlace', locale);
+  const prefix = localePrefix(locale);
 
   return (
     <aside className={`dossier-panel ${className}`.trim()} role="dialog" aria-labelledby={headingId} data-testid="dossier-panel">
@@ -74,7 +76,7 @@ export default function DossierPanel({ loading, error, dossier, onClose, onSelec
           {dossier.degraded.includes('geocode') && <div className="dossier-note">{t('dossier.noGeocode', locale)}</div>}
           {dossier.extract ? (
             <p className="dossier-extract" data-testid="dossier-extract">
-              {dossier.extract}
+              <span className="en-mark" lang={locale === 'en' ? undefined : 'en'}>{dossier.extract}</span>
               {facts?.wikipediaUrl && <> <a href={facts.wikipediaUrl} target="_blank" rel="noopener noreferrer" className="dossier-extract-src">Wikipedia · CC BY-SA</a></>}
             </p>
           ) : dossier.degraded.includes('extract') ? (
@@ -90,9 +92,9 @@ export default function DossierPanel({ loading, error, dossier, onClose, onSelec
                 {dossier.trackers.slice(0, 8).map(tr => (
                   <li key={tr.slug}>
                     {onSelectTracker ? (
-                      <button type="button" className="dossier-link" onClick={() => onSelectTracker(tr.slug)}>{tr.name}</button>
+                      <button type="button" className="dossier-link" onClick={() => onSelectTracker(tr.slug)}>{tr.own?.[locale] ?? tr.name}</button>
                     ) : (
-                      <a className="dossier-link" href={`${basePath}${tr.slug}/`}>{tr.name}</a>
+                      <a className="dossier-link" href={`${basePath}${prefix}${tr.slug}/`}>{tr.own?.[locale] ?? tr.name}</a>
                     )}
                     {tr.lastUpdated && <span className="dossier-meta">{tr.lastUpdated.slice(0, 10)}</span>}
                   </li>
@@ -109,7 +111,7 @@ export default function DossierPanel({ loading, error, dossier, onClose, onSelec
               <ul className="dossier-list">
                 {dossier.nearby.map(ev => (
                   <li key={`${ev.slug}:${ev.id}`}>
-                    <a className="dossier-link" href={nearbyHref(ev, basePath, localePrefix(locale))}>{ev.label}</a>
+                    <a className="dossier-link" href={nearbyHref(ev, basePath, prefix)}><span {...englishText({ en: 1 }, 'name', ev.label, locale)}>{ev.label}</span></a>
                     <span className="dossier-meta">{ev.distanceKm} km · {ev.date}</span>
                   </li>
                 ))}

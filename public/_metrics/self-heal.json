@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-26T04:19:29.094Z",
+  "updatedAt": "2027-01-01T17:45:00.445Z",
   "actions": [
     {
       "at": "2026-12-21T00:50:21.352Z",
@@ -25,153 +25,48 @@
       "key": "sig:4470b6bdff",
       "signature": "hourly-scan.yml|scan|Fail when candidates went untriaged|AI triage produced no action plan for N candidate(s) (the quota window is spent until <time>: no plan was written); the scan state is not advanced so they are triaged again",
       "reason": "3 failed runs in a row at \"Fail when candidates went untriaged\": AI triage produced no action plan for 112 candidate(s) (the quota window is spent until 2026-12-28T02:00:00.000Z: no plan was written); the scan state is not ad"
+    },
+    {
+      "at": "2026-12-27T14:36:25.097Z",
+      "kind": "repair",
+      "workflow": "update-data.yml",
+      "key": "sig:c6a1c9eab2",
+      "signature": "update-data.yml|update|Quota reading|Claude Max quota REJECTED: below the warning band (no figure reported) · window seven_day · resets <time> UTC · overage rejected — this session was cut off by the plan limit",
+      "reason": "3 failed runs in a row at \"Quota reading\": Claude Max quota REJECTED: below the warning band (no figure reported) · window seven_day · resets 2026-12-28 02:00 UTC · overage rejected — this session was cu"
+    },
+    {
+      "kind": "dispatch",
+      "workflow": "deploy.yml",
+      "key": "out:deploy-lag",
+      "reason": "data committed 3.3 h ago is not live: the last successful deploy started 2026-12-27T11:46:44Z",
+      "at": "2026-12-27T17:48:52.116Z",
+      "outcome": "ok"
+    },
+    {
+      "kind": "dispatch",
+      "workflow": "light-scan.yml",
+      "key": "stopped:light-scan.yml",
+      "reason": "schedule stopped: no run for 2.8 d (expected every 60 min)",
+      "at": "2026-12-30T15:49:20.983Z",
+      "outcome": "ok"
     }
   ],
-  "problems": {
-    "wf:update-data.yml": {
-      "since": "2026-12-25T15:29:59.292Z",
-      "detail": "nightly update (update-data.yml) failing: 1 failed run in a row at \"Quota reading\": Claude Max quota REJECTED: below the warning band (no figure reported) · window seven_day · resets 2026-12-28 02:00 UTC · overage rejected — this session was cu"
-    },
-    "out:heavy-queue": {
-      "since": "2026-12-25T20:49:31.986Z",
-      "detail": "heavy-queue: 7 candidates scored ≥ 0.85 not triaged by the heavy scan (oldest queued 14.1 h ago)"
-    },
-    "wf:hourly-scan.yml": {
-      "since": "2026-12-26T00:43:08.653Z",
-      "detail": "heavy scan (hourly-scan.yml) failing: 4 failed runs in a row at \"Fail when candidates went untriaged\": AI triage produced no action plan for 111 candidate(s) (the quota window is spent until 2026-12-28T02:00:00.000Z: no plan was written); the scan state is not ad"
-    }
-  },
+  "problems": {},
   "resolved": [
     {
-      "key": "wf:update-data.yml",
-      "since": "2026-12-24T03:49:15.085Z",
-      "at": "2026-12-24T14:49:20.782Z",
-      "detail": "nightly update (update-data.yml) failing: 1 failed run in a row at \"Validate media URLs\": the job ran out of its time limit (45m0s)"
+      "key": "out:heavy-queue",
+      "since": "2026-12-31T06:51:50.472Z",
+      "at": "2026-12-31T08:49:43.561Z",
+      "detail": "heavy-queue: 1 candidate scored ≥ 0.85 not triaged by the heavy scan (oldest queued 7.3 h ago)"
     },
     {
-      "key": "wf:metrics-daily.yml",
-      "since": "2026-12-25T05:32:37.548Z",
-      "at": "2026-12-25T05:49:26.924Z",
-      "detail": "daily metrics (metrics-daily.yml) failing: 1 failed run in a row at \"Fail if a configured collector failed\": Collector(s) failed: images — see their step logs"
-    },
-    {
-      "key": "wf:video-formats.yml",
-      "since": "2026-12-26T02:49:10.906Z",
-      "at": "2026-12-26T03:19:17.969Z",
-      "detail": "video formats (video-formats.yml) failing: 1 failed run in a row at \"Fail the job if something did not go out\": The video failed its check — see 'Check the video'. Nothing was published."
+      "key": "wf:translate-data.yml",
+      "since": "2026-12-31T18:35:15.554Z",
+      "at": "2026-12-31T19:49:19.086Z",
+      "detail": "translations (translate-data.yml) failing: 1 failed run in a row at \"Commit and push\": resolve-rebase-conflicts: no policy for conflicted path i18n/memory/es.json — aborting"
     }
   ],
   "failures": {
-    "50612239534": {
-      "runId": 50612239534,
-      "at": "2026-12-20T10:26:15Z",
-      "job": "act (update, us-cyclosporiasis-outbreak, {\"tracker\":\"us-cyclosporiasis-outbreak\",\"events\":[{\"summ...",
-      "step": "Validate modified JSON",
-      "error": "Zod error (after auto-fix attempt): ENOENT: no such file or directory, scandir 'trackers/us-cyclosporiasis-outbreak/data/events'",
-      "signature": "hourly-scan.yml|act (update, us-cyclosporiasis-outbreak, {\"tracker\":\"us-cyclosporiasis-outbreak\",\"events\":[{\"summ...|Validate modified JSON|Zod error (after auto-fix attempt): ENOENT: no such file or directory, scandir 'trackers/us-cyclosporiasis-outbreak/data/events'",
-      "transient": false,
-      "doNotRerun": false
-    },
-    "50683663035": {
-      "runId": 50683663035,
-      "at": "2026-12-20T21:42:32Z",
-      "job": "notify",
-      "step": "Fail job if a post failed",
-      "error": "[telegram-es] done: 3/3 posted",
-      "signature": "telegram-notify.yml|notify|Fail job if a post failed|[telegram-es] done: N/N posted",
-      "transient": false,
-      "doNotRerun": false
-    },
-    "50686670949": {
-      "runId": 50686670949,
-      "at": "2026-12-20T22:11:12Z",
-      "job": "translate",
-      "step": "Translate strings (session 1)",
-      "error": "Claude result reported subtype success with is_error:true (run did not complete successfully)",
-      "signature": "translate-data.yml|translate|Translate strings (session 1)|Claude result reported subtype success with is_error:true (run did not complete successfully)",
-      "transient": false,
-      "doNotRerun": false
-    },
-    "50684084695": {
-      "runId": 50684084695,
-      "at": "2026-12-20T22:21:08Z",
-      "job": "translate",
-      "step": "Translate strings (session 1)",
-      "error": "Claude result reported subtype success with is_error:true (run did not complete successfully)",
-      "signature": "translate-data.yml|translate|Translate strings (session 1)|Claude result reported subtype success with is_error:true (run did not complete successfully)",
-      "transient": false,
-      "doNotRerun": false
-    },
-    "50693573556": {
-      "runId": 50693573556,
-      "at": "2026-12-20T23:18:32Z",
-      "job": "scan",
-      "step": "AI triage",
-      "error": "Claude result reported subtype success with is_error:true (run did not complete successfully)",
-      "signature": "hourly-scan.yml|scan|AI triage|Claude result reported subtype success with is_error:true (run did not complete successfully)",
-      "transient": false,
-      "doNotRerun": false
-    },
-    "50699737636": {
-      "runId": 50699737636,
-      "at": "2026-12-21T00:19:08Z",
-      "job": "scan",
-      "step": "AI triage",
-      "error": "Claude result reported subtype success with is_error:true (run did not complete successfully)",
-      "signature": "hourly-scan.yml|scan|AI triage|Claude result reported subtype success with is_error:true (run did not complete successfully)",
-      "transient": false,
-      "doNotRerun": false
-    },
-    "50703200174": {
-      "runId": 50703200174,
-      "at": "2026-12-21T00:50:02Z",
-      "job": "scan",
-      "step": "AI triage",
-      "error": "Claude result reported subtype success with is_error:true (run did not complete successfully)",
-      "signature": "hourly-scan.yml|scan|AI triage|Claude result reported subtype success with is_error:true (run did not complete successfully)",
-      "transient": false,
-      "doNotRerun": false
-    },
-    "50818801661": {
-      "runId": 50818801661,
-      "at": "2026-12-21T14:38:33Z",
-      "job": "finalize",
-      "step": "Fail when the night's data was held back",
-      "error": "bukele-fund-families-salvadoran-soldiers-haiti-police-consolidate: reports deaths but best source is tier 3 and 1 independent source of tier ≤ 3: needs one tier ≤ 2 or two independent; cite a tier ≤ 2 source or a second independent one, or set \"status\": \"unverified\"",
-      "signature": "update-data.yml|finalize|Fail when the night's data was held back|<token>: reports deaths but best source is tier N and N independent source of tier ≤ N: needs one tier ≤ N or two independent; cite a tier ≤ N source or a second independent one, or set \"status\": \"unv",
-      "transient": false,
-      "doNotRerun": false
-    },
-    "50935859460": {
-      "runId": 50935859460,
-      "at": "2026-12-22T00:42:53Z",
-      "job": "act (update, lebanon-war-2026, {\"tracker\":\"lebanon-war-2026\",\"events\":[{\"summary\":\"French Preside...",
-      "step": "Validate modified JSON",
-      "error": "-: Expected ',' or ']' after array element in JSON at position 2678 (line 33 column 7)",
-      "signature": "hourly-scan.yml|act (update, lebanon-war-2026, {\"tracker\":\"lebanon-war-2026\",\"events\":[{\"summary\":\"French Preside...|Validate modified JSON|-: Expected ',' or ']' after array element in JSON at position N (line N column N)",
-      "transient": false,
-      "doNotRerun": false
-    },
-    "51438183725": {
-      "runId": 51438183725,
-      "at": "2026-12-23T21:07:34Z",
-      "job": "notify",
-      "step": "Fail job if a post failed",
-      "error": "A tracker update post was rejected, has an unknown outcome, or the script crashed — see 'Post hourly tracker updates' and the private ops chat. Every attempted post is in telegram-sent.json, so a re-run does not re-post it.",
-      "signature": "telegram-notify.yml|notify|Fail job if a post failed|A tracker update post was rejected, has an unknown outcome, or the script crashed — see 'Post hourly tracker updates' and the private ops chat. Every attempted post is in telegram-sent.json, so a re-r",
-      "transient": false,
-      "doNotRerun": false
-    },
-    "51352232950": {
-      "runId": 51352232950,
-      "at": "2026-12-23T15:27:20Z",
-      "job": "finalize",
-      "step": "Validate media URLs",
-      "error": "the job ran out of its time limit (45m0s)",
-      "signature": "update-data.yml|finalize|Validate media URLs|the job ran out of its time limit (NmNs)",
-      "transient": false,
-      "doNotRerun": true
-    },
     "51732281093": {
       "runId": 51732281093,
       "at": "2026-12-25T05:32:12Z",
@@ -241,8 +136,328 @@
       "signature": "hourly-scan.yml|scan|Fail when candidates went untriaged|AI triage produced no action plan for N candidate(s) (the quota window is spent until <time>: no plan was written); the scan state is not advanced so they are triaged again",
       "transient": false,
       "doNotRerun": false
+    },
+    "51903209640": {
+      "runId": 51903209640,
+      "at": "2026-12-26T05:32:11Z",
+      "job": "collect",
+      "step": "Fail if a configured collector failed",
+      "error": "Collector(s) failed: images — see their step logs",
+      "signature": "metrics-daily.yml|collect|Fail if a configured collector failed|Collector(s) failed: images — see their step logs",
+      "transient": false,
+      "doNotRerun": false
+    },
+    "51903364625": {
+      "runId": 51903364625,
+      "at": "2026-12-26T05:34:21Z",
+      "job": "scan",
+      "step": "Fail when candidates went untriaged",
+      "error": "AI triage produced no action plan for 111 candidate(s) (the quota window is spent until 2026-12-28T02:00:00.000Z: no plan was written); the scan state is not advanced so they are triaged again",
+      "signature": "hourly-scan.yml|scan|Fail when candidates went untriaged|AI triage produced no action plan for N candidate(s) (the quota window is spent until <time>: no plan was written); the scan state is not advanced so they are triaged again",
+      "transient": false,
+      "doNotRerun": false
+    },
+    "51904762958": {
+      "runId": 51904762958,
+      "at": "2026-12-26T05:46:51Z",
+      "job": "canary",
+      "step": "Report",
+      "error": "Credential check failed for: Claude-OAuth Spanish-channels",
+      "signature": "credential-canary.yml|canary|Report|Credential check failed for: Claude-OAuth Spanish-channels",
+      "transient": false,
+      "doNotRerun": false
+    },
+    "51909671001": {
+      "runId": 51909671001,
+      "at": "2026-12-26T06:34:25Z",
+      "job": "scan",
+      "step": "Fail when candidates went untriaged",
+      "error": "AI triage produced no action plan for 111 candidate(s) (the quota window is spent until 2026-12-28T02:00:00.000Z: no plan was written); the scan state is not advanced so they are triaged again",
+      "signature": "hourly-scan.yml|scan|Fail when candidates went untriaged|AI triage produced no action plan for N candidate(s) (the quota window is spent until <time>: no plan was written); the scan state is not advanced so they are triaged again",
+      "transient": false,
+      "doNotRerun": false
+    },
+    "51917440448": {
+      "runId": 51917440448,
+      "at": "2026-12-26T07:48:50Z",
+      "job": "scan",
+      "step": "Fail when candidates went untriaged",
+      "error": "AI triage produced no action plan for 111 candidate(s) (the quota window is spent until 2026-12-28T02:00:00.000Z: no plan was written); the scan state is not advanced so they are triaged again",
+      "signature": "hourly-scan.yml|scan|Fail when candidates went untriaged|AI triage produced no action plan for N candidate(s) (the quota window is spent until <time>: no plan was written); the scan state is not advanced so they are triaged again",
+      "transient": false,
+      "doNotRerun": false
+    },
+    "51926979279": {
+      "runId": 51926979279,
+      "at": "2026-12-26T09:18:57Z",
+      "job": "scan",
+      "step": "Fail when candidates went untriaged",
+      "error": "AI triage produced no action plan for 110 candidate(s) (the quota window is spent until 2026-12-28T02:00:00.000Z: no plan was written); the scan state is not advanced so they are triaged again",
+      "signature": "hourly-scan.yml|scan|Fail when candidates went untriaged|AI triage produced no action plan for N candidate(s) (the quota window is spent until <time>: no plan was written); the scan state is not advanced so they are triaged again",
+      "transient": false,
+      "doNotRerun": false
+    },
+    "51935063812": {
+      "runId": 51935063812,
+      "at": "2026-12-26T10:33:58Z",
+      "job": "scan",
+      "step": "Fail when candidates went untriaged",
+      "error": "AI triage produced no action plan for 111 candidate(s) (the quota window is spent until 2026-12-28T02:00:00.000Z: no plan was written); the scan state is not advanced so they are triaged again",
+      "signature": "hourly-scan.yml|scan|Fail when candidates went untriaged|AI triage produced no action plan for N candidate(s) (the quota window is spent until <time>: no plan was written); the scan state is not advanced so they are triaged again",
+      "transient": false,
+      "doNotRerun": false
+    },
+    "51943129195": {
+      "runId": 51943129195,
+      "at": "2026-12-26T11:48:58Z",
+      "job": "scan",
+      "step": "Fail when candidates went untriaged",
+      "error": "AI triage produced no action plan for 112 candidate(s) (the quota window is spent until 2026-12-28T02:00:00.000Z: no plan was written); the scan state is not advanced so they are triaged again",
+      "signature": "hourly-scan.yml|scan|Fail when candidates went untriaged|AI triage produced no action plan for N candidate(s) (the quota window is spent until <time>: no plan was written); the scan state is not advanced so they are triaged again",
+      "transient": false,
+      "doNotRerun": false
+    },
+    "51947686175": {
+      "runId": 51947686175,
+      "at": "2026-12-26T12:30:21Z",
+      "job": "scan",
+      "step": "Fail when candidates went untriaged",
+      "error": "AI triage produced no action plan for 112 candidate(s) (the quota window is spent until 2026-12-28T02:00:00.000Z: no plan was written); the scan state is not advanced so they are triaged again",
+      "signature": "hourly-scan.yml|scan|Fail when candidates went untriaged|AI triage produced no action plan for N candidate(s) (the quota window is spent until <time>: no plan was written); the scan state is not advanced so they are triaged again",
+      "transient": false,
+      "doNotRerun": false
+    },
+    "51958142592": {
+      "runId": 51958142592,
+      "at": "2026-12-26T14:03:55Z",
+      "job": "scan",
+      "step": "Fail when candidates went untriaged",
+      "error": "AI triage produced no action plan for 113 candidate(s) (the quota window is spent until 2026-12-28T02:00:00.000Z: no plan was written); the scan state is not advanced so they are triaged again",
+      "signature": "hourly-scan.yml|scan|Fail when candidates went untriaged|AI triage produced no action plan for N candidate(s) (the quota window is spent until <time>: no plan was written); the scan state is not advanced so they are triaged again",
+      "transient": false,
+      "doNotRerun": false
+    },
+    "51958860003": {
+      "runId": 51958860003,
+      "at": "2026-12-26T14:39:50Z",
+      "job": "update",
+      "step": "Quota reading",
+      "error": "Claude Max quota REJECTED: below the warning band (no figure reported) · window seven_day · resets 2026-12-28 02:00 UTC · overage rejected — this session was cut off by the plan limit",
+      "signature": "update-data.yml|update|Quota reading|Claude Max quota REJECTED: below the warning band (no figure reported) · window seven_day · resets <time> UTC · overage rejected — this session was cut off by the plan limit",
+      "transient": false,
+      "doNotRerun": false
+    },
+    "51989545442": {
+      "runId": 51989545442,
+      "at": "2026-12-26T18:28:14Z",
+      "job": "scan",
+      "step": "Fail when candidates went untriaged",
+      "error": "AI triage produced no action plan for 114 candidate(s) (the quota window is spent until 2026-12-28T02:00:00.000Z: no plan was written); the scan state is not advanced so they are triaged again",
+      "signature": "hourly-scan.yml|scan|Fail when candidates went untriaged|AI triage produced no action plan for N candidate(s) (the quota window is spent until <time>: no plan was written); the scan state is not advanced so they are triaged again",
+      "transient": false,
+      "doNotRerun": false
+    },
+    "52033141748": {
+      "runId": 52033141748,
+      "at": "2026-12-27T00:45:27Z",
+      "job": "scan",
+      "step": "Fail when candidates went untriaged",
+      "error": "AI triage produced no action plan for 111 candidate(s) (the quota window is spent until 2026-12-28T02:00:00.000Z: no plan was written); the scan state is not advanced so they are triaged again",
+      "signature": "hourly-scan.yml|scan|Fail when candidates went untriaged|AI triage produced no action plan for N candidate(s) (the quota window is spent until <time>: no plan was written); the scan state is not advanced so they are triaged again",
+      "transient": false,
+      "doNotRerun": false
+    },
+    "52043196566": {
+      "runId": 52043196566,
+      "at": "2026-12-27T02:18:52Z",
+      "job": "scan",
+      "step": "Fail when candidates went untriaged",
+      "error": "AI triage produced no action plan for 111 candidate(s) (the quota window is spent until 2026-12-28T02:00:00.000Z: no plan was written); the scan state is not advanced so they are triaged again",
+      "signature": "hourly-scan.yml|scan|Fail when candidates went untriaged|AI triage produced no action plan for N candidate(s) (the quota window is spent until <time>: no plan was written); the scan state is not advanced so they are triaged again",
+      "transient": false,
+      "doNotRerun": false
+    },
+    "52051005733": {
+      "runId": 52051005733,
+      "at": "2026-12-27T03:33:42Z",
+      "job": "scan",
+      "step": "Fail when candidates went untriaged",
+      "error": "AI triage produced no action plan for 111 candidate(s) (the quota window is spent until 2026-12-28T02:00:00.000Z: no plan was written); the scan state is not advanced so they are triaged again",
+      "signature": "hourly-scan.yml|scan|Fail when candidates went untriaged|AI triage produced no action plan for N candidate(s) (the quota window is spent until <time>: no plan was written); the scan state is not advanced so they are triaged again",
+      "transient": false,
+      "doNotRerun": false
+    },
+    "52057133790": {
+      "runId": 52057133790,
+      "at": "2026-12-27T04:34:03Z",
+      "job": "scan",
+      "step": "Fail when candidates went untriaged",
+      "error": "AI triage produced no action plan for 111 candidate(s) (the quota window is spent until 2026-12-28T02:00:00.000Z: no plan was written); the scan state is not advanced so they are triaged again",
+      "signature": "hourly-scan.yml|scan|Fail when candidates went untriaged|AI triage produced no action plan for N candidate(s) (the quota window is spent until <time>: no plan was written); the scan state is not advanced so they are triaged again",
+      "transient": false,
+      "doNotRerun": false
+    },
+    "52063039337": {
+      "runId": 52063039337,
+      "at": "2026-12-27T05:32:13Z",
+      "job": "collect",
+      "step": "Fail if a configured collector failed",
+      "error": "Collector(s) failed: images — see their step logs",
+      "signature": "metrics-daily.yml|collect|Fail if a configured collector failed|Collector(s) failed: images — see their step logs",
+      "transient": false,
+      "doNotRerun": false
+    },
+    "52064550833": {
+      "runId": 52064550833,
+      "at": "2026-12-27T05:46:16Z",
+      "job": "canary",
+      "step": "Report",
+      "error": "Credential check failed for: Claude-OAuth",
+      "signature": "credential-canary.yml|canary|Report|Credential check failed for: Claude-OAuth",
+      "transient": false,
+      "doNotRerun": false
+    },
+    "52064655077": {
+      "runId": 52064655077,
+      "at": "2026-12-27T05:48:39Z",
+      "job": "scan",
+      "step": "Fail when candidates went untriaged",
+      "error": "AI triage produced no action plan for 111 candidate(s) (the quota window is spent until 2026-12-28T02:00:00.000Z: no plan was written); the scan state is not advanced so they are triaged again",
+      "signature": "hourly-scan.yml|scan|Fail when candidates went untriaged|AI triage produced no action plan for N candidate(s) (the quota window is spent until <time>: no plan was written); the scan state is not advanced so they are triaged again",
+      "transient": false,
+      "doNotRerun": false
+    },
+    "52069326134": {
+      "runId": 52069326134,
+      "at": "2026-12-27T06:34:19Z",
+      "job": "scan",
+      "step": "Fail when candidates went untriaged",
+      "error": "AI triage produced no action plan for 111 candidate(s) (the quota window is spent until 2026-12-28T02:00:00.000Z: no plan was written); the scan state is not advanced so they are triaged again",
+      "signature": "hourly-scan.yml|scan|Fail when candidates went untriaged|AI triage produced no action plan for N candidate(s) (the quota window is spent until <time>: no plan was written); the scan state is not advanced so they are triaged again",
+      "transient": false,
+      "doNotRerun": false
+    },
+    "52081847768": {
+      "runId": 52081847768,
+      "at": "2026-12-27T08:34:28Z",
+      "job": "scan",
+      "step": "Fail when candidates went untriaged",
+      "error": "AI triage produced no action plan for 112 candidate(s) (the quota window is spent until 2026-12-28T02:00:00.000Z: no plan was written); the scan state is not advanced so they are triaged again",
+      "signature": "hourly-scan.yml|scan|Fail when candidates went untriaged|AI triage produced no action plan for N candidate(s) (the quota window is spent until <time>: no plan was written); the scan state is not advanced so they are triaged again",
+      "transient": false,
+      "doNotRerun": false
+    },
+    "52090178905": {
+      "runId": 52090178905,
+      "at": "2026-12-27T09:48:50Z",
+      "job": "scan",
+      "step": "Fail when candidates went untriaged",
+      "error": "AI triage produced no action plan for 110 candidate(s) (the quota window is spent until 2026-12-28T02:00:00.000Z: no plan was written); the scan state is not advanced so they are triaged again",
+      "signature": "hourly-scan.yml|scan|Fail when candidates went untriaged|AI triage produced no action plan for N candidate(s) (the quota window is spent until <time>: no plan was written); the scan state is not advanced so they are triaged again",
+      "transient": false,
+      "doNotRerun": false
+    },
+    "52098659789": {
+      "runId": 52098659789,
+      "at": "2026-12-27T11:03:58Z",
+      "job": "scan",
+      "step": "Fail when candidates went untriaged",
+      "error": "AI triage produced no action plan for 110 candidate(s) (the quota window is spent until 2026-12-28T02:00:00.000Z: no plan was written); the scan state is not advanced so they are triaged again",
+      "signature": "hourly-scan.yml|scan|Fail when candidates went untriaged|AI triage produced no action plan for N candidate(s) (the quota window is spent until <time>: no plan was written); the scan state is not advanced so they are triaged again",
+      "transient": false,
+      "doNotRerun": false
+    },
+    "52107127272": {
+      "runId": 52107127272,
+      "at": "2026-12-27T12:18:59Z",
+      "job": "scan",
+      "step": "Fail when candidates went untriaged",
+      "error": "AI triage produced no action plan for 110 candidate(s) (the quota window is spent until 2026-12-28T02:00:00.000Z: no plan was written); the scan state is not advanced so they are triaged again",
+      "signature": "hourly-scan.yml|scan|Fail when candidates went untriaged|AI triage produced no action plan for N candidate(s) (the quota window is spent until <time>: no plan was written); the scan state is not advanced so they are triaged again",
+      "transient": false,
+      "doNotRerun": false
+    },
+    "52108636945": {
+      "runId": 52108636945,
+      "at": "2026-12-27T12:31:37Z",
+      "job": "scan",
+      "step": "Fail when candidates went untriaged",
+      "error": "AI triage produced no action plan for 110 candidate(s) (the quota window is spent until 2026-12-28T02:00:00.000Z: no plan was written); the scan state is not advanced so they are triaged again",
+      "signature": "hourly-scan.yml|scan|Fail when candidates went untriaged|AI triage produced no action plan for N candidate(s) (the quota window is spent until <time>: no plan was written); the scan state is not advanced so they are triaged again",
+      "transient": false,
+      "doNotRerun": false
+    },
+    "52120339188": {
+      "runId": 52120339188,
+      "at": "2026-12-27T14:35:58Z",
+      "job": "update",
+      "step": "Quota reading",
+      "error": "Claude Max quota REJECTED: below the warning band (no figure reported) · window seven_day · resets 2026-12-28 02:00 UTC · overage rejected — this session was cut off by the plan limit",
+      "signature": "update-data.yml|update|Quota reading|Claude Max quota REJECTED: below the warning band (no figure reported) · window seven_day · resets <time> UTC · overage rejected — this session was cut off by the plan limit",
+      "transient": false,
+      "doNotRerun": false
+    },
+    "52152207779": {
+      "runId": 52152207779,
+      "at": "2026-12-27T18:28:17Z",
+      "job": "scan",
+      "step": "Fail when candidates went untriaged",
+      "error": "AI triage produced no action plan for 115 candidate(s) (the quota window is spent until 2026-12-28T02:00:00.000Z: no plan was written); the scan state is not advanced so they are triaged again",
+      "signature": "hourly-scan.yml|scan|Fail when candidates went untriaged|AI triage produced no action plan for N candidate(s) (the quota window is spent until <time>: no plan was written); the scan state is not advanced so they are triaged again",
+      "transient": false,
+      "doNotRerun": false
+    },
+    "52176138369": {
+      "runId": 52176138369,
+      "at": "2026-12-27T21:46:19Z",
+      "job": "translate",
+      "step": "Translate strings (session 1)",
+      "error": "Claude result reported subtype success with is_error:true (run did not complete successfully)",
+      "signature": "translate-data.yml|translate|Translate strings (session 1)|Claude result reported subtype success with is_error:true (run did not complete successfully)",
+      "transient": false,
+      "doNotRerun": false
+    },
+    "52197022887": {
+      "runId": 52197022887,
+      "at": "2026-12-28T00:46:07Z",
+      "job": "scan",
+      "step": "Fail when candidates went untriaged",
+      "error": "AI triage produced no action plan for 115 candidate(s) (the quota window is spent until 2026-12-28T02:00:00.000Z: no plan was written); the scan state is not advanced so they are triaged again",
+      "signature": "hourly-scan.yml|scan|Fail when candidates went untriaged|AI triage produced no action plan for N candidate(s) (the quota window is spent until <time>: no plan was written); the scan state is not advanced so they are triaged again",
+      "transient": false,
+      "doNotRerun": false
+    },
+    "52434660462": {
+      "runId": 52434660462,
+      "at": "2026-12-29T02:51:53Z",
+      "job": "video",
+      "step": "Fail the job if something did not go out",
+      "error": "The Spanish cut was not made or failed its check — see 'Make the Spanish cut'. The English video is not affected.",
+      "signature": "video-formats.yml|video|Fail the job if something did not go out|The Spanish cut was not made or failed its check — see 'Make the Spanish cut'. The English video is not affected.",
+      "transient": false,
+      "doNotRerun": true
+    },
+    "52800524530": {
+      "runId": 52800524530,
+      "at": "2026-12-30T17:31:01Z",
+      "job": "act (update, ebola-outbreak, {\"tracker\":\"ebola-outbreak\",\"events\":[{\"summary\":\"The Democratic Rep...",
+      "step": "Check what the deploy checks",
+      "error": "fails the figure check of the deploy: Confirmed deaths of the 2026 Bundibugyo Ebola outbreak: \"7,066\" here and \"7,184\" in ebola-outbreak/kpis/kpi-deaths-2026 (npx tsx scripts/settle-figures.ts gives both the newest)",
+      "signature": "hourly-scan.yml|act (update, ebola-outbreak, {\"tracker\":\"ebola-outbreak\",\"events\":[{\"summary\":\"The Democratic Rep...|Check what the deploy checks|fails the figure check of the deploy: Confirmed deaths of the N Bundibugyo Ebola outbreak: \"N,N\" here and \"N,N\" in ebola-outbreak/kpis/kpi-deaths-N (npx tsx scripts/settle-figures.ts gives both the ne",
+      "transient": false,
+      "doNotRerun": false
+    },
+    "53014737958": {
+      "runId": 53014737958,
+      "at": "2026-12-31T18:34:54Z",
+      "job": "translate",
+      "step": "Commit and push",
+      "error": "resolve-rebase-conflicts: no policy for conflicted path i18n/memory/es.json — aborting",
+      "signature": "translate-data.yml|translate|Commit and push|resolve-rebase-conflicts: no policy for conflicted path iNn/memory/es.json — aborting",
+      "transient": false,
+      "doNotRerun": false
     }
   },
   "gaveUp": {},
-  "lastDigestDate": "2026-12-25"
+  "lastDigestDate": "2027-01-01"
 }

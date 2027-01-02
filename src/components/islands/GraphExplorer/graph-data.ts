@@ -8,6 +8,7 @@
  * `generated` stamps are compared, and a mismatch is an error like any other:
  * "Try again" asks for everything anew.
  */
+import { readActivityMonth, type ActivityDays, type ActivityMonth } from '../../../lib/ontology/activity';
 import type { ExplorerEvent, ExplorerNodeFile, ExplorerRowsFile } from '../../../lib/ontology/explorer';
 import { eventsDataPath, nodeDataPath, rowsDataPath, type NodeRef } from '../../../lib/ontology/explorer-view';
 
@@ -42,6 +43,16 @@ export function forget(): void {
 
 export const getNode = (node: NodeRef, base: string) => getJson<NodeFile>(nodeDataPath(node, base));
 export const getRows = (node: NodeRef, base: string) => getJson<RowsFile>(rowsDataPath(node, base));
+
+/** The news of these months, day by day, and what each day's headline was. */
+export async function getActivity(months: string[], base: string): Promise<{ days: ActivityDays; heads: ReadonlyMap<string, ExplorerEvent>; months: readonly string[] }> {
+  const files = await Promise.all(months.map(async (m) => [m, await getJson<ActivityMonth>(`${base}api/v1/graph/explorer/activity/${m}.json`)] as const));
+  return {
+    days: new Map(files.flatMap(([m, f]) => readActivityMonth(m, f))),
+    heads: new Map(files.flatMap(([m, f]) => Object.entries(f.heads).map(([d, e]) => [`${m}-${d.padStart(2, '0')}`, e] as const))),
+    months,
+  };
+}
 
 export async function getEvents(numbers: number[], generated: string | undefined, base: string): Promise<ExplorerEvent[]> {
   const files = [...new Set(numbers.map((n) => Math.floor(n / PER_FILE)))];

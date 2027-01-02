@@ -1,55 +1,63 @@
 [
   {
     "id": "us-deportations-total",
-    "label": "Total de saídas desde jan. de 2025",
+    "label": "Saídas alegadas pelo DHS (jan.–dez. 2025)",
     "value": "2.5M+",
     "color": "red",
-    "source": "NBC News Immigration Tracker / White House (Apr 2026)",
+    "source": "Department of Homeland Security (December 2025)",
     "contested": true,
     "contestNote": "Inclui mais de 605 mil deportações formais e cerca de 1,9 milhão de saídas voluntárias; críticos contestam a metodologia",
     "delta": "+605K formal",
-    "deltaNote": "Mais de 605.000 deportações formais em 3 de abr. de 2026",
+    "deltaNote": "Mais de 605.000 deportações até 11 de dezembro de 2025; o 1,9 milhão de saídas voluntárias é uma estimativa",
     "trend": "up",
-    "lastUpdated": "2026-04-06T14:00:00Z"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://komonews.com/news/nation-world/trumps-second-term-sees-25-million-illegal-aliens-leave-shattering-historic-records-dhs-tricia-mclaughlin",
+    "static": true
   },
   {
     "id": "ice-detention-population",
     "label": "População detida pelo ICE",
-    "value": "~68,000",
+    "value": "65,765",
     "color": "red",
-    "source": "NBC News Immigration Tracker (Apr 2026)",
+    "source": "TRAC, ICE data as of Jul 11, 2026",
     "contested": false,
-    "delta": "+89%",
-    "deltaNote": "contra cerca de 37.000 no início do segundo mandato de Trump; máxima histórica",
+    "delta": "First data release since April",
+    "deltaNote": "70,6% (46.436 de 65.765) não têm condenação criminal.",
     "trend": "up",
-    "lastUpdated": "2026-04-06T14:00:00Z"
+    "lastUpdated": "2026-12-28",
+    "sourceUrl": "https://tracreports.org/immigration/quickfacts/detention.html"
   },
   {
     "id": "ice-annual-deportation-target",
     "label": "Meta anual de deportações do ICE (ano fiscal de 2026)",
     "value": "1 Million",
     "color": "amber",
-    "source": "Al Jazeera / DHS (Nov 13, 2026)",
+    "source": "ICE budget documents via AP / WTOP, May 2026",
     "contested": true,
     "contestNote": "O total do DHS no ano fiscal 2026, de 483.200, é cerca de metade da meta; analistas dizem que as contagens do DHS são ambíguas (remoções versus retornos e devoluções na fronteira)",
     "delta": "483,200 in FY2026",
     "deltaNote": "O DHS informou um recorde de 483.200 deportações no ano fiscal 2026 (recorde anterior: 442.640 no ano fiscal 2025); meta de 1 M de remoções e retornos definida nos documentos orçamentários do ICE de abril de 2026",
     "trend": "up",
-    "deltaDetail": { "value": 40560, "direction": "up", "period": "since FY2025" },
-    "lastUpdated": "2026-12-18"
+    "deltaDetail": {
+      "value": 40560,
+      "direction": "up",
+      "period": "since FY2025"
+    },
+    "lastUpdated": "2026-12-18",
+    "sourceUrl": "https://wtop.com/government/2026/05/after-major-enforcement-operations-the-trump-administration-recalibrates-its-immigration-crackdown/"
   },
   {
     "id": "steel-tariff-rate",
-    "label": "Tarifa do aço da Seção 232 (em vigor em 6 de abr.)",
+    "label": "Tarifa sobre aço da Seção 232",
     "value": "50%",
     "color": "amber",
-    "source": "White House Fact Sheet (Apr 2, 2026)",
+    "source": "Euronews (Dec 1, 2026)",
     "contested": false,
     "delta": "Expanded base",
     "deltaNote": "Reestruturada para aplicar uma alíquota fixa de 50% sobre o valor aduaneiro total de aço, alumínio e cobre",
     "trend": "up",
-    "lastUpdated": "2026-04-06T14:00:00Z",
-    "sourceUrl": "https://www.whitehouse.gov/fact-sheets/2026/04/fact-sheet-president-donald-j-trump-strengthens-tariffs-on-steel-aluminum-and-copper-imports/"
+    "lastUpdated": "2026-12-31",
+    "sourceUrl": "https://www.euronews.com/2026/12/01/eu-us-trade-deal-under-pressure-as-steel-tariffs-hit-50-whats-at-stake-for-european-indust"
   },
   {
     "id": "pharma-tariff-max",
@@ -66,76 +74,67 @@
   {
     "id": "doge-claimed-savings",
     "label": "Economia alegada pelo DOGE",
-    "value": "$160B",
+    "value": "$215B",
     "color": "blue",
-    "source": "DOGE / CBS News analysis (Apr 2026)",
+    "source": "DOGE 'Wall of Receipts' (ABC News)",
     "contested": true,
-    "contestNote": "Análise concorrente estima US$ 135 bi em custos de disrupção; os cortes do DOGE prejudicaram a prontidão dos EUA para a guerra com o Irã, segundo a CNN (abr. de 2026)",
-    "lastUpdated": "2026-04-07T12:37:00Z",
-    "sourceUrl": "https://www.cbsnews.com/news/doge-cuts-cost-135-billion-analysis-elon-musk-department-of-government-efficiency/"
+    "contestNote": "O DOGE foi formalmente extinto em 30 de maio de 2026 — o contrato de SGE de Musk expirou; funções absorvidas pelo OPM. Cato: 'nenhum efeito perceptível na trajetória dos gastos'; as despesas federais subiram em termos anuais, segundo o Tesouro; custo de demissões/recontratações estimado em US$ 135 bi; o IRS projeta US$ 500 bi em receita tributária perdida; o GAO contesta os números. Trump disse estar 'confiante' de que o DOGE cortará US$ 1 tri ao longo do tempo.",
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://abc7.com/story/doges-claim-110b-savings-was-vastly-inflated-riddled-errors-gao/19641452",
+    "delta": "GAO: $110B of it wrong or without evidence"
   },
   {
     "id": "market-sp500-record",
     "label": "Índice S&P 500",
-    "value": "7,743.00",
+    "value": "7,265.61",
     "color": "green",
-    "source": "CNBC / Yahoo Finance (Sep 25, 2026)",
+    "source": "CNBC (Dec 31, 2026 close)",
     "contested": false,
-    "delta": "+2.3% since Jul 15",
-    "deltaNote": "Fechou em 7.743 em 25 de set. de 2026, alta de 0,51% no dia e cerca de 13% no ano; pelo menos 27 fechamentos recordes até agora em 2026, com as empresas de tecnologia ligadas à IA liderando os ganhos; os preços do petróleo recuaram diante de sinais de que EUA e Irã se aproximam de um acordo para suspender o bloqueio de petroleiros em Ormuz",
-    "trend": "up",
-    "deltaDetail": { "value": 170.6, "direction": "up", "period": "since Jul 15, 2026" },
-    "lastUpdated": "2026-09-25T14:00:00Z"
+    "delta": "-0.9% on Dec 31; up about 6.1% in 2026",
+    "trend": "down",
+    "lastUpdated": "2027-01-01",
+    "sourceUrl": "https://www.cnbc.com/2026/12/30/stock-market-today-live-updates.html",
+    "deltaDetail": {"value":-153.36,"direction":"down","period":"since Dec 28, 2026"}
   },
   {
     "id": "oil-price-wti",
     "label": "Preço do petróleo WTI",
-    "value": "~$95–97/bbl",
+    "value": "$80.90",
     "color": "red",
-    "source": "CNBC / Trading Economics / Al Jazeera (Apr 25, 2026)",
+    "source": "U.S. Energy Information Administration, 2026-12-29",
     "contested": false,
-    "delta": "Rebounded +$8 from ceasefire low",
-    "deltaNote": "O WTI saltou de US$ 87–91 de volta para US$ 95–97 em 25 de abr., quando Trump emitiu ordem de 'atirar para matar' contra barcos iranianos lançadores de minas e Araghchi apresentou em Islamabad as exigências de Teerã para encerrar a guerra; alta de mais de 17% na semana; Brent perto de US$ 100; o bloqueio de Ormuz continua",
-    "trend": "up",
-    "lastUpdated": "2026-04-25T14:03:27Z"
+    "lastUpdated": "2026-12-30",
+    "delta": "-1.8% since Dec 28, -3.0% in 30 days, -18.9% in 90 days"
   },
   {
     "id": "umich-consumer-sentiment",
-    "label": "Sentimento do consumidor da UMich (final de jun. de 2026)",
-    "value": "49.5",
+    "label": "Confiança do consumidor nos EUA (University of Michigan)",
+    "value": "56.4",
     "color": "red",
-    "source": "University of Michigan Surveys of Consumers — Final June Reading (Jun 26, 2026)",
+    "source": "University of Michigan, final December (Dec 18, 2026)",
     "contested": false,
-    "delta": "+10.5% from April's low",
-    "deltaNote": "Leitura final de junho: 49,5, acima da mínima de abril com a moderação dos preços da gasolina; ainda 13% abaixo de fev. de 2026 (antes do conflito com o Irã) e cerca de 20% abaixo de um ano antes; as expectativas de inflação para o próximo ano recuaram para 4,6% (de 4,8%); próxima divulgação em 31 de jul. de 2026",
     "trend": "up",
-    "lastUpdated": "2026-06-26T13:30:00Z"
-  },
-  {
-    "id": "artemis-ii-mission-status",
-    "label": "Situação da missão Artemis II",
-    "value": "Mission Complete",
-    "color": "green",
-    "source": "NASA / CBS News (Apr 10, 2026)",
-    "contested": false,
-    "delta": "Bullseye splashdown 5:07 p.m. PDT",
-    "deltaNote": "Os quatro tripulantes estão bem — Wiseman, Glover, Koch e Hansen foram recuperados pelo USS John P. Murtha ao largo de San Diego; voo espacial tripulado mais distante, a 252.756 milhas",
-    "trend": "up",
-    "lastUpdated": "2026-04-12T12:00:00Z",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://stockanalysis.com/news/michigan-consumer-sentiment-final-december-2026/",
+    "deltaDetail": {
+      "value": 4.9,
+      "direction": "up",
+      "period": "since Nov 2026"
+    }
   },
   {
     "id": "iran-ceasefire-us-diplomatic",
     "label": "Conflito com o Irã — situação no Congresso e diplomática",
-    "value": "14th War-Powers Vote Fails, 49–50",
+    "value": "213–208 House war-powers vote",
     "color": "red",
-    "source": "NBC News / NPR (Sep 24, 2026)",
+    "source": "Stars and Stripes (Dec 10, 2026); Iran International (Dec 26, 2026)",
     "contested": true,
-    "contestNote": "Quatro republicanos (Paul, Collins, Murkowski, Tillis) romperam com Trump para apoiar a resolução; o democrata Fetterman votou contra. Trump disse à ONU em 22 de set. que poderia 'aniquilar' o Irã, mas sinalizou um possível acordo após as eleições de meio de mandato de novembro",
-    "delta": "Resolution rejected 49–50",
-    "deltaNote": "A 14ª votação sobre os Poderes de Guerra no Senado desde que Israel e os EUA começaram a bombardear o Irã em 28 de fev. de 2026 fracassou por 49 a 50 em 24 de set. — uma medida em grande parte simbólica, sem força legal. Na mesma semana, os preços do petróleo recuaram com sinais de progresso rumo à suspensão do bloqueio de petroleiros em Ormuz, mesmo quando Trump usou seu discurso na ONU em 22 de set. para ameaçar 'aniquilar' o Irã sem um acordo após as eleições de meio de mandato",
-    "trend": "down",
-    "lastUpdated": "2026-09-24T18:00:00Z"
+    "contestNote": "Quatro republicanos (Massie, Davidson, Fitzpatrick, Mace) se juntaram aos democratas. A resolução concorrente não tem força de lei, e a Casa Branca a considera inconstitucional.",
+    "delta": "Senate rejected it 48–51 on Nov 19",
+    "deltaNote": "A Câmara aprovou em 10 de dezembro de 2026 sua quarta resolução do ano sobre poderes de guerra em relação ao Irã. O Senado havia rejeitado a anterior por 48 a 51 em 19 de novembro. O chanceler do Irã disse no fim de dezembro que não há negociações sérias de cessar-fogo em andamento.",
+    "trend": "stable",
+    "lastUpdated": "2026-12-31",
+    "sourceUrl": "https://www.stripes.com/theaters/us/2026-12-10/house-passes-war-powers-resolution-23724676.html"
   },
   {
     "id": "ice-budget-reconciliation",
@@ -148,97 +147,118 @@
     "delta": "House 214–212 on Jun 9",
     "deltaNote": "A Câmara aprovou o projeto de cerca de US$ 70 bi para ICE/Patrulha de Fronteira por 214 a 212 em 9 de jun. de 2026, depois do Senado; recursos disponíveis até o ano fiscal 2029. Sanção presidencial não confirmada nas fontes lidas",
     "trend": "up",
-    "lastUpdated": "2026-12-18"
+    "lastUpdated": "2026-12-18",
+    "sourceUrl": "https://rollcall.com/2026/06/09/gop-immigration-funding-bill-clears-house-heads-to-trump/"
   },
   {
     "id": "us-national-debt",
     "label": "Dívida nacional dos EUA",
-    "value": "$40.07T",
+    "value": "$40.90T",
     "color": "red",
-    "source": "US Treasury Fiscal Data — Debt to the Penny (Sep 23, 2026)",
+    "source": "US Treasury, Debt to the Penny, Dec 30, 2026",
     "contested": false,
-    "delta": "+$660B since Jul 2026",
-    "deltaNote": "Ultrapassou US$ 40 trilhões em 18 de ago. de 2026; US$ 32,38 tri em poder do público (80,7%), US$ 7,72 tri intragovernamentais (19,3%); aproximando-se do teto da dívida de US$ 41,1 tri definido pelo projeto de reconciliação de 2025",
     "trend": "up",
-    "deltaDetail": { "value": 0.66, "direction": "up", "period": "since Jul 2026" },
-    "lastUpdated": "2026-09-23T14:00:00Z"
+    "deltaDetail": {"value":0.05,"direction":"up","period":"vs Dec 2, 2026"},
+    "lastUpdated": "2027-01-01",
+    "sourceUrl": "https://fiscaldata.treasury.gov/datasets/debt-to-the-penny/debt-to-the-penny"
   },
   {
     "id": "federal-funds-rate",
     "label": "Taxa de juros dos fundos federais (meta)",
     "value": "4.00–4.25%",
     "color": "amber",
-    "source": "Federal Reserve target range (BIS policy-rate series), 2026-12-15",
+    "source": "Federal Reserve target range (BIS policy-rate series), Dec 23, 2026",
     "contested": false,
     "trend": "up",
-    "deltaDetail": {"value":0.25,"direction":"up","period":"since 2026-10-28"},
-    "lastUpdated": "2026-12-23",
-    "sourceUrl": "https://data.bis.org/topics/CBPOL/BIS,WS_CBPOL,1.0/D.US"
+    "deltaDetail": {
+      "value": 0.25,
+      "direction": "up",
+      "period": "since Dec 10, 2026"
+    },
+    "lastUpdated": "2026-12-23"
   },
   {
     "id": "us-unemployment-rate",
-    "label": "Taxa de desemprego dos EUA (nov. de 2026)",
+    "label": "Taxa de desemprego dos EUA",
     "value": "4.0%",
     "color": "amber",
-    "source": "Fox Business reporting BLS jobs report (Dec 4, 2026)",
+    "source": "US Bureau of Labor Statistics (FRED), Nov 2026",
     "contested": false,
     "delta": "-6,000 payrolls in November",
     "deltaNote": "A folha de pagamento de novembro caiu 6.000, contra cerca de 90.000 esperados; setembro e outubro foram revisados para baixo em 78.000 no total; ganho médio por hora subiu 3% em relação ao ano anterior",
     "trend": "down",
-    "deltaDetail": { "value": -0.1, "direction": "down", "period": "since Aug 2026" },
-    "lastUpdated": "2026-12-20",
-    "sourceUrl": "https://foxbusiness.com/economy/us-jobs-report-november-2026"
+    "deltaDetail": {
+      "value": -0.1,
+      "direction": "down",
+      "period": "vs Oct 2026"
+    },
+    "lastUpdated": "2027-01-01",
+    "sourceUrl": "https://fred.stlouisfed.org/series/UNRATE"
   },
   {
     "id": "us-gdp-growth-q4-2025",
-    "label": "Crescimento do PIB — 2º tri de 2026 (segunda estimativa)",
-    "value": "+1.5%",
+    "label": "Crescimento do PIB dos EUA (último trimestre, anualizado)",
+    "value": "+4.3%",
     "color": "blue",
-    "source": "Bureau of Economic Analysis — Second Estimate (Aug 26, 2026)",
+    "source": "BEA GDP Second Estimate, Q3 2026 (released November 25, 2026)",
     "contested": false,
-    "delta": "Down from +2.1% in Q1 2026 (final)",
-    "deltaNote": "O PIB real do 2º tri de 2026 cresceu a uma taxa anualizada de 1,5%, inalterada em relação à estimativa inicial, impulsionado por consumo, exportações e investimento, em parte compensados por queda nos gastos do governo; a estimativa final do 2º tri sai no fim de setembro",
-    "trend": "down",
-    "deltaDetail": { "value": -0.6, "direction": "down", "period": "since Q1 2026 final" },
-    "lastUpdated": "2026-08-26T14:00:00Z"
+    "delta": "+0.9pp vs advance estimate (+3.4%)",
+    "deltaNote": "25 DE NOV.: a segunda estimativa do 3º trimestre foi revisada para cima, para +4,3% anualizado, de +3,4% na estimativa inicial, por causa de investimentos (software) e gastos com bens; 2º tri. +2,2%. A terceira estimativa, em 23 de dez., manteve o crescimento em +4,3% (CNBC).",
+    "trend": "up",
+    "deltaDetail": {
+      "value": 0.9,
+      "direction": "up",
+      "period": "since advance estimate"
+    },
+    "lastUpdated": "2026-12-28",
+    "sourceUrl": "https://www.bea.gov/data/gdp/gross-domestic-product"
   },
   {
     "id": "cpi-inflation-june-2026",
-    "label": "Inflação do CPI (ago. de 2026, anual)",
-    "value": "3.4%",
+    "label": "Inflação ao consumidor (em 12 meses)",
+    "value": "3.7%",
     "color": "amber",
-    "source": "Bureau of Labor Statistics (Sep 11, 2026)",
+    "source": "US Bureau of Labor Statistics, CPI on a year earlier (FRED), Nov 2026",
     "contested": false,
-    "delta": "−0.1pp from June's 3.5%",
-    "deltaNote": "O CPI subiu 0,4% em agosto, em linha com as estimativas, levando a taxa de 12 meses a 3,4%; o CPI subjacente acelerou 0,3% no mês (2,4% em 12 meses); a gasolina subiu quase 4% no mês e mais de 27% em um ano, respondendo por mais de um terço da alta mensal, enquanto o diesel atingiu o recorde de US$ 6/galão — a leitura subjacente mais forte elevou para 89% as probabilidades de mercado de uma alta do Fed em setembro, antes da reunião",
-    "trend": "down",
-    "deltaDetail": { "value": -0.1, "direction": "down", "period": "since Jun 2026" },
-    "lastUpdated": "2026-09-11T14:00:00Z"
+    "trend": "up",
+    "deltaDetail": {
+      "value": 0.02,
+      "direction": "up",
+      "period": "vs Sep 2026"
+    },
+    "lastUpdated": "2027-01-01",
+    "sourceUrl": "https://fred.stlouisfed.org/series/CPIAUCSL"
   },
   {
     "id": "trade-tariff-escalation-jul2026",
-    "label": "Novas ameaças tarifárias — Canadá e Brasil",
-    "value": "35% / 25%",
+    "label": "Tarifa da Seção 301 sobre o Brasil",
+    "value": "25%",
     "color": "red",
-    "source": "White House / USTR (Jul 10 & Jul 15, 2026)",
+    "source": "USTR, Jul 15, 2026",
     "contested": true,
-    "contestNote": "O Canadá contesta a justificativa de conformidade com o USMCA; o governo Lula, do Brasil, chama sua tarifa de 25% da Seção 301 de 'ilegal e imposta arbitrariamente' e planeja contestá-la na OMC",
-    "delta": "New actions",
-    "deltaNote": "Trump ameaçou o Canadá com uma tarifa de 35% sobre bens não conformes ao USMCA a partir de 1º de ago. (carta ao primeiro-ministro Mark Carney, 10 de jul.); o USTR anunciou uma tarifa de 25% da Seção 301 sobre a maior parte das importações brasileiras por disputas sobre comércio digital, acesso ao etanol e desmatamento, em vigor em 22 de jul. (café, carne bovina, abacate e peças de aeronaves isentos)",
+    "contestNote": "O governo do Brasil a considera ilegal e planeja apresentar uma queixa à Organização Mundial do Comércio.",
+    "deltaNote": "Sobre a maioria das importações brasileiras, em vigor desde 22 de julho de 2026; café, carne bovina, abacate e peças de aeronaves estão isentos.",
     "trend": "up",
-    "lastUpdated": "2026-07-15T14:00:00Z"
+    "lastUpdated": "2026-12-25"
   },
   {
     "id": "us-military-budget-fy2026",
     "label": "Orçamento de defesa dos EUA (ano fiscal de 2026)",
-    "value": "$895B",
+    "value": "$901B",
     "color": "blue",
-    "source": "DOD / Congress.gov (FY2026 NDAA)",
+    "source": "Fox News, citing Reuters (Dec 18, 2025)",
     "contested": false,
-    "delta": "+3.2% over FY2025",
-    "deltaNote": "A Lei de Autorização de Defesa Nacional do ano fiscal de 2026 foi fixada em US$ 895 bi — a maior da história dos EUA; inclui US$ 13 bi para um suplemento de operações navais em Ormuz; o Departamento de Defesa sob Hegseth se concentra em cortar programas de DEI e o quadro de civis, enquanto aumenta os gastos operacionais",
+    "delta": "+$8B over the request",
+    "deltaNote": "A Lei de Autorização de Defesa Nacional do ano fiscal de 2026, assinada em 18 de dezembro de 2025, autoriza US$ 901 bi, cerca de US$ 8 bi a mais do que o governo pediu. É uma autorização, não uma dotação orçamentária.",
     "trend": "up",
-    "lastUpdated": "2026-04-26T20:00:00Z"
+    "deltaDetail": {
+      "value": 8,
+      "direction": "up",
+      "period": "vs the administration request"
+    },
+    "lastUpdated": "2026-12-31",
+    "sourceUrl": "https://www.foxnews.com/politics/trump-quietly-signs-sweeping-901b-defense-bill-bipartisan-senate-passage",
+    "static": true
   },
   {
     "id": "drug-overdose-deaths-2023",
@@ -250,8 +270,13 @@
     "delta": "−2,934 from 2022 (107,941)",
     "deltaNote": "Primeira queda anual nas mortes por overdose de drogas desde 2018; o fentanil esteve envolvido em cerca de 75% das mortes; a DEA apreendeu em 2023 fentanil suficiente para matar todos os americanos (376 milhões de doses); a repressão da era Biden a precursores químicos da China mostrou resultados iniciais",
     "trend": "down",
-    "deltaDetail": { "value": -2934, "direction": "down", "period": "since 2022" },
+    "deltaDetail": {
+      "value": -2934,
+      "direction": "down",
+      "period": "since 2022"
+    },
     "lastUpdated": "2026-12-18",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.cdc.gov/nchs/products/databriefs/db522.htm"
   }
 ]

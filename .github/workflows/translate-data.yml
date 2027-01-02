@@ -69,6 +69,12 @@ concurrency:
 permissions:
   contents: read
 
+# The sessions here get everything they need in their prompt. CLAUDE.md is for
+# whoever edits the code: it was 90,000 tokens in each one, read again at every
+# turn (tests/ci/claude-md-off.test.ts).
+env:
+  CLAUDE_CODE_DISABLE_CLAUDE_MDS: '1'
+
 jobs:
   # One run per slot (scripts/ci/schedule-guard.ts): GitHub's schedule run
   # stops here when the Worker scheduler already dispatched the same cron.
@@ -338,7 +344,7 @@ jobs:
           # Anything changed under trackers/ or i18n/ is still undone before
           # the replies are applied.
           claude_args: >-
-            --allowedTools "Read,Edit(/.translate/out-*.json)"
+            --allowedTools "Read,Edit(/.translate/out-*.json)" --disallowedTools "Read(//proc/**)"
             --max-turns 20 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-6' }}
           prompt: |
             You are the data translator for the Watchboard platform. Target locale: ${{ steps.resolve.outputs.locale }}.
@@ -391,7 +397,7 @@ jobs:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           show_full_output: false
           claude_args: >-
-            --allowedTools "Read,Edit(/.translate/out-*.json)"
+            --allowedTools "Read,Edit(/.translate/out-*.json)" --disallowedTools "Read(//proc/**)"
             --max-turns 20 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-6' }}
           prompt: |
             You are the data translator for the Watchboard platform. Target locale: ${{ steps.resolve.outputs.locale }}.
@@ -440,7 +446,7 @@ jobs:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           show_full_output: false
           claude_args: >-
-            --allowedTools "Read,Edit(/.translate/out-*.json)"
+            --allowedTools "Read,Edit(/.translate/out-*.json)" --disallowedTools "Read(//proc/**)"
             --max-turns 20 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-6' }}
           prompt: |
             You are the data translator for the Watchboard platform. Target locale: ${{ steps.resolve.outputs.locale }}.

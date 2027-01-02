@@ -87,15 +87,17 @@
   {
     "id": "colombia-earthquake-toll",
     "label": "Muertes por el terremoto en Colombia (10 de agosto de 2026)",
-    "value": "335",
+    "value": "334",
     "color": "red",
-    "source": "UNGRD",
+    "source": "UNGRD as of Oct 27, via Infobae, Dec 27, 2026",
     "contested": false,
-    "contestNote": "El balance de la UNGRD del 15 de septiembre confirmó cuatro muertes más y elevó la cifra a 335: el primer cambio desde el 25 de agosto, que rompe una meseta de tres semanas en 331.",
-    "lastUpdated": "2026-12-18",
-    "delta": "+4 since Aug 25",
-    "deltaDetail": {"value":4,"direction":"up","period":"since Aug 25"},
-    "trend": "up"
+    "contestNote": "La UNGRD contaba 334 muertos al 27 de octubre, uno menos que los 335 de su balance anterior. Algunos reportes de diciembre dieron 358 muertos, pero no se ha encontrado ningún balance de la UNGRD con esa cifra.",
+    "lastUpdated": "2026-12-28",
+    "delta": "-1 since Oct 9",
+    "deltaDetail": {"value":-1,"direction":"down","period":"since Oct 9"},
+    "trend": "down",
+    "sourceUrl": "https://www.infobae.com/colombia/2026/12/27/corte-constitucional-puso-freno-parcial-a-la-emergencia-declarada-por-abelardo-de-la-espriella-tras-terremoto-del-10-de-agosto-anulo-varios-decretos/",
+    "static": true
   },
   {
     "id": "land-ops-partners",

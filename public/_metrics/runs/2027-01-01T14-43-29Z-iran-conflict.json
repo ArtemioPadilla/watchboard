@@ -1,0 +1,44 @@
+{
+  "timestamp": "2027-01-01T14:43:29Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "iran-conflict"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 2,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://bsky.app/profile/aljazeera.com/post/3n62ebfktzc24",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://bsky.app/profile/euronews.com/post/3n627iqemaw2o",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPdGhBT0pxdjRLbkZHU05UT2l4QTBPa1lUak50Tnp5SnkzWm9TUEdha1dreHN1YnRZcEY0V0h3bE8yMjR1QXVUd0xvNVNnZmlvdTRCYjV0UXZMSmhUTmVEWk05ZmVwT19Pckp4Q0JYN2NrNHFrZHhjWlo2c2VxeG5GSGl1TzRsOHpOcXVzWF9NendEYm9nWGw0UjlNaDV1U2xYWE1nd3FFck0zMlZIYUdfZ180U3Q4bTVvY0pxbmhB?oc=5",
+      "kind": "aggregator",
+      "ok": true
+    }
+  ]
+}

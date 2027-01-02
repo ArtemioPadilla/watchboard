@@ -1,15 +1,21 @@
 [
   {
     "id": "gdp-total",
-    "label": "PIB (2T de 2026: +4.3% interanual)",
-    "value": "$18.8T+",
+    "label": "Crecimiento del PIB (3T 2026, interanual)",
+    "value": "4.5%",
     "color": "blue",
-    "source": "National Bureau of Statistics China",
+    "source": "National Bureau of Statistics via Xinhua, Oct 19, 2026",
+    "sourceUrl": "https://english.www.gov.cn/archive/statistics/202610/19/content_WS6ad5a59bc6d00ca5f9a0dc86.html",
     "contested": true,
-    "delta": "+4.3%",
-    "deltaNote": "El crecimiento del 2T de 2026 se desaceleró bruscamente desde el 5.0% del 1T a 4.3%, la lectura trimestral más débil desde el 4T de 2022 y por debajo del pronóstico de consenso de 4.5%. El crecimiento del 1S de 2026 es de 4.7%, aún dentro de la banda objetivo anual de Pekín de 4.5-5%. La debilidad del sector inmobiliario y la caída de la inversión en activos fijos pesaron en la lectura, pese a un repunte de 17.6% de las exportaciones en el 1S.",
-    "trend": "down",
-    "lastUpdated": "2026-08-10"
+    "delta": "+0.2%",
+    "deltaDetail": {
+      "value": 0.2,
+      "direction": "up",
+      "period": "since Q2 2026"
+    },
+    "deltaNote": "Por encima del 4.3% del segundo trimestre. El crecimiento de enero a septiembre fue de 4.6%.",
+    "trend": "up",
+    "lastUpdated": "2026-12-30"
   },
   {
     "id": "military-budget",
@@ -21,7 +27,8 @@
     "contestNote": "Oficial: 1.94 billones de yuanes (presupuesto de la APN de 2026, +7%); el Departamento de Defensa de EE. UU. estima que el gasto real es entre 32% y 63% mayor (~370-460 mil millones de dólares). 11.º año consecutivo de crecimiento de un solo dígito.",
     "delta": "+7.0%",
     "trend": "up",
-    "lastUpdated": "2026-05-25"
+    "lastUpdated": "2026-05-25",
+    "static": true
   },
   {
     "id": "trade-surplus",
@@ -52,28 +59,40 @@
   {
     "id": "nuclear-warheads",
     "label": "Ojivas nucleares (est.)",
-    "value": "~500",
+    "value": "600s",
     "color": "red",
-    "source": "SIPRI Yearbook 2024",
+    "source": "Pentagon annual report via The Defense Post, Dec 30, 2026",
+    "sourceUrl": "https://thedefensepost.com/2026/12/30/china-nuclear-warhead-stockpile/",
     "contested": true,
-    "contestNote": "El Pentágono proyecta que China alcanzará 1,500 ojivas en 2035; la mayor acumulación nuclear del mundo",
+    "contestNote": "Estimación del Pentágono. El informe señala que llegar a 1,000 ojivas para 2030 probablemente requeriría más de 100 ojivas nuevas al año.",
     "delta": "+100",
-    "deltaNote": "Ritmo anual aproximado de adiciones desde 2023",
+    "deltaDetail": {
+      "value": 100,
+      "direction": "up",
+      "period": "since SIPRI 2024 estimate"
+    },
+    "deltaNote": "En comparación con la estimación de SIPRI de 2024, de cerca de 500. El Pentágono afirma que el arsenal creció solo ligeramente en 2025.",
     "trend": "up",
-    "lastUpdated": "2026-04-25"
+    "lastUpdated": "2026-12-30"
   },
   {
     "id": "youth-unemployment",
     "label": "Desempleo juvenil (16-24)",
-    "value": "17.6%",
+    "value": "16.7%",
     "color": "amber",
-    "source": "National Bureau of Statistics China",
+    "source": "National Bureau of Statistics via Trading Economics, Dec 18, 2026",
+    "sourceUrl": "https://tradingeconomics.com/china/youth-unemployment-rate/news/610925",
     "contested": true,
     "contestNote": "La NBS suspendió la publicación en el máximo de 21.3% (julio de 2023); la retomó con metodología revisada en enero de 2024",
-    "delta": "-3.7%",
-    "deltaNote": "Baja desde el máximo de 21.3% de julio de 2023",
+    "delta": "-0.5%",
+    "deltaDetail": {
+      "value": -0.5,
+      "direction": "down",
+      "period": "since Oct 2026"
+    },
+    "deltaNote": "Tasa de noviembre de 2026, por debajo del 17.2% de octubre.",
     "trend": "down",
-    "lastUpdated": "2026-04-25"
+    "lastUpdated": "2026-12-30"
   },
   {
     "id": "forex-reserves",

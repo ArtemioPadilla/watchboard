@@ -301,11 +301,25 @@ export function mergeDay(file: ShadowFile, day: string, run: DaySummary, windowE
 }
 
 /**
+ * Whether a run stops before candidate `i` (oldest first), because it has its
+ * maximum or has spent its time. Only between two timestamps: the next window
+ * starts strictly after the last one asked, so a cut inside a group logged at
+ * the same instant would lose the rest of the group.
+ */
+export function stopBefore(cands: TriageEntry[], i: number, elapsedMs: number, max: number, budgetMs: number): boolean {
+  if (i === 0 || cands[i].timestamp === cands[i - 1].timestamp) return false;
+  return i >= max || elapsedMs >= budgetMs;
+}
+
+/**
  * The window a run re-routes: from the end of the previous run's window (or
  * `initialHours` back) to `lagHours` ago, so the heavy scan has had time to
- * triage what the keywords queued. Never longer than `maxHours`.
+ * triage what the keywords queued. Never further back than `maxHours`: 7 days,
+ * the least the triage log always holds (src/lib/triage-log.ts). It was 48 h
+ * until 2026-12-30, and with runs that could not keep up every window started
+ * at that limit, so what a skipped run left behind was lost.
  */
-export function shadowWindow(lastWindowEnd: string | null, now: Date, lagHours = 8, initialHours = 30, maxHours = 48): { from: Date; to: Date } {
+export function shadowWindow(lastWindowEnd: string | null, now: Date, lagHours = 8, initialHours = 30, maxHours = 168): { from: Date; to: Date } {
   const to = new Date(now.getTime() - lagHours * 3600_000);
   const floor = now.getTime() - maxHours * 3600_000;
   const start = lastWindowEnd ? Date.parse(lastWindowEnd) : now.getTime() - initialHours * 3600_000;

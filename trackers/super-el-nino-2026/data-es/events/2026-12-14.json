@@ -4,27 +4,34 @@
     "year": "Dec 14, 2026",
     "title": "Perú declara emergencia nacional por dengue mientras el calor de El Niño alimenta un brote",
     "type": "drought-flood",
-    "detail": "Reuters informó el 14 de diciembre de 2026 que Perú declaró una emergencia nacional por dengue mientras el calor impulsado por El Niño alimenta un brote. Los detalles (número de casos, regiones, base legal de la declaratoria) no estaban disponibles en la publicación social citada y aún requieren confirmación en el artículo de Reuters o en el ministerio de salud de Perú.",
+    "detail": "El gobierno de Perú declaró el domingo 13 de diciembre una emergencia sanitaria nacional de 90 días por un brote de dengue que las autoridades vinculan con el calor de El Niño. Reuters, en una nota republicada por ThePrint, reportó 159,624 casos confirmados y sospechosos y 252 muertes en lo que va del año hasta el 11 de diciembre, con temperaturas de 5 a 6 °C por encima de los promedios históricos y contagios en aumento durante las últimas cinco a seis semanas. El gobierno destinó más de 300 millones de soles (unos 86.6 millones de dólares) a prevención y atención, y ordenó 1.4 millones de dosis adicionales de vacunas, que se esperan no antes de marzo. El vecino Ecuador también declaró una emergencia de 90 días por El Niño.",
     "sources": [
       {
-        "name": "Reuters (via Bluesky)",
+        "name": "Reuters",
         "tier": 2,
-        "url": "https://bsky.app/profile/reuters.com/post/3n4nlaj26td2o",
+        "url": "https://www.reuters.com/business/environment/ecuador-peru-declare-90-day-emergencies-over-el-nio-2026-12-14/",
         "pole": "western"
+      },
+      {
+        "name": "ThePrint (Reuters)",
+        "tier": 2,
+        "url": "https://theprint.in/world/peru-declares-nationwide-dengue-emergency-as-el-nino-heat-fuels-outbreak/3126675/",
+        "pole": "international"
       }
     ],
     "media": [
       {
         "type": "image",
-        "url": "https://bsky.app/profile/reuters.com/post/3n4nlaj26td2o",
-        "thumbnail": "https://cdn.bsky.app/img/avatar_thumbnail/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreibl5cibo6e7epl3pomyqeu7pkvb6yo7zg6q3wf2o4syej5yycrepy",
-        "caption": "Reuters post on Peru dengue emergency",
-        "source": "bsky.app"
+        "url": "https://theprint.in/world/peru-declares-nationwide-dengue-emergency-as-el-nino-heat-fuels-outbreak/3126675/",
+        "thumbnail": "https://staticprintenglish.theprint.in/wp-content/uploads/2026/12/Peru_977-696x469.jpg",
+        "caption": "Peru dengue emergency",
+        "source": "ThePrint",
+        "format": "avif"
       }
     ],
-    "confidence": "low",
-    "eventConfidence": "unverified",
-    "confidenceReason": "Only source is a Reuters social-media post (tier 4); the Reuters article itself could not be opened and no tier 1-2 or second independent source is cited.",
+    "confidence": "high",
+    "eventConfidence": "official_claim",
+    "confidenceReason": "Reuters report republished by ThePrint (tier 2); figures attributed to Peru's health ministry.",
     "status": "unverified",
     "lastUpdated": "2026-12-14T18:50:27Z"
   }

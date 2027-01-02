@@ -2,80 +2,89 @@
   {
     "id": "kpi-killed",
     "label": "Mortos no Líbano (Ministério da Saúde)",
-    "value": "4,393",
+    "value": "4,397",
     "color": "red",
-    "source": "Lebanese authorities (Anadolu, Dec 24, 2026)",
+    "source": "Lebanese health ministry (Anadolu, Dec 28, 2026)",
     "contested": true,
-    "lastUpdated": "2026-12-24",
+    "lastUpdated": "2026-12-30",
     "contestNote": "O ministério não separa combatentes de civis; Israel diz que cerca de 1.700–2.500 eram combatentes do Hezbollah.",
     "trend": "up",
-    "sourceUrl": "https://aa.com.tr/en/middle-east/israel-launches-airstrikes-shells-southern-lebanon-despite-withdrawal-deal/4169952"
+    "sourceUrl": "https://aa.com.tr/en/middle-east/lebanon-death-toll-from-israeli-attacks-since-march-reaches-4-397-ministry/4172830",
+    "deltaDetail": { "value": 4,"direction": "up", "period": "since Dec 24" }
   },
   {
     "id": "kpi-wounded",
     "label": "Feridos no Líbano",
-    "value": "12,441",
+    "value": "12,450",
     "color": "red",
-    "source": "Lebanese authorities (Anadolu, Dec 24, 2026)",
+    "source": "Lebanese health ministry (Anadolu, Dec 28, 2026)",
     "contested": true,
-    "lastUpdated": "2026-12-24",
+    "lastUpdated": "2026-12-30",
     "trend": "up",
-    "sourceUrl": "https://aa.com.tr/en/middle-east/israel-launches-airstrikes-shells-southern-lebanon-despite-withdrawal-deal/4169952"
+    "sourceUrl": "https://aa.com.tr/en/middle-east/lebanon-death-toll-from-israeli-attacks-since-march-reaches-4-397-ministry/4172830",
+    "deltaDetail": { "value": 9,"direction": "up", "period": "since Dec 24" }
   },
   {
     "id": "kpi-displaced-peak",
     "label": "Pico de deslocados",
     "value": "1.2M",
     "color": "amber",
-    "source": "Lebanese government / OCHA",
+    "source": "Al Jazeera, Oct 9, 2026",
     "contested": false,
-    "lastUpdated": "2026-10-15T01:30:00Z",
-    "deltaNote": "Cerca de 500.000 ainda deslocados no início de julho."
+    "lastUpdated": "2026-12-25",
+    "deltaNote": "Cerca de 500.000 ainda deslocados no início de julho.",
+    "sourceUrl": "https://www.aljazeera.com/news-analysis/2026/10/9/how-october-7-changed-lebanon-and-hezbollahs-political-reality"
   },
   {
     "id": "kpi-children",
     "label": "Crianças mortas",
-    "value": "251+",
+    "value": "261",
     "color": "red",
-    "source": "Lebanese Ministry of Public Health, as of 21 Jun",
+    "source": "Lebanese health ministry via UNICEF, Sep 26, 2026",
     "contested": false,
-    "lastUpdated": "2026-10-15T01:30:00Z"
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://www.unicef.org/media/185516/file/UNICEF-Lebanon-Situation-Report-No-6-September-2026.pdf"
   },
   {
     "id": "kpi-idf",
     "label": "Soldados do IDF mortos",
-    "value": "40",
+    "value": "41",
     "color": "amber",
-    "source": "IDF (via compilation)",
+    "source": "IDF via The Times of Israel, Oct 8, 2026",
     "contested": false,
-    "lastUpdated": "2026-10-15T01:30:00Z"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.timesofisrael.com/idf-soldier-killed-3-others-wounded-after-humvee-overturned-in-southern-lebanon/"
   },
   {
     "id": "kpi-unifil",
     "label": "Soldados de paz da ONU mortos",
     "value": "7",
     "color": "blue",
-    "source": "UNIFIL (via compilation)",
+    "source": "The Defense Post, Dec 19, 2026",
     "contested": true,
-    "lastUpdated": "2026-12-23",
-    "contestNote": "Responsabilidade contestada entre Israel e o Hezbollah."
+    "lastUpdated": "2026-12-25",
+    "contestNote": "Responsabilidade contestada entre Israel e o Hezbollah.",
+    "sourceUrl": "https://thedefensepost.com/2026/12/19/un-security-council-sets-terms-for-peacekeepers-withdrawal-from-lebanon/"
   },
   {
     "id": "kpi-homes",
-    "label": "Casas destruídas no sul",
-    "value": "40,000+",
+    "label": "Casas destruídas no sul (até o fim de abril)",
+    "value": "17,891",
     "color": "amber",
-    "source": "Compilation of Lebanese reporting",
+    "source": "UNDP / CNRS via AFP/Arab News, Jun 22, 2026 (survey to late April)",
     "contested": true,
-    "lastUpdated": "2026-10-15T01:30:00Z"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.arabnews.com/node/2648156/amp"
   },
   {
     "id": "kpi-gdp",
     "label": "Previsão do PIB de 2026 (BM)",
-    "value": "-6.4%",
+    "value": "-7.2%",
     "color": "blue",
-    "source": "World Bank, 21 Aug",
+    "source": "World Bank Lebanon overview, read Dec 30, 2026",
     "contested": false,
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-12-30",
+    "sourceUrl": "https://www.worldbank.org/en/country/lebanon/overview",
+    "deltaDetail": { "value": -0.8,"direction": "down", "period": "since Aug 21" }
   }
 ]

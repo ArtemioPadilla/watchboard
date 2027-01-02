@@ -32,6 +32,18 @@ describe('followedRows', () => {
     expect(rows[0]).toMatchObject({ day: '2026-12-14', also: { href: '/es/india-pakistan-conflict/', name: { text: 'India-Pakistán' }, headline: { text: 'Firing at the border', lang: 'en' }, day: '2026-12-23' } });
     expect(followedRows([topic('india', '2026-12-24', ['i'], { also: also('2026-12-23') })], ['india'], {}, en)[0]).not.toHaveProperty('also');
   });
+  it('opens the story its headline tells, where the page has it in its language', () => {
+    const rows = (locale: string, esPage?: true) => followedRows([topic('a', '2026-12-20', ['a_1'], { event: 'a_1', ...(esPage ? { esPage } : {}) })], ['a'], {}, { locale, basePath: '/' })[0];
+    expect(rows('en')).toMatchObject({ href: '/a/', story: '/a/events/2026-12-20-a-1/' });
+    expect(rows('es', true).story).toBe('/es/a/events/2026-12-20-a-1/');
+    expect([rows('es').story, rows('fr', true).story]).toEqual([undefined, undefined]);
+  });
+  // "Science" and "South America" filled the five rows with batteries and chips; Colombia, followed by itself, was nowhere.
+  it('puts what was followed by itself before what came with a field, and the fields in turns', () => {
+    const t = (slug: string, day: string, domain: string) => topic(slug, day, [slug], { domain, open: true });
+    const all = [t('chips', '2026-12-30', 'science'), t('batteries', '2026-12-30', 'science'), t('cancer', '2026-12-28', 'science'), t('peru', '2026-12-27', 'economy'), t('chile', '2026-12-20', 'economy'), t('mine', '2026-12-01', 'space'), t('other', '2026-12-31', 'space')];
+    expect(followedRows(all, all.map((x) => x.slug).filter((s) => s !== 'other'), {}, en).map((r) => r.slug)).toEqual(['mine', 'chips', 'peru', 'batteries', 'chile', 'cancer']);
+  });
   it('says how many only of a topic the reader has opened', () => {
     expect(followedRows(topics, ['b'], {}, en)[0]).not.toHaveProperty('fresh');
   });
@@ -46,4 +58,15 @@ describe('followedRows', () => {
       { name: { text: 'A', lang: 'en' }, headline: { lang: 'en' } },
     ]);
   });
+});
+
+it('a name is followed by its id, and nothing else gets in', async () => {
+  const { isName, parseFollows: parse } = await import('./follows');
+  expect(parse('["mexico","Q22686","q22686","Q","Q1 OR 1","<b>"]')).toEqual(['mexico', 'Q22686', 'q22686']);
+  expect(['Q22686', 'q22686', 'mexico'].map(isName)).toEqual([true, false, false]);
+  const { followedRows } = await import('./followed-topics');
+  const row = { slug: 'Q22686', name: 'Donald Trump', headline: 'Something', day: '2026-12-29', ids: ['a', 'b'] };
+  const seen = { Q22686: { before: ['a'], seen: ['a'], at: 1 } };
+  expect(followedRows([row], ['Q22686'], seen, { locale: 'es', basePath: '/' })[0]).toMatchObject({ href: '/es/entity/Q22686/', fresh: 1 });
+  expect(followedRows([row], ['Q22686'], {}, { locale: 'fr', basePath: '/' })[0].href).toBe('/entity/Q22686/');
 });

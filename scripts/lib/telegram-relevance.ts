@@ -181,6 +181,8 @@ export interface RelevanceInput {
   /** Independent outlets of tier 1-3 on the story, the event's own sources included. */
   outlets: number;
   unverified?: boolean;
+  /** False for an update with no recorded event: it tells a situation ("heavy rains have… left more than 100 dead"), and one outlet's word is not enough for its toll. */
+  recorded?: boolean;
   /** Public posts of the same tracker within the last hours. */
   recentPosts?: number;
   /** For "in October 2023": when it is being judged; default today. */
@@ -227,7 +229,7 @@ export function relevanceOf(input: RelevanceInput): Relevance {
   let score = Math.max(0, Math.min(100, parts.reduce((n, [, p]) => n + p, 0)));
   const today = !cumulative && !past && !input.unverified && !s.feature && !s.reactionLead.length && !speech;
   const floor = !today ? null
-    : deaths >= MASS_DEATHS ? 'mass deaths, first report'
+    : deaths >= MASS_DEATHS && (input.recorded !== false || outlets > 1) ? 'mass deaths, first report'
     : deaths >= MANY_DEATHS && outlets >= MANY_DEATHS_OUTLETS && !OVER_A_TIME.test(title) ? `${MANY_DEATHS} dead or more, ${MANY_DEATHS_OUTLETS} outlets or more` : null;
   if (floor && score < RELEVANCE_MIN) {
     parts.push([floor, RELEVANCE_MIN - score]);

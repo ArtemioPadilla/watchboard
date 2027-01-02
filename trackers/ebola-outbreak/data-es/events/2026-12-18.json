@@ -29,12 +29,15 @@
         "tier": 3,
         "url": "https://www.thestar.com.my/news/world/2026/12/19/roundup-ebola-cases-top-13400-at-7-month-mark-africa-cdc",
         "pole": "international"
+      },
+      {
+        "name": "Contagion Live",
+        "tier": 3,
+        "url": "https://www.contagionlive.com/view/ebola-outbreak-tops-13400-cases-as-drc-deaths-pass-6700",
+        "pole": "western"
       }
     ],
-    "status": "unverified",
-    "eventConfidence": "unverified",
     "confidence": "medium",
-    "confidenceReason": "Single tier 3 source relaying the Africa CDC briefing; figures match the ECDC update for the DRC.",
     "media": []
   },
   {
@@ -58,6 +61,41 @@
         "thumbnail": "https://cdn.bsky.app/img/avatar_thumbnail/plain/did:plc:2lofqead276vtc5647ye7sl2/bafkreig2u6vtqlxyhdirlnvlwogwnkatdrkzno4nr7wsqji2r4xnkhyfd4",
         "caption": "Al Jazeera on Bluesky",
         "source": "bsky.app"
+      }
+    ]
+  },
+  {
+    "id": "imf-unlocks-755m-drc-ebola-dec-19",
+    "year": "Dec 18, 2026",
+    "title": "El FMI libera 755 millones de dólares para la RD Congo y añade fondos para la respuesta al ébola",
+    "type": "economy.finance",
+    "detail": "El Fondo Monetario Internacional (FMI) liberó el viernes 18 de diciembre unos 755 millones de dólares para la República Democrática del Congo. El paquete incluye un aumento de 399.75 millones de derechos especiales de giro (DEG), el activo de reserva del fondo, para la respuesta al ébola y la preparación ante futuras emergencias sanitarias.",
+    "whyItMatters": "El dinero llega al Congo mientras combate el brote de ébola más grande y mortífero que ha registrado.",
+    "sources": [
+      {
+        "name": "Reuters",
+        "tier": 2,
+        "url": "https://www.reuters.com/business/healthcare-pharmaceuticals/imf-unlocks-755-million-congo-ebola-outbreak-spreads-2026-12-18/",
+        "pole": "western"
+      },
+      {
+        "name": "Africanews",
+        "tier": 2,
+        "url": "https://www.africanews.com/2026/12/19/imf-unlocks-755-million-dollars-for-dr-congo-amid-ebola-outbreak/",
+        "pole": "international"
+      }
+    ],
+    "eventConfidence": "verified",
+    "confidence": "high",
+    "media": [
+      {
+        "type": "image",
+        "url": "https://www.reuters.com/business/healthcare-pharmaceuticals/imf-unlocks-755-million-congo-ebola-outbreak-spreads-2026-12-18/",
+        "thumbnail": "https://cdn.bsky.app/img/avatar_thumbnail/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreibl5cibo6e7epl3pomyqeu7pkvb6yo7zg6q3wf2o4syej5yycrepy",
+        "caption": "Reuters on Bluesky",
+        "source": "bsky.app",
+        "suspect": true,
+        "suspectReason": "logo (url)"
       }
     ]
   }

@@ -52,6 +52,8 @@ export interface TrackerInfo {
   region?: string;
   temporal?: string;
   country?: string;
+  /** The topic runs across several countries, `country` being only one of them (tracker.json `geoSecondary`). */
+  crossBorder?: boolean;
   center?: { lon: number; lat: number };
   bounds?: { lonMin: number; lonMax: number; latMin: number; latMax: number };
   mapEnabled: boolean;
@@ -208,6 +210,7 @@ export function loadMapPoints(slug: string, trackersDir = TRACKERS_DIR): MapPoin
 }
 
 type RawConfig = {
+  geoSecondary?: string[];
   slug?: string;
   name?: string;
   shortName?: string;
@@ -261,6 +264,7 @@ export function loadTrackers(now: Date, trackersDir = TRACKERS_DIR): TrackerInfo
       ...(cfg.region ? { region: cfg.region } : {}),
       ...(cfg.temporal ? { temporal: cfg.temporal } : {}),
       ...(cfg.country ? { country: cfg.country } : {}),
+      ...(cfg.geoSecondary?.length ? { crossBorder: true } : {}),
       ...(cfg.tone ? { tone: cfg.tone } : {}),
       ...(c && Number.isFinite(c.lon) && Number.isFinite(c.lat) ? { center: { lon: c.lon!, lat: c.lat! } } : {}),
       ...(b && [b.lonMin, b.lonMax, b.latMin, b.latMax].every(Number.isFinite)

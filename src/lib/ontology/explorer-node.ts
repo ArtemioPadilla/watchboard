@@ -23,6 +23,7 @@ import type { ArcEvent } from './arcs';
 import { EVENT_TYPES, resolveTypeId } from './event-types';
 import {
   buildExplorer,
+  localLabels,
   EVENTS_PER_FILE,
   explorerArcs,
   explorerStarters,
@@ -197,11 +198,19 @@ export async function writeExplorerFiles(
   };
   write('index.json', { ...output.index });
   write('search.json', { ...output.search });
+  write('network.json', { ...output.network });
+  for (const { month, file } of output.activity) write(`activity/${month}.json`, { ...file });
   write('arcs.json', { count: output.arcs.length, arcs: output.arcs });
   for (const n of output.nodes) write(`nodes/${n.kind}/${encodeURIComponent(n.id)}.json`, { ...n.file });
   for (const r of output.rows) write(`rows/${r.kind}/${encodeURIComponent(r.id)}.json`, { ...r.file });
   for (let i = 0; i * EVENTS_PER_FILE < output.events.length; i++) write(`events/${i}.json`, { events: output.events.slice(i * EVENTS_PER_FILE, (i + 1) * EVENTS_PER_FILE) });
   return { files, bytes, output };
+}
+
+/** Topic → the name it is about, for the links that ask for the topic. */
+export function getSubjects(root: string = process.cwd()): Record<string, string> {
+  const { input, graph } = loadGraph(root);
+  return Object.fromEntries(input.trackers.flatMap((t) => (t.subject && graph.trackers.has(t.slug) && graph.entities.has(t.subject) ? [[t.slug, t.subject]] : [])));
 }
 
 let startersMemo: Starter[] | undefined;
@@ -216,4 +225,17 @@ export function getExplorerStarters(root: string = process.cwd()): Starter[] {
     });
   }
   return startersMemo;
+}
+
+/** Pairs whose way is worth a look, on the first view: far apart, and both in the news. */
+const PAIRS: Array<[string, string]> = [['Q6126837', 'Q253414'], ['Q5771800', 'Q3874799'], ['Q13580495', 'Q5771800']];
+
+export function getExplorerPairs(root: string = process.cwd()): Array<[Starter, Starter]> {
+  const { graph } = loadGraph(root);
+  const named = (id: string): Starter | undefined => {
+    const e = graph.entities.get(id);
+    const L = e && localLabels(e.labels);
+    return e && { k: 'e', id, l: e.labels.en, ...(L ? { L } : {}), s: e.kind };
+  };
+  return PAIRS.map(([a, b]) => [named(a), named(b)]).filter((p): p is [Starter, Starter] => !!p[0] && !!p[1]);
 }

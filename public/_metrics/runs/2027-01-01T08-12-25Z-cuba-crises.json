@@ -1,0 +1,22 @@
+{
+  "timestamp": "2027-01-01T08:12:25Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "cuba-crises"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "sourceFetch": [
+    {
+      "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQVElZNFlYOEctSFZHMUVJbEFpUXJiVkxqcm9hOUFtSTFxVXdIYUU2Nks5X2VBMVgybzJCWC1nbGZmV2wxc2VlQjlCM3hPdzAybE5tTVc1YjIyRzhwd1RidDNPZHZmeE1Tc0NOeGhvWGg1V3k3Ykh1MVJSUnJsZmZILUhyMF9JbTRwVy1nMjB5RkZQRlNLSVRWYWtGeEc0STZCSHNRT1Z4VEktSFNJZDZ4SnVpZ3dyT3lfWm1IQ1ZPeERYVU5pOXE0Nmlqd1htUUhzd2fSAdIBQVVfeXFMUFRJWTRZWDhHLUhWRzFFSWxBaVFyYlZManJvYTlBbUkxcVV3SGFFNjZLOV9lQTFYMm8yQlgtZ2xmZldsMXNlZUI5QjN4T3cwMmxObU1XNWIyMkc4cHdUYnQzT2R2ZnhNU3NDTnhob1hoNVd5N2JIdTFSUlJybGZmSC1IcjBfSW00cFctZzIweUZGUEZTS0lUVmFrRnhHNEk2QkhzUU9WeFRJLUhTSWQ2eEp1aWd3ck95X1ptSENWT3hEWFVOaTlxNDZpandYbVFIc3dn?oc=5",
+      "kind": "aggregator",
+      "ok": true
+    }
+  ]
+}

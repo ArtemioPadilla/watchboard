@@ -4,7 +4,7 @@
  * behind it and how to write. How it works in detail is /methodology/, which
  * reads its numbers from the code: this page repeats none of them.
  */
-import { REPO_URL, pageHref } from '../../lib/site-menu';
+import { CONTACT_EMAIL, REPO_URL, pageHref } from '../../lib/site-menu';
 import { CODE_LICENSE_URL } from '../../lib/licence';
 import { methodologyPath } from '../../lib/ai-disclosure';
 import { loadAllTrackers } from '../../lib/tracker-registry';
@@ -39,6 +39,7 @@ const topics = loadAllTrackers().filter((x) => x.status !== 'draft').length;
       <h2 id="write">Cómo escribir</h2>
       <ul>
         <li>Un error, una foto que quieres que quitemos o cualquier otra cosa: <a href={at('/report/')}>el formulario</a>, sin cuenta ni correo.</li>
+        <li>Por correo: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</li>
         <li>Si usas GitHub: <a href={`${REPO_URL}/issues/new/choose`}>abre un issue</a>.</li>
         <li>Un tema que falta: <a href={at('/vote/')} hreflang="en">vota</a>.</li>
       </ul>
@@ -69,6 +70,7 @@ const topics = loadAllTrackers().filter((x) => x.status !== 'draft').length;
       <h2 id="write">How to write</h2>
       <ul>
         <li>An error, a photo you want taken down or anything else: <a href={at('/report/')}>the form</a>, with no account or email.</li>
+        <li>By email: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</li>
         <li>If you use GitHub: <a href={`${REPO_URL}/issues/new/choose`}>open an issue</a>.</li>
         <li>A topic that is missing: <a href={at('/vote/')}>vote for it</a>.</li>
       </ul>

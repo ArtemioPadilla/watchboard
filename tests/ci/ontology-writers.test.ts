@@ -49,6 +49,7 @@ const FAMILIES: Family[] = [
       'scripts/ontology/ingest-graph.ts': 'writes month files through happening-store',
       'scripts/ontology/ingest-accept.ts': 'reads overrides; writes the ingest audit and strips proposals from event files',
       'scripts/ontology/ingest-context.ts': 'writes only its --out prompt file',
+      'scripts/check-kpi-contradictions.ts': 'reads the groups for the counts two trackers give; writes only kpi-contradictions.json',
       'scripts/ontology/lib/corpus.ts': 'reads only',
       'scripts/ontology/lib/integrity.ts': 'reads only',
       'scripts/ontology/lib/strip-happening.ts': 'removes `happening` from event files (the reverse of this family); mentions it in comments',

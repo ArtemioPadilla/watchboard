@@ -22,6 +22,11 @@ const deps = (over: Partial<EditionDeps> = {}): EditionDeps => ({
 });
 
 describe('editionView', () => {
+  it('a Spanish story goes without its "why it matters" when nobody wrote it in Spanish', () => {
+    const e = { ...edition(), stories: [story(1, { why: { en: 'Because.' } })] };
+    expect(editionView(e, 'en', deps()).stories[0].why?.text).toBe('Because.');
+    expect(editionView(e, 'es', deps()).stories[0].why).toBeUndefined();
+  });
   it('English headlines open the event, Spanish ones the topic in Spanish with the event beside it', () => {
     const en = editionView(edition(), 'en', deps());
     const es = editionView(edition(), 'es', deps());
@@ -99,6 +104,10 @@ describe('dates, addresses and texts around it', () => {
     expect(editionMeta(edition(), 'en').title).toBe('Edition of Tuesday, December 22, 2026');
     expect(editionMeta(edition(), 'es')).toEqual({ title: 'Edición del martes 22 de diciembre de 2026', description: 'Titular número 1, y dos historias más, con sus fuentes.' });
   });
+  it('a Spanish description uses a Spanish headline when the lead is still English', () => {
+    const e = edition('2026-12-22', { stories: [story(1, { title: { en: 'English lead' }, text: { en: 'English text.' } }), story(2), story(3)] });
+    expect(editionMeta(e, 'es').description).toBe('Titular número 2, y dos historias más, con sus fuentes.');
+  });
   it('the archive goes by month, newest first', () => {
     const m = archiveMonths([edition('2026-11-30'), edition('2026-12-22'), edition('2026-12-21')], 'en');
     expect(m.map((x) => [x.label, x.editions.map((e) => e.date)])).toEqual([['December 2026', ['2026-12-22', '2026-12-21']], ['November 2026', ['2026-11-30']]]);
@@ -134,5 +143,12 @@ describe('the note that the edition is not of today', () => {
   it('gives an hour only while it is ahead', () => {
     expect(publishTime('11:43', new Date('2026-12-23T08:00:00Z'))?.toISOString()).toBe('2026-12-23T12:10:00.000Z');
     expect(publishTime('11:43', new Date('2026-12-23T15:00:00Z'))).toBeNull();
+    // The reader's day, not UTC's: six in the evening in Mexico is already tomorrow there.
+    const zone = process.env.TZ;
+    process.env.TZ = 'America/Mexico_City';
+    try {
+      expect(publishTime('11:43', new Date('2027-01-01T00:14:00Z'))).toBeNull();
+      expect(publishTime('11:43', new Date('2027-01-01T10:00:00Z'))?.toISOString()).toBe('2027-01-01T12:10:00.000Z');
+    } finally { if (zone === undefined) delete process.env.TZ; else process.env.TZ = zone; }
   });
 });

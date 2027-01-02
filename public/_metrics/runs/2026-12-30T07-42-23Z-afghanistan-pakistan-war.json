@@ -1,0 +1,32 @@
+{
+  "timestamp": "2026-12-30T07:42:23Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "afghanistan-pakistan-war"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNYkdkNWdQTmhackpPTTRLakdqcFQ3T1ZQMXhGUGZ6aTVBN2J3dzJuc0k3M0RrU3k5Zk85Z0xUX2xlMVJscWxrd1Y1UmthMzNybW9uR25BLXdFU0ZldGZzVXNPazEyUkozRVJTcjJZb3lQbDRDU05yTExkcndjc3NOSDhCM0Y?oc=5",
+      "kind": "aggregator",
+      "ok": true
+    }
+  ]
+}

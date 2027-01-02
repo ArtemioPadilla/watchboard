@@ -2,13 +2,19 @@
   "version": 3,
   "locales": {
     "es": {
-      "lastTranslated": "2026-12-26T02:48:31.669Z",
+      "lastTranslated": "2027-01-02T03:06:21.893Z",
       "hashes": {
         "assets.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
         "casualties.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "digests.json": "94738dda8f970b6f882a092f8ca203d3fc2cf94d1153544f6dda4da7f753173a",
+        "claims.json": "389fa3f88b5783d3e3f1512a0f7b1efccbd0fbd5c396e88319bf6119e328e1e1",
+        "digests.json": "6e73fbafecc7f08274ac5ebc685da9e3a28d726127bc4ecf24a1ba9e210faa47",
         "econ.json": "1341ea952c8a2354dee52e5d1bc0441a02f0fa7e3bb323c3842e98d8a74128e6",
-        "events/2026-12-13.json": "10ca3d17920c91e4c5642166a7c09d14d2e7c883c25bafe1a150e6bf31409472",
+        "events/2026-05-01.json": "e21c8da124f3aca23178518f628d985d98b69f11bd1a8821b0511489f728d522",
+        "events/2026-06-19.json": "49673ad8da13103ea2158a08fc4e7a4ba09f1b024c67f92ea2c97829b6a335e4",
+        "events/2026-07-10.json": "2d8e45c7bf333664a7ff16409c1f6d59ebbf292ff006debbb3c1a5feeae2f907",
+        "events/2026-07-21.json": "85eb0b15e26d541cc4269f5d911c99b8648fa3685fb444c23222c1ebe18bae97",
+        "events/2026-12-11.json": "f7dce3b3c337ecf6ca196aa2014c3cc7c33852442a5185a70d1866c989a8538d",
+        "events/2026-12-13.json": "0f631d9416f79ef7b078e037906098e4c8c97af8a4bece684624a6a61444d2f6",
         "events/2026-12-14.json": "e92246bef47e4b081f24efe4962467ce9cd63c4e943ea238777063a0a73e376d",
         "events/2026-12-15.json": "692f200d60f9627d22b0e38ab63fd6a3f74c6f6c63e3404288db852e9cf82346",
         "events/2026-12-18.json": "939e2cc47b72120b023d10b361de2ae94fa67f4fe4fe35189f04947ea2937f93",
@@ -17,15 +23,21 @@
         "events/2026-12-21.json": "ce4cf21617f0aaad228f22c005dfec5ac56379c73633c11857781a68b9b4e7d0",
         "events/2026-12-22.json": "8150351434678e5060122299b55fb130251c532cffb2e478453aee9f19f97e0a",
         "events/2026-12-24.json": "b600a32b92e863049294ce52c45c26f2973255880b0f1fa10619e21a2045d0d8",
-        "events/2026-12-25.json": "af599db64e283a148a36c6f254549d49faca3a0fe81e98766494ea4bb726da3a",
+        "events/2026-12-25.json": "b0382ebda04877af75caf4713f3d42d2b6d792e5bd7afae57632aa8e0ef91a63",
+        "events/2026-12-26.json": "bd85dcbc118c90e2fa87f56aafea380f5d04df018d7d52e94ef8dc76a2b93b87",
+        "events/2026-12-28.json": "a68dac2e9577a62ff674f45121d82c6cf429528f613e6b6f2a40b13537143206",
+        "events/2026-12-29.json": "440ac968ba2e1e588618d1f2ccccdf574a1abf2dca715c6eb9a8312c503787de",
+        "events/2026-12-30.json": "b757f407cfd92b08a0e4a336ae89b359d4e8fa593bf8944e520609cbc3afc4a9",
+        "events/2026-12-31.json": "f032fa671f1775b0aaa428c2080d476a8333b35bdb593d754d71bd839a942d3d",
         "kpis.json": "858f095bab4d12fe9bd2229ec49ff1656c526593d7a958bec753b97414f107b2",
-        "meta.json": "0f7e0d300665ce1af30d683b194d2e0b9d8a5b1989bf4004fc08115b695578ce",
+        "meta.json": "a14dbb7899bb1ae7a3c22957ca292a5e87b48d4c93ba589944d4502fcb6b7a7c",
         "retaliation.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-        "strike-targets.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        "strike-targets.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "timeline.json": "70566f082550a09691d77c7877557963c60a84c7d2b5dde83b5deaad044ec26f"
       }
     },
     "fr": {
-      "lastTranslated": "2026-12-25T00:00:30.426Z",
+      "lastTranslated": "2027-01-02T03:06:24.351Z",
       "hashes": {
         "assets.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
         "casualties.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
@@ -35,14 +47,15 @@
         "events/2026-12-20.json": "11c716cfd9e668ad21a23d185a6658bb15a8bad9688647a06c7651233806539b",
         "events/2026-12-21.json": "ce4cf21617f0aaad228f22c005dfec5ac56379c73633c11857781a68b9b4e7d0",
         "events/2026-12-22.json": "8150351434678e5060122299b55fb130251c532cffb2e478453aee9f19f97e0a",
-        "kpis.json": "45b85ece0326caf809f1806bda9808fb0909e41811621e92fea263abaa160403",
-        "meta.json": "83d641e0727524142c3e5bca11a010684aa7f5b176b05ebc1c9cc700555bf0a1",
+        "events/2026-12-29.json": "70792a765e40bd77dda581fa5b79b05f86ef63c6b6d17093af80f460221140e8",
+        "kpis.json": "858f095bab4d12fe9bd2229ec49ff1656c526593d7a958bec753b97414f107b2",
+        "meta.json": "a14dbb7899bb1ae7a3c22957ca292a5e87b48d4c93ba589944d4502fcb6b7a7c",
         "retaliation.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
         "strike-targets.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
       }
     },
     "pt": {
-      "lastTranslated": "2026-12-25T00:17:53.607Z",
+      "lastTranslated": "2027-01-02T03:06:27.072Z",
       "hashes": {
         "assets.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
         "casualties.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
@@ -51,8 +64,9 @@
         "events/2026-12-20.json": "11c716cfd9e668ad21a23d185a6658bb15a8bad9688647a06c7651233806539b",
         "events/2026-12-21.json": "ce4cf21617f0aaad228f22c005dfec5ac56379c73633c11857781a68b9b4e7d0",
         "events/2026-12-22.json": "8150351434678e5060122299b55fb130251c532cffb2e478453aee9f19f97e0a",
-        "kpis.json": "b5cae73b20eaaf9f105004d7fbcd25dcdd4a2df60bd117884ac7dba88aa93957",
-        "meta.json": "83d641e0727524142c3e5bca11a010684aa7f5b176b05ebc1c9cc700555bf0a1",
+        "events/2026-12-31.json": "8af70e00c4e5503ed468bf42e178add14629496dcf4fcdd315f2625ef2116bd3",
+        "kpis.json": "858f095bab4d12fe9bd2229ec49ff1656c526593d7a958bec753b97414f107b2",
+        "meta.json": "a14dbb7899bb1ae7a3c22957ca292a5e87b48d4c93ba589944d4502fcb6b7a7c",
         "retaliation.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
         "strike-targets.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
       }

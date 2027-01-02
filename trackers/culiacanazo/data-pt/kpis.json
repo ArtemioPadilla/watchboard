@@ -2,56 +2,61 @@
   {
     "id": "total-killed-2019",
     "label": "Mortos — Culiacanazo de out. de 2019",
-    "value": "8–15",
+    "value": "8–13",
     "color": "red",
-    "source": "SSPC Official / Local authorities",
+    "source": "Federal and Sinaloa governments via Telemundo",
     "contested": true,
-    "contestNote": "O governo informou 8; autoridades locais e testemunhas contaram até 15, incluindo 3 civis em Tres Ríos",
-    "lastUpdated": "2026-03-17T00:00:00.000Z",
-    "static": true
+    "contestNote": "O governo federal contou 8 mortos e o governo de Sinaloa, 13, três deles transeuntes.",
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://www.telemundo51.com/noticias/mexico/a-un-ano-del-arresto-fallido-del-hijo-de-el-chapo-el-miedo-perdura-en-culiacan/2128257/"
   },
   {
     "id": "total-killed-2023",
     "label": "Mortos — Operação Ovidio de jan. de 2023",
     "value": "30",
     "color": "red",
-    "source": "SEDENA official count",
+    "source": "AP via Hawaii Tribune-Herald (Jan 2023)",
     "contested": false,
     "delta": "10 soldiers, 19 cartel, 1 police",
     "lastUpdated": "2026-03-17T00:00:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.hawaiitribune-herald.com/?p=294523"
   },
   {
     "id": "cartel-gunmen-2019",
     "label": "Pistoleiros do cartel mobilizados (2019)",
     "value": "700–800",
     "color": "amber",
-    "source": "Justice in Mexico / InSight Crime",
+    "source": "Mexican Army via El Economista (Oct 2019)",
     "contested": true,
     "contestNote": "As estimativas variam de 700 a 800 pistoleiros em cerca de 78 veículos; o governo não divulgou números exatos",
     "lastUpdated": "2026-03-17T00:00:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.eleconomista.com.mx/politica/Y-la-entidad-con-al-menos-8000--soldados-policias-y-de-la-GN-20191020-0059.html"
   },
   {
     "id": "army-deployed-2023",
     "label": "Soldados mobilizados (jan. de 2023)",
     "value": "3,586",
     "color": "blue",
-    "source": "SEDENA official statement",
+    "source": "SEDENA via Vanguardia (Jan 2023)",
     "contested": false,
     "lastUpdated": "2026-03-17T00:00:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://vanguardia.com.mx/noticias/despliegan-en-sinaloa-3-mil-586-elementos-militares-tras-recaptura-de-ovidio-guzman-NL5951069"
   },
   {
     "id": "prison-escapees-2019",
     "label": "Fugitivos da prisão — Aguaruto (2019)",
     "value": "49",
     "color": "amber",
-    "source": "AP / La Jornada",
+    "source": "Security cabinet via adn40 (Oct 18, 2019)",
     "contested": false,
     "delta": "51 escaped, 2 quickly recaptured",
     "lastUpdated": "2026-03-17T00:00:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.adn40.mx/politica/2019-10-18-10-39/sedena-reporta-8-fallecidos-por-los-hechos-violentos-en-sinaloa/"
   },
   {
     "id": "years-ovidio-free",
@@ -67,58 +72,63 @@
   {
     "id": "us-origin-weapons-2023",
     "label": "Armas apreendidas de origem americana (2023)",
-    "value": "63%",
+    "value": "70%",
     "color": "amber",
-    "source": "Foreign Affairs Secretary Marcelo Ebrard",
+    "source": "Marcelo Ebrard via Infobae (Jan 31, 2023)",
     "contested": true,
-    "contestNote": "O governo mexicano atribuiu a maioria das armas apreendidas a lojas de armas dos EUA; a NRA e grupos americanos contestaram a metodologia",
-    "lastUpdated": "2026-03-17T00:00:00.000Z",
-    "static": true
+    "contestNote": "O chanceler Marcelo Ebrard informou o número em janeiro de 2023; grupos pró-armas dos EUA contestam o método.",
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://comunicacion.diputados.gob.mx/sintesis/LINKSIN/31123_L_INFOBAE_0_VACONTRAVENDEDORES_ARMASEBRARD_4MOR.pdf"
   },
   {
     "id": "sinaloa-civil-war-killed",
     "label": "Mortos na guerra civil de Sinaloa (set. de 2024–presente)",
-    "value": "4,172",
+    "value": "4,461",
     "color": "red",
-    "source": "Informe Ciudadano 2026 (UnoTV, Nov 28, 2026; count to Nov 7)",
+    "source": "Noroeste, Dec 29, 2026 (count to Dec 28)",
     "contested": true,
-    "contestNote": "O relatório diário do Noroeste (25 de set de 2026, cobrindo até 23 de set) cita um balanço acumulado de 3.892 mortes violentas, 4.424 sequestros e 12.570 roubos de veículos em Sinaloa desde 9 de set de 2024 (média de 5,2 homicídios/dia). Separadamente, a Infobae informa que Sinaloa ficou em 4º lugar nacional em homicídios dolosos de jan a ago de 2026 (866 casos, 7,5% do total nacional), atrás de Guanajuato, Baja California e Chihuahua, mesmo com a média diária caindo 26,1% a/a (2025 vs. 2026) — discrepância que pesquisadores atribuem à subnotificação de desaparecimentos ligados ao conflito como homicídios. ONG Sabuesos Unidas: ~5.800 desaparecimentos desde set de 2024. Os dados oficiais do SNSP continuam menores que as contagens independentes.",
+    "contestNote": "Homicídios dolosos desde 9 de setembro de 2024, contados dia a dia pelo jornal Noroeste, que também contabiliza 4.792 pessoas privadas de liberdade. Os dados oficiais do SNSP são menores que os levantamentos independentes.",
     "trend": "up",
-    "lastUpdated": "2026-12-24",
-    "sourceUrl": "https://www.unotv.com/estados/sinaloa/mas-de-4-mil-homicidios-y-84-mil-personas-que-han-dejado-sinaloa-informe-ciudadano-exhibe-crisis-tras-dos-anos-de-violencia/",
-    "delta": "4,640 people abducted in the same period"
+    "lastUpdated": "2026-12-30",
+    "sourceUrl": "https://www.noroeste.com.mx/seguridad/informe-diario-matan-a-5-mujeres-en-un-solo-dia-en-mazatlan-12-homicidios-5-feminicidios-y-14-vehiculos-robados-el-lunes-OC1273339",
+    "delta": "+33",
+    "deltaDetail": {"value":33,"direction":"up","period":"since Dec 23"}
   },
   {
     "id": "el-mayo-forfeiture",
     "label": "El Mayo Zambada — sentença e confisco",
     "value": "Life + $15B",
     "color": "red",
-    "source": "U.S. DOJ / Judge Brian Cogan, EDNY",
+    "source": "U.S. Department of Justice (Jul 20, 2026)",
     "contested": false,
     "delta": "Sentenced Jul 20, 2026 in Brooklyn; DOJ says the $15B is an estimate of trafficking profits, not identified/recovered assets; Sheinbaum said Aug 4, 2026 that Mexico will request any funds actually seized be returned 'for the benefit of the people'",
     "lastUpdated": "2026-09-09T18:02:59.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.justice.gov/opa/pr/co-founder-sinaloa-cartel-ismael-el-mayo-zambada-garcia-sentenced-life-prison-and-ordered"
   },
   {
     "id": "narcobloqueos-2019",
     "label": "Bloqueios em Culiacán (out. de 2019)",
-    "value": "19+",
+    "value": "19",
     "color": "amber",
-    "source": "Justice in Mexico / Reuters",
+    "source": "El Diario (Oct 2019)",
     "contested": false,
     "delta": "42 vehicles seized, 9 burned",
-    "lastUpdated": "2026-03-17T00:00:00.000Z",
-    "static": true
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://eldiario.com/2019/10/23/culiacan-el-reflejo-de-un-estado-fallido-azotado-por-el-narcotrafico/"
   },
   {
     "id": "ovidio-forfeiture",
     "label": "Confisco de Ovidio (acordo de delação nos EUA)",
     "value": "$80M",
     "color": "green",
-    "source": "U.S. Department of Justice",
+    "source": "CBS News (Jul 2025)",
     "contested": false,
     "delta": "Guilty plea Jul 2025; sentencing hearing postponed a 7th time to Oct 28, 2026",
     "lastUpdated": "2026-08-10T00:00:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.cbsnews.com/news/el-chapo-son-chicago-ovidio-guzman-lopez"
   }
 ]

@@ -5,7 +5,9 @@
  * section being read, and say which events are new to this reader.
  */
 import { chapterFromHash } from './chapters';
+import { globeAddress } from './globe-offer';
 import { isMapAddress } from './home-client';
+import { ENGLISH_ONLY_HASH } from './only-english';
 import { parseSeen, SEEN_KEY, visitTopic, type Visit } from './last-visit';
 import { scrollWithin } from './scroll-within';
 import { SECTION_ANCHOR } from './topic-view';
@@ -122,11 +124,11 @@ export function freshWords(visit: Visit, w: { one: string; many: string; since: 
 }
 
 /** Mark what this reader has not seen, and remember what the page shows now. */
-function markFresh(doc: Document, win: Window): void {
+export function markFresh(doc: Document, win: Window, rows = '.topic-opening [data-event-id], #sec-latest [data-event-id]', title = '.tl-row-title'): void {
   const line = doc.querySelector<HTMLElement>('[data-topic-fresh]');
   const slug = line?.dataset.topicFresh;
   if (!line || !slug) return;
-  const marked = [...doc.querySelectorAll<HTMLElement>('.topic-opening [data-event-id], #sec-latest [data-event-id]')];
+  const marked = [...doc.querySelectorAll<HTMLElement>(rows)];
   const now = Date.now();
   let visit: Visit | null;
   try {
@@ -152,11 +154,23 @@ function markFresh(doc: Document, win: Window): void {
     chip.lang = doc.documentElement.lang;
     chip.textContent = mark;
     // First in the text, so it is read before the title, not after.
-    (el.querySelector('.tl-row-title') ?? el).prepend(chip, ' ');
+    (el.querySelector(title) ?? el).prepend(chip, ' ');
   }
 }
 
+/** Sent here from a page of the topic that is only in English: say it, with the way back, and leave the address clean. */
+function sayOnlyEnglish(doc: Document, win: Window): void {
+  if (win.location.hash !== ENGLISH_ONLY_HASH) return;
+  const note = doc.querySelector<HTMLElement>('[data-only-english]');
+  win.history.replaceState(win.history.state, '', win.location.pathname + win.location.search);
+  if (!note) return;
+  const back = note.querySelector('a');
+  if (back && doc.referrer.startsWith(`${win.location.origin}/`)) { back.href = doc.referrer; back.hidden = false; }
+  note.hidden = false;
+}
+
 export function installTopicPage(doc: Document, win: Window): void {
+  sayOnlyEnglish(doc, win);
   markFresh(doc, win);
   // One arrival at a time: Back to another section while the first is still settling pulled between the two.
   let settled = () => {};
@@ -170,6 +184,11 @@ export function installTopicPage(doc: Document, win: Window): void {
     if (folded || always || `#${id}` !== hash) el.scrollIntoView({ behavior: 'instant' });
     settle(el);
   };
+  // The map writes its view in the address as it is used: the 3D page opens on the same dates and item.
+  const globe = doc.querySelector<HTMLAnchorElement>('a.topic-globe-link');
+  const plain = globe?.getAttribute('href') ?? '';
+  for (const kind of ['pointerdown', 'click'] as const) globe?.addEventListener(kind, () => globe.setAttribute('href', globeAddress(plain, win.location.search)));
+
   const map = doc.getElementById(SECTION_ANCHOR.map);
   if (win.location.hash) goTo(win.location.hash);
   else if (map && !browserRestores(win) && isMapAddress(win.location)) { map.scrollIntoView({ behavior: 'instant' }); settle(map); }
@@ -178,6 +197,17 @@ export function installTopicPage(doc: Document, win: Window): void {
   const bar = doc.querySelector<HTMLElement>('[data-topic-bar]');
   if (!bar) return;
   const links = new Map([...bar.querySelectorAll<HTMLAnchorElement>('a[href^="#sec-"]')].map((a) => [a.hash.slice(1), a]));
+  // Going about the page is not going to another: Back from a news story took thirteen presses, one per section touched.
+  for (const a of bar.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')) {
+    a.addEventListener('click', (e) => {
+      if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      win.location.replace(a.hash);
+    });
+  }
+  const row = bar.querySelector('ul');
+  const moved = () => row?.toggleAttribute('data-moved', row.scrollLeft > 4);
+  row?.addEventListener('scroll', moved, { passive: true });
   // The bar has them in the order of the page.
   const sections = [...links.keys()].map((id) => doc.getElementById(id)).filter((e): e is HTMLElement => !!e);
   let shown: string | null = null;

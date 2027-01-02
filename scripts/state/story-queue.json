@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-25T10:20:10.697Z",
+  "updatedAt": "2027-01-01T10:20:21.831Z",
   "drafts": [
     {
       "slug": "spain-snap-election-puigdemont-return",
@@ -251,8 +251,8 @@
         "tracker": "peace-processes",
         "score": 1,
         "at": "2026-12-14T04:42:27.063Z",
-        "runsSeen": 1,
-        "lastRunSeen": "2026-12-24T14:29:20.680Z"
+        "runsSeen": 2,
+        "lastRunSeen": "2026-12-25T16:06:19.000Z"
       }
     },
     {
@@ -891,8 +891,8 @@
       "topic": "At least 115 people were killed during days of flooding in Kinshasa, Democratic Republic of the Congo, The Hindu reported on December 25.",
       "startDate": "2026-12-25",
       "firstSeen": "2026-12-25T03:55:37.679Z",
-      "lastSeen": "2026-12-25T03:55:37.679Z",
-      "sightingCount": 1,
+      "lastSeen": "2026-12-25T13:39:41.049Z",
+      "sightingCount": 2,
       "sightings": [
         {
           "at": "2026-12-25T03:55:37.679Z",
@@ -900,11 +900,211 @@
           "ref": "https://bsky.app/profile/thehindu.com/post/3n5hid6garl25",
           "confidence": 0.8,
           "tier12": 1
+        },
+        {
+          "at": "2026-12-25T13:39:41.049Z",
+          "source": "heavy",
+          "ref": "http://www.africanews.com/2026/12/25/drc-at-least-115-killed-in-four-days-of-flooding-in-kinshasa/",
+          "confidence": 0.8,
+          "tier12": 0
         }
       ],
       "status": "queued",
       "statusAt": "2026-12-25T10:20:10.697Z",
       "reason": "proposed by heavy"
+    },
+    {
+      "id": "serbia-political-transition",
+      "slug": "serbia-political-transition",
+      "name": "Serbia Political Transition Tracker",
+      "topic": "Serbia's student movement declared victory in the presidential election held on 27 December, two months after a student-led opposition ousted the Serbian Progressive Party in parliamentary elections.",
+      "startDate": "2026-12-27",
+      "firstSeen": "2026-12-28T09:09:17.599Z",
+      "lastSeen": "2026-12-28T12:21:08.554Z",
+      "sightingCount": 5,
+      "sightings": [
+        {
+          "at": "2026-12-28T09:09:17.599Z",
+          "source": "heavy",
+          "ref": "https://www.dw.com/en/serbia-s-student-movement-declares-victory-in-presidential-election/a-80299723?maca=en-rss-en-world-4025-xml-mrss",
+          "confidence": 0.85,
+          "tier12": 1
+        },
+        {
+          "at": "2026-12-28T09:09:17.599Z",
+          "source": "heavy",
+          "ref": "https://www.bbc.co.uk/news/articles/cw2447qzr0vro?at_medium=RSS&at_campaign=rss",
+          "confidence": 0.83,
+          "tier12": 1
+        },
+        {
+          "at": "2026-12-28T09:09:17.599Z",
+          "source": "heavy",
+          "ref": "https://bsky.app/profile/kyivindependent.com/post/3n5o22nnss222",
+          "confidence": 0.85,
+          "tier12": 1
+        },
+        {
+          "at": "2026-12-28T12:21:08.554Z",
+          "source": "heavy",
+          "ref": "https://bsky.app/profile/kyivindependent.com/post/3n5pqnysvtk2d",
+          "confidence": 0.85,
+          "tier12": 1
+        },
+        {
+          "at": "2026-12-28T12:21:08.554Z",
+          "source": "heavy",
+          "ref": "https://www.aljazeera.com/news/2026/12/28/political-earthquake-serbia-elects-student-backed-professor-as-president?traffic_source=rss",
+          "confidence": 0.85,
+          "tier12": 1
+        }
+      ],
+      "status": "folded",
+      "statusAt": "2026-12-28T10:20:02.437Z",
+      "reason": "folded into serbia-explosives-factory-blast: keyword score 1.00, 1 anchor(s)",
+      "fold": {
+        "tracker": "serbia-explosives-factory-blast",
+        "score": 1,
+        "at": "2026-12-28T10:20:02.437Z",
+        "runsSeen": 2,
+        "lastRunSeen": "2026-12-31T14:25:50.348Z"
+      }
+    },
+    {
+      "id": "romania",
+      "slug": "romania",
+      "name": "Romania",
+      "topic": "Romania is in 12 news items of 4 topics in 14 days, 3.0 times its usual share, and no topic is about it: NATO Airspace Incursions (6), Moldova-Transnistria (4), Serbia Factory Blasts (1), Ukraine War (1).",
+      "country": "RO",
+      "firstSeen": "2026-12-29T00:00:00Z",
+      "lastSeen": "2026-12-29T00:00:00Z",
+      "sightingCount": 1,
+      "sightings": [
+        {
+          "at": "2026-12-29T00:00:00Z",
+          "source": "network",
+          "ref": "Q218:2026-W53",
+          "confidence": 0.5,
+          "tier12": 0
+        }
+      ],
+      "status": "queued",
+      "statusAt": "2026-12-29T10:20:29.367Z",
+      "reason": "proposed by network"
+    },
+    {
+      "id": "mozambique-insurgency",
+      "slug": "mozambique-insurgency",
+      "name": "Mozambique Insurgency Tracker",
+      "topic": "Gunmen killed at least 34 people in an attack on a church in Mozambique, a Catholic charity said (reported on 29 December).",
+      "startDate": "2026-12-29",
+      "firstSeen": "2026-12-29T17:10:19.252Z",
+      "lastSeen": "2026-12-29T17:10:19.252Z",
+      "sightingCount": 1,
+      "sightings": [
+        {
+          "at": "2026-12-29T17:10:19.252Z",
+          "source": "heavy",
+          "ref": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNX1dKNEJtSjAzNDQ5SDAyUkotZEMwdWlYeV9DdGdnRlJYTUFQYi1hMTlyV280dVQ5Qm5rNFBSY1F4RmZYTkx3dUtlUVVKTkdyaFdwbmFvdkxlT0MwcjB0VDVkZWhqSDFuRHdHZWJDR1gxRjYxSVEzQlZxSF8tMDctNFhnN3FraWxWcVA4b2hKOUUxcEJyTHBZYVh5SDFMb09IN1NoaEREYVVPbTg0eWpoNUl5cFZ3NGhybEhVQjBCeWs?oc=5",
+          "confidence": 0.8,
+          "tier12": 1
+        }
+      ],
+      "status": "folded",
+      "statusAt": "2026-12-31T10:20:08.397Z",
+      "reason": "folded into mozambique-insurgency: a active tracker already has this slug",
+      "fold": {
+        "tracker": "mozambique-insurgency",
+        "score": 1,
+        "at": "2026-12-31T10:20:08.397Z",
+        "runsSeen": 1,
+        "lastRunSeen": "2026-12-31T23:33:15.946Z"
+      }
+    },
+    {
+      "id": "miguel-diaz-canel",
+      "slug": "miguel-diaz-canel",
+      "name": "Miguel Díaz-Canel",
+      "topic": "Miguel Díaz-Canel is in 14 news items of 6 topics in 14 days, 6.5 times its usual share, and no topic is about it: Cuba (8), United States (2), Colombia (1), Russia (1), Sheinbaum (2024–) (1).",
+      "firstSeen": "2026-12-30T00:00:00Z",
+      "lastSeen": "2026-12-30T00:00:00Z",
+      "sightingCount": 1,
+      "sightings": [
+        {
+          "at": "2026-12-30T00:00:00Z",
+          "source": "network",
+          "ref": "Q1932603:2026-W53",
+          "confidence": 0.5,
+          "tier12": 0
+        }
+      ],
+      "status": "queued",
+      "statusAt": "2026-12-30T10:20:32.988Z",
+      "reason": "proposed by network"
+    },
+    {
+      "id": "oman",
+      "slug": "oman",
+      "name": "Oman",
+      "topic": "Oman is in 15 news items of 4 topics in 14 days, 2.2 times its usual share, and no topic is about it: Hormuz Crisis (8), Iran Conflict (5), Israel (1), South Korea (1).",
+      "country": "OM",
+      "firstSeen": "2026-12-31T00:00:00Z",
+      "lastSeen": "2026-12-31T00:00:00Z",
+      "sightingCount": 1,
+      "sightings": [
+        {
+          "at": "2026-12-31T00:00:00Z",
+          "source": "network",
+          "ref": "Q842:2026-W53",
+          "confidence": 0.5,
+          "tier12": 0
+        }
+      ],
+      "status": "queued",
+      "statusAt": "2026-12-31T10:20:08.397Z",
+      "reason": "proposed by network"
+    },
+    {
+      "id": "mar-a-lago",
+      "slug": "mar-a-lago",
+      "name": "Mar-a-Lago",
+      "topic": "Mar-a-Lago is in 19 news items of 11 topics in 14 days, 2.8 times its usual share, and no topic is about it: Cuba (4), Iran Conflict (4), Taiwan Strait (2), Trump 45 & 47 (2), Gaza War (1).",
+      "firstSeen": "2027-01-01T00:00:00Z",
+      "lastSeen": "2027-01-01T00:00:00Z",
+      "sightingCount": 1,
+      "sightings": [
+        {
+          "at": "2027-01-01T00:00:00Z",
+          "source": "network",
+          "ref": "Q1262898:2026-W53",
+          "confidence": 0.5,
+          "tier12": 0
+        }
+      ],
+      "status": "queued",
+      "statusAt": "2027-01-01T10:20:21.831Z",
+      "reason": "proposed by network"
+    },
+    {
+      "id": "meta-platforms",
+      "slug": "meta-platforms",
+      "name": "Meta Platforms",
+      "topic": "Meta Platforms is in 12 news items of 7 topics in 14 days, 3.6 times its usual share, and no topic is about it: Ukraine War (5), Libya Conflict (2), Encryption Shock (1), ICE (1), SpaceX (1).",
+      "firstSeen": "2027-01-01T00:00:00Z",
+      "lastSeen": "2027-01-01T00:00:00Z",
+      "sightingCount": 1,
+      "sightings": [
+        {
+          "at": "2027-01-01T00:00:00Z",
+          "source": "network",
+          "ref": "Q380:2026-W53",
+          "confidence": 0.5,
+          "tier12": 0
+        }
+      ],
+      "status": "queued",
+      "statusAt": "2027-01-01T10:20:21.831Z",
+      "reason": "proposed by network"
     }
   ],
   "boardIssue": 600

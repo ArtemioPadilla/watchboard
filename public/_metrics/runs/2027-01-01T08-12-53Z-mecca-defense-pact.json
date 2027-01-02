@@ -1,0 +1,33 @@
+{
+  "timestamp": "2027-01-01T08:12:53Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "mecca-defense-pact"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 1,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://www.infobae.com/america/agencias/2027/01/01/iran-convoca-una-reunion-con-pakistan-turquia-egipto-arabia-saudi-y-catar-para-abordar-la-seguridad-regional/",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}

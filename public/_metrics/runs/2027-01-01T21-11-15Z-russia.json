@@ -1,0 +1,22 @@
+{
+  "timestamp": "2027-01-01T21:11:15Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "russia"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "sourceFetch": [
+    {
+      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNWTZ1VTI5MGcxSkhvVkVfMUJhWmRBUS1CaEdBS0hLQjlNRExENlNpWkE3RXBCemptbmtzZFpyNHJiaU1xVnR1T2ZlRE04eFFRVm9LemY4aHRyQThPRjVrYWVwRUdScGlLTEoyQUlHUlZJak5aU2lscy1RY3FYSFJBTTYtYmM4T3BnNzJVcnV5MTFPYXlTWDl5c205M3llYTBIU0xqZXR2eGd4Nm_SAbABQVVfeXFMTzFxT3h1Zk1QWUhub3hub1ZQWGJPdHJNM1A5ZmppTllubnI0eGFLT215Q2dJaFZzOWFLOFhTYkJGTm9ZMWFnWTF6Z1R6a1VYb2t4Q09TbnlLcHh6RkhLcGNaYkI1bHhramJvN0ZPeVlrY1VwMFljMmJ1RVBDOEo5MUZWaGpOTmZjWW9ST3g2QjVyMkdfNUtJMnhGTThiSllJNjM2OEVsU1lZbWl2X200MF8?oc=5",
+      "kind": "aggregator",
+      "ok": false
+    }
+  ]
+}

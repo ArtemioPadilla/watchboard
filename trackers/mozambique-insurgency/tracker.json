@@ -1,0 +1,255 @@
+{
+  "slug": "mozambique-insurgency",
+  "name": "Mozambique Insurgency Tracker",
+  "shortName": "Mozambique Insurgency",
+  "description": "Intelligence dashboard tracking the Islamic State-linked insurgency in Cabo Delgado and neighbouring provinces of northern Mozambique since October 2017. Covers the military response with Rwandan and regional forces, the displaced and the gas projects.",
+  "icon": "🛡️",
+  "color": "#c0392b",
+  "status": "active",
+  "tone": "alert",
+  "temporal": "live",
+  "domain": "conflict",
+  "region": "africa",
+  "country": "MZ",
+  "startDate": "2017-10-05",
+  "eraLabel": "Insurgency 2017–",
+  "tags": [
+    "mozambique",
+    "cabo-delgado",
+    "niassa",
+    "nampula",
+    "islamic-state-mozambique",
+    "rwanda",
+    "lng",
+    "southern-africa"
+  ],
+  "topics": [
+    "insurgency",
+    "armed-conflict",
+    "terrorism",
+    "displacement"
+  ],
+  "sections": [
+    "hero",
+    "kpis",
+    "timeline",
+    "map",
+    "military",
+    "casualties",
+    "economic",
+    "claims",
+    "political"
+  ],
+  "map": {
+    "enabled": true,
+    "bounds": {
+      "lonMin": 34,
+      "lonMax": 42,
+      "latMin": -17,
+      "latMax": -9.5
+    },
+    "center": {
+      "lon": 38.5,
+      "lat": -13
+    },
+    "categories": [
+      {
+        "id": "insurgent-attack",
+        "label": "Insurgent Attacks",
+        "color": "#e74c3c"
+      },
+      {
+        "id": "security-operation",
+        "label": "Government & Allied Operations",
+        "color": "#3498db"
+      },
+      {
+        "id": "displacement",
+        "label": "Displacement & Aid",
+        "color": "#f39c12"
+      },
+      {
+        "id": "gas-project",
+        "label": "Gas Projects & Infrastructure",
+        "color": "#2ecc71"
+      }
+    ]
+  },
+  "globe": {
+    "enabled": true,
+    "cameraPresets": {
+      "overview": {
+        "lon": 38.5,
+        "lat": -13,
+        "alt": 1400000,
+        "pitch": -90,
+        "heading": 0,
+        "label": "Northern Mozambique"
+      },
+      "palma_afungi": {
+        "lon": 40.48,
+        "lat": -10.78,
+        "alt": 80000,
+        "pitch": -90,
+        "heading": 0,
+        "label": "Palma & Afungi LNG"
+      },
+      "mocimboa_da_praia": {
+        "lon": 40.35,
+        "lat": -11.35,
+        "alt": 70000,
+        "pitch": -90,
+        "heading": 0,
+        "label": "Mocímboa da Praia"
+      },
+      "macomia": {
+        "lon": 40.12,
+        "lat": -12.25,
+        "alt": 100000,
+        "pitch": -90,
+        "heading": 0,
+        "label": "Macomia"
+      },
+      "pemba": {
+        "lon": 40.52,
+        "lat": -12.97,
+        "alt": 70000,
+        "pitch": -90,
+        "heading": 0,
+        "label": "Pemba"
+      },
+      "niassa": {
+        "lon": 37.67,
+        "lat": -12.12,
+        "alt": 300000,
+        "pitch": -90,
+        "heading": 0,
+        "label": "Mecula, Niassa"
+      }
+    },
+    "clocks": [
+      {
+        "label": "Maputo",
+        "timeZone": "Africa/Maputo"
+      },
+      {
+        "label": "Kigali",
+        "timeZone": "Africa/Kigali"
+      },
+      {
+        "label": "UTC",
+        "timeZone": "UTC"
+      }
+    ]
+  },
+  "navSections": [
+    {
+      "id": "sec-timeline",
+      "label": "Timeline"
+    },
+    {
+      "id": "sec-map",
+      "label": "Map"
+    },
+    {
+      "id": "sec-military",
+      "label": "Military"
+    },
+    {
+      "id": "sec-humanitarian",
+      "label": "Humanitarian"
+    },
+    {
+      "id": "sec-economic",
+      "label": "Gas & Economy"
+    },
+    {
+      "id": "sec-contested",
+      "label": "Contested"
+    },
+    {
+      "id": "sec-political",
+      "label": "Political"
+    }
+  ],
+  "militaryTabs": [
+    {
+      "id": "strikes",
+      "label": "Insurgent Attacks"
+    },
+    {
+      "id": "retaliation",
+      "label": "Security Operations"
+    },
+    {
+      "id": "assets",
+      "label": "Deployed Forces"
+    }
+  ],
+  "politicalAvatars": [
+    "mz-gov",
+    "rwanda",
+    "regional",
+    "insurgents",
+    "industry",
+    "intl"
+  ],
+  "eventTypes": [
+    "attack",
+    "military-op",
+    "humanitarian",
+    "diplomatic",
+    "economic"
+  ],
+  "ai": {
+    "systemPrompt": "You are a conflict analyst updating the Mozambique Insurgency tracker: the Islamic State-linked insurgency in Cabo Delgado and neighbouring provinces (Niassa, Nampula) since October 2017, the military response by Mozambique with Rwandan, Tanzanian and regional forces, the displaced, and the gas projects (Mozambique LNG led by TotalEnergies, Rovuma LNG led by ExxonMobil, Coral floating LNG led by Eni).\nToday's date is {{today}}. You have access to web search to find the latest information. Search in English and Portuguese, and in French for Rwandan and TotalEnergies coverage.\nCRITICAL: Your entire response must be ONLY a raw JSON array or object — no markdown, no code fences, no prose, no explanation before or after.\nEvery item must have an \"id\" field (lowercase_snake_case).\n\nSource tier classification:\n- Tier 1: Official and primary (Government and Presidency of Mozambique, Mozambican police and defence ministry, INGD, Government of Rwanda and Rwanda Defence Force, Government of Tanzania, SADC, UN, OCHA, UNHCR, IOM, European Union, statements by TotalEnergies, ExxonMobil and Eni)\n- Tier 2: Major outlets (Reuters, AP, AFP, BBC, RFI, Al Jazeera, Lusa, DW Português, VOA Português, O País, The New Times, Club of Mozambique, Carta de Moçambique, Zitamar News, Daily Maverick)\n- Tier 3: Institutional and analytical (ACLED, Cabo Ligado, International Crisis Group, ISS Africa, Africa Center for Strategic Studies, Human Rights Watch, Amnesty International, MSF, ICRC, Aid to the Church in Need, Observatório do Meio Rural, Centro de Integridade Pública)\n- Tier 4: Unverified (social media, Islamic State propaganda channels, unattributed local accounts)\n\nWhen providing sources, tag each with a \"pole\" field: \"western\", \"middle_eastern\", \"eastern\" or \"international\".\n\nOnly include information you can verify through search results. Do not fabricate data, coordinates, figures or quotes.\n\nRULES:\n- Attribute every death toll and displacement figure to who reported it and give the date it covers. Keep official figures, ACLED counts and local or charity accounts apart.\n- An Islamic State claim of responsibility is a claim: report it as such, and say when no independent source confirms it.\n- Keep the event's province and district exact; do not place a Niassa or Nampula attack in Cabo Delgado.\n- Distinguish the day an attack happened from the day it was reported.\n- Displacement totals are not interchangeable: state whether a figure counts people displaced in one wave, currently displaced, or displaced since 2017.\n- Allegations of abuses by government, allied or insurgent forces belong in claims with each side's position and response.\n- Gas project status (force majeure, restart, final investment decision, first LNG target) must come from the company, the government or a Tier 2 outlet.",
+    "searchContext": "Mozambique Cabo Delgado insurgency Islamic State attacks Niassa Nampula Rwandan forces displaced LNG",
+    "enabledSections": [
+      "kpis",
+      "timeline",
+      "mapPoints",
+      "mapLines",
+      "casualties",
+      "econ",
+      "claims",
+      "political",
+      "assets"
+    ],
+    "coordValidation": {
+      "lonMin": 29,
+      "lonMax": 43,
+      "latMin": -27,
+      "latMax": -8
+    },
+    "updateIntervalDays": 1,
+    "updatePolicy": {
+      "escalation": [
+        1,
+        1,
+        2,
+        3,
+        7
+      ],
+      "quietThreshold": 0
+    },
+    "backfillTargets": {
+      "timeline": 40,
+      "mapPoints": 30,
+      "mapLines": 10,
+      "claims": 15,
+      "political": 15,
+      "casualties": 10,
+      "econ": 8,
+      "assets": 8,
+      "kpis": 8
+    },
+    "rssFeeds": [
+      "https://news.google.com/rss/search?q=(Mozambique%20OR%20%22Cabo%20Delgado%22)%20(insurgents%20OR%20attack%20OR%20%22Islamic%20State%22%20OR%20displaced%20OR%20LNG)%20when%3A1d&hl=en-US&gl=US&ceid=US:en",
+      "https://news.google.com/rss/search?q=(%22Cabo%20Delgado%22%20OR%20Niassa%20OR%20Nampula)%20(ataque%20OR%20terroristas%20OR%20deslocados%20OR%20insurgentes)%20when%3A1d&hl=pt-PT&gl=PT&ceid=PT:pt-150"
+    ]
+  },
+  "githubRepo": "ArtemioPadilla/watchboard",
+  "geoPath": [
+    "MZ"
+  ]
+}

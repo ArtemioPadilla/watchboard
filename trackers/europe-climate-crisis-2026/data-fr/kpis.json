@@ -1,20 +1,17 @@
 [
   {
     "id": "eu-hectares-burned",
-    "label": "Hectares brûlés dans l'UE (2026, au 23 sept.)",
-    "value": "678,978 ha",
+    "label": "Hectares brûlés dans l'UE (2026, au 2 déc.)",
+    "value": "704,606 ha",
     "color": "red",
-    "source": "Joint Research Centre / EFFIS (European Forest Fire Information System)",
+    "source": "Joint Research Centre / EFFIS, Dec 2, 2026",
     "contested": false,
-    "delta": "vs. 1,026,104 ha same date 2025",
-    "deltaDetail": {
-      "value": 9860,
-      "direction": "up",
-      "period": "7d"
-    },
-    "deltaNote": "La page de situation actuelle du JRC affiche désormais 678 978 ha au 23 septembre, contre 669 118 ha une semaine plus tôt — 2 101 incendies détectés depuis le début de l'année, juste en dessous des 2 125 enregistrés à la même date en 2025. Toujours bien en deçà du rythme record de 2025 à l'échelle de l'UE, mais bien au-dessus de la moyenne à long terme 2006-2025 de 355 397 ha à ce stade de la saison. Les prévisions de l'EFFIS pour le 24-30 sept. signalent des anomalies de danger d'incendie très extrêmes dans le sud et le centre de la France et dans certaines parties du nord de l'Espagne et du Portugal, avec un danger extrême à très élevé sur une grande partie de la péninsule ibérique, de l'Italie et des Balkans. Aucun nouveau départ de feu, décès ou évacuation n'a été confirmé en Espagne, en France, en Italie, au Portugal, en Grèce ou en Roumanie jusqu'au 27 septembre.",
+    "delta": "vs. 1,034,229 ha same date 2025",
+    "deltaNote": "En deçà du record de 2025, mais 81 % au-dessus de la moyenne 2006-2025 à la même date.",
     "trend": "up",
-    "lastUpdated": "2026-09-27T18:00:00Z"
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://joint-research-centre.ec.europa.eu/scientific-activities/natural-and-man-made-hazards/forest-fires/current-wildfire-situation-europe_en",
+    "static": true
   },
   {
     "id": "spain-hectares-burned",
@@ -25,7 +22,8 @@
     "contested": false,
     "delta": "+198% vs. 20-yr average",
     "trend": "up",
-    "lastUpdated": "2026-08-20T00:00:00Z"
+    "lastUpdated": "2026-08-20T00:00:00Z",
+    "static": true
   },
   {
     "id": "france-hectares-burned",
@@ -36,7 +34,8 @@
     "contested": false,
     "delta": "National record",
     "trend": "up",
-    "lastUpdated": "2026-08-20T00:00:00Z"
+    "lastUpdated": "2026-08-20T00:00:00Z",
+    "static": true
   },
   {
     "id": "total-wildfire-fatalities",
@@ -80,7 +79,8 @@
     "contested": true,
     "contestNote": "En baisse de près de 70 % par rapport au précédent record bas de 2018, soit 33 cm à cette station ; d'autres stations du Danube (Serbie, Bulgarie) signalent des records locaux différents.",
     "trend": "down",
-    "lastUpdated": "2026-08-20T00:00:00Z"
+    "lastUpdated": "2026-08-20T00:00:00Z",
+    "static": true
   },
   {
     "id": "europe-summer-excess-deaths",
@@ -89,10 +89,11 @@
     "color": "amber",
     "source": "The Irish Times / Euronews, citing national health agencies (Robert Koch Institute, Santé publique France, Carlos III Health Institute, Italy Health Ministry, Sciensano, et al.)",
     "contested": true,
-    "contestNote": "Un décompte multinational couvrant à peine la moitié du continent et excluant l'essentiel d'août (Allemagne 14 000, France 7 300, Espagne 4 947, Italie 5 000-8 000 est., Angleterre 2 877, Belgique 2 935, Pologne ~1 070, Pays-Bas 900+, Suisse 220) totalise plus de 36 000 — Sciensano, en Belgique, a révisé son propre chiffre de 1 222 à 2 935 le 3 septembre, et le total global est provisoire et appelé à augmenter encore une fois août, historiquement le mois de chaleur le plus meurtrier d'Europe, entièrement comptabilisé.",
+    "contestNote": "Somme de décomptes nationaux qui couvre à peine la moitié du continent et exclut l'essentiel du mois d'août ; elle est donc provisoire et appelée à augmenter. L'Allemagne en représente 14 000 et la France 7 300.",
     "delta": "up from WHO's 1,300+ confirmed-attributed figure for the June heatwave alone",
     "trend": "up",
-    "lastUpdated": "2026-09-07T18:54:59Z"
+    "lastUpdated": "2026-09-07T18:54:59Z",
+    "static": true
   },
   {
     "id": "eu-gdp-impact",

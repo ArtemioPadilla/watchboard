@@ -2,79 +2,85 @@
   {
     "id": "population_city",
     "label": "População da cidade (propriamente dita)",
-    "value": "9.21M",
+    "value": "9.22M",
     "color": "blue",
-    "source": "INEGI Censo 2020 / CONAPO 2024 estimate",
+    "source": "INEGI Encuesta Intercensal 2025 (Sep 22, 2026)",
     "contested": false,
-    "delta": "+0.4% YoY",
-    "deltaNote": "Cidade propriamente dita nas 16 alcaldías; área metropolitana ~22,5 milhões",
-    "trend": "up",
-    "lastUpdated": "2026-04-25T00:00:00.000Z"
+    "delta": "+0.01M since 2020",
+    "deltaNote": "Soma de 9.165.819 moradores em domicílios particulares e cerca de 50.600 em habitações coletivas, contados no fim de 2025. O INEGI informa crescimento médio anual de 0,0% desde 2020 entre moradores de domicílios particulares.",
+    "trend": "stable",
+    "lastUpdated": "2026-12-30",
+    "sourceUrl": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/ei/EIC2025-def_CDMX.pdf",
+    "deltaDetail": {"value":0.01,"direction":"up","period":"since 2020"}
   },
   {
     "id": "metro_area_population",
     "label": "População da área metropolitana",
-    "value": "22.5M",
+    "value": "22.8M",
     "color": "blue",
-    "source": "CONAPO 2024 / MacroTrends",
+    "source": "Sedatu, metropolitan program draft for consultation (2026)",
     "contested": false,
-    "delta": "+1.01% YoY",
-    "deltaNote": "6ª maior área metropolitana do mundo; 2ª maior do Hemisfério Ocidental",
+    "delta": "+0.6M since 2020",
+    "deltaNote": "Estimativa da Sedatu de 22.758.489 habitantes em 2025 em 84 municípios e demarcações, um perímetro ampliado de 76 em 2026. A minuta situa a contagem do censo de 2020 em 22.191.698.",
     "trend": "up",
-    "lastUpdated": "2026-04-25T00:00:00.000Z"
+    "lastUpdated": "2026-12-30",
+    "sourceUrl": "https://pozmvm.sedatu.gob.mx/wp-content/uploads/2026/09/Consulta-Pblica_POZMVM-1.pdf",
+    "deltaDetail": {"value":0.6,"direction":"up","period":"since 2020"}
   },
   {
     "id": "homicide_rate_2024",
-    "label": "Taxa de homicídios (por 100 mil, 2024–2026)",
-    "value": "7.8",
+    "label": "Taxa de homicídios (por 100 mil, 2025)",
+    "value": "8.7",
     "color": "amber",
-    "source": "Secretaría de Seguridad Ciudadana CDMX / SSC + FGJ-CDMX 2024–2026",
+    "source": "CDMX government via Publimetro, 2025 full year",
     "contested": true,
-    "contestNote": "A taxa da CDMX é uma das menores do México — bem abaixo da média nacional de ~22/100 mil. Críticos argumentam que feminicídios são sistematicamente subnotificados como homicídios. As denúncias de extorsão, por outro lado, subiram 21% em jan–mai de 2026 (727 casos vs. 599 em 2025), mostrando tendências divergentes entre crimes letais e não letais. Uma disputa territorial em curso entre Unión Tepito e Anti-Unión no Centro Histórico produziu 24 mortes em 2026 até meados de agosto, incluindo um jovem de 17 anos morto em 10 de ago no bairro Morelos/Tepito — apesar de a SSC relatar 55 supostos membros de ambas as facções detidos entre julho e o início de agosto, além de mais 8 (6 identificados como da Unión Tepito) detidos em duas operações em Cuauhtémoc em 24 de ago. Críticos argumentam que as estatísticas oficiais agregadas subestimam essa violência de rua, específica de zona, mesmo com INEGI/SSC relatando queda de 16,4% nos homicídios em toda a cidade (817 em 2025 vs. 978 em 2024).",
+    "contestNote": "A taxa da CDMX está entre as mais baixas do México — bem abaixo da média nacional de ~22 por 100 mil. Críticos argumentam que os feminicídios são sistematicamente subcontados como homicídios.",
     "delta": "-57% daily homicides in June 2026 vs June 2018",
-    "deltaNote": "Brugada (13 de jul de 2026): junho de 2026 — mês de abertura da Copa do Mundo — fechou com 1,8 homicídio doloso por dia, queda de 57% em relação a 4,2/dia em junho de 2018 e o menor número mensal em 15 anos. Homicídios dolosos caíram 31% desde o início de sua gestão; crimes de alto impacto no 1º sem. de 2026 caíram 64% vs. o 1º sem. de 2019 e 8% vs. o 1º sem. de 2025. A SSC (3 de ago de 2026) citou dados do INEGI mostrando redução de 16,4% a/a nos homicídios (817 em 2025 vs. 978 em 2024). O relatório de estratégia de julho de 2026 da SSC (apresentado em 10 de ago) citou 464 mandados de prisão por homicídio cumpridos de jan a jul de 2026, alta de 27,8% vs. o mesmo período de 2024 e 203% acima dos níveis de 2019, além de 217 mandados de prisão cumpridos no total em 2026 (de 373 desde 2024). Brugada anunciou em 9 de set de 2026 que agosto de 2026 foi o agosto com menos homicídios da CDMX em 29 anos, junto com o lançamento da estratégia de policiamento de proximidade 'Código 1' (2.044 patrulhas, 8.176 agentes em 1.022 cuadrantes) e a expansão da rede de câmeras para 120.000 unidades — mesmo com a disputa territorial entre Unión Tepito e Anti-Unión tendo matado pelo menos 11 pessoas desde o início de agosto de 2026, incluindo duas mulheres (Odette Rosas, 18, e Abigail Herrera, 19) baleadas ao deixar as celebrações da Independência em Tepito em 16 de set, depois de acusadas de 'trair' a facção Anti-Unión. A SSC deteve três supostos membros da Anti-Unión em 17 de set, apreendendo duas armas de fogo e cerca de 300 doses de entorpecentes. Brugada (8 de dez de 2026): novembro de 2026 teve média de 1,93 homicídio doloso por dia, o menor novembro em 14 anos.",
+    "deltaNote": "Novembro de 2026 teve média de 1,93 homicídio doloso por dia, a menor para um novembro em 14 anos, segundo a contagem do governo da cidade. Dados do INEGI mostram 817 homicídios em 2025 contra 978 em 2024.",
     "trend": "down",
-    "lastUpdated": "2026-12-18"
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://www.publimetro.com.mx/noticias/2026/01/16/clara-brugada-presenta-informe-de-seguridad-2025-reporta-el-nivel-mas-bajo-de-delitos-desde-2012/",
+    "static": true
   },
   {
     "id": "metro_daily_ridership",
     "label": "Passageiros diários do Metrô (STC)",
-    "value": "4.2M",
+    "value": "3.8M",
     "color": "green",
-    "source": "Sistema de Transporte Colectivo (STC) 2024",
+    "source": "El Universal, citing STC Metro (Nov 23, 2026)",
     "contested": false,
+    "contestNote": "Média dos 31 dias de outubro de 2026, quando as viagens subiram 2,43% em relação a outubro de 2025. O número anterior do card, de 4,2 milhões, pode usar outra base, por isso nenhuma variação é calculada.",
     "deltaNote": "2º maior metrô da América do Norte; 12 linhas, 195 estações, 226 km",
     "trend": "up",
-    "lastUpdated": "2026-04-25T00:00:00.000Z"
+    "lastUpdated": "2026-12-30",
+    "sourceUrl": "https://www.eluniversal.com.mx/metropoli/metro-de-la-cdmx-registra-mas-de-118-millones-de-viajes-en-octubre-linea-2-concentra-mayor-afluencia/"
   },
   {
     "id": "gdp_national_share",
     "label": "Participação no PIB nacional",
-    "value": "22%",
+    "value": "15.0%",
     "color": "green",
-    "source": "INEGI Cuentas Nacionales 2023",
+    "source": "INEGI, GDP by state 2025 (Dec 7, 2026)",
     "contested": false,
-    "deltaNote": "A área metropolitana produz ~22% do PIB do México; a cidade propriamente dita, ~15,8%. Maior zona econômica da América Latina depois de São Paulo.",
+    "deltaNote": "Cidade do México propriamente dita (16 demarcações) a preços de mercado correntes de 2025, a maior fatia entre os estados. O número anterior do card, de 22%, era uma estimativa para a área metropolitana, portanto não se trata de uma queda em bases comparáveis.",
     "trend": "stable",
-    "lastUpdated": "2026-04-25T00:00:00.000Z"
+    "lastUpdated": "2026-12-30",
+    "sourceUrl": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/pibent/PIBE2025_CP.pdf"
   },
   {
     "id": "cutzamala_reservoir_level",
     "label": "Nível do reservatório Cutzamala",
-    "value": "97.1%",
+    "value": "96.8%",
     "color": "green",
-    "source": "N+ / CONAGUA, corrected report Dec 11, 2026",
+    "source": "N+ / Conagua, Dec 22, 2026",
     "contested": false,
-    "contestNote": "A Conagua corrigiu um erro de digitação (Valle de Bravo aparecia com 61,14% em vez de 99,14%) que fez o sistema parecer cair cerca de 20 pontos; as três represas continham cerca de 759,8 milhões de m³ (mais de 97%), depois de 97,5% em 1º de dez.",
-    "delta": "Best level in 8 years (97.5% Dec 1)",
+    "contestNote": "A Conagua corrigiu um erro de digitação (Valle de Bravo aparecia com 61,14% em vez de 99,14%) que fizera o sistema parecer ter caído ~20 pontos; as três represas tinham cerca de 97,1% em 11 de dezembro, depois de 97,5% em 1º de dezembro.",
+    "delta": "Best level in 8 years",
     "deltaNote": "O governo Brugada declarou que não se esperam faltas de água em 2026 com base nos níveis atuais de armazenamento",
     "trend": "down",
-    "lastUpdated": "2026-12-18",
-    "deltaDetail": {
-      "value": -0.35,
-      "direction": "down",
-      "period": "since Dec 1"
-    }
+    "lastUpdated": "2026-12-24",
+    "deltaDetail": {"value":-0.3,"direction":"down","period":"since Dec 11"},
+    "sourceUrl": "https://www.nmas.com.mx/medio-ambiente/como-cierra-nivel-sistema-cutzamala-2026-presas-tienen-mas-agua-que-ano-pasado/"
   },
   {
     "id": "budget_2025",
@@ -87,7 +93,8 @@
     "deltaNote": "Inclui MXN 23 bi para a modernização do Metrô — maior investimento da história no Metrô",
     "trend": "up",
     "lastUpdated": "2026-04-25T00:00:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.razon.com.mx/ciudad/2024/12/24/congreso-avala-presupuesto-de-egresos-para-la-cdmx/"
   },
   {
     "id": "land_subsidence_rate",

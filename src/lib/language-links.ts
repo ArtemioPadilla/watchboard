@@ -5,6 +5,7 @@
  * language: from /es/gaza-war/ there was no way back to English (audit round
  * 3, web #6 / SEO #13). Same rules as hreflang (`routeLocales` in seo.ts).
  */
+import { ENGLISH_ONLY_HASH } from './only-english';
 import { localizedPath, routeLocales, SEO_LOCALES, splitLocale, type SeoLocale } from './seo';
 
 /** Each language named in itself: the reader looking for it reads that one. */
@@ -53,6 +54,8 @@ export function languageLinks(opts: {
   return locales.map((l) => {
     const current = l === locale;
     const href = localizedPath(current || own.includes(l) || !fallbackPath ? path : fallbackPath, l);
-    return { locale: l, href: withBase(opts.basePath, href), current, name: LANGUAGE_NAMES[l] };
+    // The topic instead of the page: it says so there (topic-client.ts), or a reader who asked for the news in Spanish lands on another one.
+    const instead = !current && !own.includes(l) && !!fallbackPath && fallbackPath !== '/';
+    return { locale: l, href: withBase(opts.basePath, href) + (instead ? ENGLISH_ONLY_HASH : ''), current, name: LANGUAGE_NAMES[l] };
   });
 }

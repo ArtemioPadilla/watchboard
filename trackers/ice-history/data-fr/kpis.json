@@ -7,110 +7,123 @@
     "source": "AP/PBS NewsHour (reported Aug 25, 2026)",
     "contested": false,
     "delta": "+15% vs. June",
-    "deltaNote": "Total mensuel d'arrestations le plus élevé du second mandat de Trump — en hausse de 15 % par rapport aux 43 021 de juin et de 70 % par rapport aux 29 241 de février. Le Texas et la Floride, tous deux grands utilisateurs des partenariats 287(g), ont représenté ensemble près de 20 000 des arrestations de juillet. Avant l'investiture, les arrestations mensuelles étaient d'environ 8 000. Le pic fait suite à un financement du Congrès qui a permis à l'ICE d'embaucher 12 000 nouveaux agents d'expulsion et enquêteurs.",
+    "deltaNote": "Plus haut total mensuel d'arrestations du second mandat de Trump — en hausse de 15 % par rapport aux 43 021 de juin et de 70 % par rapport aux 29 241 de février. Le Texas et la Floride, tous deux grands utilisateurs des partenariats 287(g), ont représenté à eux deux près de 20 000 des arrestations de juillet.",
     "trend": "up",
-    "lastUpdated": "2026-08-25T00:00:00Z"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.pbs.org/newshour/nation/ice-arrests-jump-to-nearly-50000-in-july-highest-monthly-total-of-trumps-crackdown"
   },
   {
     "id": "current-detention-population",
     "label": "Population actuellement détenue",
     "value": "65,765",
     "color": "red",
-    "source": "Austin Kocher / Deportation Data Project (data as of Jul 11, 2026; released Jul 24)",
+    "source": "TRAC, ICE data as of Jul 11, 2026",
     "contested": false,
-    "delta": "First data release since April",
-    "deltaNote": "L'ICE a cessé de publier ses rapports bimensuels obligatoires sur la détention/les expulsions après sa publication du 9 avr. 2026 (60 311 détenus) ; la publication du 24 juil. 2026 était les premières nouvelles données en plus de 3 mois, montrant 65 765 détenus au 11 juil. — en hausse par rapport aux 60 311 d'avril mais sous le record du 24 janv. 2026 (70 766). 70,6 % (46 436 sur 65 765) n'ont aucune condamnation pénale. Le nombre de personnes sous bracelet GPS/cheville a continué de grimper au-delà de 35 000. Les républicains ont omis l'obligation de rapports bimensuels du libellé des crédits de l'exercice 2026 pour la première fois depuis 2018 ; l'ICE a attribué la lacune aux fermetures de l'administration.",
+    "delta": "As of July 11, 2026: first figures released since April",
+    "deltaNote": "70,6 % (46 436 sur 65 765) n'ont aucune condamnation pénale.",
     "trend": "up",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-29",
+    "sourceUrl": "https://tracreports.org/immigration/quickfacts/detention.html"
   },
   {
     "id": "detainees-no-criminal-record",
     "label": "Détenus sans condamnation pénale",
-    "value": "70.8%",
+    "value": "70.6%",
     "color": "red",
-    "source": "TRAC Reports (Apr 4, 2026)",
+    "source": "TRAC, ICE data as of Jul 11, 2026",
     "contested": true,
-    "contestNote": "L'ICE compte les délits mineurs et les infractions routières comme « criminels » ; des défenseurs contestent cette présentation. 42 722 des 60 311 détenus n'ont aucune condamnation.",
+    "contestNote": "L'ICE compte les délits mineurs et les infractions routières comme «  criminels  » ; les défenseurs contestent ce cadrage. 46 436 des 65 765 détenus n'ont aucune condamnation.",
+    "deltaDetail": {
+      "value": -0.2,
+      "direction": "down",
+      "period": "since Apr 4"
+    },
     "trend": "down",
-    "lastUpdated": "2026-04-11T12:14:30Z"
+    "lastUpdated": "2026-12-29"
   },
   {
     "id": "peak-annual-removals",
-    "label": "Pic annuel d'expulsions (exercice 2013)",
+    "label": "Record annuel d'expulsions par le DHS (exercice 2013)",
     "value": "432,201",
     "color": "amber",
     "source": "DHS OHSS Yearbook Table 39",
     "contested": false,
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "contestNote": "Couvre l'ensemble du département de la Sécurité intérieure, pas seulement l'ICE. L'ICE a fait état de 368 644 expulsions durant l'exercice 2013 ; son propre record jusqu'alors était de 409 849, en exercice 2012.",
+    "sourceUrl": "https://ohss.dhs.gov/topics/immigration/yearbook/2021/table39"
   },
   {
     "id": "fy2025-deaths-custody",
     "label": "Décès en détention de l'ICE (exercice 2025)",
-    "value": "24",
+    "value": "23",
     "color": "red",
-    "source": "ICE.gov / Detention Watch Network",
+    "source": "American Immigration Council, from ICE reports (Oct 2025)",
     "contested": true,
-    "contestNote": "Le DWN en compte 31 pour l'année civile 2025 — record historique ; l'ICE utilise l'exercice budgétaire ; les deux sont des records",
+    "contestNote": "Exercice budgétaire (octobre 2024 à septembre 2025). Detention Watch Network en compte 31 pour l'année civile 2025. Le record était alors celui de 2004, avec 28 décès.",
     "trend": "up",
-    "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://www.americanimmigrationcouncil.org/blog/trump-deadlier-for-ice-detainees-than-covid-19-pandemic/"
   },
   {
     "id": "ice-annual-budget",
     "label": "Budget de l'ICE, exercice 2024",
-    "value": "$9.1 billion",
+    "value": "$9.6 billion",
     "color": "amber",
-    "source": "Ballotpedia / Congressional appropriations",
+    "source": "House Appropriations Committee (Democrats), FY2024 bill summary",
     "contested": false,
-    "delta": "+$1.3B",
+    "delta": "+$1.8B",
     "deltaNote": "contre une base de 7,8 Md$ à l'exercice 2021",
     "trend": "up",
-    "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://democrats-appropriations.house.gov/sites/evo-subsites/democrats-appropriations.house.gov/files/Homeland%20Security_0.pdf"
   },
   {
     "id": "ice-total-personnel",
-    "label": "Effectif total de l'ICE",
-    "value": "20,000+",
+    "label": "Agents et officiers de l'ICE",
+    "value": "22,000",
     "color": "blue",
-    "source": "ICE.gov (2024)",
+    "source": "DHS (Jan 3, 2026)",
     "contested": false,
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.dhs.gov/news/2026/01/03/ice-announces-historic-120-manpower-increase-thanks-recruitment-campaign-brought"
   },
   {
     "id": "total-287g-agreements",
     "label": "Accords 287(g) (MOA) actifs",
-    "value": "2,836",
+    "value": "2,883",
     "color": "amber",
-    "source": "Latin Times, citing ICE.gov tally (as of Dec 1, 2026)",
+    "source": "ICE.gov tally (as of Dec 25, 2026)",
     "contested": true,
-    "contestNote": "L'analyse « Deputized for Disaster » de l'ACLU a constaté que 77,2 M de personnes (32 % du pays) vivent désormais dans un comté ayant un accord 287(g), le DHS formant plus de 10 000 agents selon ce modèle et l'expansion touchant dans certains États les polices universitaires, les services d'incendie d'État et les agences de faune. La loi HB1441/SB783 de Virginie (en vigueur le 1er juil. 2026) limite la participation de l'État au 287(g), tandis que les shérifs locaux continuent de manière indépendante. Le Nouveau-Mexique, le Maine et le Maryland ont adopté des interdictions. Au 26 sept. 2026, l'ICE fait état de 2 589 MOA au total dans 39 États et 2 territoires — 184 accords JEM (30 États + 1 territoire), 564 accords WSO (34 États) et 1 841 accords TFM (33 États + 2 territoires) — contre 2 510 le 15 sept. et 688 au début du second mandat de Trump en janv. 2025. Au 1er déc. 2026 : 2 836 MOA dans 38 États et 2 territoires — 2 067 TFM, 581 WSO, 188 JEM.",
-    "delta": "+247 since Sep 26",
+    "contestNote": "Accords dans 38 États et 2 territoires : 2 116 accords de force d'intervention, 582 de signification de mandats et 185 en prison. Une agence peut en signer plus d'un. Le Nouveau-Mexique, le Maine et le Maryland les ont interdits.",
+    "delta": "+47 since Dec 1",
     "deltaDetail": {
-      "value": 247,
+      "value": 47,
       "direction": "up",
-      "period": "since Sep 26"
+      "period": "since Dec 1"
     },
     "trend": "up",
-    "lastUpdated": "2026-12-16"
+    "lastUpdated": "2026-12-29"
   },
   {
     "id": "border-zero-release-streak",
     "label": "Mois consécutifs sans libérations à la frontière",
-    "value": "16",
+    "value": "19",
     "color": "blue",
-    "source": "DHS / CBP (announced Sep 16, 2026)",
+    "source": "DHS / CBP (announced Dec 14, 2026)",
     "contested": true,
-    "contestNote": "Le DHS déclare zéro libération par la Border Patrol le long de la frontière sud-ouest en août 2026, contre 10 186 en août 2024 sous l'administration Biden, avec des interpellations inférieures de 94 % à la moyenne mensuelle de l'ère Biden. La présentation « zéro libération » ne compte que les libérations conditionnelles de la Border Patrol et ne rend pas compte de la détention intérieure de l'ICE ni des issues d'expulsion ; des défenseurs notent que le chiffre reflète des passages de frontière historiquement bas dans l'ensemble plutôt qu'un simple changement de politique de libération.",
-    "delta": "+1 month vs. Aug (15 months)",
+    "contestNote": "Ne compte que les libérations sur parole par la police aux frontières, et non ce qui se passe en détention de l'ICE ou lors des expulsions. Les défenseurs affirment que ce chiffre reflète des traversées historiquement faibles plutôt qu'un seul changement de politique de libération.",
+    "delta": "+3 months since Sep 16",
     "deltaDetail": {
-      "value": 1,
+      "value": 3,
       "direction": "up",
-      "period": "1mo"
+      "period": "since Sep 16"
     },
     "trend": "up",
-    "lastUpdated": "2026-09-16T00:00:00.000Z"
+    "lastUpdated": "2026-12-29",
+    "sourceUrl": "https://www.dhs.gov/news/2026/12/14/trump-administration-delivers-19-straight-months-zero-releases-border"
   },
   {
     "id": "fy2026-removals-partial",
@@ -128,7 +141,8 @@
       "direction": "up",
       "period": "since FY2025"
     },
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.aljazeera.com/news/2026/11/13/us-reports-record-number-of-deportations-and-arrests-in-2026"
   },
   {
     "id": "private-prison-share",
@@ -142,31 +156,30 @@
   {
     "id": "alternatives-to-detention",
     "label": "Alternatives à la détention (ATD)",
-    "value": "35,000+",
+    "value": "183,181",
     "color": "blue",
-    "source": "Austin Kocher / Deportation Data Project (data as of Jul 11, 2026)",
+    "source": "TRAC, ICE data as of Jul 11, 2026",
     "contested": false,
-    "lastUpdated": "2026-08-09T00:00:00Z",
-    "deltaNote": "Le nombre de personnes sous bracelet GPS/ATD a continué de grimper à la publication de données du 24 juil. 2026 (la première depuis avril), contre 179 991 inscriptions ATD au total déclarées dans les dossiers de févr. 2026 ; le chiffre de plus de 35 000 reflète spécifiquement la cohorte GPS activement surveillée.",
-    "trend": "up"
+    "lastUpdated": "2026-12-29",
+    "deltaNote": "Familles et personnes suivies par l'ensemble des programmes d'alternatives à la détention, et pas seulement celles portant un bracelet GPS à la cheville."
   },
   {
     "id": "fy2026-partial-deaths",
-    "label": "Décès en détention (exercice 2026, partiel)",
-    "value": "27+",
+    "label": "Décès en détention de l'ICE en 2026",
+    "value": "33",
     "color": "red",
-    "source": "NIPNLG / NBC News / AP / ICE.gov (as of Sep 18, 2026)",
+    "source": "The Guardian tally, via The News International (Dec 27, 2026)",
     "contested": true,
-    "contestNote": "Au moins 27 personnes sont mortes en détention de l'ICE durant l'année civile 2026 jusqu'au 18 sept., selon le décompte continu du National Immigration Project of the National Lawyers Guild — dépassant le rythme de toutes les années précédentes enregistrées sauf l'exercice 2025. Le dernier décès nommé est celui de Carlos Josué Marchena Marchena (36 ans, Costa Rica), retrouvé inconscient le 18 sept. 2026 au Winn Correctional Center de Winnfield, en Louisiane — le troisième décès de détenu dans cet établissement en moins de six mois — après que sa famille a dit que des doses d'insuline, des repas et le suivi de la glycémie avaient été manqués lors de transferts entre établissements ; l'ICE a déclaré qu'il avait « reçu des soins médicaux appropriés ». Parmi les ajouts antérieurs depuis le rapport HRW/PHR du 25 juin figurent Jesús Manuel Arenas-Silva (45 ans, Venezuela, mort le 13 juil.), Priciliano Trejo (29 ans, Mexique, mort le 24 juil.) et Lianyong Wei (51 ans, Chine), mort le 23 août 2026 quelques heures après son admission à l'établissement de Saipan, ce qui a suscité une protestation formelle du gouvernement chinois. La note du directeur par intérim Venturella du 4 juin mettant fin à la déclaration des décès après libération reste en vigueur, et le DHS n'a pas rétabli le bureau de supervision OIDO fermé le 5 mai.",
-    "delta": "27+ deaths through Sep 18, 2026 (calendar year)",
+    "delta": "+2 since Dec 22",
     "deltaDetail": {
-      "value": 3,
+      "value": 2,
       "direction": "up",
-      "period": "since Aug 4"
+      "period": "since Dec 22"
     },
-    "deltaNote": "En hausse par rapport à plus de 24 déclarés jusqu'au 4 août 2026 ; le décès de Marchena le 18 sept. est le dernier ajout nommé au décompte.",
+    "deltaNote": "Personnes en détention, année civile jusqu'au 26 décembre. Le National Immigration Project en compte au moins 34 au 21 décembre car il inclut les décès survenus dans les 30 jours suivant la libération.",
     "trend": "up",
-    "lastUpdated": "2026-09-27T00:00:00.000Z"
+    "lastUpdated": "2026-12-29",
+    "sourceUrl": "https://www.thenews.com.pk/latest/1429261-record-deaths-in-ice-custody-raise-concerns-over-detention-conditions"
   },
   {
     "id": "fy2024-admin-arrests",
@@ -176,20 +189,22 @@
     "source": "ICE.gov / Ballotpedia (FY2024)",
     "contested": false,
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://ice.gov/doclib/eoy/iceAnnualReportFY2024.pdf"
   },
   {
     "id": "fy2021-removals",
-    "label": "Expulsions de l'exercice 2021 (plus bas de l'ère Biden)",
+    "label": "Expulsions par le DHS durant l'exercice 2021 (plus bas sous Biden)",
     "value": "89,191",
     "color": "green",
     "source": "DHS OHSS Yearbook Table 39",
     "contested": false,
     "delta": "-79%",
-    "deltaNote": "contre le pic de l'exercice 2013 de 432 201",
+    "deltaNote": "contre un pic de 432 201 durant l'exercice 2013 (ensemble du DHS, pas seulement l'ICE) ; l'ICE en a signalé 59 011 durant l'exercice 2021",
     "trend": "down",
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://ohss.dhs.gov/topics/immigration/yearbook/2021/table39"
   },
   {
     "id": "fy2025-total-removals",
@@ -198,12 +213,13 @@
     "color": "red",
     "source": "ICE.gov / Axios (Apr 15, 2026)",
     "contested": true,
-    "contestNote": "L'ICE additionne environ 330 000 expulsions formelles et environ 110 000 retours volontaires — une méthodologie qui gonfle les comparaisons avec les administrations précédentes. Les expulsions formelles seules ne dépassent pas le record de l'exercice 2013 (432 201). L'ICE s'est maintenant fixé un objectif officiel de 1 million d'expulsions par an. Total depuis l'investiture (janv. 2025 jusqu'à environ le 7 mai 2026) : environ 570 000, selon le « tsar de la frontière » Tom Homan (NPR, 7 mai 2026). Rythme de l'exercice 2026 : environ 1 286 expulsions/jour au 4 avr. — environ 470 000 en rythme annualisé.",
+    "contestNote": "L'ICE additionne environ 330 000 expulsions formelles et environ 110 000 retours volontaires — une méthode qui gonfle les comparaisons avec les administrations précédentes. Les seules expulsions formelles ne dépassent pas le record de l'ICE de l'exercice 2012, soit 409 849.",
     "delta": "+171K",
     "deltaNote": "contre environ 271 000 à l'exercice 2024 ; total depuis l'investiture : environ 570 000 (Homan, 7 mai 2026)",
     "trend": "up",
     "lastUpdated": "2026-05-08T14:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.axios.com/2026/04/15/ice-deportations-us-immigration-trump-biden-2025"
   },
   {
     "id": "weekly-ice-arrests-post-minneapolis",
@@ -213,7 +229,7 @@
     "source": "AP / UC Berkeley Deportation Data Project (Apr 25, 2026)",
     "contested": false,
     "delta": "-11.7%",
-    "deltaNote": "En baisse par rapport à 8 347/semaine (moyenne sur 5 semaines) avant le 4 févr. 2026, après le retrait des agents de Minneapolis. Le pic de déc. 2025 était d'environ 40 000/mois. La part des personnes sans casier est passée de 46 % à 41 %. Les arrestations ont bondi dans le Kentucky, l'Indiana, la Caroline du Nord et la Floride malgré la baisse nationale.",
+    "deltaNote": "En baisse par rapport à 8 347 la semaine précédant le 4 février 2026, après le retrait d'agents de Minneapolis. La part sans casier judiciaire est passée de 46 % à 41 %.",
     "trend": "down",
     "lastUpdated": "2026-04-25T14:22:17Z"
   },
@@ -236,35 +252,48 @@
     "color": "red",
     "source": "White House / CBS News / CNBC / Al Jazeera (June 10, 2026)",
     "contested": true,
-    "contestNote": "Le Sénat l'a adoptée par 52 voix contre 47 le 5 juin ; la Chambre l'a adoptée par 214 voix contre 212, quasiment selon les lignes partisanes, le 9 juin ; Trump a promulgué la « Secure America Act » lors d'une cérémonie dans le Bureau ovale le 10 juin 2026. Répartition finale : environ 38,5 Md$ pour l'application des lois/la détention de l'ICE (dont 7 Md$ pour les agents du HSI), 26 Md$ pour la CBP, environ 5 Md$ pour l'application discrétionnaire du DHS, 3,5 Md$ pour la technologie frontalière. Le fonds de règlement anti-instrumentalisation de 1,776 Md$ pour des alliés politiques de Trump a survécu à tous les amendements démocrates. Aucune disposition de contrôle indépendant, aucune norme minimale de soins médicaux, aucune responsabilité en matière d'usage de la force malgré un nombre record de décès en détention à l'exercice 2026. Avec les plus de 45 Md$ déjà inscrits dans la loi H.R. 1 (Big Beautiful Bill, promulguée le 4 juillet 2025), le total des nouveaux financements de l'application des lois sur l'immigration dépasse désormais 115 Md$ — la plus grande dotation unique pour l'application des lois sur l'immigration de l'histoire des États-Unis, garantie jusqu'à la fin du mandat de Trump. Rand Paul (R-KY) et la sénatrice Lisa Murkowski (R-AK) ont été les seuls républicains à s'y opposer.",
+    "contestNote": "La loi accorde à l'ICE environ 38,5 milliards de dollars pour l'application et la détention, 26 milliards au CBP, 3,5 milliards aux technologies frontalières et environ 5 milliards à la discrétion du DHS. Elle ne prévoit aucun contrôle indépendant ni norme minimale de soins médicaux.",
     "delta": "Signed into law June 10, 2026",
-    "deltaNote": "Adoptée par la Chambre par 214 voix contre 212 (9 juin) ; promulguée par Trump le 10 juin. L'enveloppe totale 2025-2026 pour l'application des lois sur l'immigration dépasse désormais 115 Md$ — environ 13 fois le budget de base annuel de l'ICE de 9,1 Md$ pour l'exercice 2024.",
+    "deltaNote": "La Chambre a adopté le texte par 214 voix contre 212 (9 juin) ; Trump l'a signé le 10 juin. Le total alloué à l'application des lois sur l'immigration pour 2025-2026 dépasse désormais 115 milliards de dollars — environ 12× le budget annuel de l'ICE de 9,6 milliards pour l'exercice 2024.",
     "trend": "up",
-    "lastUpdated": "2026-06-10T00:00:00Z"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.cbsnews.com/news/trump-immigration-funding-bill-ice/"
   },
   {
     "id": "trump2-asylum-grant-rate",
     "label": "Taux d'octroi de l'asile (2e mandat de Trump)",
-    "value": "7%",
+    "value": "6.6%",
     "color": "red",
-    "source": "White House / Immigration Court data (Apr 12, 2026)",
+    "source": "DOJ EOIR asylum decision statistics (Oct 22, 2026)",
     "contested": true,
-    "contestNote": "La Maison-Blanche affirme que le taux est passé de plus de 50 % sous Biden à 7 % sous Trump, l'attribuant à un « État de droit » rétabli. Des défenseurs disent que la baisse reflète une capacité réduite des tribunaux, des obstacles politiques et le déni d'accès à un avocat plutôt que des décisions sur le fond.",
-    "delta": "-43pts",
-    "deltaNote": "En baisse par rapport à un taux d'octroi de plus de 50 % sous l'administration Biden",
+    "contestNote": "Octrois de l'exercice 2026 en proportion des octrois et des refus, calculés à partir du tableau de l'EOIR (9 479 et 134 149). En comptant l'ensemble des 372 031 décisions, dont 143 000 abandons, on obtient 2,5 %. La Maison-Blanche attribue ce résultat au rétablissement de l'État de droit ; les associations de défense invoquent la réduction des capacités des tribunaux, les obstacles politiques et l'absence d'avocat.",
+    "delta": "-0.4 pts",
+    "deltaDetail": {
+      "value": -0.4,
+      "direction": "down",
+      "period": "since Apr 12"
+    },
+    "deltaNote": "Le même calcul donne 24,4 % pour l'exercice 2025 et 45,7 % pour l'exercice 2024.",
     "trend": "down",
-    "lastUpdated": "2026-04-12T12:17:00Z"
+    "lastUpdated": "2026-12-30",
+    "sourceUrl": "https://www.justice.gov/eoir/media/1344851/dl?inline"
   },
   {
     "id": "ice-data-reporting-gap-2026",
     "label": "Lacune dans la publication des données exigée par le Congrès pour l'ICE",
-    "value": "3+ months dark",
+    "value": "5+ months dark",
     "color": "amber",
-    "source": "The Marshall Project / KJZZ / Austin Kocher (Jul 2026)",
+    "source": "IBTimes UK (Dec 1, 2026)",
     "contested": true,
-    "contestNote": "L'ICE n'a pas publié ses données bimensuelles sur les détentions/arrestations/expulsions — exigées par la loi de finances chaque année depuis 2018 — de son rapport du 9 avr. 2026 jusqu'à une publication partielle le 24 juil. 2026. Le libellé des crédits de l'exercice 2026 a notamment omis l'obligation de rapport pour la première fois. L'ICE a mis en cause les fermetures de l'administration ; des chercheurs et défenseurs (Jessica Vaughan du Center for Immigration Studies, Aaron Reichlin-Melnick de l'American Immigration Council, Heidi Altman du NILC) disent que l'agence dispose de financements amples (plus de 240 Md$) et que d'autres agences ont continué de publier dans les délais. Le DHS affirme par ailleurs 981 000 arrestations et 948 000 expulsions depuis janv. 2025, plus de 3 M de départs au total dont 2,2 M d'auto-expulsions — des chiffres qui ne peuvent être vérifiés de manière indépendante sans les données sous-jacentes.",
+    "contestNote": "Les derniers chiffres de détention publiés par l'ICE datent du 11 juillet 2026, alors que le Congrès impose une publication deux fois par mois. Une précédente interruption avait duré d'avril à juillet. L'ICE a mis en cause les fermetures de l'administration fédérale ; des chercheurs contestent cette explication.",
+    "deltaDetail": {
+      "value": 2,
+      "direction": "up",
+      "period": "since Aug 9"
+    },
     "trend": "up",
-    "lastUpdated": "2026-08-09T00:00:00Z"
+    "lastUpdated": "2026-12-30",
+    "sourceUrl": "https://www.ibtimes.co.uk/ice-detention-no-criminal-conviction-data-1835913"
   },
   {
     "id": "detention-expansion-contracts-sep2026",
@@ -282,7 +311,8 @@
     "deltaNote": "Cinq contrats-cadres de construction IDIQ (New York, Texas, Arizona, Floride, Californie) financés par le complément de 75 Md$ pour l'application des lois sur l'immigration de la « One Big Beautiful Bill Act ». Le PDG de GEO Group, George Zoley, dit que l'entreprise gère déjà 68 000 lits pour l'ICE et que l'agence vise environ 100 000 au total. Aucune construction n'a commencé ; le DHS n'a pas divulgué le nombre de lits ni les calendriers.",
     "trend": "up",
     "lastUpdated": "2026-09-21T00:00:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://constructionreviewonline.com/dhs-awards-7-3b-in-contracts-for-ice-detention-expansion/"
   },
   {
     "id": "ice-arrests-august-2026",
@@ -295,6 +325,7 @@
     "delta": "Third consecutive monthly arrest record",
     "deltaNote": "En hausse par rapport aux 50 208 révisés de juillet selon le DHS ; plus de 300 000 arrestations enregistrées en 2026 à ce jour. Le secrétaire Markwayne Mullin : « Pour le troisième mois consécutif, l'ICE a établi un nouveau record du plus grand nombre d'étrangers en situation irrégulière arrêtés en un seul mois, près de 51 000. »",
     "trend": "up",
-    "lastUpdated": "2026-09-02T00:00:00Z"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.dhs.gov/news/2026/09/02/ices-august-arrests-break-record-number-illegal-aliens-arrested"
   }
 ]

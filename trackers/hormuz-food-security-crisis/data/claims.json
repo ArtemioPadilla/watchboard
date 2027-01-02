@@ -10,14 +10,31 @@
       "label": "Iran / shipping data",
       "text": "Rezaei and Araghchi reject the claim outright, calling it 'fake intelligence'; independent MarineTraffic data shows only ~8 vessels/day transiting versus a 130-140/day pre-war baseline — a ~94% reduction inconsistent with 'total control' having restored normal flow."
     },
-    "resolution": "As of Dec 25, 2026, oil still crosses: Kpler put clearance at about 70% of the prewar level in the week to Dec 22. Iran says reopening depends on the US ending the war, and tankers are still being attacked.",
+    "resolution": "As of Dec 30, 2026, ships still cross but fewer: transits fell 41.4% last week to 126, according to Kpler and MarineTraffic data. Iran says reopening depends on the US ending the war, and tankers are still being attacked.",
     "status": "contested",
     "sources": [
-      { "name": "Gulf News", "url": "https://gulfnews.com/world/americas/middle-east-war-trump-warns-iran-of-further-strikes-as-saudi-arabia-intercepts-houthi-missile-1.500794599", "tier": 2 },
-      { "name": "The National", "url": "https://www.thenationalnews.com/business/energy/2026/12/25/oil-settles-flat-for-the-week-even-as-iran-escalates-ship-attacks/", "tier": 2 },
-      { "name": "Iran International", "url": "https://www.iranintl.com/en/202612259263", "tier": 2 }
+      {
+        "name": "The Deep Dive",
+        "url": "https://thedeepdive.ca/iran-steps-up-gulf-shipping-attacks-as-seafarers-suffer-deadliest-month-since-march/",
+        "tier": 3
+      },
+      {
+        "name": "Gulf News",
+        "url": "https://gulfnews.com/world/americas/middle-east-war-trump-warns-iran-of-further-strikes-as-saudi-arabia-intercepts-houthi-missile-1.500794599",
+        "tier": 2
+      },
+      {
+        "name": "The National",
+        "url": "https://www.thenationalnews.com/business/energy/2026/12/25/oil-settles-flat-for-the-week-even-as-iran-escalates-ship-attacks/",
+        "tier": 2
+      },
+      {
+        "name": "Iran International",
+        "url": "https://www.iranintl.com/en/202612259263",
+        "tier": 2
+      }
     ],
-    "lastUpdated": "2026-12-25"
+    "lastUpdated": "2026-12-30"
   },
   {
     "id": "root_cause_of_food_crisis",
@@ -87,7 +104,14 @@
       "text": "Both truces proved fragile — the IMO still reported 20,000 stranded mariners three weeks after the April ceasefire, and the MOU collapsed entirely by July 8 after fresh tanker strikes, erasing most of the price relief within weeks."
     },
     "resolution": "In hindsight, both rallies were premature: neither truce restored normal Hormuz transit conditions, and prices/insurance costs re-escalated within one to three months of each agreement.",
-    "lastUpdated": "2026-08-20T04:00:00Z"
+    "lastUpdated": "2026-08-20T04:00:00Z",
+    "sources": [
+      {
+        "name": "Euronews",
+        "url": "https://www.euronews.com/business/2026/06/17/oil-sinks-to-three-month-low-on-hopes-of-hormuz-reopening",
+        "tier": 2
+      }
+    ]
   },
   {
     "id": "who_bears_blame_for_closure",
@@ -228,7 +252,19 @@
     },
     "resolution": "Oman's FM postponed the planned Sep 14 meeting citing the need to \"ensure appropriate conditions for constructive dialogue,\" without setting a new date.",
     "status": "unverifiable",
-    "lastUpdated": "2026-09-17T20:00:00Z"
+    "lastUpdated": "2026-09-17T20:00:00Z",
+    "sources": [
+      {
+        "name": "Al Jazeera",
+        "url": "https://www.aljazeera.com/news-analysis/2026/9/14/temporary-hormuz-solution-deferred-as-iran-arab-summit-falls-through",
+        "tier": 2
+      },
+      {
+        "name": "Al Jazeera",
+        "url": "https://aljazeera.com/news/2026/9/12/bahrain-says-it-will-not-participate-in-irans-proposed-hormuz-meeting",
+        "tier": 2
+      }
+    ]
   },
   {
     "id": "pipeline_repair_timeline_dispute",
@@ -243,6 +279,55 @@
     },
     "resolution": "Largely resolved in Wright's favor — Saudi Arabia restarted the East-West pipeline Sep 22, roughly 11-12 days after the Sep 10-11 shutdown, at a reduced pumping rate, with Aramco targeting a return toward the pipeline's normal ~4 million bpd capacity. A security source cautioned full commercial resumption could still take additional weeks, so the outside estimates were not entirely wrong either, but the restart landed far closer to Wright's 'days' framing than the five-to-six-week repair estimates cited by UK officials and Reuters industry sources in mid-September.",
     "status": "confirmed",
-    "lastUpdated": "2026-09-22T20:00:00Z"
+    "lastUpdated": "2026-09-22T20:00:00Z",
+    "sources": [
+      {
+        "name": "CNBC",
+        "url": "https://www.cnbc.com/2026/09/15/saud-arabia-east-west-pipeline-iran-war-chris-wright.html",
+        "tier": 2
+      },
+      {
+        "name": "Shafaq News",
+        "url": "https://shafaq.com/en/World/Saudi-Aramco-plans-East-West-pipeline-recovery-in-six-weeks",
+        "tier": 2
+      }
+    ]
+  },
+  {
+    "id": "mines_or_strikes_on_tankers",
+    "question": "Are the tankers near Hormuz hitting mines, or being struck by drones and missiles?",
+    "sideA": {
+      "label": "Iran's armed forces",
+      "text": "They say tankers on routes Iran has not authorized are hitting naval mines, and reported more overnight into Dec 30, 2026."
+    },
+    "sideB": {
+      "label": "US and shipping bodies",
+      "text": "The US calls the mine reports false. The shipping association BIMCO says ships are being hit by drones and sometimes anti-ship missiles, not mines."
+    },
+    "resolution": "As of Dec 30, 2026, Iran's latest mine claims had not been independently verified. An AFP review published on Dec 19 of reports on about 200 attacks found none that mentions a ship hitting a mine.",
+    "status": "contested",
+    "sources": [
+      {
+        "name": "The Defense Post",
+        "url": "https://thedefensepost.com/2026/12/30/iran-hormuz-tankers-mines/",
+        "tier": 3
+      },
+      {
+        "name": "The New Arab (AFP)",
+        "url": "https://www.newarab.com/news/ships-hormuz-hit-strikes-not-mines-sources-afp-analysis",
+        "tier": 2
+      },
+      {
+        "name": "Asharq Al-Awsat (Reuters)",
+        "url": "https://english.aawsat.com/world/5357073-four-tankers-hit-mines-near-strait-hormuz",
+        "tier": 2
+      },
+      {
+        "name": "Al Jazeera",
+        "url": "https://www.aljazeera.com/news/liveblog/2026/12/25/iran-war-live-us-says-iran-lying-about-tankers-hitting-mines-in-hormuz",
+        "tier": 2
+      }
+    ],
+    "lastUpdated": "2026-12-30"
   }
 ]

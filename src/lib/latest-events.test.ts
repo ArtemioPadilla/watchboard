@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { selectLatestEvents, LATEST_EVENTS_LIMIT, withoutRepeats } from './latest-events';
+import { keptOf, selectLatestEvents, LATEST_EVENTS_LIMIT, withoutRepeats } from './latest-events';
 import type { FlatEvent } from './timeline-utils';
 
 function ev(id: string, resolvedDate: string): FlatEvent {
@@ -41,4 +41,11 @@ describe('withoutRepeats', () => {
     ];
     expect(withoutRepeats(list).map((e) => e.id)).toEqual(['toll-1', 'toll-2', 'taiz', 'later']);
   });
+});
+
+it('lists the same events whatever the language their titles are read in', () => {
+  const told = (id: string, title: string) => ({ ...ev(id, '2026-12-22'), title });
+  const english = [told('long', 'EU disburses €9.82 billion to Ukraine under its support loan'), told('short', 'EU disburses 9.82 billion to Ukraine under loan'), told('other', 'Barvinkove shelled')];
+  const spanish = [told('long', 'La UE entrega 9,820 millones'), told('short', 'Bruselas desembolsa otro tramo'), told('other', 'Bombardean Barvinkove')];
+  expect(selectLatestEvents(spanish, undefined, keptOf(english)).map((e) => e.id)).toEqual(selectLatestEvents(english).map((e) => e.id));
 });

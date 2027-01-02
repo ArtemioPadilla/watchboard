@@ -24,6 +24,10 @@ const T = {
   nk: topic('north-korea', 'KP', 'security', 127, 40),
   chile: topic('chile', 'CL', 'governance', -71, -35),
   nigeria: topic('nigeria', 'NG', 'governance', 8, 9),
+  nato: { ...topic('nato-airspace-incursions', 'PL', 'conflict', 20, 52, { lonMin: 11, lonMax: 30, latMin: 43, latMax: 60 }), crossBorder: true } as TrackerInfo,
+  nino: topic('super-el-nino-2026', 'US', 'disaster', 0, 0, wide),
+  ebola: { ...topic('ebola-outbreak', 'CD', 'disaster', 24, 0, { lonMin: -15, lonMax: 55, latMin: -20, latMax: 20 }), crossBorder: true } as TrackerInfo,
+  iran: topic('iran-conflict', 'IR', 'conflict', 53, 32, { lonMin: 0, lonMax: 99, latMin: 0, latMax: 50 }),
 };
 const point = (label: string, lat: number, lon: number) => ({ label, lat, lon });
 const gz = buildGazetteer([
@@ -32,6 +36,7 @@ const gz = buildGazetteer([
   { slug: 'north-korea', country: 'KP', points: [point('Seoul', 37.56, 126.97)] },
   { slug: 'nigeria', country: 'NG', points: [point('Lagos', 6.45, 3.39)] },
   { slug: 'pakistan', country: 'PK', points: [] },
+  { slug: 'paraguay', country: 'PY', points: [point('Asunción', -25.28, -57.63), point('Pilar Port', -26.18, -58.14)] },
   { slug: 'ukraine-war', country: 'UA', points: [point('Black Sea', 43.5, 33)] },
 ]);
 const gzOf = gazetteerReader(gz, placeWorld());
@@ -75,6 +80,39 @@ describe('a story with no place of its own', () => {
   it('takes the one country its title names', () => {
     expect(told(T.battery, 'Australia approves a record battery').focus).toBe('Australia');
     expect(told(T.bts, 'BTS open four-night Singapore run').focus).toBeNull();
+  });
+});
+
+describe('a topic that runs across borders', () => {
+  it('Finland’s airspace is not Poland’s (published on 2026-12-26)', () => {
+    const s = told(T.nato, "Finland summons Russia's ambassador over the missile shot down in its airspace", "Finland's Foreign Ministry summoned the Russian ambassador on Dec 25.");
+    expect([s.place.name, s.focus]).toEqual(['Finland', 'Finland']);
+  });
+  it('has no pin when the text names other countries and never its own', () => {
+    expect(told(T.nato, 'Police confirm the object shot down was a cruise missile', "Finland's interior ministry gave the news.").place.nowhere).toBe(true);
+    expect(told(T.nato, 'Prosecutors open a case over the drones', 'Poland counted 19 of them.').focus).toBe('Poland');
+  });
+  it('leaves a war named after its country, and the DR Congo, where they are', () => {
+    expect(told(T.iran, 'Israel says its jets hit missile sites').focus).toBe('Iran');
+    expect(told(T.ebola, "Congo's confirmed Ebola cases top 14,000").focus).toBe('Dem. Rep. Congo');
+  });
+});
+
+describe('a distance from a town is not the town', () => {
+  const title = 'Government starts evacuating Alberdi, a town of 7,500, before expected flooding in Paraguay';
+  it('150 km south of Asunción is not Asunción (published on 2026-12-27)', () => {
+    expect(told(T.nino, title, 'Alberdi lies about 150 km south of Asunción, across the river.').place.name).toBe('Paraguay');
+  });
+  it('a town close by is still the pin', () => {
+    expect(told(T.nino, title, 'Alberdi lies about 20 km south of Asunción, across the river.').place.name).toBe('Asunción');
+  });
+});
+
+describe('a town on a border river', () => {
+  it('is in the country the story is about, not across the river', () => {
+    const s = told(T.nino, 'Paraguay starts evacuating Pilar Port before expected flooding', 'The river keeps rising.');
+    expect(countryAt(s.place.lon, s.place.lat, world)).toBe('Argentina');
+    expect([s.place.name, s.focus]).toEqual(['Pilar Port', 'Paraguay']);
   });
 });
 

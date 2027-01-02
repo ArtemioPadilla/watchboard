@@ -32,3 +32,13 @@ export function globePlaceCount(data: GlobePlaces): number {
 export function globeOffered(config: GlobeOfferInput, data: GlobePlaces): boolean {
   return !!config.globe?.enabled && globePlaceCount(data) >= MIN_GLOBE_PLACES;
 }
+
+/** What the 2D map wrote in its address that the globe reads too: the dates, the item chosen, the categories off. */
+const SHARED = ['from', 'date', 'sel', 'hide'];
+
+/** The 3D page on the view the reader has on the map: it opened on another week, with nothing chosen. */
+export function globeAddress(globeHref: string, search: string): string {
+  const mine = new URLSearchParams(search);
+  const kept = new URLSearchParams(SHARED.flatMap((k) => { const v = mine.get(k); return v ? [[k, v]] : []; })).toString();
+  return kept ? `${globeHref}?${kept}` : globeHref;
+}

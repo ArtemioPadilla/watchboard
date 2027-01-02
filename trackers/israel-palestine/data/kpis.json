@@ -2,28 +2,28 @@
   {
     "id": "gaza-total-deaths",
     "label": "Gaza Deaths Since Oct 7",
-    "value": "74,968",
+    "value": "75,000",
     "color": "red",
-    "source": "Gaza Health Ministry, via Common Dreams, Dec 24, 2026",
+    "source": "Gaza Health Ministry, via Al Jazeera, Dec 28, 2026",
     "contested": true,
-    "contestNote": "The Gaza Health Ministry's cumulative count since Oct 7, 2023; it includes bodies recovered after the October 2025 ceasefire. With indirect deaths, the true toll may exceed 90,000–100,000.",
-    "delta": "+12 since Dec 22",
-    "deltaDetail": {"value":12,"direction":"up","period":"since Dec 22"},
+    "contestNote": "The Gaza Health Ministry's cumulative count since Oct 7, 2023; it includes bodies recovered after the October 2025 ceasefire.",
+    "delta": "+18 since Dec 26",
+    "deltaDetail": {"value":18,"direction":"up","period":"since Dec 26"},
     "trend": "up",
-    "lastUpdated": "2026-12-25",
-    "sourceUrl": "https://www.commondreams.org/news/eisenkot-gaza"
+    "lastUpdated": "2026-12-30",
+    "sourceUrl": "https://www.aljazeera.com/news/2026/12/28/israeli-attacks-on-gaza-kill-one-person-as-hospital-generators-fail"
   },
   {
     "id": "israeli-oct7-killed",
-    "label": "Israelis Killed (Oct 7 Attack)",
+    "label": "People Killed in Israel (Oct 7 Attack)",
     "value": "~1,200",
     "color": "red",
     "source": "Israeli Foreign Ministry, via Al Jazeera, Nov 10, 2023",
     "contested": false,
-    "contestNote": "IDF-confirmed figure; Hamas has not disputed the overall casualty scale.",
+    "contestNote": "Israel’s rounded figure, with foreigners included. The social security count of December 2023 gave 1,139: 695 Israeli civilians, 373 members of the security forces and 71 foreigners.",
     "delta": "Deadliest day for Jews since the Holocaust",
     "trend": "stable",
-    "lastUpdated": "2026-03-27T06:00:00.000Z",
+    "lastUpdated": "2026-12-30",
     "static": true,
     "sourceUrl": "https://www.aljazeera.com/news/2023/11/10/israel-revises-death-toll-from-october-7-hamas-attack-to-1200-people"
   },
@@ -48,7 +48,7 @@
     "source": "UN OCHA humanitarian situation report, Dec 10, 2026 (people in displacement sites, October)",
     "contested": false,
     "contestNote": "~90% of Gaza's population displaced at peak. Oct 2025 ceasefire has allowed some internal movement but reconstruction is years away; displacement remains critical.",
-    "delta": "Most displaced since 1948; 81% of all structures damaged",
+    "delta": "Most displaced since 1948",
     "trend": "down",
     "deltaDetail": { "value": -0.5, "direction": "down", "period": "since Mar 2026 (million, different measure)" },
     "lastUpdated": "2026-12-25",
@@ -75,7 +75,7 @@
     "source": "IDF names listed by the Jewish Virtual Library (to Oct 27, 2026)",
     "contested": false,
     "trend": "up",
-    "lastUpdated": "2026-12-25",
+    "lastUpdated": "2026-12-30",
     "sourceUrl": "https://jewishvirtuallibrary.org/politics-wing/peace-process/conflict-and-violence-humanitarian-issues-and-casualties/idf-casualties-fighting-hamas-and-hezbollah-after-10-7-massacre"
   },
   {
@@ -106,23 +106,25 @@
     "label": "Registered Palestinian Refugees",
     "value": "5.9 million",
     "color": "blue",
-    "source": "UNRWA",
+    "source": "Times of Israel (Dec 19, 2026), on UNRWA registrations",
     "contested": true,
     "contestNote": "UNRWA counts descendants of 1948 refugees; Israel argues definition is uniquely broad.",
     "trend": "up",
-    "lastUpdated": "2026-03-27T06:00:00.000Z"
+    "lastUpdated": "2026-12-28",
+    "sourceUrl": "https://www.timesofisrael.com/us-reportedly-weighing-sanctions-aimed-at-dismantling-unrwa-in-nod-to-new-israeli-govt/"
   },
   {
     "id": "icc-warrants-active",
     "label": "Active ICC Arrest Warrants",
     "value": "2",
     "color": "amber",
-    "source": "ICC Pre-Trial Chamber I (Nov 2024) / Times of Israel / Jerusalem Post / Al Jazeera / UN CEIRPP (May–Jun 2026)",
+    "source": "Daily Sabah (Dec 26, 2026)",
+    "sourceUrl": "https://www.dailysabah.com/world/mid-east/netanyahus-exit-from-office-could-ease-path-to-icc-arrest-experts",
     "contested": true,
     "contestNote": "Two warrants are confirmed: Netanyahu and Gallant (war crimes, Nov 2024). In May 2026 there were reports of five more, sealed, for Katz, Smotrich, Ben-Gvir, Zamir and Asor; the ICC declined to confirm them.",
     "delta": "Sep 10: ICJ concludes hearings on Germany's bid to dismiss Nicaragua's Gaza genocide-complicity case",
     "trend": "up",
-    "lastUpdated": "2026-09-11T14:00:00.000Z"
+    "lastUpdated": "2026-12-28"
   },
   {
     "id": "west-bank-palestinians-killed",

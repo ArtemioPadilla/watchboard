@@ -40,6 +40,12 @@ describe('buildPushNotices', () => {
     expect('image' in notices[1]).toBe(false);
   });
 
+  it('two different tolls never share an alert', () => {
+    const one = (text: string) => buildPushNotices({ entries: [entry({ post: post({ titles: ['Russian attacks kill at least 12 across Ukraine'], text }) })] }, NOW).notices[0].body;
+    expect(one('Russian attacks killed at least 10 people and injured 66 over the past day.')).toBe('');
+    expect(one('Russian attacks killed at least 12 people, officials said.')).toContain('officials said');
+  });
+
   it('newest first, with a short body', () => {
     const { notices } = buildPushNotices({ entries: [entry({ key: 'hourly::a::1', sentAt: at(5) }), entry({ key: 'hourly::b::1', post: post({ text: 'word '.repeat(200) }) })] }, NOW);
     expect(notices.map((n) => n.id)).toEqual(['hourly::b::1', 'hourly::a::1']);

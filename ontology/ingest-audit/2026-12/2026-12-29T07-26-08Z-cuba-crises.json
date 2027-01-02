@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "pipeline": "hourly-scan",
+  "at": "2026-12-29T07:26:08.170Z",
+  "scope": "cuba-crises",
+  "method": "A proposed happening id is accepted when it names a happening of ontology/happenings/, an id other events already carry, or the id the ingest context gave one event (happeningId of ON-06), and the event shares an article (articleKey; articles cited by more than 6 events are roundups) with one of those events within 2 days: the model is one signal, the shared article the other (plan §6.3). Without a shared article, each title must be told by the other event's text (textAgreement >= 0.4). Rejected otherwise, and when the target already has an event of the same tracker, the span exceeds the window or ontology/happenings/overrides.json rejects the pair. A rejected proposal loses the field. build-happenings.ts confirms the accepted pairs at the weekly refresh.",
+  "decisions": [
+    {"event":"cuba-crises/sheinbaum-offers-mexico-as-bridge-for-dialogue-on-cuba-dec-28","date":"2026-12-28","title":"Sheinbaum offers Mexico as a bridge for dialogue after US strike on Cuba","proposed":"hp_20261228_76a7d2","outcome":"accepted","rule":"candidate-pair","target":"context-id","with":["sheinbaum-presidency/sheinbaum-condemns-us-military-attack-on-cuba-dec-28"],"articles":["elfinanciero.com.mx/nacional/2026/12/28/sheinbaum-lamenta-ataque-militar-de-trump-contra-la-habana-demandamos-respeto-a-la-soberania-de-cuba"],"reason":"same article as sheinbaum-presidency/sheinbaum-condemns-us-military-attack-on-cuba-dec-28 within 0 days"}
+  ]
+}

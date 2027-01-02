@@ -2,19 +2,20 @@
   {
     "id": "confirmed-deaths",
     "label": "Décès confirmés",
-    "value": "335",
+    "value": "334",
     "color": "red",
-    "source": "UNGRD",
+    "source": "UNGRD as of Oct 27, via Infobae, Dec 27, 2026",
     "contested": false,
-    "contestNote": "Le bilan de l'UNGRD du 15 sept. a confirmé quatre décès supplémentaires, portant le bilan à 335 — le premier changement depuis le 25 août, mettant fin à un plateau de trois semaines à 331.",
-    "trend": "up",
-    "delta": "+4 since Aug 25",
+    "contestNote": "L'UNGRD recensait 334 morts au 27 octobre, un de moins que les 335 de son bilan précédent. Certains articles de décembre ont fait état de 358 morts, mais aucun bilan de l'UNGRD avec ce chiffre n'a été trouvé.",
+    "trend": "down",
+    "delta": "-1 since Oct 9",
     "deltaDetail": {
-      "value": 4,
-      "direction": "up",
-      "period": "since Aug 25"
+      "value": -1,
+      "direction": "down",
+      "period": "since Oct 9"
     },
-    "lastUpdated": "2026-12-18"
+    "lastUpdated": "2026-12-28",
+    "sourceUrl": "https://www.infobae.com/colombia/2026/12/27/corte-constitucional-puso-freno-parcial-a-la-emergencia-declarada-por-abelardo-de-la-espriella-tras-terremoto-del-10-de-agosto-anulo-varios-decretos/"
   },
   {
     "id": "confirmed-injured",
@@ -31,24 +32,26 @@
       "direction": "up",
       "period": "since Sept 7"
     },
-    "lastUpdated": "2026-09-15T16:04:00.000Z"
+    "lastUpdated": "2026-12-28",
+    "sourceUrl": "https://www.infobae.com/colombia/2026/12/27/corte-constitucional-puso-freno-parcial-a-la-emergencia-declarada-por-abelardo-de-la-espriella-tras-terremoto-del-10-de-agosto-anulo-varios-decretos/"
   },
   {
     "id": "missing-persons",
     "label": "Disparus",
-    "value": "105",
+    "value": "102",
     "color": "amber",
-    "source": "UNGRD",
+    "source": "UNGRD as of Oct 27, via Infobae, Dec 27, 2026",
     "contested": false,
-    "contestNote": "Le bilan de l'UNGRD du 15 sept. a encore ramené le nombre de disparus à 105 — contre 111 le 7 sept. — alors que le travail d'identification se poursuit.",
+    "contestNote": "L'UNGRD recensait 102 disparus au 27 octobre, contre 105 le 15 septembre. Un journal régional en donnait 98 en décembre.",
     "trend": "down",
-    "delta": "-6 since Sept 7",
+    "delta": "-3 since Sept 15",
     "deltaDetail": {
-      "value": -6,
+      "value": -3,
       "direction": "down",
-      "period": "since Sept 7"
+      "period": "since Sept 15"
     },
-    "lastUpdated": "2026-09-15T16:04:00.000Z"
+    "lastUpdated": "2026-12-28",
+    "sourceUrl": "https://www.infobae.com/colombia/2026/12/27/corte-constitucional-puso-freno-parcial-a-la-emergencia-declarada-por-abelardo-de-la-espriella-tras-terremoto-del-10-de-agosto-anulo-varios-decretos/"
   },
   {
     "id": "displaced-families",
@@ -91,7 +94,8 @@
     "contested": true,
     "contestNote": "Stable à 16 départements dans le bilan de l'UNGRD du 15 sept., mais le nombre de municipios s'est élargi à 500 (contre 498 le 7 sept.) ; le département ajouté au-delà des 15 initiaux du décret 1261 n'est toujours pas précisé.",
     "lastUpdated": "2026-09-15T16:04:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.infobae.com/america/agencias/2026/09/15/colombia-suma-cuatro-muertos-mas-por-el-terremoto-y-eleva-a-335-el-total-de-fallecidos/"
   },
   {
     "id": "reconstruction-cost",
@@ -100,7 +104,7 @@
     "color": "red",
     "source": "UNGRD recovery plan via Rio Times, Nov 11",
     "contested": true,
-    "contestNote": "Le Plan d'action spécifique de relèvement de l'UNGRD, rapporté le 11 nov., chiffre le coût de reconstruction programmé à 58,29 billions de COP (environ 18,0 Md$ US) — une valeur de planification, pas un budget — dont 15,04 billions de COP identifiés et un déficit de 43,25 billions de COP ; le Défenseur du peuple n'a compté que 8,21 billions de COP identifiés. Auparavant : une évaluation conjointe des dommages PNUD-UNGRD publiée le 30 août chiffrait les dommages physiques directs totaux à 42,1 billions de COP (2,3 % du PIB) — 37,4 billions de COP dans le logement et 4,8 billions de COP dans la santé, l'éducation et les infrastructures communautaires — en hausse par rapport à la précédente estimation préliminaire du gouvernement de 30 billions de COP. Le 17 sept., la directrice régionale du PNUD pour l'Amérique latine et les Caraïbes, Michelle Muschett, a cité un chiffre initial distinct du PNUD d'environ 14 milliards de dollars — supérieur à la propre estimation du gouvernement de 9,5 Md$ pour l'effort de reconstruction en trois phases du « Plan Milagro ». Les estimations indépendantes vont toujours de 1 à 2 Md$ chez Oxford Economics à environ 40 Md$ (7 % du PIB) selon l'USGS.",
+    "contestNote": "Coût programmé dans le plan de relèvement de l'UNGRD, rapporté le 11 novembre : une valeur de planification, et non un budget, avec 15 040 milliards de COP identifiés. Le Défenseur du peuple n'en comptait que 8 210 milliards de COP identifiés. Les estimations indépendantes vont de 1 à 2 milliards de dollars pour Oxford Economics à environ 40 milliards de dollars pour l'USGS.",
     "trend": "up",
     "delta": "+16.2T vs COP 42.1T (Aug 30)",
     "deltaDetail": {
@@ -108,18 +112,20 @@
       "direction": "up",
       "period": "since Aug 30"
     },
-    "lastUpdated": "2026-12-12"
+    "lastUpdated": "2026-12-28",
+    "sourceUrl": "https://www.riotimesonline.com/colombia-earthquake-reconstruction-cost-58-trillion-pesos-2026/"
   },
   {
     "id": "aftershocks-recorded",
     "label": "Répliques enregistrées",
-    "value": "2,400+",
+    "value": "330",
     "color": "amber",
-    "source": "Servicio Geológico Colombiano",
+    "source": "Servicio Geológico Colombiano, Sep 25, 2026",
     "contested": false,
-    "contestNote": "L'essaim superficiel d'origine, lié au Chocó, près d'Istmina/Medio San Juan/Sipí/Litoral del San Juan, avait dépassé 1 500 événements au 25 sept. (dont 29 de M4,0+), avec une réplique supplémentaire de M4,0 près d'Istmina le 26 sept. Une deuxième séquence, sans lien confirmé, a commencé le 20 sept. près de Chaparral, dans le Tolima — un système de failles différent que le SGC examine encore pour un éventuel transfert de contraintes avec la rupture Mw 7,4 du 10 août — et avait enregistré 891 des 924 événements régionaux au 26 sept., approchant les 1 000 en une seule semaine, avec un M4,5 le 26 sept. et un M4,2 le 27 sept. Le SGC n'a pas publié de chiffre agrégé combiné plus récent.",
+    "contestNote": "Répliques comptées par le Service géologique colombien au 25 septembre. S'y ajoutent plus de 1 500 secousses d'un essaim superficiel près d'Istmina, dans le Chocó, et une séquence distincte près de Chaparral, au Tolima, commencée le 20 septembre.",
     "trend": "up",
-    "lastUpdated": "2026-09-27T00:00:00.000Z"
+    "lastUpdated": "2026-12-28",
+    "sourceUrl": "https://www2.sgc.gov.co/Noticias/Paginas/Boletin-de-actividad-sismica-destacada-del-25-de-septiembre-de-2026.aspx"
   },
   {
     "id": "marshall-plan-pledge",
@@ -132,7 +138,8 @@
     "trend": "up",
     "delta": "new, Sept 7",
     "lastUpdated": "2026-09-09T00:00:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.financecolombia.com/colombian-businesses-pledge-2-trillion-cop-marshall-plan-to-help-rebuild-earthquake-hit-choco/"
   },
   {
     "id": "reconstruction-decrees-signed",
@@ -144,6 +151,7 @@
     "contestNote": "Le président de la Espriella a signé 11 décrets le 9 sept. pour accélérer la reconstruction, centrés sur le décret 1379 créant le fonds fiduciaire Fondo Patria Milagro, ainsi que l'utilisation ponctuelle de la réserve de retraite Fonpet, des réparations d'infrastructures énergétiques par le Fondes, un mécanisme de compensation fiscale « obras por impuestos », un accès exceptionnel aux données du DANE et une souplesse pour la continuité scolaire.",
     "trend": "up",
     "delta": "new, Sept 9",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-12-28",
+    "sourceUrl": "https://www.infobae.com/colombia/2026/09/10/gobierno-firma-11-decretos-para-atender-emergencia-por-terremoto-en-16-departamentos/"
   }
 ]

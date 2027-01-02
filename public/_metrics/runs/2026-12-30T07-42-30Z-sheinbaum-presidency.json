@@ -1,0 +1,32 @@
+{
+  "timestamp": "2026-12-30T07:42:30Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "sheinbaum-presidency"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxNbUEySEpuTndzcVBvUjBvQk5fM1NRaDNsMXhqX01UR05DaTdWMEtrZVBaOGY5OE5Ia3ZzVVZwTlZoMHhiaGtXLV9UN3VfYTBaejB2ZjNxY3RsNWNyc01mYm8wbnpnRkkxQU80M2JEeE5aOVdyU21RT1AxdzFlS2FtTGdPX2lybG94b1BNRjNjX195MkdIVmFWNE1TZDV2NFRkMDY2TjVBZzM1aEN6Mjh0M3lWNGpwd1ZvekNFcEdROTNwVFNGSXg0Nno2bWV0dk1nU0x3bVFSLXhzLTJFWHFLU1d1OWJvSGdjaVRqZnBjTEbSAYsCQVVfeXFMUFJJRExLclhqTnpxYVNBUTVWTG03TkZZY2JoUW1mZjJqX3BPbHd3QzdtamFxVEhMVmNXQk53V3RsVUtULXhlOGI3c0tEQTdhR2lzX3ZtZjBJcEtzVU42M3pRZjZGUUpVVDd0TE00ZDFYcFY4S3BFdGpvU3ZnQ0ZzNDU5dnFlQlVnVVRIYTE5MFBjdUIxZG1JUXhMblUxVnZnUjM1ZngzMEFZZmZXVmhxc3phN2pKMXRReUl0a0dVS1RnUFBubWFZVGhZZTVxaVdkOFEtQkROMGlEbnM3ZlhhUmFmZEZUS1A5TmNRX3IwdE5YWWI3NC11clRLQ2NhazR3LUhOM0xzMXFla3Zv?oc=5",
+      "kind": "aggregator",
+      "ok": true
+    }
+  ]
+}

@@ -120,6 +120,8 @@ describe('alerts below the Telegram bar', () => {
     const t = { slug: 'drc-conflict' };
     expect(telegramAlertHold('Mine collapse in eastern Congo kills 115', t, 1, now())).toBeNull();
     expect(telegramAlertHold('Explosion kills 14 at market in Goma', t, 3, now())).toBeNull();
+    expect(telegramAlertHold('Mine collapse in eastern Congo kills 115', t, 1, now(), { key: 'hourly::drc-conflict::1', messageId: 9, score: 0.7 }))
+      .toBe('held from Telegram (the channel has it in message 9, hourly::drc-conflict::1)');
     expect(telegramAlertHold('Trump names new communications director', { slug: 'us-politics' }, 1, now())).toMatch(/^held from Telegram \(relevance \d+ of 55/);
   });
 });
@@ -481,7 +483,7 @@ describe('buildPublicAlert + sameStoryPool (C-05)', () => {
       '<b>🇱🇧 Israel strikes Beirut suburb</b>',
       '',
       'Previously on the tracker (Dec 7): Israeli strike hits Dahiyeh building',
-      '<a href="https://watchboard.dev/israel-lebanon/?utm_source=telegram&amp;utm_medium=alert">Israel–Lebanon tracker on Watchboard</a>',
+      '<a href="https://watchboard.dev/israel-lebanon/?utm_source=telegram&amp;utm_medium=alert">Israel–Lebanon tracker on Watchboard: what came before</a>',
       '',
       '<i>Automated alert, not yet verified · Reuters via Google News (tier 2) · 2 sources · <a href="https://news.google.com/rss/articles/abc">source</a></i>',
     ]);

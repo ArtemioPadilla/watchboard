@@ -4,10 +4,11 @@ import {
   arcLayout,
   arcsForNode,
   decodeExplorerState,
+  nodePage,
+  throughSubjects,
   DEFAULT_STATE,
   encodeExplorerState,
   entityPagePath,
-  drawnNeighbours,
   eventsDataPath,
   eventText,
   explorerPagePath,
@@ -16,7 +17,6 @@ import {
   isNavigation,
   labelIn,
   labelIsEnglish,
-  networkLayout,
   nodeDataPath,
   parseNodeRef,
   periodStart,
@@ -75,21 +75,23 @@ describe('search', () => {
 
 describe('URL state (ADR-0001)', () => {
   it('every key written is read back', () => {
-    const full: ExplorerState = { node: { k: 'h', id: 'hp_20261203_de9419' }, with: { k: 'e', id: 'Q159' }, view: 'arcs', topic: 'armed-conflict', type: 'conflict', period: '90d', arc: 'somalia-conflict/somalia-helicopter-crash-13-dead-dec-11' };
+    const full: ExplorerState = { node: { k: 'h', id: 'hp_20261203_de9419' }, with: { k: 'e', id: 'Q159' }, view: 'arcs', topic: 'armed-conflict', type: 'conflict', period: '90d', arc: 'somalia-conflict/somalia-helicopter-crash-13-dead-dec-11', to: { k: 't', id: 'markets' }, depth: 3, more: ['e:Q30', 't:iran'], hide: ['place', 't'], pick: ['e:Q30', 't:markets'], span: '30d', date: '2026-06-24' };
     expect(decodeExplorerState(encodeExplorerState(full))).toEqual(full);
     expect(decodeExplorerState(encodeExplorerState(DEFAULT_STATE))).toEqual(DEFAULT_STATE);
+    const whole: ExplorerState = { ...DEFAULT_STATE, group: 'e:Q96', with: { k: 'e', id: 'Q5771800' }, pick: ['e:Q159'] };
+    expect(decodeExplorerState(encodeExplorerState(whole))).toEqual(whole);
     expect(encodeExplorerState(DEFAULT_STATE).toString()).toBe('');
   });
 
   it('ignores unknown or invalid values without throwing', () => {
-    expect(decodeExplorerState('?node=x:Q1&view=globe&period=5y&topic=Bad Topic&type=<b>&arc=%%%')).toEqual(DEFAULT_STATE);
+    expect(decodeExplorerState('?node=x:Q1&view=globe&period=5y&topic=Bad Topic&type=<b>&arc=%%%&depth=9&more=x,../y&hide=all&to=h:hp_1')).toEqual(DEFAULT_STATE);
     expect(parseNodeRef('e:Q30')).toEqual({ k: 'e', id: 'Q30' });
     expect(parseNodeRef('e:../../etc')).toBeUndefined();
     expect(parseNodeRef('t:')).toBeUndefined();
   });
 
   it('keeps other query keys and writes the node readably', () => {
-    const url = explorerUrl({ ...DEFAULT_STATE, node: { k: 'e', id: 'Q30' }, period: '30d' }, { pathname: '/graph/', search: '?utm_source=x&node=t:old', hash: '#top' });
+    const url = explorerUrl({ ...DEFAULT_STATE, node: { k: 'e', id: 'Q30' }, span: 'all', period: '30d' }, { pathname: '/graph/', search: '?utm_source=x&node=t:old', hash: '#top' });
     expect(url).toBe('/graph/?utm_source=x&node=e:Q30&period=30d#top');
     expect(decodeExplorerState(url.slice(url.indexOf('?'), url.indexOf('#')))).toMatchObject({ node: { k: 'e', id: 'Q30' }, period: '30d' });
   });
@@ -99,7 +101,13 @@ describe('URL state (ADR-0001)', () => {
     expect(isNavigation(a, { ...a, node: { k: 'e', id: 'Q794' } })).toBe(true);
     expect(isNavigation(a, { ...a, view: 'list' })).toBe(true);
     expect(isNavigation(a, { ...a, with: { k: 'e', id: 'Q794' } })).toBe(true);
+    expect(isNavigation(a, { ...a, to: { k: 'e', id: 'Q794' } })).toBe(true);
     expect(isNavigation(a, { ...a, topic: 'nuclear' })).toBe(false);
+    // In the whole graph a region or a subject is a place to go.
+    expect(isNavigation(DEFAULT_STATE, { ...DEFAULT_STATE, topic: 'nuclear' })).toBe(true);
+    expect(isNavigation(DEFAULT_STATE, { ...DEFAULT_STATE, group: 'e:Q96' })).toBe(true);
+    expect(isNavigation(DEFAULT_STATE, { ...DEFAULT_STATE, pick: ['e:Q96'] })).toBe(false);
+    expect(isNavigation(a, { ...a, depth: 3, hide: ['place'], more: ['e:Q794'] })).toBe(false);
     expect(isNavigation(a, { ...a, period: '1y' })).toBe(false);
   });
 });
@@ -114,35 +122,13 @@ describe('filters', () => {
   });
 });
 
-describe('which connections are drawn', () => {
+describe('the list of every connection', () => {
   const list = [
     ...['t1', 't2', 't3', 't4', 't5'].map((id, i) => nb('t', id, 50 - i)),
     nb('e', 'usa', 900, 'state'), nb('e', 'madrid', 300, 'place'), nb('e', 'fifa', 40, 'organization'),
     nb('e', 'artist', 5, 'person'), nb('e', 'rival', 90, 'person'), nb('e', 'passer-by', 1, 'person'),
     nb('h', 'hp', 2),
   ];
-
-  it('eight, topics on one side; people before groups and groups before countries, but not for one mention', () => {
-    const { left, right } = drawnNeighbours(list);
-    expect(left.map((n) => n.id)).toEqual(['t1', 't2', 't3', 't4']);
-    expect(right.map((n) => n.id)).toEqual(['rival', 'artist', 'fifa', 'usa']);
-  });
-
-  it('fills both columns when a side is short', () => {
-    const { left, right } = drawnNeighbours([nb('t', 't1', 9), ...Array.from({ length: 9 }, (_, i) => nb('e', `p${i}`, 20 - i, 'person'))]);
-    expect([left.length, right.length]).toEqual([4, 4]);
-    expect(new Set([...left, ...right].map((n) => n.id)).size).toBe(8);
-    expect(drawnNeighbours([])).toEqual({ left: [], right: [] });
-    expect(drawnNeighbours([nb('t', 't1', 9)]).left).toHaveLength(1);
-  });
-
-  it('leaves the row of the node free, so no name meets its name', () => {
-    const net = networkLayout(list);
-    expect([net.upper, net.lower]).toEqual([2, 2]);
-    for (const p of net.nodes) expect(Math.abs(p.y - net.centre.y)).toBeGreaterThan(2);
-    expect(Math.max(...net.nodes.map((p) => p.y))).toBeLessThan(net.height);
-    expect(networkLayout([nb('t', 't1', 1)])).toMatchObject({ upper: 1, lower: 0 });
-  });
 
   it('the whole list goes people, groups, topics, places, facts', () => {
     expect(groupNeighbours(list).map((g) => [g.group, g.items[0].id])).toEqual([['person', 'rival'], ['group', 'fifa'], ['t', 't1'], ['place', 'usa'], ['h', 'hp']]);
@@ -235,5 +221,37 @@ describe('links', () => {
   it('data files', () => {
     expect(rowsDataPath({ k: 'e', id: 'Q30' })).toBe('/api/v1/graph/explorer/rows/e/Q30.json');
     expect(eventsDataPath(3, '/base')).toBe('/base/api/v1/graph/explorer/events/3.json');
+  });
+});
+
+describe('a topic about one name', () => {
+  it('links that ask for the topic open the name, once', () => {
+    const s = throughSubjects(decodeExplorerState('?node=t:mexico&with=t:gaza-war&pick=t:mexico,e:Q96,e:Q30'), { mexico: 'Q96' });
+    expect(s).toMatchObject({ node: { k: 'e', id: 'Q96' }, with: { k: 't', id: 'gaza-war' }, pick: ['e:Q96', 'e:Q30'] });
+    expect(throughSubjects(decodeExplorerState('?node=t:constructor'), {}).node).toEqual({ k: 't', id: 'constructor' });
+  });
+  it('and its page is the topic', () => {
+    expect(nodePage({ k: 'e', id: 'Q96', page: true, topic: 'mexico' }, 'es')).toEqual({ href: '/es/mexico/', topic: true });
+    expect(nodePage({ k: 'e', id: 'Q22686', page: true }, 'es')).toEqual({ href: '/es/entity/Q22686/', topic: false });
+    expect(nodePage({ k: 'e', id: 'Q1' }, 'es')).toBeUndefined();
+  });
+});
+
+describe('one screen (the network, 29 Dec 2026)', () => {
+  const of = (q: string) => decodeExplorerState(new URLSearchParams(q));
+  it('opens on the last week, and a link to a name on all there is of it, as before', () => {
+    expect(of('').span).toBe('7d');
+    expect(of('node=e:Q30').span).toBe('all');
+    expect(of('node=e:Q30&span=7d').span).toBe('7d');
+    expect(encodeExplorerState({ ...of('node=e:Q30'), span: '7d' }).get('span')).toBe('7d');
+    expect(encodeExplorerState(of('node=e:Q30')).has('span')).toBe(false);
+    expect(encodeExplorerState({ ...of(''), span: 'all' }).get('span')).toBe('all');
+  });
+  it('a tie between two names is a place to go, and needs both', () => {
+    const tie = of('with=e:Q30&and=e:Q96');
+    expect(tie.and).toEqual({ k: 'e', id: 'Q96' });
+    expect(encodeExplorerState(tie).get('and')).toBe('e:Q96');
+    expect(isNavigation(of('with=e:Q30'), tie)).toBe(true);
+    expect(of('and=e:Q96').and).toBeUndefined();
   });
 });

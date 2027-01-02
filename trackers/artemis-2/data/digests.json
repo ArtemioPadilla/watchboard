@@ -1,5 +1,38 @@
 [
   {
+    "date": "2026-12-28",
+    "title": "Artemis II Mission Tracker Update — Dec 28, 2026",
+    "summary": "NASA began rolling the Artemis III rocket to Launch Pad 39B for a Jan 6 fueling test. A Starship docking unit passed a fit check with Orion's adapter, NASA reported on Dec 23. A stopgap law signed on Dec 12 funds NASA through March 19, 2027.",
+    "sectionsUpdated": [
+      "events",
+      "kpis",
+      "claims",
+      "map-points",
+      "meta",
+      "upcoming"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-28T14:16:58Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
+    "date": "2026-12-23",
+    "title": "Artemis II Mission Tracker Update — Wed Dec 23, 2026",
+    "summary": "NASA reported on Dec 23 that engineers at Marshall Space Flight Center confirmed that the adapter on a SpaceX docking unit for the Starship test lander fits Orion's docking adapter.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-28T14:41:22.480Z",
+      "pipeline": "ensure-digests"
+    }
+  },
+  {
     "date": "2026-12-22",
     "title": "Artemis II Mission Tracker Update — Dec 22, 2026",
     "summary": "Kazakhstan signed the Artemis Accords on Dec 13 in Miami Beach, becoming the 79th signatory; NASA says 20 countries joined in 2026, a record. Artemis III remains targeted for no earlier than June 2027 as a low-Earth-orbit docking test.",
@@ -26,6 +59,20 @@
     "provenance": {
       "method": "heuristic",
       "generatedAt": "2026-12-22T14:40:45.315Z",
+      "pipeline": "ensure-digests"
+    }
+  },
+  {
+    "date": "2026-12-12",
+    "title": "Artemis II Mission Tracker Update — Sat Dec 12, 2026",
+    "summary": "A continuing resolution signed on Dec 12 funds NASA at fiscal 2026 levels through March 19, 2027.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-28T14:41:22.480Z",
       "pipeline": "ensure-digests"
     }
   },
@@ -501,41 +548,6 @@
     "date": "2026-05-26",
     "title": "Artemis II Mission Tracker Update — Tue May 26, 2026",
     "summary": "NASA held its Moon Base strategy news conference on May 26, 2026 at 2 PM EDT at NASA Headquarters in Washington, D.C.",
-    "sectionsUpdated": [
-      "events"
-    ]
-  },
-  {
-    "date": "2026-05-25",
-    "title": "Artemis II Mission Tracker Update — Mon May 25, 2026",
-    "summary": "IFT-13 (Ship 40 + Booster 20, Starship V3) has an FCC window opening May 29 but a modified suborbital profile is expected after IFT-12's Booster 19 boostback failure; the FAA mishap assessment must clear before SpaceX receives a flight license, pushing the earliest IFT-13 to Q3 2026. This slips the orbital propellant transfer demo — a NASA Artemis HLS prerequisite — from June 2026 to Q3-Q4 minimum. NASA made two leadership changes: Matt Anderson sworn in as 16th Deputy Administrator (May 21) and an agencywide realignment to accelerate mission delivery announced (May 22); a Moon Base strategy briefing is scheduled for May 26 at 2 PM EDT. The Artemis II crew are on Day 45 post-splashdown at JSC; Artemis III spacer fabrication continues at Marshall. Events, KPIs, claims, map points, and meta updated.",
-    "sectionsUpdated": [
-      "events",
-      "kpis",
-      "claims",
-      "mapPoints",
-      "meta"
-    ],
-    "source": "daily"
-  },
-  {
-    "date": "2026-05-24",
-    "title": "Artemis II Mission Tracker Update — Sun May 24, 2026",
-    "summary": "IFT-12 (Starship V3 debut, May 22) delivered a split result: Ship 39 successfully reached a suborbital trajectory, deployed 22 Starlink V3 simulators, and splashed down nominally in the Indian Ocean — with the V3 heat shield confirmed to have performed well. Booster 19 was lost after a boostback burn anomaly caused an uncontrolled spin and Gulf of Mexico crash; the FAA has launched a mishap assessment targeting June 2026 and SpaceX must receive sign-off before IFT-13. NASA confirmed on May 24 that Artemis III will fly with an inert structural spacer in place of the ICPS upper stage, preserving the sole remaining ICPS for Artemis IV (first crewed lunar landing, ~2028); Marshall Space Flight Center has begun fabricating the spacer. The Artemis II crew are on Day 44 post-splashdown at JSC. Events, KPIs, claims, political, and map points updated.",
-    "sectionsUpdated": [
-      "events",
-      "kpis",
-      "claims",
-      "political",
-      "mapPoints",
-      "meta"
-    ],
-    "source": "daily"
-  },
-  {
-    "date": "2026-05-23",
-    "title": "Artemis II Mission Tracker Update — Sat May 23, 2026",
-    "summary": "SpaceX completed its post-flight assessment of Starship Integrated Flight Test 12 (IFT-12), which launched May 22, 2026 at 22:30 UTC from Orbital Launch Pad 2 (OLP-2) at Starbase.",
     "sectionsUpdated": [
       "events"
     ]

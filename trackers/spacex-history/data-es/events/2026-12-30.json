@@ -1,0 +1,83 @@
+[
+  {
+    "id": "spacex-used-claude-to-train-grok-nyt-dec-30",
+    "year": "Dec 30, 2026",
+    "title": "Musk dice que se restableció el acceso de SpaceX a Anthropic tras una disputa por Claude",
+    "type": "science.technology",
+    "detail": "Elon Musk dijo que SpaceX y Anthropic, creadora de la IA Claude, habían resuelto sus diferencias y que se restableció el acceso, informa Bloomberg. Musk desmintió un reporte de The New York Times según el cual Anthropic le cortó el acceso a SpaceX, y afirmó que él mismo suspendió el acceso por una disputa sobre datos. El Times reportó que ingenieros de SpaceX usaron Claude durante más de un año y alimentaron con sus respuestas a Grok, el modelo propio de SpaceX. Algunos usaron cuentas personales o servicios de terceros después de que Anthropic los bloqueó. Anthropic no permite que competidores entrenen modelos rivales con Claude. Según el Times, SpaceX cerró los proyectos y cortó el acceso a los empleados en noviembre tras las quejas de Anthropic. El personal de Tesla también perdió el acceso y lo recuperó días después.",
+    "whyItMatters": "Anthropic también es cliente: en mayo acordó rentar toda la capacidad de cómputo del centro de datos Colossus 1 de SpaceX.",
+    "sources": [
+      {
+        "name": "Reuters",
+        "tier": 2,
+        "url": "https://www.reuters.com/business/media-telecom/spacex-covertly-used-anthropic-ai-train-grok-new-york-times-reports-2026-12-30/",
+        "pole": "western"
+      },
+      {
+        "name": "Decrypt",
+        "tier": 3,
+        "url": "https://decrypt.co/385814/spacex-stock-sinks-musk-engineers-secretly-using-claude-train-grok",
+        "pole": "western"
+      },
+      {
+        "name": "Bloomberg Law",
+        "tier": 3,
+        "url": "https://news.bloomberglaw.com/artificial-intelligence/spacex-tesla-lose-anthropic-ai-access-over-misuse-nyt-says-1",
+        "pole": "western",
+        "publishedAt": "2026-12-30T20:49:05Z"
+      },
+      {
+        "name": "Anadolu Agency",
+        "tier": 2,
+        "url": "https://www.aa.com.tr/en/world/musk-disputes-report-on-spacexs-covert-use-of-claude-to-train-grok/4176331",
+        "pole": "middle_eastern"
+      }
+    ],
+    "media": [],
+    "eventConfidence": "official_claim",
+    "confidence": "medium",
+    "confidenceReason": "The account of SpaceX's use of Claude rests on The New York Times, whose article was not opened. Bloomberg Law was read only as a paywalled excerpt, with its restored-access headline. The restored access and the self-imposed suspension are Musk's claims, as quoted by Anadolu. No statement from Anthropic was found.",
+    "lastUpdated": "2026-12-31T14:11:35Z"
+  },
+  {
+    "id": "kremlin-warned-musk-starlink-satellites-targets",
+    "year": "Dec 30, 2026",
+    "title": "El Kremlin advirtió a Musk que los satélites Starlink podrían convertirse en objetivos, según el WSJ",
+    "type": "conflict.mobilize",
+    "detail": "Funcionarios del Kremlin hicieron la advertencia a fines del verano, en caso de que Ucrania siguiera usando Starlink para atacar a las fuerzas rusas, dijeron dos exfuncionarios rusos a The Wall Street Journal. El vocero del Kremlin, Dmitri Peskov, negó que Rusia haya presionado a Musk: “Nunca hubo ningún intento por parte de Rusia”. El reporte, retransmitido el 30 de diciembre, sigue al reconocimiento de SpaceX de que redujo la velocidad de Starlink cerca de las líneas del frente este otoño, argumentando que Kiev incumplió los términos de un contrato bajo el cual Washington suministra Starlink de grado militar.",
+    "whyItMatters": "La advertencia reportada es anterior a la ralentización de Starlink en Ucrania por SpaceX en octubre, una decisión que los demócratas del Congreso han prometido investigar.",
+    "sources": [
+      {
+        "name": "Meduza",
+        "tier": 2,
+        "url": "https://meduza.io/en/news/2026/12/30/kremlin-warned-elon-musk-that-russia-could-target-starlink-satellites-over-ukrainian-strikes-wsj-reports",
+        "pole": "western",
+        "publishedAt": "2026-12-30T08:42:47Z"
+      },
+      {
+        "name": "Semafor",
+        "tier": 3,
+        "url": "https://semafor.com/article/12/30/2026/russia-threatened-starlink-satellites-wsj-reports",
+        "pole": "western",
+        "publishedAt": "2026-12-30T22:21:05Z"
+      }
+    ],
+    "media": [
+      {
+        "type": "image",
+        "url": "https://semafor.com/article/12/30/2026/russia-threatened-starlink-satellites-wsj-reports",
+        "thumbnail": "https://img.semafor.com/5f52b707d09804263c12ce5869e7db8623c5687a-3810x2648.jpg?w=740&q=75&auto=format&h=514",
+        "caption": "A Ukrainian soldier uses Starlink",
+        "source": "Semafor",
+        "width": 740,
+        "height": 514,
+        "format": "webp",
+        "bytes": 109558
+      }
+    ],
+    "eventConfidence": "unverified",
+    "confidence": "medium",
+    "confidenceReason": "Rests on two unnamed former Russian officials cited by The Wall Street Journal, whose article was not opened; the Kremlin denies pressuring Musk.",
+    "lastUpdated": "2026-12-31T14:11:35Z"
+  }
+]

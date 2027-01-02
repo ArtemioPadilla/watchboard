@@ -22,6 +22,12 @@ export function wayBack(page: Locale, from: string | null, chosen: string | null
   return mine && mine !== DEFAULT_LOCALE && mine !== page ? mine : null;
 }
 
+/** A page of the site in `mine`: `/iran-conflict/` → `/es/iran-conflict/`. */
+export function backTo(mine: Locale, href: string, basePath: string): string {
+  const base = basePath.replace(/\/?$/, '/');
+  return `${base}${mine}/${href.slice(base.length)}`;
+}
+
 const read = (win: Window, store: 'localStorage' | 'sessionStorage', key: string): string | null => {
   try { return win[store].getItem(key); } catch { return null; }
 };
@@ -36,6 +42,9 @@ export function installLanguageMemory(doc: Document, win: Window): void {
   }
   const mine = wayBack(page, read(win, 'sessionStorage', FROM_KEY), read(win, 'localStorage', CHOSEN_KEY));
   if (!mine) return;
+  // The 3D globe has no menu, and its one way out left a reader of /es/ on the English page.
+  const out = doc.querySelector('a.globe-back-link');
+  if (out) out.setAttribute('href', backTo(mine, out.getAttribute('href') ?? '/', import.meta.env?.BASE_URL ?? '/'));
   const link = doc.querySelector<HTMLAnchorElement>(`a.lang-switch-item[hreflang="${mine}"]`);
   if (!link) return;
   link.hidden = false;

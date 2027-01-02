@@ -1,0 +1,38 @@
+{
+  "timestamp": "2026-12-29T20:27:49Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "india"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 0,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://www.aljazeera.com/news/2026/12/29/india-says-bangladeshs-ousted-pm-hasina-wants-to-return-voluntarily?traffic_source=rss",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQZW5NSlJ2NGVOekJVSHcwdGxlUHU0MjY3N3NzSjNXdkkxRTRJX0xzZlcxc0FxdDZrbHRnTk5CemVNdXc2NTRqZWRxaF92UWJ5VzU0Q1QyMTFiYWJlaDdPUHFxRHVNc0hqdllfbG1TbUR6MmRQRXN0Ylg0V0RTOE1DM2lObzFINVI3aGwtNDBGY2x2SVR4X2E3ZlBEaW5wSTJYdHhOYXZXMmpWZDVKMjdfQlBSdEZidmdBRDZiZw?oc=5",
+      "kind": "aggregator",
+      "ok": true
+    }
+  ]
+}

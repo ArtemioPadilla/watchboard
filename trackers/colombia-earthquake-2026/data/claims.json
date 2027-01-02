@@ -1,17 +1,30 @@
 [
   {
     "id": "death-toll-accuracy",
-    "question": "Is the official death toll of 329 an accurate reflection of the true impact?",
+    "question": "Does the official death toll reflect the true impact of the earthquake?",
     "sideA": {
       "label": "Government / UNGRD",
-      "text": "329 confirmed deaths, holding steady across the Aug 21 presidential balance and UNGRD's Aug 23, 18:30 balance, with missing narrowed to 234 as identification work concludes."
+      "text": "UNGRD counted 334 dead and 102 missing as of Oct 27."
     },
     "sideB": {
       "label": "Local officials & regional press",
-      "text": "Early regional tallies from Cali and Pereira alone at times exceeded national figures reported in Bogotá, and missing-person estimates ran as high as 420 before narrowing — the missing count has since fluctuated (234 on Aug 23, back up to 240 on Aug 25), and critics argue the true toll may still be undercounted."
+      "text": "Early regional tallies from Cali and Pereira alone at times exceeded national figures reported in Bogotá, and a December report gave 358 dead nationwide."
     },
-    "resolution": "Largely resolved. The death toll has held flat at 331 since Aug 25 through UNGRD's Sept 3, 06:30 balance — over a week without change. Missing cases have narrowed further: Medicina Legal's Aug 29 forensic reconciliation put active cases at 152 (adopted by the presidency Aug 30), and UNGRD's own Sept 3 balance now reports 122, its lowest figure to date.",
-    "lastUpdated": "2026-09-06T16:57:41.000Z"
+    "resolution": "As of Dec 28, the latest UNGRD toll found is 334 dead, dated Oct 27. A four-month account published in December gave 358, and no official balance with that figure has been found.",
+    "status": "contested",
+    "sources": [
+      {
+        "name": "Infobae",
+        "url": "https://www.infobae.com/colombia/2026/12/27/corte-constitucional-puso-freno-parcial-a-la-emergencia-declarada-por-abelardo-de-la-espriella-tras-terremoto-del-10-de-agosto-anulo-varios-decretos/",
+        "tier": 2
+      },
+      {
+        "name": "Finance Colombia",
+        "url": "https://www.financecolombia.com/cali-asks-other-governments-to-send-builders-for-its-10-trillion-cop-reconstruction/",
+        "tier": 3
+      }
+    ],
+    "lastUpdated": "2026-12-28"
   },
   {
     "id": "international-aid-rejection",
@@ -67,8 +80,21 @@
       "label": "Civil society watchdogs",
       "text": "Colombia's history of disaster-relief corruption scandals (including prior UNGRD contracting scandals) means oversight mechanisms for the new Fondo Milagro need independent auditing, not just presidential assurances."
     },
-    "resolution": "Unresolved. No corruption cases have been confirmed as of Aug 20; the Fondo Milagro's audit framework is still being established.",
-    "lastUpdated": "2026-08-20T12:00:00Z"
+    "resolution": "On Dec 24 the Inspector General's office asked the Fondo Milagro to weigh suspending new assignments to a demolition adviser, and the fund ordered a review. It says no money has been paid.",
+    "status": "contested",
+    "sources": [
+      {
+        "name": "El Tiempo",
+        "url": "https://www.eltiempo.com/politica/gobierno/tras-alerta-preventiva-de-la-procuraduria-gerente-del-fondo-milagro-ordena-revision-de-contrato-de-asesoria-para-demoliciones-y-activa-auditoria-3611816",
+        "tier": 2
+      },
+      {
+        "name": "El Colombiano",
+        "url": "https://www.elcolombiano.com/colombia/procuraduria-fondo-milagro-frenar-contrato-demoliciones-gerente-responde-JG45255268",
+        "tier": 3
+      }
+    ],
+    "lastUpdated": "2026-12-28"
   },
   {
     "id": "depth-estimate-discrepancy",

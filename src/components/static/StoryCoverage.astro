@@ -14,11 +14,13 @@ import { DIMENSION_LABEL } from '../../lib/coverage/perspectives';
 import { coverageCopy } from '../../lib/coverage/copy';
 
 interface Props {
+  /** Outlets that told it, the cited ones that are not in this list included: the number the page and the edition say. */
+  total?: number;
   view: StoryView;
   locale?: 'en' | 'es';
   methodologyHref: string;
 }
-const { view, locale = 'en', methodologyHref } = Astro.props;
+const { view, total = 0, locale = 'en', methodologyHref } = Astro.props;
 const c = coverageCopy(locale);
 const fmt = (iso: string | null) => {
   if (!iso) return '';
@@ -47,7 +49,7 @@ const bylineLang = (l: string | null) => (l && l !== locale ? l : undefined);
   <header class="sc-head">
     <h2 class="sc-title" id="coverage-heading">{c.title}</h2>
     <p class="sc-meta">
-      <span>{c.outlets(view.outletCount)}</span>
+      <span>{c.outlets(Math.max(view.outletCount, total))}</span>
       {view.firstSeen && <span>· {c.firstSeen} <time datetime={view.firstSeen}>{fmt(view.firstSeen)}</time></span>}
       {view.updatedAt && <span>· {c.updated} <time datetime={view.updatedAt} data-reltime>{fmt(view.updatedAt)}</time></span>}
     </p>
@@ -67,7 +69,8 @@ const bylineLang = (l: string | null) => (l && l !== locale ? l : undefined);
       <ul class="sc-bullets">
         {view.summary.current.map((b) => (
           <li id={b.id}>
-            <span>{b.text}</span>
+            {/* Written in English from the outlets' own words. */}
+            <span class:list={{ 'en-mark': locale === 'es' }} lang={locale === 'es' ? 'en' : undefined}>{b.text}</span>
             <span class="sc-bullet-src">
               {b.sources.map((u, n) => <a href={u} target="_blank" rel="noopener noreferrer">{c.sourceN(n + 1)}</a>)}
               <time datetime={b.addedAt}>{fmt(b.addedAt)}</time>
@@ -82,7 +85,7 @@ const bylineLang = (l: string | null) => (l && l !== locale ? l : undefined);
             {view.summary.history.map((b) => (
               <li class={b.supersededBy ? 'sc-superseded' : ''}>
                 <time datetime={b.addedAt}>{fmt(b.addedAt)}</time>
-                {b.supersededBy ? <del>{b.text}</del> : <span>{b.text}</span>}
+                {b.supersededBy ? <del lang={locale === 'es' ? 'en' : undefined}>{b.text}</del> : <span lang={locale === 'es' ? 'en' : undefined}>{b.text}</span>}
                 {b.supersededBy && <a class="sc-corrected" href={`#${b.supersededBy}`}>{c.correctedBy}</a>}
               </li>
             ))}

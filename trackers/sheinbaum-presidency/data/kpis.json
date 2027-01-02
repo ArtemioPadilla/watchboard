@@ -10,20 +10,22 @@
     "deltaDetail": {"value": 4, "direction": "up", "period": "30d"},
     "deltaNote": "Peaked at 85% in Feb 2025 and dipped below 50% for the first time in early July 2026. Pollsters differ: in August three of them ranged from 55.5% to 73.0%.",
     "trend": "up",
-    "lastUpdated": "2026-12-25",
+    "lastUpdated": "2027-01-01",
     "sourceUrl": "https://www.bloomberglinea.com/latinoamerica/mexico/sheinbaum-alcanza-su-mayor-aprobacion-tras-alza-del-salario-minimo/"
   },
   {
     "id": "homicide-rate",
     "label": "Homicide Rate (per 100k)",
-    "value": "17.5",
+    "value": "22.6",
     "color": "amber",
-    "source": "SNSP / INEGI; García Harfuch security balance, H1 2026 report; Sheinbaum Second Government Report, September 1, 2026",
+    "source": "INEGI final 2025 death-registry count (Publimetro, Nov 10, 2026)",
     "contested": true,
-    "contestNote": "Official figure. Critics say disappearances are still rising, and independent analysts warn that some homicides may be reclassified. PAN and PRI dispute the government's account of security.",
-    "delta": "-51% in daily average homicides since Sept 2024 (~44 fewer deaths/day), per Sept 1 Second Government Report",
+    "contestNote": "INEGI counts deaths registered in 2025. The government's preliminary SESNSP rate, based on investigation files, was 12.9 for 2026 as of September. Critics say disappearances are rising, and analysts warn some homicides may be reclassified.",
+    "delta": "-3.2 per 100k in 2025 vs. 2024 (INEGI final counts)",
+    "deltaDetail": {"value": -3.2, "direction": "down", "period": "since 2024"},
     "trend": "down",
-    "lastUpdated": "2026-09-01T16:00:00Z"
+    "lastUpdated": "2027-01-01",
+    "sourceUrl": "https://www.publimetro.com.mx/nacional/2026/11/10/homicidios-sinaloa-2025-inegi-aumento/"
   },
   {
     "id": "total-homicides-2025",
@@ -48,7 +50,7 @@
     "contested": true,
     "delta": "Q3 2026; +3.3% on a year earlier, +1.4% in the second quarter",
     "trend": "up",
-    "lastUpdated": "2026-12-25",
+    "lastUpdated": "2027-01-01",
     "sourceUrl": "https://expansion.mx/economia/2026/11/23/pib-de-mexico-crece-0-9-tercer-trimestre-pierde-ritmo-inegi"
   },
   {
@@ -93,18 +95,14 @@
   {
     "id": "peso-usd-rate",
     "label": "Peso / USD Exchange Rate",
-    "value": "19.94 MXN",
+    "value": "20.03 MXN",
     "color": "amber",
-    "source": "ECB reference rate USD/MXN (Frankfurter), Dec 24, 2026",
+    "source": "ECB reference rate USD/MXN (Frankfurter), Dec 31, 2026",
     "contested": false,
     "trend": "up",
-    "lastUpdated": "2026-12-25",
-    "deltaDetail": {
-      "value": 0.27,
-      "direction": "up",
-      "period": "vs Nov 26, 2026"
-    },
-    "sourceUrl": "https://api.frankfurter.dev/v1/2026-11-15..2026-12-25?base=USD&symbols=MXN"
+    "lastUpdated": "2027-01-01",
+    "deltaDetail": {"value":0.38,"direction":"up","period":"vs Dec 3, 2026"},
+    "sourceUrl": "https://api.frankfurter.dev/v1/2026-11-22..2027-01-01?base=USD&symbols=MXN"
   },
   {
     "id": "budget-deficit-2024",
@@ -146,29 +144,33 @@
     "contested": true,
     "contestNote": "Down 8.9% from the end of 2025, according to the company. The government has spent $137B of public funds on Pemex since 2019.",
     "trend": "down",
-    "lastUpdated": "2026-12-25"
+    "lastUpdated": "2026-12-29"
   },
   {
     "id": "fentanyl-seizure-decline",
     "label": "US Fentanyl Seizures Decline",
-    "value": "-53%",
+    "value": "-66%",
     "color": "green",
-    "source": "DEA / CBP, Jan–Jun 2025 vs. 2024",
+    "source": "Mexico SRE and FGR release on bilateral security group (Dec 7, 2026)",
     "contested": true,
-    "contestNote": "Experts debate cause: enforcement success vs. demand shift; cartels maintaining production capacity",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "contestNote": "More than 66%, comparing October 2026 with October 2024 at the U.S. southern border. Nationwide CBP fiscal-year totals fell less, from 12,000 pounds in FY2025 to 11,200 in FY2026. Experts debate whether enforcement or demand explains the drop.",
+    "lastUpdated": "2026-12-31",
+    "sourceUrl": "https://www.gob.mx/sre/prensa/mexico-and-the-united-states-hold-second-session-of-the-bilateral-security-implementation-group"
   },
   {
     "id": "minimum-wage-monthly",
-    "label": "Monthly Minimum Wage (2026)",
-    "value": "9,582 MXN",
+    "label": "Monthly Minimum Wage (2027)",
+    "value": "10,588.65 MXN",
     "color": "green",
-    "source": "CONASAMI / Sheinbaum Second Government Report, May 31, 2026",
+    "source": "Conasami rate in force from Jan 1, 2027 (Informador, Dec 21, 2026)",
     "contested": false,
-    "delta": "12 consecutive months of increases above inflation; real purchasing power gain of +56.7% since 2021 (highest OECD rate in that period)",
-    "deltaNote": "Minimum wage has more than doubled in real terms since 2018; 2026 rate is 9,582 pesos/month (≈$550 USD at 17.33 MXN/USD). Sheinbaum cited at Second Government Report May 31.",
+    "delta": "+1,006.65 MXN (10.5%) from Jan 1, 2027",
+    "deltaDetail": {"value": 1006.65, "direction": "up", "period": "since 2026"},
+    "deltaNote": "General zone rate of 348.12 pesos a day, up from 315.04 in 2026. The Northern Border Free Zone rate is 462.91 pesos a day.",
     "trend": "up",
-    "lastUpdated": "2026-12-25"
+    "lastUpdated": "2027-01-01",
+    "static": true,
+    "sourceUrl": "https://www.informador.mx/economia/salario-minimo-esta-es-la-fecha-exacta-de-2027-en-que-sube-por-ley-un-105-20261221-0140.html"
   },
   {
     "id": "international-tourist-arrivals-h1-2026",

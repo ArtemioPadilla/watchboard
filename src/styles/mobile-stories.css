@@ -158,7 +158,18 @@
   }
   .story-actions .wb-pill { min-height: 40px; }
   .story-actions .wb-pill--icon { width: 40px; }
-  .story-open-link { flex: 1; justify-content: center; margin-left: 4px; }
+  /* Two lines before its words leave the button. */
+  .story-actions .story-open-link { flex: 1; min-width: min-content; justify-content: center; margin-left: 4px; padding-inline: 10px; line-height: 1.15; text-align: center; white-space: normal; }
   /* How long this story stays (STORY_MS). */
   .story-progress { position: absolute; inset: -1px 0 auto; height: 2px; background: var(--text-secondary); transform-origin: left; animation: time-passes 10s linear; }
+}
+
+/* A low phone, or one with large type: what happened goes before its picture, which filled the card. */
+@media (max-width: 767px) and (max-height: 700px) {
+  .story-carousel .story-card { display: flex; flex-direction: column; }
+  .story-carousel .story-card > * { flex: none; }
+  .story-carousel .story-image { order: 1; margin-top: 12px; }
+  .story-carousel .story-kpis { order: 2; }
+  .story-carousel .story-actions { order: 3; margin-top: auto; }
+  .story-carousel .story-content { padding-top: 0; }
 }

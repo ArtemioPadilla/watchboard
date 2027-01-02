@@ -99,13 +99,18 @@ test.describe('Panel focus management', () => {
     await expect.poll(() => country.evaluate(el => el === document.activeElement)).toBe(true);
   });
 
-  test('dossier from the keyboard on a tracker map: Enter on the focused map', async ({ page }) => {
+  test('dossier from the keyboard on a tracker map: Shift+Enter on the focused map, which has a name', async ({ page }) => {
     await page.goto('./iran-conflict/?lat=33.3&lon=44.4&zoom=6');
     const map = page.locator('.leaflet-container:visible').first();
     await expect(map).toBeVisible({ timeout: 60_000 });
-    await expect(map).toHaveAttribute('aria-keyshortcuts', 'Enter', { timeout: 30_000 });
+    await expect(map).toHaveAttribute('aria-keyshortcuts', 'Shift+Enter', { timeout: 30_000 });
+    await expect(map).toHaveRole('region');
+    await expect(map).toHaveAttribute('aria-label', /^Map: \d+ marks/);
     await map.focus();
+    // Enter alone, pressed to find out what this is, opens nothing.
     await page.keyboard.press('Enter');
+    await expect(page.getByTestId('dossier-panel')).toHaveCount(0);
+    await page.keyboard.press('Shift+Enter');
 
     const panel = page.getByTestId('dossier-panel');
     await expect(panel).toBeVisible({ timeout: 20_000 });

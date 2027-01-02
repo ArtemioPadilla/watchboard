@@ -18,7 +18,8 @@
  * scan never stops because of the decision model.
  *
  * Env: DECIDER_URL, DECIDER_MODEL, DECIDER_REVISION (from the decider-serve
- * action), DECIDER_SERVE_OUTCOME (that step's outcome), DECIDER_PREFILTER_BUDGET_S
+ * action), DECIDER_SERVE_OUTCOME (that step's outcome), DECIDER_SLOW ('true' when
+ * it found the runner too slow: nobody is asked), DECIDER_PREFILTER_BUDGET_S
  * (default 360: the most this step may spend asking once the model is up).
  * Outputs (GITHUB_OUTPUT): mode, remaining, dropped, would_drop, recorded.
  */
@@ -92,6 +93,7 @@ function processEnv(): Record<string, string | undefined> {
     DECIDER_MODEL: process.env.DECIDER_MODEL,
     DECIDER_REVISION: process.env.DECIDER_REVISION,
     DECIDER_SERVE_OUTCOME: process.env.DECIDER_SERVE_OUTCOME,
+    DECIDER_SLOW: process.env.DECIDER_SLOW,
     DECIDER_PREFILTER_BUDGET_S: process.env.DECIDER_PREFILTER_BUDGET_S,
   };
 }
@@ -125,8 +127,10 @@ export async function runPrefilter(opts: PrefilterOptions): Promise<PrefilterRes
       summary: ['## Decision-model prefilter', '', `Fallback: ${why}. All ${total} candidates go to the Claude triage. ${describeGate(gate)}.`],
     };
   };
-  if ((outcome && outcome !== 'success') || !url) {
-    // Served nothing without failing: cpu-fit.sh stood down on a CPU without bf16.
+  if ((outcome && outcome !== 'success') || !url || env.DECIDER_SLOW === 'true') {
+    // Green but no use: cpu-fit.sh stood down on a CPU without bf16 (no URL), or
+    // the server is up and its speed probe was slow. Asking it would only spend
+    // the budget on timeouts.
     const why = outcome === 'success' ? "this runner's CPU cannot serve it in time" : `serve step: ${outcome || 'no URL'}`;
     return fallback(`the model server is not available (${why})`);
   }

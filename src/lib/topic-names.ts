@@ -5,7 +5,7 @@
  * files are made by topic-names-node.ts. Pure.
  */
 import type { Locale } from '../i18n/translations';
-import { CALLED, meant, rank, words, type Doc } from './match';
+import { CALLED, meant, rank, said, WHOLE, words, type Doc } from './match';
 
 export interface TopicNames extends Doc {
   slug: string;
@@ -43,6 +43,32 @@ export function cards(query: string, topics: readonly TopicNames[], entities: re
     .map(({ item: { t, e } }) => t
       ? { kind: 'topic', id: t.slug, name: topicLabel(t, locale), href: topicHref(t.slug, locale, base), ...(t.icon ? { icon: t.icon } : {}) }
       : { kind: e!.kind, id: e!.id, name: (locale === 'es' && e!.es) || e!.names[0], href: `${base}${locale === 'es' ? 'es/' : ''}entity/${e!.id}/` });
+}
+
+/** A word in the names of more topics than this ("guerra") says of none that it is the one. */
+const SHARED_WORD = 5;
+
+/**
+ * The topics and places a query names in a word of it: "ICE Chicago" is ICE
+ * and Chicago, "muertos en Gaza" the war in Gaza. No page is called so, and
+ * the first ten answers were wheat, batteries ("ICE vehicles") and the
+ * weather. `rest`: what is left of the query without that word, to look for
+ * inside the topic.
+ */
+export function namedIn(query: string, topics: readonly TopicNames[], entities: readonly EntityNames[], locale: Locale, base: string): (Card & { rest: string })[] {
+  const own = said(query);
+  if (own.length < 2) return [];
+  const found = own.flatMap((word): (Card & { rest: string; score: number })[] => {
+    const left = own.filter((w) => w !== word).join(' ');
+    const about = rank(topics, word, (t) => t).filter((x) => x.score >= CALLED);
+    if (about.length && (about.length <= SHARED_WORD || about[0].score === WHOLE)) {
+      const { item: t, score } = about[0];
+      return [{ kind: 'topic', id: t.slug, name: topicLabel(t, locale), href: topicHref(t.slug, locale, base), ...(t.icon ? { icon: t.icon } : {}), rest: left, score }];
+    }
+    const place = rank(entities, word, (e) => e)[0];
+    return place?.score === WHOLE ? [{ kind: place.item.kind, id: place.item.id, name: (locale === 'es' && place.item.es) || place.item.names[0], href: `${base}${locale === 'es' ? 'es/' : ''}entity/${place.item.id}/`, rest: left, score: 0 }] : [];
+  });
+  return found.sort((a, b) => b.score - a.score).filter((c, i) => found.findIndex((x) => x.id === c.id) === found.indexOf(c) && i < MAX_CARDS).map(({ score: _score, ...c }) => c);
 }
 
 /** Every word of the names, as written, for "did you mean". */

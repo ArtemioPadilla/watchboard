@@ -92,23 +92,6 @@ html[data-motion='still'] .sel-card { animation: none; }
   flex: none;
 }
 
-.sel-card-close {
-  min-width: 28px;
-  min-height: 28px;
-  border: 0;
-  border-radius: 50%;
-  background: transparent;
-  color: var(--text-secondary);
-  font-size: var(--size-title);
-  line-height: 1;
-  cursor: pointer;
-}
-.sel-card-close:hover,
-.sel-card-close:focus-visible {
-  color: var(--text-primary);
-  background: var(--fill-hover);
-}
-
 .sel-card-title {
   font: 600 var(--size-title)/1.25 var(--font-title);
   margin: 0 0 0.4rem;
@@ -163,7 +146,7 @@ html[data-motion='still'] .sel-card { animation: none; }
 }
 .sel-card-list button {
   width: 100%;
-  min-height: 30px;
+  min-height: 44px;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -179,6 +162,15 @@ html[data-motion='still'] .sel-card { animation: none; }
 .sel-card-list button:hover,
 .sel-card-list button:focus-visible { background: var(--bg-card-hover); border-color: var(--border); }
 .sel-card-list-label { flex: 1; min-width: 0; line-height: 1.35; }
+.sel-card-list-label small {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  font-size: var(--size-note);
+  color: var(--text-secondary);
+}
 .sel-card-part-h {
   margin: 0 0 0.2rem;
   font-size: var(--size-note);
@@ -265,8 +257,10 @@ a.sel-card-also-title:focus-visible { text-decoration: underline; }
   /* A list shows its rows: at 46 % the third was cut and nothing said so. */
   .sel-card--pile:not(.sel-card--sheet) { max-height: 64%; }
   .sel-card--2d { bottom: 8px; }
+  /* The list's button was over the card's ×. */
+  .map-container.has-selection .map-events-toggle { visibility: hidden; }
   .sel-card--3d { position: fixed; bottom: 8px; max-height: 62vh; }
-  .sel-card-actions .wb-pill { min-height: 28px; padding-inline: 0.6rem; font-size: var(--size-note); }
+  .sel-card-actions .wb-pill { padding-inline: 0.6rem; font-size: var(--size-note); }
 }
 
 /* While something is selected, the other permanent labels step back so the

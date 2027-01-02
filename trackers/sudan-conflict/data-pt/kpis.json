@@ -2,91 +2,119 @@
   {
     "id": "total-deaths",
     "label": "Mortes estimadas",
-    "value": "150,000+",
+    "value": "200,000+",
     "color": "red",
-    "source": "US Special Envoy / UN estimates",
+    "source": "Al Jazeera, aid workers' estimate (Dec 20, 2026)",
+    "sourceUrl": "https://www.aljazeera.com/news/2026/12/20/drone-attack-in-sudan-kills-13-civilians-rights-group-says",
     "contested": true,
-    "contestNote": "As estimativas variam de 27.000 (contagem direta da ONU) a 400.000 (estimativa do enviado dos EUA); 90% das mortes em Cartum não são registradas. Um relatório da Missão de Apuração de Fatos do Conselho de Direitos Humanos da ONU (3 de set. de 2026) documentou separadamente pelo menos 59.000 mortes no conflito como piso corroborado, além de evidências de redes transnacionais que alimentam a guerra.",
+    "contestNote": "Estimativa de trabalhadores humanitários sobre os mortos desde abril de 2023; não há uma contagem consensual. Algumas estimativas chegam a 400.000, enquanto o serviço de notícias da ONU escreveu em julho de 2026 sobre pelo menos 59.000.",
     "trend": "up",
-    "lastUpdated": "2026-09-03T00:00:00.000Z"
+    "lastUpdated": "2026-12-30"
   },
   {
     "id": "displaced-total",
-    "label": "Pessoas deslocadas",
-    "value": "14 million+",
+    "label": "Deslocados dentro do Sudão",
+    "value": "8.68 million",
     "color": "red",
-    "source": "UN News / UNHCR / OCHA Apr 2026",
+    "source": "IOM Displacement Tracking Matrix, Dec 21, 2026 (The Rio Times)",
     "contested": false,
-    "contestNote": "9 milhões de deslocados internos no Sudão + 4,4 milhões de refugiados em países vizinhos (Chade, Egito, Sudão do Sul, Etiópia); a maior crise de deslocamento do mundo. Só no Nilo Azul: mais de 73.000 deslocados para Ed Damazin desde o Eid; mais de 4.000 fugiram para a Etiópia em março da ofensiva RSF-SPLM-N no Nilo Azul.",
-    "trend": "up",
-    "lastUpdated": "2026-04-12T14:25:47.312Z",
-    "sourceUrl": "https://news.un.org/en/story/2026/04/1167281"
+    "lastUpdated": "2026-12-30",
+    "sourceUrl": "https://www.riotimesonline.com/sudan-displaced-8-7-million-iom-snapshot-december-2026/",
+    "delta": "5.51 million more have gone back home",
+    "deltaNote": "Contagem feita entre 28 de outubro e 26 de novembro de 2026. Os 14 milhões frequentemente citados incluem refugiados e pessoas que já retornaram."
+  },
+  {
+    "id": "returnees-total",
+    "label": "Retornaram às suas regiões de origem",
+    "value": "5.51 million",
+    "color": "blue",
+    "source": "IOM Displacement Tracking Matrix, Dec 21, 2026 (The Rio Times)",
+    "contested": false,
+    "lastUpdated": "2026-12-30",
+    "sourceUrl": "https://www.riotimesonline.com/sudan-displaced-8-7-million-iom-snapshot-december-2026/",
+    "delta": "+2% in a month",
+    "trend": "up"
   },
   {
     "id": "food-insecure",
-    "label": "Em insegurança alimentar aguda",
+    "label": "Em insegurança alimentar aguda (fev.–maio 2026, última contagem nacional)",
     "value": "19.5 million",
     "color": "red",
     "source": "WFP/FAO/UNICEF, 15 May 2026",
     "contested": false,
     "contestNote": "Quase 19,5 milhões de pessoas, duas em cada cinco, estão na Fase 3 do IPC ou acima: cerca de 14 milhões em Crise, mais de 5 milhões em Emergência e quase 135.000 em Catástrofe. Esta análise não encontrou nenhuma área em Fome (Famine) na ocasião e 14 em risco.",
-    "trend": "up",
-    "lastUpdated": "2026-12-24T16:20:00Z",
-    "sourceUrl": "https://www.wfp.org/news/joint-news-release-wfpfaounicef-risk-famine-persists-nearly-195-million-people-face-acute-food"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.wfp.org/news/joint-news-release-wfpfaounicef-risk-famine-persists-nearly-195-million-people-face-acute-food",
+    "static": true
   },
   {
     "id": "famine-risk",
-    "label": "Enfrentando inanição (IPC5)",
+    "label": "Passando fome extrema, IPC5 (fev.–maio 2026, última contagem nacional)",
     "value": "~135,000",
     "color": "red",
     "source": "WFP/FAO/UNICEF, 15 May 2026",
     "contested": false,
     "contestNote": "Pessoas na Fase 5 do IPC (Catástrofe) na análise de maio de 2026, a mais recente publicada para o país inteiro.",
-    "lastUpdated": "2026-12-24T16:20:00Z"
+    "lastUpdated": "2026-12-24T16:20:00Z",
+    "sourceUrl": "https://www.wfp.org/news/joint-news-release-wfpfaounicef-risk-famine-persists-nearly-195-million-people-face-acute-food",
+    "static": true
   },
   {
     "id": "children-displaced",
     "label": "Crianças deslocadas",
-    "value": "6 million+",
+    "value": "~5 million",
     "color": "amber",
-    "source": "UNICEF 2024",
+    "source": "UNICEF Sudan emergency page, mid-2026 figure (updated Aug 3, 2026)",
+    "sourceUrl": "https://www.unicef.org/emergencies/emergency-response-sudan",
     "contested": false,
-    "trend": "up",
-    "lastUpdated": "2026-03-22T06:00:00.000Z"
+    "contestNote": "Número do UNICEF para crianças entre cerca de 15 milhões de pessoas deslocadas até meados de 2026. Seu apelo de dezembro de 2026 diz que mais da metade dos mais de 8,6 milhões ainda deslocados dentro do Sudão são crianças.",
+    "trend": "down",
+    "lastUpdated": "2026-12-30"
   },
   {
     "id": "children-out-of-school",
     "label": "Crianças fora da escola",
-    "value": "17 million",
+    "value": "8 million",
     "color": "amber",
-    "source": "UNICEF 2024",
+    "source": "UNICEF estimate, Al Jazeera, Oct 27, 2026",
     "contested": false,
+    "contestNote": "Cerca de metade dos 17 milhões de crianças em idade escolar do país, pela estimativa do UNICEF.",
     "trend": "stable",
-    "lastUpdated": "2026-03-22T06:00:00.000Z"
+    "lastUpdated": "2026-12-25"
   },
   {
     "id": "humanitarian-needs",
     "label": "Precisam de ajuda",
-    "value": "34 million",
+    "value": "34.3 million",
     "color": "amber",
-    "source": "UN OCHA / Tom Fletcher Apr 22, 2026",
+    "source": "OCHA, Sudan 2027 response plan (Humanitarian Action)",
     "contested": false,
-    "contestNote": "65% da população do Sudão precisa urgentemente de apoio humanitário em 22 de abr. de 2026 (coordenador de Socorro de Emergência da ONU, Tom Fletcher). Apelo de 2026: US$ 3 bi solicitados, apenas cerca de 16% financiados. A maior crise humanitária do mundo.",
+    "contestNote": "Pessoas necessitadas no plano de resposta de 2027, que visa 23,3 milhões e pede US$ 3,3 bilhões. O plano de 2026 contava 33,7 milhões.",
     "trend": "up",
-    "lastUpdated": "2026-04-22T14:00:37.491Z",
-    "sourceUrl": "https://news.un.org/en/story/2026/04/1167301"
+    "deltaDetail": {
+      "value": 600000,
+      "direction": "up",
+      "period": "since the 2026 plan"
+    },
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://humanitarianaction.info/plan/1716"
   },
   {
     "id": "healthcare-facilities-hit",
     "label": "Mortos em ataques à saúde",
-    "value": "2,052+",
+    "value": "2,055",
     "color": "red",
-    "source": "WHO / OCHA / Al Jazeera April 2026",
+    "source": "WHO September report, Sudan Now, Oct 17, 2026",
     "contested": false,
-    "contestNote": "A OMS documentou 2.052 mortos em mais de 217 ataques a serviços de saúde desde abril de 2023. Ataques de drones da RSF ao Hospital Al-Jabalain (3 de abr. de 2026) mataram 10, incluindo 7 profissionais de saúde; ataques contínuos elevaram o total acima de 2.052 em 20 de abr. de 2026.",
+    "contestNote": "A WHO contou 228 ataques a serviços de saúde desde abril de 2023, com 2.055 mortos e 817 feridos.",
     "trend": "up",
-    "lastUpdated": "2026-04-20T14:00:00.000Z",
-    "sourceUrl": "https://www.aljazeera.com/news/2026/4/20/inside-war-hit-sudans-only-functioning-hospital-curing-tropical-diseases"
+    "deltaDetail": {
+      "value": 3,
+      "direction": "up",
+      "period": "since Apr 2026"
+    },
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://en.sudannow.net/who-2055-killed-in-attacks-on-health-care-in-sudan-since-war-began/"
   },
   {
     "id": "refugees-neighboring",
@@ -120,34 +148,35 @@
     "label": "Casos de violência sexual (informados)",
     "value": "3,396+",
     "color": "red",
-    "source": "MSF Darfur (Jan 2024–Nov 2025) / UN FFM 2024",
+    "source": "MSF report on Darfur, Jan 2024–Nov 2025 (Mar 31, 2026)",
+    "sourceUrl": "https://www.doctorswithoutborders.org/latest/no-safe-place-women-and-girls-darfur",
     "contested": true,
     "contestNote": "A MSF tratou 3.396 sobreviventes (97% mulheres/meninas) só em Darfur entre jan. de 2024 e nov. de 2025 — chamado de 'apenas uma fração da escala real'. Combatentes da RSF são consistentemente identificados como autores.",
     "trend": "up",
-    "lastUpdated": "2026-03-31T12:00:00.000Z"
+    "lastUpdated": "2026-12-30"
   },
   {
     "id": "aid-workers-killed",
     "label": "Trabalhadores humanitários mortos",
-    "value": "22+",
+    "value": "139",
     "color": "amber",
-    "source": "UN OCHA / Aid Worker Security Database",
+    "source": "Aid Worker Security Database via EUAA (Oct 2026)",
     "contested": false,
-    "trend": "up",
-    "lastUpdated": "2026-03-22T06:00:00.000Z"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.euaa.europa.eu/coi/24-humanitarian-and-health-personnel/242-situation-aid-workers"
   },
   {
     "id": "civilian-drone-deaths-q1-2026",
-    "label": "Civis mortos por drones (jan.–abr. de 2026)",
-    "value": "880+",
+    "label": "Civis mortos por drones (jan.–out. 2026)",
+    "value": "1,630+",
     "color": "red",
-    "source": "OHCHR / UN Human Rights Chief Türk, May 11, 2026",
+    "source": "UN human rights office, via Al Jazeera, Dec 30, 2026",
     "contested": false,
-    "contestNote": "Pelo menos 880 civis mortos e mais de 770 feridos em ataques de drones de janeiro a abril de 2026, segundo declaração de alerta máximo do OHCHR emitida em 11 de maio. Os ataques de drones responderam por mais de 80% de todas as mortes de civis relacionadas ao conflito. Mercados foram alvos mais de 28 vezes, unidades de saúde mais de 12 vezes. Türk pediu a todas as partes e aos Estados fornecedores de drones que interrompam transferências e ataques. O Tratado de Jedá (20 de maio) compromete ambas as partes com a proteção de civis, mas os dois lados continuam as operações com drones.",
+    "contestNote": "Das mais de 2.230 mortes de civis que a ONU confirmou de janeiro a outubro, 73% foram causadas por drones. A ONU diz que o número real provavelmente é maior.",
     "trend": "up",
-    "lastUpdated": "2026-05-21T14:25:00.000Z",
+    "lastUpdated": "2026-12-31",
     "static": true,
-    "sourceUrl": "https://www.ohchr.org/en/press-releases/2026/05/turk-issues-high-alert-widening-sudan-conflict-amid-increased-use-drones"
+    "sourceUrl": "https://www.aljazeera.com/news/2026/12/30/sudans-year-of-war-in-numbers-drones-displacement-and-hunger"
   },
   {
     "id": "famine-zones-active",
@@ -156,29 +185,20 @@
     "color": "red",
     "source": "FAO/WFP Hunger Hotspots, 27 Nov 2026",
     "contested": false,
-    "contestNote": "Em Darfur do Norte e Kordofan do Sul, no pior cenário que as agências consideram plausível. A análise de maio de 2026 não classificou nenhuma área em Fome (Famine). A fome havia sido confirmada em El Fasher e Kadugli na análise anterior, no fim de 2025. Em dois campos de deslocados em Darfur do Sul, a desnutrição aguda já está acima do limiar de fome.",
-    "lastUpdated": "2026-12-24T16:20:00Z"
+    "contestNote": "Em Darfur do Norte e Kordofan do Sul, no pior cenário que as agências consideram plausível. A análise de maio de 2026 não classificou nenhuma área em Fome; a anterior, no fim de 2025, a havia confirmado em El Fasher e Kadugli.",
+    "lastUpdated": "2026-12-24T16:20:00Z",
+    "sourceUrl": "https://aljazeera.com/news/2026/11/27/famine-expect-to-rise-due-to-global-conflict-el-nino-warns-un"
   },
   {
     "id": "missing-persons",
     "label": "Pessoas desaparecidas registradas",
     "value": "11,000+",
     "color": "amber",
-    "source": "ICRC, September 7, 2026",
+    "source": "ICRC figure, Al Jazeera (Nov 29, 2026)",
+    "sourceUrl": "https://aljazeera.com/features/2026/11/29/sudans-disappeared-displacement-and-detainment-tears-families-apart",
     "contested": false,
     "contestNote": "Mais de 9.000 dos mais de 11.000 casos ativos de desaparecidos abertos desde abril de 2023, um aumento de cerca de 40% no último ano. O CICV resolveu 613 casos no 1º semestre de 2026 e ajudou mais de 38.500 famílias a se reencontrarem. Relatos indicam mais de 20.000 corpos recuperados e enterrados em Cartum sem registros formais.",
     "trend": "up",
-    "lastUpdated": "2026-09-07T15:00:00.000Z"
-  },
-  {
-    "id": "cholera-khartoum-may2026",
-    "label": "Casos de cólera (Cartum, maio de 2026)",
-    "value": "2,500+ (3 weeks)",
-    "color": "amber",
-    "source": "MSF / Khartoum Ministry of Health May 2026",
-    "contested": false,
-    "contestNote": "A MSF relatou 2.500 casos de cólera em Cartum em três semanas; o Ministério da Saúde de Cartum registrou 633 casos e 24 mortes só em 23 de maio. Mais de 1 milhão de crianças em risco. Causado pela destruição quase total da infraestrutura de água/saneamento de Cartum (80% das instalações danificadas), pelo colapso dos sistemas de esgoto e pelo retorno em massa de deslocados. Reflete um colapso mais amplo da saúde pública: 37% das unidades de saúde do Sudão não funcionam.",
-    "trend": "up",
-    "lastUpdated": "2026-05-27T14:37:22.000Z"
+    "lastUpdated": "2026-12-30"
   }
 ]

@@ -12,6 +12,7 @@ import Methodology from '../../src/pages/methodology.astro';
 import MethodologyEs from '../../src/pages/es/methodology.astro';
 import Corrections from '../../src/pages/corrections.astro';
 import CorrectionsEs from '../../src/pages/es/corrections.astro';
+import { TIER_RULE_ES } from '../../src/lib/methodology';
 import Footer from '../../src/components/static/Footer.astro';
 import ProvenanceBadge from '../../src/components/static/ProvenanceBadge.astro';
 import { TIER_SCALE } from '../../src/lib/source-tiers';
@@ -56,7 +57,7 @@ describe('/methodology/', () => {
     expect(t).toContain('Resumen generado con IA a partir de fuentes citadas');
     expect(t).toContain('Escaneo ligero — cada 15 minutos, sin IA');
     expect(t).toContain('Reuniones, cumbres, marcos de cooperación, reacciones sin cifra');
-    for (const rule of Object.values(TIER_SCALE)) expect(t).toContain(rule);
+    for (const rule of Object.values(TIER_RULE_ES)) expect(t).toContain(rule);
     expect(html).toContain('href="/es/corrections/"');
   });
 });

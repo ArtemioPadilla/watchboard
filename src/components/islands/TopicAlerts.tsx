@@ -21,10 +21,10 @@ export default function TopicAlerts({ trackerSlug, locale = 'en', closed = false
   const n = alerts.entries.length;
   if (closed && n === 0) return null;
   if (n === 0 && alerts.status !== 'loading' && alerts.status !== 'idle') {
-    return <div className="topic-alerts" data-testid="topic-alerts-none"><span className="topic-alerts-status" /></div>;
+    return <div className="topic-alerts" data-pagefind-ignore="" data-testid="topic-alerts-none"><span className="topic-alerts-status" /></div>;
   }
   return (
-    <section className="topic-alerts" aria-label={t('alerts.forTracker', locale)} data-testid="topic-alerts">
+    <section className="topic-alerts" data-pagefind-ignore="" aria-label={t('alerts.forTracker', locale)} data-testid="topic-alerts">
       {n > 0 ? (
         <button type="button" className="topic-alerts-toggle" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
           <span className="topic-alerts-title">{t('alerts.forTracker', locale)} · {n}</span>

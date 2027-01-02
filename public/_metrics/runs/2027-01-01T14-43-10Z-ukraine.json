@@ -1,0 +1,32 @@
+{
+  "timestamp": "2027-01-01T14:43:10Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "ukraine"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9lVXdIc1RqRE9TVzBlWU5ESHo0U05MTjJ5RDNzQ0Ntd0t1dmUzVjdvR1lGa0tFUnVKVXZ1NzJUZFNlc2FoaFRnbzNiTQ?oc=5",
+      "kind": "aggregator",
+      "ok": true
+    }
+  ]
+}

@@ -16,14 +16,16 @@
   {
     "id": "homicide-rate",
     "label": "Tasa de homicidios (por 100 mil)",
-    "value": "17.5",
+    "value": "22.6",
     "color": "amber",
-    "source": "SNSP / INEGI; García Harfuch security balance, H1 2026 report; Sheinbaum Second Government Report, September 1, 2026",
+    "source": "INEGI final 2025 death-registry count (Publimetro, Nov 10, 2026)",
     "contested": true,
-    "contestNote": "Cifra oficial. Los críticos dicen que las desapariciones siguen en aumento y analistas independientes advierten que algunos homicidios pueden reclasificarse. El PAN y el PRI rechazan el balance de seguridad del gobierno.",
-    "delta": "-51% in daily average homicides since Sept 2024 (~44 fewer deaths/day), per Sept 1 Second Government Report",
+    "contestNote": "El INEGI cuenta las muertes registradas en 2025. La tasa preliminar del SESNSP del gobierno, basada en carpetas de investigación, era de 12.9 para 2026 a septiembre. Los críticos señalan que las desapariciones van en aumento, y los analistas advierten que algunos homicidios podrían ser reclasificados.",
+    "delta": "-3.2 per 100k in 2025 vs. 2024 (INEGI final counts)",
+    "deltaDetail": {"value": -3.2, "direction": "down", "period": "since 2024"},
     "trend": "down",
-    "lastUpdated": "2026-09-01T16:00:00Z"
+    "lastUpdated": "2026-12-31",
+    "sourceUrl": "https://www.publimetro.com.mx/nacional/2026/11/10/homicidios-sinaloa-2025-inegi-aumento/"
   },
   {
     "id": "total-homicides-2025",
@@ -93,18 +95,14 @@
   {
     "id": "peso-usd-rate",
     "label": "Tipo de cambio peso / dólar",
-    "value": "19.94 MXN",
+    "value": "20.03 MXN",
     "color": "amber",
-    "source": "ECB reference rate USD/MXN (Frankfurter), Dec 24, 2026",
+    "source": "ECB reference rate USD/MXN (Frankfurter), Dec 31, 2026",
     "contested": false,
     "trend": "up",
-    "lastUpdated": "2026-12-25",
-    "deltaDetail": {
-      "value": 0.27,
-      "direction": "up",
-      "period": "vs Nov 26, 2026"
-    },
-    "sourceUrl": "https://api.frankfurter.dev/v1/2026-11-15..2026-12-25?base=USD&symbols=MXN"
+    "lastUpdated": "2026-12-31",
+    "deltaDetail": {"value":0.38,"direction":"up","period":"vs Dec 3, 2026"},
+    "sourceUrl": "https://api.frankfurter.dev/v1/2026-11-21..2026-12-31?base=USD&symbols=MXN"
   },
   {
     "id": "budget-deficit-2024",
@@ -146,17 +144,18 @@
     "contested": true,
     "contestNote": "Baja de 8.9% respecto al cierre de 2025, según la empresa. El gobierno ha gastado 137 mil millones de dólares de fondos públicos en Pemex desde 2019.",
     "trend": "down",
-    "lastUpdated": "2026-12-25"
+    "lastUpdated": "2026-12-29"
   },
   {
     "id": "fentanyl-seizure-decline",
     "label": "Descenso de decomisos de fentanilo en EE. UU.",
-    "value": "-53%",
+    "value": "-66%",
     "color": "green",
-    "source": "DEA / CBP, Jan–Jun 2025 vs. 2024",
+    "source": "Mexico SRE and FGR release on bilateral security group (Dec 7, 2026)",
     "contested": true,
-    "contestNote": "Los expertos debaten la causa: éxito de la aplicación de la ley frente a cambio en la demanda; los cárteles mantienen su capacidad de producción",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "contestNote": "Más del 66%, al comparar octubre de 2026 con octubre de 2024 en la frontera sur de EE. UU. Los totales nacionales de la CBP por año fiscal cayeron menos, de 12,000 libras en el año fiscal 2025 a 11,200 en el año fiscal 2026. Los expertos debaten si la caída se explica por la aplicación de la ley o por la demanda.",
+    "lastUpdated": "2026-12-31",
+    "sourceUrl": "https://www.gob.mx/sre/prensa/mexico-and-the-united-states-hold-second-session-of-the-bilateral-security-implementation-group"
   },
   {
     "id": "minimum-wage-monthly",

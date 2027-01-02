@@ -8,7 +8,7 @@
  */
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import GraphExplorer from './GraphExplorer.tsx';
-import { getExplorerStarters } from '../../../lib/ontology/explorer-node';
+import { getExplorerPairs, getExplorerStarters, getSubjects } from '../../../lib/ontology/explorer-node';
 import { xs } from '../../../lib/ontology/explorer-i18n';
 import { entityPath } from '../../../lib/ontology/entity-path';
 
@@ -18,16 +18,20 @@ const base = import.meta.env.BASE_URL || '/';
 const basePath = base.endsWith('/') ? base : `${base}/`;
 const entityIndexPath = entityPath(undefined, locale, basePath);
 const starters = getExplorerStarters();
+const pairs = getExplorerPairs();
+const subjects = getSubjects();
 ---
-<BaseLayout title={xs('metaTitle', locale)} description={xs('metaDescription', locale)} locale={locale}>
+<BaseLayout title={xs('metaTitle', locale)} description={xs('metaDescription', locale)} locale={locale} footer={false}>
   <main id="main-content" class="graph-page" data-pagefind-ignore>
     <noscript><p class="graph-noscript">{xs('noScript', locale)} <a href={entityIndexPath}>{xs('entityIndex', locale)}</a></p></noscript>
-    <GraphExplorer client:load locale={locale} basePath={basePath} starters={starters} entityIndexPath={entityIndexPath} />
+    <GraphExplorer client:load locale={locale} basePath={basePath} starters={starters} pairs={pairs} subjects={subjects} entityIndexPath={entityIndexPath} />
   </main>
 </BaseLayout>
 
 <style>
-  .graph-page { max-width: var(--page-width); margin: 0 auto; padding: var(--page-top) var(--page-pad) 4rem; color: var(--text-primary); }
+  /* What is left of the screen under the menu, as on the map (MapPage.astro). */
+  .graph-page { height: calc(100vh - var(--site-header-h)); height: calc(100dvh - var(--site-header-h)); overflow: hidden; color: var(--text-primary); }
+  .graph-page :global(astro-island) { display: block; height: 100%; }
   .graph-noscript { padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--radius-panel); }
   .graph-noscript a { color: var(--accent-blue); }
 </style>

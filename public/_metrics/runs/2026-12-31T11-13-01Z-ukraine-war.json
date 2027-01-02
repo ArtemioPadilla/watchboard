@@ -1,0 +1,51 @@
+{
+  "timestamp": "2026-12-31T11:13:01Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "ukraine-war"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 3,
+    "duplicates": 1,
+    "titleOnly": 1,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0.3333,
+    "sharedArticleShare": 0,
+    "examples": [
+      {
+        "event": "ukraine-war/russia-accuses-kyiv-violating-new-year-truce-dec-31-2026",
+        "other": "ukraine/russia-ukraine-swap-350-prisoners-each-dec-30-2026",
+        "rule": "titles agree (ON-06 rule 1), no shared article"
+      }
+    ]
+  },
+  "sourceFetch": [
+    {
+      "url": "https://bsky.app/profile/lemonde.fr/post/3n5xhpkm2wr2h",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://bsky.app/profile/kyivindependent.com/post/3n5xdkyyasc2a",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://bsky.app/profile/thehindu.com/post/3n5xda6vgqz2o",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}

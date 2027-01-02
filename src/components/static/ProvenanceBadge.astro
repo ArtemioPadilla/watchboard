@@ -52,7 +52,7 @@ const badgeClass = `provenance-badge provenance-${label.kind} ${extra}`.trim();
 ---
 {compact ? (
   <a
-    class={badgeClass}
+    class={`${badgeClass} en-mark`}
     href={href}
     title={aiLabel ? `${aiLabel} · ${linkText} — ${provenanceTitle}` : `${linkText} — ${provenanceTitle}`}
     data-provenance={label.kind}
@@ -62,9 +62,9 @@ const badgeClass = `provenance-badge provenance-${label.kind} ${extra}`.trim();
   <span class="provenance-wrap">
     <span class={badgeClass} title={provenanceTitle} data-provenance={label.kind}>{parts.join(' · ')}</span>
     {aiLabel ? (
-      <span class="ai-label" data-ai-label={aiLabel}>{aiLabel} · <a href={href}>{linkText}</a></span>
+      <span class="ai-label" data-ai-label={aiLabel}>{aiLabel} · <a href={href} class="en-mark">{linkText}</a></span>
     ) : (
-      <a class="ai-label" href={href}>{linkText}</a>
+      <a class="ai-label en-mark" href={href}>{linkText}</a>
     )}
   </span>
 )}

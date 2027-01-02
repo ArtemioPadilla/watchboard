@@ -2,20 +2,16 @@
   {
     "id": "russian-casualties",
     "label": "Russian Military Casualties",
-    "value": "~1,704,626",
+    "value": "~1,713,144",
     "color": "red",
-    "source": "Ukrainian General Staff via Kyiv Independent (Dec 25, 2026)",
+    "source": "Ukrainian General Staff figures, Ukraine's Defense Ministry (Dec 30, 2026)",
     "contested": true,
-    "contestNote": "Russia does not publish figures. Meduza and Mediazona estimate about 490,000 registered deaths through September 2026. Ukraine's count of losses includes the wounded and is not independently verified.",
-    "deltaDetail": {
-      "value": 1167,
-      "direction": "up",
-      "period": "24h"
-    },
+    "contestNote": "Ukraine's General Staff count of Russian killed and wounded. Russia publishes no figures; Meduza and Mediazona estimate at least 490,000 Russian dead.",
+    "deltaDetail": {"value":2144,"direction":"up","period":"24h"},
     "trend": "up",
-    "lastUpdated": "2026-12-25",
-    "delta": "+1,167 in the latest 24 hours",
-    "sourceUrl": "https://kyivindependent.com/general-staff-russia-has-lost-1-704-626-troops-in-ukraine-since-feb-24-2022/"
+    "lastUpdated": "2026-12-30",
+    "delta": "+2,144 in the latest 24 hours",
+    "sourceUrl": "https://mod.gov.ua/en/news/total-russian-combat-losses-in-ukraine-as-of-december-30-2026"
   },
   {
     "id": "ukrainian-casualties",

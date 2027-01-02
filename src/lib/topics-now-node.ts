@@ -5,6 +5,7 @@ import { homepageTracker } from './homepage-trackers';
 import { topicName } from './local-text';
 import { topicOpen } from './page-frame';
 import type { Translated } from './topic-facts';
+import { hasSpanishPage } from './event-link';
 import type { TrackerConfig } from './tracker-config';
 import { loadAllTrackers } from './tracker-registry';
 
@@ -14,6 +15,9 @@ const named = (t: TrackerConfig): Pick<TopicNow, 'name'> => ({
   ...Object.fromEntries(LOCALES.map(([l, L]) => [`name${L}`, topicName(t.slug, t.shortName, l)]).filter(([, n]) => n !== t.shortName)),
 });
 const told = (title: Translated): Pick<TopicNow, 'headline'> => ({ headline: title.text, ...Object.fromEntries(LOCALES.flatMap(([l, L]) => (title[l] ? [[`headline${L}`, title[l]]] : []))) });
+
+/** Which event it tells, so that its headline opens that story and not the top of the topic. */
+const story = (tracker: string, e: { id: string; day: string }): Pick<TopicNow, 'event' | 'esPage'> => ({ event: e.id, ...(hasSpanishPage({ tracker, id: e.id, day: e.day }) ? { esPage: true as const } : {}) });
 
 export function loadTopicsNow(now = Date.now()): TopicNow[] {
   const today = new Date(now).toISOString().slice(0, 10);
@@ -30,8 +34,9 @@ export function loadTopicsNow(now = Date.now()): TopicNow[] {
       ...(t.region ? { region: t.region } : {}),
       ...(t.status === 'active' && topicOpen(t, today) ? { open: true as const } : {}),
       ...(newest ? told(newest.title) : opening?.headline ? told({ text: opening.headline, es: opening.ownHeadline }) : {}),
+      ...(newest ? story(t.slug, newest) : {}),
       day: newest?.day ?? (opening?.lastUpdated ?? t.startDate).slice(0, 10),
-      ...(also ? { also: { slug: also.topic.slug, ...named(also.topic), ...told(also.title) as { headline: string }, day: also.day } } : {}),
+      ...(also ? { also: { slug: also.topic.slug, ...named(also.topic), ...told(also.title) as { headline: string }, ...story(also.topic.slug, also), day: also.day } } : {}),
       ids: newestEvents(t).slice(0, NOW_IDS).map((e) => e.id),
     };
   });

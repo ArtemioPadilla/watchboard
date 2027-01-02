@@ -1,0 +1,510 @@
+{
+  "version": 1,
+  "week": {
+    "id": "2026-W52",
+    "start": "2026-12-21T00:00:00.000Z",
+    "end": "2026-12-28T00:00:00.000Z"
+  },
+  "generatedAt": "2026-12-28T13:16:34.867Z",
+  "current": {
+    "week": "2026-W52",
+    "incidents": 17,
+    "detectMedianMin": 374,
+    "detectMaxMin": 3671,
+    "selfHealed": 3,
+    "recovered": 10,
+    "openAtEnd": 4,
+    "watcherActions": {
+      "repair": 3,
+      "dispatch": 2
+    },
+    "alerts": {
+      "sent": 50,
+      "held": 252,
+      "wrongTracker": 4,
+      "notUsed": 35,
+      "wrongTrackerShare": 0.08
+    },
+    "social": {
+      "posts": 31,
+      "byPlatform": {
+        "bluesky": 22,
+        "bluesky_es": 9
+      },
+      "utmClicks": 0,
+      "interactions": 17
+    },
+    "kpiStaleShare": 0.4057,
+    "kpiStaleDate": "2026-12-27",
+    "staleHeroes": {
+      "stale": 6,
+      "checked": 127,
+      "share": 0.0472
+    },
+    "duplicateShare": 0.0071,
+    "kpiContradictions": 1,
+    "politicalFlags": 0,
+    "esHeroes": {
+      "done": 125,
+      "total": 140,
+      "share": 0.8929
+    },
+    "quota": {
+      "worstLevel": "rejected",
+      "maxUtilization": null,
+      "readings": 6
+    }
+  },
+  "previous": {
+    "week": "2026-W51",
+    "incidents": 3,
+    "detectMedianMin": 3.5,
+    "detectMaxMin": 7,
+    "selfHealed": 0,
+    "recovered": 1,
+    "openAtEnd": 2,
+    "watcherActions": {},
+    "alerts": {
+      "sent": 39,
+      "held": 77,
+      "wrongTracker": 4,
+      "notUsed": 23,
+      "wrongTrackerShare": 0.1026
+    },
+    "social": {
+      "posts": 79,
+      "byPlatform": {
+        "bluesky": 56,
+        "x": 10,
+        "bluesky_es": 13
+      },
+      "utmClicks": 19,
+      "interactions": 14
+    },
+    "kpiStaleShare": 0.7824,
+    "kpiStaleDate": "2026-12-20",
+    "staleHeroes": {
+      "stale": 51,
+      "checked": 126,
+      "share": 0.4048
+    },
+    "duplicateShare": null,
+    "kpiContradictions": 0,
+    "politicalFlags": 10,
+    "esHeroes": {
+      "done": 89,
+      "total": 139,
+      "share": 0.6403
+    },
+    "quota": {
+      "worstLevel": "warn",
+      "maxUtilization": 0.9,
+      "readings": 15
+    }
+  },
+  "goals": [
+    {
+      "id": "detect",
+      "label": "Tiempo en detectar una caída (mediana)",
+      "unit": "min",
+      "better": "lower",
+      "target": 180,
+      "value": 374,
+      "previous": 3.5,
+      "met": false,
+      "trend": "worse"
+    },
+    {
+      "id": "kpiStale",
+      "label": "KPIs con más de 30 días",
+      "unit": "share",
+      "better": "lower",
+      "target": 0.5,
+      "value": 0.4057,
+      "previous": 0.7824,
+      "met": true,
+      "trend": "better"
+    },
+    {
+      "id": "staleHeroes",
+      "label": "Heroes viejos",
+      "unit": "share",
+      "better": "lower",
+      "target": 0,
+      "value": 0.0472,
+      "previous": 0.4048,
+      "met": false,
+      "trend": "better"
+    },
+    {
+      "id": "duplicates",
+      "label": "Hechos repetidos entre trackers sin enlazar (30 días)",
+      "unit": "share",
+      "better": "lower",
+      "target": 0.02,
+      "value": 0.0071,
+      "previous": null,
+      "met": true,
+      "trend": null
+    },
+    {
+      "id": "wrongTracker",
+      "label": "Alertas al tracker equivocado",
+      "unit": "share",
+      "better": "lower",
+      "target": 0.01,
+      "value": 0.08,
+      "previous": 0.1026,
+      "met": false,
+      "trend": "better"
+    },
+    {
+      "id": "esHeroes",
+      "label": "Heroes en español al día",
+      "unit": "share",
+      "better": "higher",
+      "target": 1,
+      "value": 0.8929,
+      "previous": 0.6403,
+      "met": false,
+      "trend": "better"
+    }
+  ],
+  "incidents": [
+    {
+      "key": "out:heavy-queue",
+      "detail": "heavy-queue: 1 candidate scored ≥ 0.85 not triaged by the heavy scan (oldest queued 6.1 h ago)",
+      "since": "2026-12-20T00:51:42.334Z",
+      "resolvedAt": "2026-12-22T21:49:16.542Z",
+      "durationMin": 4138,
+      "detectMin": null,
+      "firstFailureAt": null,
+      "healing": "recovered",
+      "actions": []
+    },
+    {
+      "key": "wf:translate-data.yml",
+      "detail": "translations (translate-data.yml) failing: 1 failed run in a row at \"Translate strings (session 1)\": Claude result reported subtype success with is_error:true (run did not complete successfully)",
+      "since": "2026-12-20T22:11:38.650Z",
+      "resolvedAt": "2026-12-21T22:49:15.759Z",
+      "durationMin": 1478,
+      "detectMin": 0,
+      "firstFailureAt": "2026-12-20T22:11:12Z",
+      "healing": "recovered",
+      "actions": []
+    },
+    {
+      "key": "wf:hourly-scan.yml",
+      "detail": "heavy scan (hourly-scan.yml) failing: 2 failed runs in a row at \"AI triage\": Claude result reported subtype success with is_error:true (run did not complete successfully)",
+      "since": "2026-12-21T00:19:29.052Z",
+      "resolvedAt": "2026-12-21T03:49:32.247Z",
+      "durationMin": 210,
+      "detectMin": 833,
+      "firstFailureAt": "2026-12-20T10:26:15Z",
+      "healing": "self-healed",
+      "actions": [
+        {
+          "at": "2026-12-21T00:50:21.352Z",
+          "kind": "repair",
+          "workflow": "hourly-scan.yml"
+        }
+      ]
+    },
+    {
+      "key": "out:deploy-lag",
+      "detail": "deploy-lag: data committed 3.7 h ago is not live: the last successful deploy started 2026-12-20T21:43:10Z",
+      "since": "2026-12-21T01:52:44.073Z",
+      "resolvedAt": "2026-12-21T02:48:49.216Z",
+      "durationMin": 56,
+      "detectMin": null,
+      "firstFailureAt": null,
+      "healing": "self-healed",
+      "actions": [
+        {
+          "at": "2026-12-21T01:52:44.073Z",
+          "kind": "dispatch",
+          "workflow": "deploy.yml",
+          "outcome": "ok"
+        }
+      ]
+    },
+    {
+      "key": "wf:update-data.yml",
+      "detail": "nightly update (update-data.yml) failing: 1 failed run in a row at \"Fail when the night's data was held back\": bukele-fund-families-salvadoran-soldiers-haiti-police-consolidate: reports deaths but best source is tier 3 and 1 independent source of tier ≤ 3: needs one tier",
+      "since": "2026-12-21T14:38:58.505Z",
+      "resolvedAt": "2026-12-22T14:49:17.095Z",
+      "durationMin": 1450,
+      "detectMin": 0,
+      "firstFailureAt": "2026-12-21T14:38:33Z",
+      "healing": "recovered",
+      "actions": []
+    },
+    {
+      "key": "wf:telegram-notify.yml",
+      "detail": "Telegram updates (telegram-notify.yml) failing: 1 failed run in a row at \"Fail job if a post failed\": A tracker update post was rejected, has an unknown outcome, or the script crashed — see 'Post hourly tracker updates' and the private ops chat. Every attempted ",
+      "since": "2026-12-23T21:49:27.677Z",
+      "resolvedAt": "2026-12-23T22:49:39.482Z",
+      "durationMin": 60,
+      "detectMin": 42,
+      "firstFailureAt": "2026-12-23T21:07:34Z",
+      "healing": "recovered",
+      "actions": []
+    },
+    {
+      "key": "wf:update-data.yml",
+      "detail": "nightly update (update-data.yml) failing: 1 failed run in a row at \"Validate media URLs\": the job ran out of its time limit (45m0s)",
+      "since": "2026-12-24T03:49:15.085Z",
+      "resolvedAt": "2026-12-24T14:49:20.782Z",
+      "durationMin": 660,
+      "detectMin": 3671,
+      "firstFailureAt": "2026-12-21T14:38:33Z",
+      "healing": "recovered",
+      "actions": []
+    },
+    {
+      "key": "wf:metrics-daily.yml",
+      "detail": "daily metrics (metrics-daily.yml) failing: 1 failed run in a row at \"Fail if a configured collector failed\": Collector(s) failed: images — see their step logs",
+      "since": "2026-12-25T05:32:37.548Z",
+      "resolvedAt": "2026-12-25T05:49:26.924Z",
+      "durationMin": 17,
+      "detectMin": 0,
+      "firstFailureAt": "2026-12-25T05:32:12Z",
+      "healing": "recovered",
+      "actions": []
+    },
+    {
+      "key": "wf:update-data.yml",
+      "detail": "nightly update (update-data.yml) failing: 3 failed runs in a row at \"Quota reading\": Claude Max quota REJECTED: below the warning band (no figure reported) · window seven_day · resets 2026-12-28 02:00 UTC · overage rejected — this session was cut off by the plan limit",
+      "since": "2026-12-25T15:29:59.292Z",
+      "resolvedAt": null,
+      "durationMin": 3390,
+      "detectMin": 2883,
+      "firstFailureAt": "2026-12-23T15:27:20Z",
+      "healing": "open",
+      "actions": [
+        {
+          "at": "2026-12-27T14:36:25.097Z",
+          "kind": "repair",
+          "workflow": "update-data.yml"
+        }
+      ]
+    },
+    {
+      "key": "out:heavy-queue",
+      "detail": "heavy-queue: 2 candidates scored ≥ 0.85 not triaged by the heavy scan (oldest queued 6.6 h ago)",
+      "since": "2026-12-25T20:49:31.986Z",
+      "resolvedAt": "2026-12-28T06:59:31.972Z",
+      "durationMin": 3490,
+      "detectMin": null,
+      "firstFailureAt": null,
+      "healing": "recovered",
+      "actions": []
+    },
+    {
+      "key": "wf:hourly-scan.yml",
+      "detail": "heavy scan (hourly-scan.yml) failing: 2 failed runs in a row at \"Fail when candidates went untriaged\": AI triage produced no action plan for 111 candidate(s) (the quota window is spent until 2026-12-28T02:00:00.000Z: no plan was written); the scan state is not ad",
+      "since": "2026-12-26T00:43:08.653Z",
+      "resolvedAt": "2026-12-28T02:49:01.576Z",
+      "durationMin": 3006,
+      "detectMin": 374,
+      "firstFailureAt": "2026-12-25T18:29:35Z",
+      "healing": "self-healed",
+      "actions": [
+        {
+          "at": "2026-12-26T03:19:17.969Z",
+          "kind": "repair",
+          "workflow": "hourly-scan.yml"
+        }
+      ]
+    },
+    {
+      "key": "wf:video-formats.yml",
+      "detail": "video formats (video-formats.yml) failing: 1 failed run in a row at \"Fail the job if something did not go out\": The video failed its check — see 'Check the video'. Nothing was published.",
+      "since": "2026-12-26T02:49:10.906Z",
+      "resolvedAt": "2026-12-26T03:19:17.969Z",
+      "durationMin": 30,
+      "detectMin": 16,
+      "firstFailureAt": "2026-12-26T02:33:07Z",
+      "healing": "recovered",
+      "actions": []
+    },
+    {
+      "key": "wf:metrics-daily.yml",
+      "detail": "daily metrics (metrics-daily.yml) failing: 1 failed run in a row at \"Fail if a configured collector failed\": Collector(s) failed: images — see their step logs",
+      "since": "2026-12-26T05:32:37.323Z",
+      "resolvedAt": "2026-12-26T05:47:17.744Z",
+      "durationMin": 15,
+      "detectMin": 1440,
+      "firstFailureAt": "2026-12-25T05:32:12Z",
+      "healing": "recovered",
+      "actions": []
+    },
+    {
+      "key": "wf:credential-canary.yml",
+      "detail": "credential canary (credential-canary.yml) failing: 1 failed run in a row at \"Report\": Credential check failed for: Claude-OAuth Spanish-channels",
+      "since": "2026-12-26T05:47:17.744Z",
+      "resolvedAt": "2026-12-26T06:34:48.090Z",
+      "durationMin": 48,
+      "detectMin": 0,
+      "firstFailureAt": "2026-12-26T05:46:51Z",
+      "healing": "recovered",
+      "actions": []
+    },
+    {
+      "key": "out:hourly-commits",
+      "detail": "hourly-commits: no breaking update committed in 24 h while the light scan queued 225 candidates",
+      "since": "2026-12-26T13:49:24.132Z",
+      "resolvedAt": "2026-12-28T02:49:01.576Z",
+      "durationMin": 2220,
+      "detectMin": null,
+      "firstFailureAt": null,
+      "healing": "recovered",
+      "actions": []
+    },
+    {
+      "key": "wf:metrics-daily.yml",
+      "detail": "daily metrics (metrics-daily.yml) failing: 1 failed run in a row at \"Fail if a configured collector failed\": Collector(s) failed: images — see their step logs",
+      "since": "2026-12-27T05:32:48.952Z",
+      "resolvedAt": "2026-12-27T05:46:39.404Z",
+      "durationMin": 14,
+      "detectMin": 2881,
+      "firstFailureAt": "2026-12-25T05:32:12Z",
+      "healing": "recovered",
+      "actions": []
+    },
+    {
+      "key": "wf:credential-canary.yml",
+      "detail": "credential canary (credential-canary.yml) failing: 1 failed run in a row at \"Report\": Credential check failed for: Claude-OAuth",
+      "since": "2026-12-27T05:46:39.404Z",
+      "resolvedAt": "2026-12-27T06:34:43.014Z",
+      "durationMin": 48,
+      "detectMin": 1440,
+      "firstFailureAt": "2026-12-26T05:46:51Z",
+      "healing": "recovered",
+      "actions": []
+    },
+    {
+      "key": "out:deploy-lag",
+      "detail": "deploy-lag: data committed 3.3 h ago is not live: the last successful deploy started 2026-12-27T11:46:44Z",
+      "since": "2026-12-27T17:48:52.116Z",
+      "resolvedAt": "2026-12-27T18:28:48.621Z",
+      "durationMin": 40,
+      "detectMin": null,
+      "firstFailureAt": null,
+      "healing": "self-healed",
+      "actions": [
+        {
+          "at": "2026-12-27T17:48:52.116Z",
+          "kind": "dispatch",
+          "workflow": "deploy.yml",
+          "outcome": "ok"
+        }
+      ]
+    },
+    {
+      "key": "wf:translate-data.yml",
+      "detail": "translations (translate-data.yml) failing: 1 failed run in a row at \"Translate strings (session 1)\": Claude result reported subtype success with is_error:true (run did not complete successfully)",
+      "since": "2026-12-27T21:46:45.608Z",
+      "resolvedAt": "2026-12-27T22:49:24.315Z",
+      "durationMin": 63,
+      "detectMin": 0,
+      "firstFailureAt": "2026-12-27T21:46:19Z",
+      "healing": "recovered",
+      "actions": []
+    }
+  ],
+  "selfHealed": [
+    {
+      "key": "wf:hourly-scan.yml",
+      "detail": "heavy scan (hourly-scan.yml) failing: 2 failed runs in a row at \"AI triage\": Claude result reported subtype success with is_error:true (run did not complete successfully)",
+      "since": "2026-12-21T00:19:29.052Z",
+      "resolvedAt": "2026-12-21T03:49:32.247Z",
+      "durationMin": 210,
+      "detectMin": 833,
+      "firstFailureAt": "2026-12-20T10:26:15Z",
+      "healing": "self-healed",
+      "actions": [
+        {
+          "at": "2026-12-21T00:50:21.352Z",
+          "kind": "repair",
+          "workflow": "hourly-scan.yml"
+        }
+      ]
+    },
+    {
+      "key": "out:deploy-lag",
+      "detail": "deploy-lag: data committed 3.7 h ago is not live: the last successful deploy started 2026-12-20T21:43:10Z",
+      "since": "2026-12-21T01:52:44.073Z",
+      "resolvedAt": "2026-12-21T02:48:49.216Z",
+      "durationMin": 56,
+      "detectMin": null,
+      "firstFailureAt": null,
+      "healing": "self-healed",
+      "actions": [
+        {
+          "at": "2026-12-21T01:52:44.073Z",
+          "kind": "dispatch",
+          "workflow": "deploy.yml",
+          "outcome": "ok"
+        }
+      ]
+    },
+    {
+      "key": "wf:hourly-scan.yml",
+      "detail": "heavy scan (hourly-scan.yml) failing: 2 failed runs in a row at \"Fail when candidates went untriaged\": AI triage produced no action plan for 111 candidate(s) (the quota window is spent until 2026-12-28T02:00:00.000Z: no plan was written); the scan state is not ad",
+      "since": "2026-12-26T00:43:08.653Z",
+      "resolvedAt": "2026-12-28T02:49:01.576Z",
+      "durationMin": 3006,
+      "detectMin": 374,
+      "firstFailureAt": "2026-12-25T18:29:35Z",
+      "healing": "self-healed",
+      "actions": [
+        {
+          "at": "2026-12-26T03:19:17.969Z",
+          "kind": "repair",
+          "workflow": "hourly-scan.yml"
+        }
+      ]
+    },
+    {
+      "key": "out:deploy-lag",
+      "detail": "deploy-lag: data committed 3.3 h ago is not live: the last successful deploy started 2026-12-27T11:46:44Z",
+      "since": "2026-12-27T17:48:52.116Z",
+      "resolvedAt": "2026-12-27T18:28:48.621Z",
+      "durationMin": 40,
+      "detectMin": null,
+      "firstFailureAt": null,
+      "healing": "self-healed",
+      "actions": [
+        {
+          "at": "2026-12-27T17:48:52.116Z",
+          "kind": "dispatch",
+          "workflow": "deploy.yml",
+          "outcome": "ok"
+        }
+      ]
+    }
+  ],
+  "waiting": [
+    {
+      "kind": "incident",
+      "detail": "nightly update (update-data.yml) failing: 3 failed runs in a row at \"Quota reading\": Claude Max quota REJECTED: below the warning band (no figure reported) · window seven_day · resets 2026-12-28 02:00 UTC · overage rejected — this session was cut off by the plan limit (desde 2026-12-25 15:29 UTC)"
+    },
+    {
+      "kind": "repair",
+      "detail": "propuesta de arreglo para hourly-scan.yml (PR self-heal/* o issue, nunca se fusiona sola): 3 failed runs in a row at \"AI triage\": Claude result reported subtype success with is_error:true (run did not complete successfully)"
+    },
+    {
+      "kind": "repair",
+      "detail": "propuesta de arreglo para hourly-scan.yml (PR self-heal/* o issue, nunca se fusiona sola): 3 failed runs in a row at \"Fail when candidates went untriaged\": AI triage produced no action plan for 112 candidate(s) (the quota window is"
+    },
+    {
+      "kind": "repair",
+      "detail": "propuesta de arreglo para update-data.yml (PR self-heal/* o issue, nunca se fusiona sola): 3 failed runs in a row at \"Quota reading\": Claude Max quota REJECTED: below the warning band (no figure reported) · window seven_day · reset"
+    },
+    {
+      "kind": "kpi-contradiction",
+      "detail": "china-tech-revolution · China High-End AI Chip Domestic Market Share (2026E) = ~90% contradice un evento reciente"
+    }
+  ]
+}

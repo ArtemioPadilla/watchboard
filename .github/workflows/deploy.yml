@@ -141,6 +141,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: npx tsx scripts/ci/state-branch.ts pull light-scan hourly-scan telegram --optional
 
+      # The audit page reads a compact projection: the full log is ~21 MB.
+      - name: Compact the triage log for the audit page
+        run: npx tsx scripts/ci/triage-log-view.ts
+
       # The recent videos (video-formats.yml), for /videos/, the edition and the
       # topics' pages. Without them the site is the same minus the players.
       - name: Bring the recent videos

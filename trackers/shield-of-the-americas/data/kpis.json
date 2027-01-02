@@ -87,15 +87,17 @@
   {
     "id": "colombia-earthquake-toll",
     "label": "Colombia Earthquake Deaths (10 Aug 2026)",
-    "value": "335",
+    "value": "334",
     "color": "red",
-    "source": "UNGRD",
+    "source": "UNGRD as of Oct 27, via Infobae, Dec 27, 2026",
     "contested": false,
-    "contestNote": "UNGRD's Sept 15 balance confirmed four more deaths, raising the toll to 335 — the first change since Aug 25, breaking a three-week plateau at 331.",
-    "lastUpdated": "2026-12-18",
-    "delta": "+4 since Aug 25",
-    "deltaDetail": {"value":4,"direction":"up","period":"since Aug 25"},
-    "trend": "up"
+    "contestNote": "UNGRD counted 334 dead as of Oct 27, one fewer than the 335 of its earlier balance. Some December reports gave 358 dead, but no UNGRD balance with that figure has been found.",
+    "lastUpdated": "2026-12-28",
+    "delta": "-1 since Oct 9",
+    "deltaDetail": {"value":-1,"direction":"down","period":"since Oct 9"},
+    "trend": "down",
+    "sourceUrl": "https://www.infobae.com/colombia/2026/12/27/corte-constitucional-puso-freno-parcial-a-la-emergencia-declarada-por-abelardo-de-la-espriella-tras-terremoto-del-10-de-agosto-anulo-varios-decretos/",
+    "static": true
   },
   {
     "id": "land-ops-partners",

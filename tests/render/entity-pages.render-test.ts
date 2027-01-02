@@ -16,6 +16,8 @@ import { loadGraph } from '../../src/lib/ontology/graph-node';
 import { entityPageIndexable } from '../../src/lib/ontology/graph';
 import { getEntityPages } from '../../src/lib/ontology/entity-pages-node';
 import { entitySchemaType, type EntityPage } from '../../src/lib/ontology/entity-pages';
+import { eventTitle } from '../../src/lib/event-link';
+import { decodeEntities } from '../../src/lib/html-entities';
 import { canonicals, hreflangs, robots } from '../helpers/html-head';
 
 const SITE = 'https://watchboard.dev';
@@ -45,6 +47,8 @@ describe('which entity pages exist', () => {
   const indexable = [...graph.entities.values()]
     .filter((e) => entityPageIndexable({ facts: e.facts, trackers: e.trackers.length }))
     .map((e) => e.id)
+    // A name we follow has its topic's page instead.
+    .filter((id) => !getEntityPages().get(id)?.topic)
     .sort();
 
   it('the routes generate exactly the entities over the guard, in both locales', () => {
@@ -63,7 +67,7 @@ describe('which entity pages exist', () => {
 
 describe('an entity page', () => {
   // The entity with the most facts: always present while the corpus exists.
-  const page = [...getEntityPages().values()][0];
+  const page = [...getEntityPages().values()].find((p) => !p.topic)!;
 
   async function render(locale: 'en' | 'es'): Promise<string> {
     const Page = locale === 'en' ? EntityPageEn : EntityPageEs;
@@ -103,7 +107,11 @@ describe('an entity page', () => {
     const trackerLinks = links.filter((h) => page.trackers.some((t) => h.endsWith(`/${t.slug}/`)));
     expect(trackerLinks.length).toBeGreaterThan(0);
     expect(trackerLinks.every((h) => h.startsWith('/es/'))).toBe(true);
-    expect(html).toMatch(/class="entity-item-title"[^>]*lang="en"/);
+    // Marked English where the title has no Spanish, and only there. Any day all of them may have it.
+    const titles = [...html.matchAll(/<(?:a|span)([^>]*class="entity-item-title"[^>]*)>([\s\S]*?)<\/(?:a|span)>/g)].map(([, attrs, text]) => ({ text: decodeEntities(text).trim(), english: /\blang="en"/.test(attrs) }));
+    expect(titles.length).toBeGreaterThan(0);
+    const told = new Map(page.items.flatMap((i) => [i.title, ...i.events.map((e) => e.title)]).map((x) => { const s = eventTitle(x, 'es'); return [s.text.trim(), !!s.lang]; }));
+    for (const x of titles) expect(told.get(x.text), x.text).toBe(x.english);
   });
 
   it('canonical is the page itself, with an en/es/x-default hreflang set', async () => {
@@ -149,6 +157,7 @@ describe('a profile answers who it is before anything else (plan 8.3)', () => {
 
   it('a person says what they head and since when; a country, who heads it', async () => {
     expect(await render('Q22686')).toMatch(/data-testid="entity-office"[^>]*>Jefatura de Estado, Estados Unidos, desde el \d+ \w+ \d{4}/);
+    // Israel is one we follow: its topic says it (PoliticalGrid.astro); the profile of any other country does too.
     expect((await render('Q801')).replace(/<[^>]+>/g, '')).toMatch(/Jefatura de gobierno: \S.{3,40}, desde el \d+ \w+ \d{4}/);
   });
 });
@@ -159,7 +168,7 @@ describe('the entity index', () => {
     for (const [Index, prefix] of [[EntityIndexEn, ''], [EntityIndexEs, '/es']] as const) {
       const html = await container.renderToString(Index, { request: new Request(`${SITE}${prefix}/entity/`) });
       const links = new Set(hrefs(html));
-      for (const p of pages) expect(links.has(`${prefix}/entity/${p.id}/`), p.id).toBe(true);
+      for (const p of pages) expect(links.has(p.topic ? `${prefix}/${p.topic}/` : `${prefix}/entity/${p.id}/`), p.id).toBe(true);
       expect(html).toContain('id="kind-person"');
       expect(Object.keys(hreflangs(html)).sort()).toEqual(['en', 'es', 'x-default']);
     }

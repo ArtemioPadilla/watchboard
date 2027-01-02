@@ -10,19 +10,19 @@
     "deltaNote": "Highest single-month arrest total of Trump's second term — up 15% from 43,021 in June and 70% from 29,241 in February. Texas and Florida, both heavy users of 287(g) partnerships, accounted for nearly 20,000 of the July arrests combined.",
     "trend": "up",
     "lastUpdated": "2026-12-25",
-    "sourceUrl": "https://www.pbs.org/newshour/nation/ice-arrests-jump-to-nearly-50000-in-july-highest-monthly-total-of-trumps-crackdown"
+    "sourceUrl": "https://www.pbs.org/newshour/nation/ice-arrests-jump-to-nearly-50000-in-july-highest-monthly-total-of-trumps-crackdown",
+    "static": true
   },
   {
     "id": "current-detention-population",
-    "label": "Current Detention Population",
+    "label": "People in ICE Detention (last published figure)",
     "value": "65,765",
     "color": "red",
     "source": "TRAC, ICE data as of Jul 11, 2026",
     "contested": false,
     "delta": "As of July 11, 2026: first figures released since April",
     "deltaNote": "70.6% (46,436 of 65,765) have no criminal conviction.",
-    "trend": "up",
-    "lastUpdated": "2026-12-25",
+    "lastUpdated": "2027-01-01",
     "sourceUrl": "https://tracreports.org/immigration/quickfacts/detention.html"
   },
   {
@@ -39,7 +39,7 @@
       "period": "since Apr 4"
     },
     "trend": "down",
-    "lastUpdated": "2026-12-25"
+    "lastUpdated": "2027-01-01"
   },
   {
     "id": "peak-annual-removals",
@@ -105,7 +105,7 @@
       "period": "since Dec 1"
     },
     "trend": "up",
-    "lastUpdated": "2026-12-25"
+    "lastUpdated": "2027-01-01"
   },
   {
     "id": "border-zero-release-streak",
@@ -122,7 +122,7 @@
       "period": "since Sep 16"
     },
     "trend": "up",
-    "lastUpdated": "2026-12-25",
+    "lastUpdated": "2027-01-01",
     "sourceUrl": "https://www.dhs.gov/news/2026/12/14/trump-administration-delivers-19-straight-months-zero-releases-border"
   },
   {
@@ -160,21 +160,27 @@
     "color": "blue",
     "source": "TRAC, ICE data as of Jul 11, 2026",
     "contested": false,
-    "lastUpdated": "2026-12-25",
+    "lastUpdated": "2027-01-01",
     "deltaNote": "Families and individuals monitored by all Alternatives to Detention programs, not only those on GPS ankle monitors."
   },
   {
     "id": "fy2026-partial-deaths",
     "label": "Deaths in ICE Custody in 2026",
-    "value": "31+",
+    "value": "33",
     "color": "red",
-    "source": "Scripps News (Dec 22, 2026)",
+    "source": "The Guardian tally, via The News International (Dec 27, 2026)",
     "contested": true,
-    "delta": "calendar year, people in custody",
-    "deltaNote": "The National Immigration Project counts at least 34 to Dec 21 because it includes deaths within 30 days of release.",
+    "delta": "+2 since Dec 22",
+    "deltaDetail": {
+      "value": 2,
+      "direction": "up",
+      "period": "since Dec 22"
+    },
+    "deltaNote": "People in custody, calendar year through Dec 26. The National Immigration Project counts at least 34 to Dec 21 because it includes deaths within 30 days of release.",
     "trend": "up",
-    "lastUpdated": "2026-12-25",
-    "sourceUrl": "https://www.scrippsnews.com/politics/immigration/2-immigrants-die-in-ice-custody-on-same-day-bringing-yearly-toll-to-at-least-31"
+    "lastUpdated": "2026-12-29",
+    "sourceUrl": "https://www.thenews.com.pk/latest/1429261-record-deaths-in-ice-custody-raise-concerns-over-detention-conditions",
+    "static": true
   },
   {
     "id": "fy2024-admin-arrests",
@@ -257,27 +263,38 @@
   {
     "id": "trump2-asylum-grant-rate",
     "label": "Asylum Grant Rate (Trump 2nd Term)",
-    "value": "7%",
+    "value": "6.6%",
     "color": "red",
-    "source": "White House / Immigration Court data (Apr 12, 2026)",
+    "source": "DOJ EOIR asylum decision statistics (Oct 22, 2026)",
     "contested": true,
-    "contestNote": "White House claims rate fell from 50%+ under Biden to 7% under Trump, attributing it to restored 'rule of law.' Advocates say decline reflects reduced court capacity, policy barriers, and denial of access to counsel rather than merit determinations.",
-    "delta": "-43pts",
-    "deltaNote": "Down from 50%+ grant rate under Biden administration",
+    "contestNote": "FY2026 grants as a share of grants plus denials, computed from EOIR's table (9,479 and 134,149). Counting all 372,031 decisions, including 143,000 abandonments, gives 2.5%. The White House credits restored rule of law; advocates cite reduced court capacity, policy barriers and lack of counsel.",
+    "delta": "-0.4 pts",
+    "deltaDetail": {
+      "value": -0.4,
+      "direction": "down",
+      "period": "since Apr 12"
+    },
+    "deltaNote": "The same calculation gives 24.4% for FY2025 and 45.7% for FY2024.",
     "trend": "down",
-    "lastUpdated": "2026-04-12T12:17:00Z",
-    "sourceUrl": "https://www.whitehouse.gov/releases/2026/04/era-of-amnesty-is-over-president-trump-restores-rule-of-law-to-immigration-courts/"
+    "lastUpdated": "2026-12-30",
+    "sourceUrl": "https://www.justice.gov/eoir/media/1344851/dl?inline"
   },
   {
     "id": "ice-data-reporting-gap-2026",
     "label": "ICE Congressionally-Mandated Data Reporting Gap",
-    "value": "3+ months dark",
+    "value": "5+ months dark",
     "color": "amber",
-    "source": "The Marshall Project / KJZZ / Austin Kocher (Jul 2026)",
+    "source": "IBTimes UK (Dec 1, 2026)",
     "contested": true,
-    "contestNote": "From Apr 9 to a partial release on Jul 24, 2026, ICE did not publish the biweekly data the law had required since 2018. ICE blamed government shutdowns; researchers say it has ample funding and other agencies kept publishing.",
+    "contestNote": "ICE's last published detention figures date from Jul 11, 2026, although Congress requires publication twice a month. An earlier gap ran from April to July. ICE has blamed government shutdowns; researchers have disputed that explanation.",
+    "deltaDetail": {
+      "value": 2,
+      "direction": "up",
+      "period": "since Aug 9"
+    },
     "trend": "up",
-    "lastUpdated": "2026-08-09T00:00:00Z"
+    "lastUpdated": "2027-01-01",
+    "sourceUrl": "https://www.ibtimes.co.uk/ice-detention-no-criminal-conviction-data-1835913"
   },
   {
     "id": "detention-expansion-contracts-sep2026",
@@ -310,6 +327,7 @@
     "deltaNote": "Up from a revised 50,208 in July per DHS; more than 300,000 arrests logged in 2026 to date. Secretary Markwayne Mullin: 'For the third straight month, ICE set a new record for the highest number of illegal aliens arrested in a single month, nearly 51,000.'",
     "trend": "up",
     "lastUpdated": "2026-12-25",
-    "sourceUrl": "https://www.dhs.gov/news/2026/09/02/ices-august-arrests-break-record-number-illegal-aliens-arrested"
+    "sourceUrl": "https://www.dhs.gov/news/2026/09/02/ices-august-arrests-break-record-number-illegal-aliens-arrested",
+    "static": true
   }
 ]

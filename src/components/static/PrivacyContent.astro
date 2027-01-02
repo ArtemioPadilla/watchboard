@@ -7,6 +7,7 @@
  * newsletter (worker/handlers/newsletter.ts, Resend). When one of those
  * changes, change this page and PRIVACY_NOTICE_VERSION in the same PR.
  */
+import { CONTACT_EMAIL } from '../../lib/site-menu';
 import { REPORT_TTL_DAYS } from '../../lib/report';
 import { pageHref } from '../../lib/site-menu';
 import { PENDING_TTL_SECONDS, PRIVACY_NOTICE_VERSION, newsletterPath, type NewsletterLocale } from '../../lib/newsletter';
@@ -22,7 +23,7 @@ const basePath = base.endsWith('/') ? base : `${base}/`;
 const newsletterHref = `${basePath}${newsletterPath(locale).replace(/^\//, '')}`;
 const reportHref = pageHref('/report/', locale, basePath).href;
 const hours = PENDING_TTL_SECONDS / 3600;
-const CONTACT = 'admin@watchboard.dev';
+const CONTACT = CONTACT_EMAIL;
 const REPO = 'https://github.com/ArtemioPadilla/watchboard';
 ---
 <article class="reading-page privacy-page" lang={locale}>

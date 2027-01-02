@@ -10,7 +10,7 @@
  */
 import { tierName } from '../../lib/tier-utils';
 import TierPill from './TierPill.astro';
-import { PIPELINE_NUMBERS, REPO_URL, correctionIssueUrl, tierRows } from '../../lib/methodology';
+import { PIPELINE_NUMBERS, REPO_URL, correctionIssueUrl, tierRows, TIER_RULE_ES } from '../../lib/methodology';
 import { coverageMethodNumbers } from '../../lib/coverage/coverage-node';
 import { MATCH_RULES } from '../../lib/coverage/cluster';
 import { MIN_OUTLETS, MIN_RATED_OUTLETS } from '../../lib/coverage/perspectives';
@@ -204,8 +204,7 @@ const cov = coverageMethodNumbers();
     {es ? (
       <p>
         Cada fuente lleva un nivel del 1 al 4. El nivel no lo elige el modelo: lo fija una tabla en el código, por
-        dominio, y una fuente nunca puede declarar un nivel mejor que el que la tabla le permite. La regla de cada nivel
-        se cita tal como está en el código (en inglés).
+        dominio, y una fuente nunca puede declarar un nivel mejor que el que la tabla le permite.
       </p>
     ) : (
       <p>
@@ -222,7 +221,7 @@ const cov = coverageMethodNumbers();
           {rows.map((r) => (
             <tr data-tier={r.tier}>
               <td><TierPill tier={r.tier} locale={locale} /> {tierName(r.tier, locale)}</td>
-              <td lang="en">{r.rule}</td>
+              <td>{es ? TIER_RULE_ES[r.tier] : r.rule}</td>
               <td class="method-listed">
                 {r.listed.join(', ')}
                 {r.listedCount > r.listed.length && (es ? ` … (${r.listedCount} en total)` : ` … (${r.listedCount} in all)`)}
@@ -433,12 +432,14 @@ const cov = coverageMethodNumbers();
     {es ? (
       <p>
         X suspendió nuestra cuenta en abril de 2026 por «comportamiento no auténtico». Al volver quitamos los chistes, las
-        opiniones, los distintos tonos y los demás idiomas: hoy es una sola voz, en inglés, con las reglas de arriba.
+        opiniones, los distintos tonos y los demás idiomas. En X hoy es una sola voz, en inglés, con las reglas de arriba,
+        y se detiene cuando llega a su tope de gasto del mes.
       </p>
     ) : (
       <p>
         X suspended our account in April 2026 for "inauthentic behavior". When it came back we removed the jokes, the
-        opinions, the different voices and the other languages: today it is one voice, in English, under the rules above.
+        opinions, the different voices and the other languages. On X it is today one voice, in English, under the rules above,
+        and it stops when it reaches its spending cap for the month.
       </p>
     )}
   </section>
@@ -491,6 +492,12 @@ const cov = coverageMethodNumbers();
   .method-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
   .method-table th, .method-table td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
   .method-table th { color: var(--text-secondary); font-size: 0.75rem; }
+  @media (max-width: 560px) {
+    .method-tiers thead { display: none; }
+    .method-tiers, .method-tiers tbody, .method-tiers tr, .method-tiers td { display: block; }
+    .method-tiers td { border-bottom: 0; overflow-wrap: anywhere; }
+    .method-tiers tr { border-bottom: 1px solid var(--border); }
+  }
   .method-listed { font-size: 0.8125rem; color: var(--text-muted); }
   .method-code-ref { font-family: var(--font-code); font-size: 0.75rem !important; }
 </style>

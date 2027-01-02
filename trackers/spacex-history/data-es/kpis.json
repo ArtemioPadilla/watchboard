@@ -2,18 +2,20 @@
   {
     "id": "total-orbital-launches",
     "label": "Lanzamientos del Falcon 9 en 2026",
-    "value": "132",
+    "value": "133",
     "color": "blue",
-    "source": "Space.com (Dec 19, 2026)",
+    "source": "KeepTrack (Dec 31, 2026)",
+    "sourceUrl": "https://keeptrack.space/launches/vehicles/falcon-9",
     "contested": false,
-    "delta": "132nd Falcon 9 flight of 2026: the Amazon Leo launch from Cape Canaveral on Dec 19. Tallies vary by source, and Starship and Falcon Heavy flights are not included. The single-year Falcon 9 record is 165, set in 2025.",
+    "delta": "133 Falcon 9 launches in 2026, all successful, by KeepTrack's count; the last was from Vandenberg on Dec 26. Tallies vary by source, and Starship and Falcon Heavy are not included. The single-year record is 165, set in 2025.",
     "trend": "up",
     "deltaDetail": {
       "value": 1,
       "direction": "up",
-      "period": "since Dec 17"
+      "period": "since Dec 19"
     },
-    "lastUpdated": "2026-12-25"
+    "lastUpdated": "2026-12-31",
+    "static": true
   },
   {
     "id": "booster-landings",
@@ -35,18 +37,18 @@
   {
     "id": "active-starlink-sats",
     "label": "Satélites Starlink en órbita",
-    "value": "~11,164",
+    "value": "~11,185",
     "color": "blue",
-    "source": "KeepTrack (Dec 25, 2026)",
+    "source": "KeepTrack (Dec 28, 2026)",
     "contested": false,
-    "delta": "11,145 working; 13,146 launched since May 2019",
+    "delta": "11,167 working; 13,173 launched since May 2019",
     "deltaDetail": {
-      "value": 11,
+      "value": 32,
       "direction": "up",
       "period": "since Dec 18"
     },
     "trend": "up",
-    "lastUpdated": "2026-12-25",
+    "lastUpdated": "2026-12-31",
     "sourceUrl": "https://keeptrack.space/starlink-satellite-count"
   },
   {
@@ -63,7 +65,7 @@
       "period": "since Q2 2026 (Jun 30)"
     },
     "trend": "up",
-    "lastUpdated": "2026-12-25",
+    "lastUpdated": "2026-12-31",
     "sourceUrl": "https://broadbandbreakfast.com/starlink-reaches-13-6-million-subscribers-globally-as-spacex-revenue-jumps-161/"
   },
   {
@@ -92,9 +94,10 @@
     "label": "Tasa de éxito de misiones del Falcon 9",
     "value": ">99%",
     "color": "green",
-    "source": "SpaceX / Wikipedia",
+    "source": "KeepTrack (Dec 30, 2026)",
     "contested": false,
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "lastUpdated": "2026-12-31",
+    "sourceUrl": "https://keeptrack.space/launches/vehicles/falcon-9"
   },
   {
     "id": "starship-ift-tests",
@@ -116,24 +119,30 @@
   {
     "id": "company-valuation",
     "label": "SPCX (Nasdaq): cotización tras la OPI",
-    "value": "$155.15 per share",
+    "value": "$151.00 per share",
     "color": "amber",
-    "source": "StockAnalysis (SPCX close, Dec 24, 2026)",
+    "source": "StockAnalysis (SPCX close, Dec 30, 2026)",
     "contested": true,
     "contestNote": "Las acciones se vendieron a 135 dólares el 11 de junio, en la mayor oferta pública inicial de la historia, y tocaron un máximo de 225.64 dólares el 16 de junio. Musk tiene ~79-85% de los votos.",
-    "deltaDetail": {"value":0.24,"direction":"up","period":"since Dec 23"},
-    "trend": "up",
-    "lastUpdated": "2026-12-25",
+    "deltaDetail": {"value":-4.15,"direction":"down","period":"since Dec 24"},
+    "trend": "down",
+    "lastUpdated": "2026-12-31",
     "sourceUrl": "https://stockanalysis.com/stocks/spcx/"
   },
   {
     "id": "launch-cost-per-kg",
     "label": "Costo del Falcon 9 por kg a LEO",
-    "value": "~$2,720/kg",
+    "value": "~$3,200/kg",
     "color": "green",
-    "source": "SpaceX pricing / Space Policy Inst.",
+    "source": "Orbital Radar (Dec 30, 2026)",
     "contested": true,
-    "contestNote": "Depende del perfil de la misión; el precio interno de Starlink puede diferir",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "contestNote": "Derivado del precio de lista de 74 M de dólares y una carga útil máxima a LEO de 22.8 t, que supone un propulsor desechable; no es una tarifa cotizada por SpaceX. Con aterrizaje en barco no tripulado (17.5 t), Orbital Intel lo sitúa cerca de 4,230 dólares por kg.",
+    "deltaDetail": {
+      "value": 480,
+      "direction": "up",
+      "period": "since Mar 20"
+    },
+    "lastUpdated": "2026-12-30",
+    "sourceUrl": "https://orbitalradar.com/space-economy/launch-cost-trends"
   }
 ]

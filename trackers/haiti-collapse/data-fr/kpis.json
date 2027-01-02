@@ -2,14 +2,15 @@
   {
     "id": "gang-territory-pct",
     "label": "Capitale contrôlée par les gangs",
-    "value": "~75–90%",
+    "value": "~70%",
     "color": "red",
-    "source": "UN BINUH / OHCHR Mar 2026 (90%); PM Fils-Aimé May 1, 2026 (75%)",
+    "source": "AP estimate via Latin Times, Dec 2026",
     "contested": true,
-    "contestNote": "Le Premier ministre Fils-Aimé a revendiqué 75 % le 1er mai 2026 (CNN/Amanpour) — la première revendication gouvernementale de reflux territorial depuis 2021. L'estimation indépendante du BINUH de l'ONU reste d'environ 90 % en mars 2026. L'écart peut refléter des méthodologies différentes ou une présentation politique des premiers gains des opérations conjointes de la GSF.",
-    "trend": "up",
-    "deltaNote": "En hausse par rapport à environ 60 % en 2021 ; 26 gangs actifs dans la zone de la capitale. Le Premier ministre affirme que les premières opérations conjointes de la GSF ont repoussé les gangs à environ 75 % en mai 2026 — vérification de l'ONU en attente.",
-    "lastUpdated": "2026-12-12"
+    "contestNote": "AP situait cette part à environ 70 % début décembre 2026, après l'avancée des forces de sécurité. La dernière estimation de l'ONU, environ 90 %, a été publiée en mars 2026.",
+    "trend": "down",
+    "deltaNote": "En baisse par rapport à l'estimation de l'ONU d'environ 90 % en mars 2026 ; elle était d'environ 60 % en 2021.",
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.latintimes.com/haiti-army-retakes-port-au-prince-prison-hospital-reopens-602312"
   },
   {
     "id": "idp-count",
@@ -20,19 +21,21 @@
     "contested": false,
     "trend": "up",
     "delta": "+40%+",
-    "deltaNote": "L'OIM a confirmé un record de 1,5 million de déplacés au 5-6 juin 2026 — plus de la moitié sont des femmes et des filles (ONU Info / chef de mission de l'OIM Gregoire Goodstein). L'aire métropolitaine de Port-au-Prince a dépassé 300 000 déplacés internes pour la première fois. Plus de 18 000 nouveaux déplacés en mai à cause de la seule violence des gangs à Cité Soleil ; plus de 5 000 déplacés dans le Sud-Est (auparavant un refuge), ce qui montre l'extension géographique. Depuis janv. 2026, plus de 110 000 Haïtiens ont été renvoyés de force de l'étranger. Le début de la saison des ouragans (juin 2026) fait peser un risque catastrophique supplémentaire sur les abris temporaires. L'ETT-95 de l'OIM (29 mai – 1er juin) a confirmé plus de 1 100 déplacés de Petite Rivière de Bayonnais (Artibonite). La force avancée de la GSF (environ 800) n'a aucune couverture en dehors du centre-ville de Port-au-Prince, ce qui signifie que pratiquement tous les sites de déplacés n'ont aucune présence sécuritaire internationale.",
-    "lastUpdated": "2026-12-24"
+    "deltaNote": "Chiffre de l'OIM ; plus de la moitié sont des femmes et des filles. Port-au-Prince a dépassé les 300 000 déplacés pour la première fois en juin 2026.",
+    "lastUpdated": "2026-12-30",
+    "sourceUrl": "https://news.un.org/en/story/2026/09/1168429"
   },
   {
     "id": "food-insecurity",
     "label": "Besoin d'aide humanitaire",
     "value": "6.4M",
     "color": "red",
-    "source": "WFP / OCHA, Apr 2026; IPC May 2026 projects 5.91M in IPC Phase 3+",
+    "source": "UN News, Sep 2026",
     "contested": false,
     "trend": "up",
-    "deltaNote": "Plus de la moitié de la population ; environ 2 M en situation d'urgence (phase 4) ; 600 000 en phase 5 de l'IPC (catastrophe/famine). La période de soudure de mai à août est projetée aux pires niveaux.",
-    "lastUpdated": "2026-12-22"
+    "deltaNote": "Plus de la moitié de la population. Une analyse distincte de la sécurité alimentaire (IPC), rapportée le 29 octobre 2026, compte 5,94 millions de personnes en situation de faim de niveau crise ou pire et en projette 6,35 millions d'ici six mois.",
+    "lastUpdated": "2026-12-30",
+    "sourceUrl": "https://news.un.org/en/story/2026/09/1168429"
   },
   {
     "id": "killed-2025",
@@ -45,42 +48,43 @@
     "trend": "up",
     "delta": "+2,285 since Jun 4",
     "deltaNote": "Le HCDH compte 4 595 tués du 1er janv. au 31 oct. 2026, contre plus de 2 310 au 4 juin ; le BINUH a compté 1 167 tués au T3 (juil.–sept.).",
-    "lastUpdated": "2026-12-12",
+    "lastUpdated": "2026-12-30",
     "deltaDetail": {
       "value": 2285,
       "direction": "up",
       "period": "since Jun 4"
     },
-    "static": true
+    "static": true,
+    "sourceUrl": "https://news.un.org/en/story/2026/11/1168823"
   },
   {
     "id": "gsf-personnel-deployed",
     "label": "Personnel de la GSF déployé",
-    "value": "1,083",
+    "value": "2,200+",
     "color": "amber",
-    "source": "UN News, Sep 24, 2026 (citing Jul 2026 GSF military-component figure)",
+    "source": "Infobae, Dec 21, 2026",
     "contested": false,
     "trend": "up",
-    "delta": "+83 vs ~1,000 on Sep 1",
+    "delta": "+1,117 since July",
     "deltaDetail": {
-      "value": 83,
+      "value": 1117,
       "direction": "up",
-      "period": "since Sep 1"
+      "period": "since Jul 2026"
     },
-    "deltaNote": "L'allocution du Premier ministre Fils-Aimé du 24 septembre 2026 devant une réunion spéciale de l'ONU sur la sécurité et les élections en Haïti a cité la composante militaire de la GSF à 1 083 personnels déployés pour un plafond autorisé de 5 500 — soit environ 20 %, encore insuffisant pour sécuriser le pays avant les élections de décembre. En hausse par rapport à environ 800 au 1er juin et environ 1 000 au 1er sept. Pays contributeurs : Mongolie (commandant de la force, le général Erdenebat Batsuuri), Tchad, Salvador, Guatemala, Jamaïque (personnel de l'état-major + formation des troupes tchadiennes). Le briefing sur le niveau de menace de l'Ops Con du 14 juil. a jugé la force « précoce, mince et dépassée pour l'instant », la pleine capacité opérationnelle n'étant pas attendue avant octobre 2026. La couverture reste concentrée à Port-au-Prince et aux Gonaïves ; Cité Soleil, le Centre et le Sud-Est restent largement non couverts. Selon l'évaluation conjointe PNH/AFH/GSF convenue après Kenscoff, la GSF a commencé à reprendre des positions de la PNH à Kenscoff le 1er sept. 2026 afin de libérer la police nationale pour renforcer la ville. L'autorisation initiale de 12 mois de la force (résolution 2793 du Conseil de sécurité) expire le 30 sept. 2026 ; le Conseil de sécurité devrait voter sur son renouvellement avant cette date, la GSF ayant demandé une prolongation jusqu'en septembre 2028.",
-    "lastUpdated": "2026-09-24T00:00:00.000Z",
-    "sourceUrl": "https://news.un.org/en/story/2026/09/1168429"
+    "deltaNote": "Environ 40 % des 5 500 prévus d'ici début 2027. L'ONU comptait 1 563 membres en uniforme le 12 octobre 2026.",
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.infobae.com/el-salvador/2026/12/22/mas-de-300-militares-y-policias-de-banglades-llegan-a-haiti-para-reforzar-la-mision-internacional-contra-las-pandillas/"
   },
   {
     "id": "active-gangs",
     "label": "Gangs actifs à l'échelle nationale",
     "value": "200+",
     "color": "red",
-    "source": "UN BINUH / ACLED, 2025",
+    "source": "Council on Foreign Relations, updated Nov 17, 2026",
     "contested": false,
     "trend": "up",
-    "deltaNote": "26 dans la zone de la capitale ; la coalition Viv Ansanm est désignée organisation terroriste étrangère par les États-Unis",
-    "lastUpdated": "2026-03-29T00:00:00Z"
+    "deltaNote": "Une estimation d'environ 200, dont 95 à Port-au-Prince ou à proximité. Les États-Unis ont désigné la coalition Viv Ansanm comme organisation terroriste étrangère.",
+    "lastUpdated": "2026-12-25"
   },
   {
     "id": "food-catastrophe-phase5",
@@ -96,34 +100,48 @@
   {
     "id": "gdp-growth",
     "label": "Croissance du PIB (2025)",
-    "value": "-2.4%",
+    "value": "-2.7%",
     "color": "red",
-    "source": "IMF DataMapper, 2025",
+    "source": "IMF DataMapper, read Dec 29, 2026",
     "contested": false,
-    "trend": "down",
-    "deltaNote": "Contraction économique continue depuis 2021",
-    "lastUpdated": "2026-03-29T00:00:00Z"
+    "trend": "up",
+    "deltaNote": "L'économie s'est contractée de 2,7 % en 2025, moins que la chute de 4,2 % en 2024. Le FMI projette une nouvelle contraction de 1,7 % en 2026.",
+    "lastUpdated": "2026-12-29",
+    "deltaDetail": {
+      "value": 1.5,
+      "direction": "up",
+      "period": "since 2024"
+    },
+    "sourceUrl": "https://www.imf.org/external/datamapper/api/v1/NGDP_RPCH/HTI",
+    "static": true
   },
   {
     "id": "remittances-pct-gdp",
     "label": "Transferts de fonds (% du PIB)",
-    "value": "15%",
+    "value": "16.9%",
     "color": "amber",
-    "source": "World Bank, 2024",
+    "source": "World Bank data, updated Dec 16, 2026 (2024 figure)",
     "contested": false,
     "trend": "down",
-    "deltaNote": "En baisse par rapport à 19 % en 2023 ; bouée de sauvetage pour plus de 3 M de familles",
-    "lastUpdated": "2026-03-29T00:00:00Z"
+    "deltaNote": "Envois de fonds des particuliers reçus en 2024, dernière année publiée, contre 19,2 % du PIB en 2023.",
+    "lastUpdated": "2026-12-29",
+    "deltaDetail": {
+      "value": -2.3,
+      "direction": "down",
+      "period": "since 2023"
+    },
+    "sourceUrl": "https://api.worldbank.org/v2/country/HTI/indicator/BX.TRF.PWKR.DT.GD.ZS?format=json&date=2021:2026"
   },
   {
     "id": "children-malnutrition",
-    "label": "Enfants souffrant de malnutrition aiguë",
-    "value": "277,000",
+    "label": "Enfants confrontés à la malnutrition aiguë, 2026-27",
+    "value": "253,725",
     "color": "red",
-    "source": "UNICEF, 2024",
+    "source": "UNICEF, Sep 17, 2026",
     "contested": false,
     "trend": "up",
-    "deltaNote": "125 000 souffrent de malnutrition aiguë sévère ; 2,6 M d'enfants ont besoin d'aide humanitaire",
-    "lastUpdated": "2026-03-29T00:00:00Z"
+    "deltaNote": "Enfants de 6 à 59 mois susceptibles d'être touchés de juin 2026 à mai 2027, pas tous en même temps ; 93 873 de façon sévère.",
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.unicef.org/press-releases/over-quarter-million-children-facing-acute-malnutrition-haiti-amid-ongoing-violence"
   }
 ]

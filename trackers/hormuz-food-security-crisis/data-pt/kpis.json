@@ -2,35 +2,17 @@
   {
     "id": "brent_crude",
     "label": "Petróleo Brent",
-    "value": "$92.06/bbl (Dec 23)",
+    "value": "$88.09",
     "color": "amber",
-    "source": "Euronews (Dec 23, 2026)",
+    "source": "U.S. Energy Information Administration, 2026-12-29",
     "contested": false,
-    "delta": "Down 2% on Dec 23 after Trump said he had no intention of imminent military action against Iran; had risen more than 3% on Dec 22",
-    "trend": "down",
-    "lastUpdated": "2026-12-23",
-    "deltaDetail": {
-      "value": -2,
-      "direction": "down",
-      "period": "on Dec 23"
-    }
-  },
-  {
-    "id": "saudi_pipeline_status",
-    "label": "Oleoduto Leste-Oeste da Arábia Saudita",
-    "value": "Restarted Sep 22 at a reduced rate",
-    "color": "amber",
-    "source": "The National / OilPrice.com / Bloomberg (Sep 22, 2026)",
-    "contested": true,
-    "contestNote": "O secretário de Energia dos EUA, Chris Wright, havia dito que a interrupção seria 'medida em dias'; autoridades do Reino Unido e algumas fontes do setor citaram estimativas de reparo de cinco a seis semanas -- a retomada de 22 de set., cerca de 11-12 dias após a paralisação de 10-11 de set., ficou mais perto da avaliação de Wright, embora uma fonte de segurança alerte que a retomada plena ainda pode levar semanas adicionais",
-    "delta": "Restarted pumping Tuesday Sep 22 after seven supertankers (14M bbl combined) loaded via Hormuz over the preceding weekend as a stopgap; one cargo was scheduled to load at Yanbu for China as flows resumed",
-    "trend": "down",
-    "lastUpdated": "2026-09-22T18:00:00Z"
+    "delta": "-2.2% since Dec 24, -11.8% in 30 days, -23.3% in 90 days",
+    "lastUpdated": "2026-12-30"
   },
   {
     "id": "saudi_crude_export_decline",
     "label": "Carregamentos de petróleo saudita vs. pré-crise",
-    "value": "-70% (2.1-2.3M bpd, down from 7.5M bpd Jan-Feb)",
+    "value": "-70%",
     "color": "red",
     "source": "Kpler (Sep 17, 2026)",
     "contested": false,
@@ -41,34 +23,39 @@
   {
     "id": "bab_el_mandeb_transits",
     "label": "Trânsitos diários em Bab el-Mandeb",
-    "value": "12/day (down from 30)",
+    "value": "24/day",
     "color": "red",
-    "source": "The National / Euronews (Sep 10-11, 2026)",
+    "source": "Palaemon Maritime, citing JMIC (Dec 28, 2026)",
     "contested": false,
-    "delta": "New second chokepoint risk: Houthi capture of Yemen's Mokha port and advance toward the strait cut Red Sea vessel crossings from 30 (Wed) to 12 (Thu), narrowing the Suez/Red Sea bypass route shippers have used to avoid the closed Strait of Hormuz",
-    "deltaDetail": {
-      "value": -18,
-      "direction": "down",
-      "period": "24h"
-    },
+    "delta": "Against about 61/day in 2023",
     "trend": "down",
-    "lastUpdated": "2026-09-11T18:02:37Z"
+    "lastUpdated": "2026-12-30",
+    "sourceUrl": "https://palaemonmaritime.com/post/maritime-security-report-21st-27th-december-2026",
+    "deltaNote": "Média do JMIC de 24 a 26 de dezembro de 2026 (72 travessias). Não é comparável com a contagem anterior da Kpler de navios de commodities."
   },
   {
     "id": "us_diesel_price",
     "label": "Preço do diesel nos EUA",
-    "value": "$5.02/gal (Dec 14)",
+    "value": "$4.71/gal",
     "color": "red",
-    "source": "EIA (Dec 14, 2026)",
+    "source": "US EIA weekly diesel price (FRED), Dec 28, 2026",
     "contested": false,
-    "delta": "Down 27.1 cents in a week, seventh straight weekly decline, lowest since the week of Jul 20; crossed $6 in September",
-    "deltaDetail": {
-      "value": -0.271,
-      "direction": "down",
-      "period": "since Dec 7"
-    },
+    "deltaDetail": {"value":-0.77,"direction":"down","period":"vs Nov 30, 2026"},
     "trend": "down",
-    "lastUpdated": "2026-12-19"
+    "lastUpdated": "2027-01-01",
+    "sourceUrl": "https://fred.stlouisfed.org/series/GASDESW"
+  },
+  {
+    "id": "us_gasoline_price",
+    "label": "Preço da gasolina nos EUA",
+    "value": "$3.32/gal",
+    "color": "amber",
+    "source": "US EIA weekly regular gasoline price (FRED), Dec 28, 2026",
+    "contested": false,
+    "lastUpdated": "2027-01-01",
+    "deltaDetail": {"value":-0.19,"direction":"down","period":"vs Nov 30, 2026"},
+    "trend": "down",
+    "sourceUrl": "https://fred.stlouisfed.org/series/GASREGW"
   },
   {
     "id": "fao_food_price_index",
@@ -84,30 +71,31 @@
       "period": "since Oct 2026"
     },
     "trend": "down",
-    "lastUpdated": "2026-12-19"
+    "lastUpdated": "2026-12-30",
+    "sourceUrl": "https://www.fao.org/worldfoodsituation/foodpricesindex/en/"
   },
   {
     "id": "hormuz_daily_transits",
-    "label": "Recuperação das exportações de petróleo por Ormuz",
-    "value": "~80% of prewar export volumes restored (Sep 29)",
+    "label": "Exportações de petróleo por Ormuz vs. antes da guerra",
+    "value": "~70%",
     "color": "amber",
-    "source": "Reuters (Sep 29, 2026)",
+    "source": "Kpler via The National (Dec 25, 2026)",
     "contested": true,
-    "contestNote": "O CENTCOM informa mais de 1 bilhão de barris acumulados sob proteção de passagem; o monitoramento independente indica trânsitos diários de 10-17 grandes embarcações/dia, contra a linha de base pré-guerra de cerca de 125/dia, o que sugere que os volumes podem refletir cargas individuais mais leves ou melhor programação, e não uma recuperação plena da contagem de trânsitos",
-    "delta": "Exports recovered to ~80% of prewar levels by Sep 29, up from ~72% reported Sep 28; Iran's blockade capability assessed as weakening under sustained US Navy passage-protection operations",
+    "contestNote": "A Kpler conta 11,9 milhões de barris por dia na semana até 22 de dezembro, ante 17,1 milhões antes da guerra. O secretário de Estado dos EUA, Marco Rubio, estimou a recuperação em 80%.",
+    "delta": "About 10 points below the reading of Oct 5, 2026",
     "deltaDetail": {
-      "value": 80,
-      "direction": "up",
-      "period": "vs prewar"
+      "value": -10,
+      "direction": "down",
+      "period": "since Oct 2026"
     },
-    "deltaNote": "O roteiro de sete dias do Irã condicionou qualquer reabertura ao fim do bloqueio naval pelos EUA; autoridades dos EUA descrevem o Irã como 'exausto' pela campanha de interdição em curso",
-    "trend": "up",
-    "lastUpdated": "2026-09-29T02:55:24Z"
+    "trend": "down",
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.thenationalnews.com/business/energy/2026/12/25/oil-settles-flat-for-the-week-even-as-iran-escalates-ship-attacks/"
   },
   {
     "id": "war_risk_insurance",
     "label": "Seguro contra riscos de guerra (valor do casco)",
-    "value": "~7% (up from ~5%; at times 10%)",
+    "value": "~7%",
     "color": "amber",
     "source": "gCaptain / Bloomberg (Dec 18, 2026)",
     "contested": false,
@@ -118,7 +106,7 @@
       "period": "since recent weeks"
     },
     "trend": "up",
-    "lastUpdated": "2026-12-20",
+    "lastUpdated": "2026-12-25",
     "sourceUrl": "https://gcaptain.com/hormuz-war-insurance-costs-rise-after-latest-wave-of-attacks/"
   },
   {
@@ -131,7 +119,8 @@
     "contestNote": "O Banco Mundial alerta que o crescimento pode cair para 1,3% em um cenário adverso de choque energético; o cenário-base do próprio FMI é mais otimista, de 3,1%",
     "delta": "-0.1pt vs January",
     "trend": "down",
-    "lastUpdated": "2026-12-19"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.worldbank.org/en/news/press-release/2026/06/11/global-economic-prospects-june-2026-press-release"
   },
   {
     "id": "acute_hunger_risk",
@@ -142,7 +131,8 @@
     "contested": true,
     "contestNote": "Número específico do transbordamento do conflito no Oriente Médio; o contingente mais amplo de fome em crises do PMA em 2026 (318 milhões) é separado e decorre de vários conflitos",
     "trend": "up",
-    "lastUpdated": "2026-08-20T04:00:00Z"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.wfp.org/news/wfp-projects-food-insecurity-could-reach-record-levels-result-middle-east-escalation"
   },
   {
     "id": "opec_spare_capacity_locked",
@@ -157,12 +147,18 @@
   {
     "id": "eu_fossil_import_bill",
     "label": "Custo extra de importação de combustíveis fósseis da UE",
-    "value": "€22bn+",
+    "value": "€127bn",
     "color": "amber",
-    "source": "European Commission / Fortune (Apr 2026)",
+    "source": "Eunews (Nov 3, 2026)",
+    "sourceUrl": "https://www.eunews.it/en/2026/11/03/von-der-leyen-the-closure-of-hormuz-has-cost-the-eu-an-extra-127-billion-euros/",
     "contested": false,
-    "deltaNote": "Ao longo de um período de seis semanas da crise",
+    "deltaDetail": {
+      "value": 21,
+      "direction": "up",
+      "period": "since Oct 16, 2026"
+    },
+    "deltaNote": "Custo extra dos combustíveis fósseis importados desde o fechamento do estreito de Ormuz, conforme declarado pela presidente da Comissão, von der Leyen, em 3 de novembro de 2026.",
     "trend": "up",
-    "lastUpdated": "2026-08-20T04:00:00Z"
+    "lastUpdated": "2026-12-30"
   }
 ]

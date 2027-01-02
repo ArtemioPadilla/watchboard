@@ -3,7 +3,7 @@
  * (entities and trackers, every label and alias in en/es/fr/pt). Arrow keys
  * move through the options, Enter focuses the node, Escape closes the list.
  */
-import { useId, useMemo, useState, type KeyboardEvent } from 'react';
+import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import type { SearchEntry } from '../../../lib/ontology/explorer';
 import { labelIn, labelIsEnglish, searchNodes, type ExplorerLocale, type NodeRef } from '../../../lib/ontology/explorer-view';
 import { xs, type ExplorerStringKey } from '../../../lib/ontology/explorer-i18n';
@@ -12,21 +12,24 @@ interface Props {
   locale: ExplorerLocale;
   nodes: SearchEntry[] | null;
   failed: boolean;
+  /** What is asked for, when it is not any name. */
+  label?: string;
   /** Opened by a button: the reader goes on typing. */
   autoFocus?: boolean;
   /** Asks for the search entries; called on the first focus or keystroke. */
+  testId?: string;
   onNeedIndex: () => void;
   onSelect: (node: NodeRef) => void;
 }
 
 export function kindLabel(k: 'e' | 't' | 'h', sub: string | undefined, locale: ExplorerLocale): string {
-  if (k === 't') return xs('kindTracker', locale);
+  if (k === 't') return `${xs('kindTracker', locale)}${sub === 'story' || sub === 'field' ? ` · ${xs(sub === 'story' ? 'topicStory' : 'topicField', locale)}` : ''}`;
   if (k === 'h') return xs('kindHappening', locale);
   const key = `kind_${sub}` as ExplorerStringKey;
   return sub && ['kind_person', 'kind_organization', 'kind_armed_group', 'kind_state', 'kind_place'].includes(key) ? xs(key, locale) : xs('kindEntity', locale);
 }
 
-export default function SearchBox({ locale, nodes, failed, autoFocus, onNeedIndex, onSelect }: Props) {
+export default function SearchBox({ locale, nodes, failed, label = xs('searchLabel', locale), autoFocus, testId = 'graph-search', onNeedIndex, onSelect }: Props) {
   const id = useId();
   const listId = `${id}-list`;
   const [query, setQuery] = useState('');
@@ -34,6 +37,14 @@ export default function SearchBox({ locale, nodes, failed, autoFocus, onNeedInde
   const [active, setActive] = useState(0);
   const hits = useMemo(() => (nodes ? searchNodes(nodes, query, locale, 8) : []), [nodes, query, locale]);
   const expanded = open && query.trim().length >= 2;
+
+  // In the panel, its field goes to the top so the names under it are in sight.
+  const box = useRef<HTMLDivElement>(null);
+  const listed = expanded && hits.length > 0;
+  useEffect(() => {
+    const panel = listed ? box.current?.closest<HTMLElement>('.gx-side') : null;
+    if (panel) panel.scrollTop += box.current!.getBoundingClientRect().top - panel.getBoundingClientRect().top - 30;
+  }, [listed]);
 
   const choose = (i: number) => {
     const hit = hits[i];
@@ -68,8 +79,8 @@ export default function SearchBox({ locale, nodes, failed, autoFocus, onNeedInde
   }
 
   return (
-    <div className="gx-search">
-      <label className="gx-search-label" htmlFor={`${id}-input`}>{xs('searchLabel', locale)}</label>
+    <div ref={box} className="gx-search">
+      <label className="gx-search-label" htmlFor={`${id}-input`}>{label}</label>
       <input
         id={`${id}-input`}
         className="gx-search-input"
@@ -96,9 +107,9 @@ export default function SearchBox({ locale, nodes, failed, autoFocus, onNeedInde
         }}
         onBlur={() => window.setTimeout(() => setOpen(false), 150)}
         onKeyDown={onKeyDown}
-        data-testid="graph-search"
+        data-testid={testId}
       />
-      <ul id={listId} role="listbox" className="gx-search-list" aria-label={xs('searchLabel', locale)} hidden={!(expanded && hits.length > 0)}>
+      <ul id={listId} role="listbox" className="gx-search-list" aria-label={label} hidden={!(expanded && hits.length > 0)}>
         {expanded &&
           hits.map((h, i) => (
             <li

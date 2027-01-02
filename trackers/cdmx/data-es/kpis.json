@@ -2,26 +2,30 @@
   {
     "id": "population_city",
     "label": "Población de la ciudad (propiamente dicha)",
-    "value": "9.21M",
+    "value": "9.22M",
     "color": "blue",
-    "source": "INEGI Censo 2020 / CONAPO 2024 estimate",
+    "source": "INEGI Encuesta Intercensal 2025 (Sep 22, 2026)",
     "contested": false,
-    "delta": "+0.4% YoY",
-    "deltaNote": "Ciudad propiamente dicha dentro de 16 alcaldías; área metropolitana ~22.5 M",
-    "trend": "up",
-    "lastUpdated": "2026-04-25T00:00:00.000Z"
+    "delta": "+0.01M since 2020",
+    "deltaNote": "Suma de 9,165,819 residentes en viviendas particulares y unos 50,600 en viviendas colectivas, contados a finales de 2025. El INEGI reporta un crecimiento anual promedio de 0.0% desde 2020 entre los residentes en viviendas particulares.",
+    "trend": "stable",
+    "lastUpdated": "2026-12-30",
+    "sourceUrl": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/ei/EIC2025-def_CDMX.pdf",
+    "deltaDetail": {"value":0.01,"direction":"up","period":"since 2020"}
   },
   {
     "id": "metro_area_population",
     "label": "Población del área metropolitana",
-    "value": "22.5M",
+    "value": "22.8M",
     "color": "blue",
-    "source": "CONAPO 2024 / MacroTrends",
+    "source": "Sedatu, metropolitan program draft for consultation (2026)",
     "contested": false,
-    "delta": "+1.01% YoY",
-    "deltaNote": "6.ª área metropolitana más grande del mundo; 2.ª más grande del hemisferio occidental",
+    "delta": "+0.6M since 2020",
+    "deltaNote": "Estimación de la Sedatu de 22,758,489 residentes en 2025 en 84 municipios y alcaldías, una delimitación ampliada desde 76 en 2026. El proyecto sitúa el conteo del censo de 2020 en 22,191,698.",
     "trend": "up",
-    "lastUpdated": "2026-04-25T00:00:00.000Z"
+    "lastUpdated": "2026-12-30",
+    "sourceUrl": "https://pozmvm.sedatu.gob.mx/wp-content/uploads/2026/09/Consulta-Pblica_POZMVM-1.pdf",
+    "deltaDetail": {"value":0.6,"direction":"up","period":"since 2020"}
   },
   {
     "id": "homicide_rate_2024",
@@ -41,24 +45,27 @@
   {
     "id": "metro_daily_ridership",
     "label": "Afluencia diaria del Metro (STC)",
-    "value": "4.2M",
+    "value": "3.8M",
     "color": "green",
-    "source": "Sistema de Transporte Colectivo (STC) 2024",
+    "source": "El Universal, citing STC Metro (Nov 23, 2026)",
     "contested": false,
+    "contestNote": "Promedio de los 31 días de octubre de 2026, cuando los viajes aumentaron 2.43% respecto a octubre de 2025. La cifra anterior de 4.2 M de la tarjeta podría usar una base distinta, por lo que no se calcula ningún cambio.",
     "deltaNote": "2.º metro más grande de Norteamérica; 12 líneas, 195 estaciones, 226 km",
     "trend": "up",
-    "lastUpdated": "2026-04-25T00:00:00.000Z"
+    "lastUpdated": "2026-12-30",
+    "sourceUrl": "https://www.eluniversal.com.mx/metropoli/metro-de-la-cdmx-registra-mas-de-118-millones-de-viajes-en-octubre-linea-2-concentra-mayor-afluencia/"
   },
   {
     "id": "gdp_national_share",
     "label": "Participación en el PIB nacional",
-    "value": "22%",
+    "value": "15.0%",
     "color": "green",
-    "source": "INEGI Cuentas Nacionales 2023",
+    "source": "INEGI, GDP by state 2025 (Dec 7, 2026)",
     "contested": false,
-    "deltaNote": "El área metropolitana produce ~22% del PIB de México; la ciudad propiamente dicha, ~15.8%. La mayor zona económica de América Latina después de São Paulo.",
+    "deltaNote": "Ciudad de México propiamente dicha (16 alcaldías) a precios corrientes de mercado de 2025, la mayor participación de cualquier entidad. El 22% que mostraba antes la tarjeta era una estimación del área metropolitana, así que no es una caída comparable en los mismos términos.",
     "trend": "stable",
-    "lastUpdated": "2026-04-25T00:00:00.000Z"
+    "lastUpdated": "2026-12-30",
+    "sourceUrl": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/pibent/PIBE2025_CP.pdf"
   },
   {
     "id": "cutzamala_reservoir_level",

@@ -9,7 +9,8 @@
     "contestNote": "Pronóstico prospectivo de analistas, no un resultado medido: la propia perspectiva de Bernstein de diciembre de 2025 había proyectado solo ~50% de cuota nacional para 2026, revisada con fuerza al alza porque la producción de Ascend de Huawei aumentó más rápido de lo esperado",
     "delta": "up from ~50% in Bernstein's Dec 2025 forecast",
     "trend": "up",
-    "lastUpdated": "2026-08-31T20:05:35Z"
+    "lastUpdated": "2026-08-31T20:05:35Z",
+    "static": true
   },
   {
     "id": "huawei-revenue-2024",
@@ -64,12 +65,18 @@
   {
     "id": "china-ai-patents-share",
     "label": "Cuota de China en patentes mundiales de IA",
-    "value": "~70%",
+    "value": "74.2%",
     "color": "red",
-    "source": "WIPO 2024 / Visual Capitalist",
+    "source": "The News on Stanford AI Index 2026 (Apr 16, 2026), 2024 data",
     "contested": true,
     "contestNote": "Dominio en cantidad de patentes frente a brecha de calidad: solo 7.3% de las patentes chinas de IA se presentan a nivel internacional; 32% de tasa de concesión frente a más de 70% en otros lugares",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "deltaDetail": {
+      "value": 4.5,
+      "direction": "up",
+      "period": "since 2023 (69.7%)"
+    },
+    "lastUpdated": "2026-12-28",
+    "sourceUrl": "https://www.thenews.com.pk/latest/1399163-us-china-ai-gap-hits-near-zero-stanford-report-shows"
   },
   {
     "id": "china-rd-gdp",
@@ -85,7 +92,7 @@
       "period": "since 2024 (2.69%)"
     },
     "trend": "up",
-    "lastUpdated": "2026-12-21",
+    "lastUpdated": "2027-01-01",
     "sourceUrl": "https://www.stats.gov.cn/english/PressRelease/202610/t20261019_1965621.html"
   },
   {
@@ -119,9 +126,10 @@
     "label": "Total del Fondo de CI de China (fases I–III)",
     "value": ">$95B",
     "color": "red",
-    "source": "SCMP / Wikipedia",
+    "source": "Korea JoongAng Daily (Sep 15, 2026)",
     "contested": false,
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "lastUpdated": "2027-01-01",
+    "sourceUrl": "https://www.koreajoongangdaily.com/business/china-backs-chipmakers-as-one-team-while-korean-firms-go-it-alone/12873629"
   },
   {
     "id": "bytedance-revenue-2024",
@@ -141,36 +149,39 @@
     "label": "Envíos planeados de Huawei Ascend 950PR (2026)",
     "value": "~750K units",
     "color": "red",
-    "source": "Reuters / Malay Mail (Apr 29, 2026)",
+    "source": "Tom's Hardware (May 5, 2026)",
     "contested": false,
     "delta": "ByteDance $5.6B order (~350K units, ~half of 2026 supply); Alibaba + Tencent also placing orders; H2 2026 full-scale delivery",
     "trend": "up",
-    "lastUpdated": "2026-04-30T14:32:17.089Z",
-    "sourceUrl": "https://www.malaymail.com/news/tech-gadgets/2026/04/29/deepseek-v4-frenzy-fuels-huawei-ai-chip-rush-among-chinas-internet-giants/218117"
+    "lastUpdated": "2026-12-28",
+    "sourceUrl": "https://www.tomshardware.com/tech-industry/huawei-expects-12-billion-in-ai-chip-revenue-this-year-as-nvidias-china-market-share-hits-zero",
+    "static": true
   },
   {
     "id": "china-domestic-ai-accelerators-2026",
     "label": "Envíos de aceleradores de IA nacionales de China (est. 2026)",
     "value": "2.123M units",
     "color": "red",
-    "source": "Digitimes AI Accelerator Market Report / FT / Reuters (May 2026)",
+    "source": "Digitimes Research (Apr 28, 2026)",
     "contested": false,
     "delta": "+136% YoY; Huawei ~60% market share (up from 50% est.); ByteDance $5.6B order; full localization underway",
     "trend": "up",
-    "lastUpdated": "2026-05-04T14:35:22Z",
-    "sourceUrl": "https://www.digitimes.com/reports/item.php?id=20260420RS400"
+    "lastUpdated": "2026-12-28",
+    "sourceUrl": "https://www.digitimes.com/reports/item.php?id=20260420RS400",
+    "static": true
   },
   {
     "id": "huawei-ai-chip-revenue-2026",
     "label": "Ingresos de chips de IA de Huawei (est. 2026)",
     "value": "~$12B",
     "color": "red",
-    "source": "Financial Times / Reuters (via Seeking Alpha, May 2026)",
+    "source": "The Star, citing Reuters and the Financial Times (May 1, 2026)",
     "contested": false,
     "delta": "+60%+ YoY from $7.5B (2025); Ascend 950DT upgrade planned Q4 2026; ~60% domestic AI accelerator market share",
     "trend": "up",
-    "lastUpdated": "2026-05-04T14:35:22Z",
-    "sourceUrl": "https://seekingalpha.com/news/4583644-huawei-expects-ai-chip-sales-to-surge-at-least-60-in-2026"
+    "lastUpdated": "2026-12-28",
+    "sourceUrl": "https://www.thestar.com.my/tech/tech-news/2026/05/01/huawei-expects-ai-chip-revenue-to-jump-at-least-60-this-year-ft-reports",
+    "static": true
   },
   {
     "id": "nvidia-china-revenue-fy2024",
@@ -213,13 +224,15 @@
   {
     "id": "us-chips-act-allocated",
     "label": "Subvenciones de manufactura de la Ley CHIPS de EE. UU. otorgadas",
-    "value": "$33.7B",
+    "value": "$31.7B",
     "color": "blue",
-    "source": "US Commerce Department (Jan 2025)",
+    "source": "US Government Accountability Office (Aug 6, 2026)",
     "contested": false,
+    "contestNote": "Financiamiento directo otorgado a 24 empresas para 49 proyectos al 15 de julio de 2026. Difiere de los 33,700 millones de dólares que el Departamento de Comercio reportó en enero de 2025.",
     "delta": "of $39B authorized",
     "trend": "up",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "lastUpdated": "2027-01-01",
+    "sourceUrl": "https://files.gao.gov/reports/GAO-26-109121/index.html"
   },
   {
     "id": "china-ev-exports-2023",
@@ -243,7 +256,7 @@
     "contested": false,
     "delta": "Up from 34% in February 2026; China's average on US goods is 31%",
     "trend": "up",
-    "lastUpdated": "2026-12-25",
+    "lastUpdated": "2027-01-01",
     "sourceUrl": "https://www.everycrsreport.com/reports/IF12990.html"
   },
   {
@@ -255,7 +268,8 @@
     "contested": false,
     "delta": "Down from 1,300+ points in May 2023; China's Dola-Seed 2.0 vs. Claude Opus 4.6",
     "trend": "down",
-    "lastUpdated": "2026-04-18T14:28:15.423Z"
+    "lastUpdated": "2027-01-01",
+    "sourceUrl": "https://hai.stanford.edu/ai-index/2026-ai-index-report/technical-performance"
   },
   {
     "id": "china-daily-ai-token-consumption",
@@ -272,7 +286,8 @@
     },
     "trend": "up",
     "lastUpdated": "2026-12-25",
-    "sourceUrl": "https://www.dailyindependent.com.pk/2026/12/21/chinas-daily-ai-token-consumption-surpasses-970-trillion/"
+    "sourceUrl": "https://www.dailyindependent.com.pk/2026/12/21/chinas-daily-ai-token-consumption-surpasses-970-trillion/",
+    "static": true
   },
   {
     "id": "minimax-global-ai-rank",
@@ -297,19 +312,21 @@
     "delta": "+25% from original 160B yuan plan (raised May 9); larger share now domestic Huawei chips vs Nvidia; Doubao 120T tokens/day, 100M+ DAU; 2025 net profit fell 70% on AI investment",
     "trend": "up",
     "lastUpdated": "2026-05-09T14:30:00Z",
-    "sourceUrl": "https://www.bloomberg.com/news/articles/2026-05-09/bytedance-targets-25-rise-in-ai-infrastructure-spending-scmp"
+    "sourceUrl": "https://www.bloomberg.com/news/articles/2026-05-09/bytedance-targets-25-rise-in-ai-infrastructure-spending-scmp",
+    "static": true
   },
   {
     "id": "bytedance-doubao-automotive",
     "label": "IA Doubao de ByteDance: integración automotriz (mayo de 2026)",
     "value": "7M vehicles; 50+ brands; 145 models",
     "color": "green",
-    "source": "CNBC / ByteDance Volcano Engine (May 2, 2026)",
+    "source": "CNBC (May 1, 2026)",
     "contested": false,
     "delta": "EV price war has morphed into AI arms race; Alibaba Tongyi and Baidu ERNIE competing for automotive AI contracts; Doubao holds first-mover lead via Volcano Engine developer platform",
     "trend": "up",
-    "lastUpdated": "2026-05-06T14:38:22Z",
-    "sourceUrl": "https://www.cnbc.com/2026/05/01/china-ev-ai-features-price-war-bytedance-alibaba-doubao-volcano-engine.html"
+    "lastUpdated": "2026-12-28",
+    "sourceUrl": "https://www.cnbc.com/2026/05/01/china-ev-ai-features-price-war-bytedance-alibaba-doubao-volcano-engine.html",
+    "static": true
   },
   {
     "id": "catl-china-market-share-apr2026",
@@ -326,7 +343,8 @@
     },
     "trend": "up",
     "lastUpdated": "2026-12-25",
-    "sourceUrl": "https://cnevpost.com/2026/12/15/top-ev-battery-makers-share-china-nov-2026/"
+    "sourceUrl": "https://cnevpost.com/2026/12/15/top-ev-battery-makers-share-china-nov-2026/",
+    "static": true
   },
   {
     "id": "deepseek-valuation-first-round-may2026",
@@ -372,7 +390,7 @@
       "period": "since May 2026"
     },
     "trend": "up",
-    "lastUpdated": "2026-12-25",
+    "lastUpdated": "2027-01-01",
     "sourceUrl": "https://www.calcalistech.com/ctechnews/article/r1me2gzsze"
   },
   {
@@ -385,7 +403,8 @@
     "delta": "2x beat on consensus (+7.1% / +16.1% forecasts); AI hardware & semiconductors ~50% of export growth (Goldman Sachs / Nomura); Bloomberg: China earns $500M/hour from AI-supercharged exports",
     "trend": "up",
     "lastUpdated": "2026-05-12T15:33:17Z",
-    "sourceUrl": "https://www.caixinglobal.com/2026-05-11/china-trade-surges-past-forecasts-on-global-ai-boom-102442873.html"
+    "sourceUrl": "https://www.caixinglobal.com/2026-05-11/china-trade-surges-past-forecasts-on-global-ai-boom-102442873.html",
+    "static": true
   },
   {
     "id": "china-genai-users-may2026",
@@ -402,7 +421,8 @@
     },
     "trend": "up",
     "lastUpdated": "2026-12-25",
-    "sourceUrl": "https://english.news.cn/20261223/b1d8bb0cda5c4e02a8a05c8e95d325ea/c.html"
+    "sourceUrl": "https://english.news.cn/20261223/b1d8bb0cda5c4e02a8a05c8e95d325ea/c.html",
+    "static": true
   },
   {
     "id": "cambricon-q1-2026-record-profit",
@@ -446,7 +466,7 @@
   },
   {
     "id": "china-humanoid-robot-production-share-2025",
-    "label": "Cuota de China en la producción mundial de robots humanoides (2025)",
+    "label": "Cuota de China en los envíos mundiales de robots humanoides (2025)",
     "value": "90% of 13,000–16,000 units",
     "color": "green",
     "source": "Morgan Stanley via KrASIA",
@@ -687,6 +707,7 @@
       "period": "since Jul 2026"
     },
     "trend": "up",
-    "lastUpdated": "2026-09-10T18:00:00Z"
+    "lastUpdated": "2026-09-10T18:00:00Z",
+    "static": true
   }
 ]

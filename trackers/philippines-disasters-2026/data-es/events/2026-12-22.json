@@ -5,6 +5,7 @@
     "title": "Suben a nivel 3 la alerta del volcán Kanlaon tras un enjambre de sismos",
     "type": "disaster.hazard",
     "detail": "El instituto filipino de vulcanología (PHIVOLCS) subió la alerta del volcán Kanlaon del nivel 2 al 3 a las 11 p. m. del 22 de diciembre, tras un enjambre de sismos de magnitud 2.5 a 4.3 que empezó a las 9:24 p. m. Recomendó evacuar a quienes viven a menos de seis kilómetros del cráter.",
+    "whyItMatters": "El nivel 3 pone a las aldeas situadas a menos de seis kilómetros del cráter de la cima bajo recomendación de evacuación porque podría producirse una erupción.",
     "sources": [
       {
         "name": "Daily Tribune",
@@ -12,10 +13,50 @@
         "url": "https://tribune.net.ph/2026/12/22/kanlaon-volcano-raised-to-alert-level-3-evacuation-urged-within-6km-zone",
         "pole": "eastern",
         "publishedAt": "2026-12-22T19:18:11Z"
+      },
+      {
+        "name": "Inquirer",
+        "tier": 2,
+        "url": "https://newsinfo.inquirer.net/2362115/phivolcs-raises-kanlaon-volcano-alert-level-as-quake-swarm-recorded",
+        "pole": "international"
+      },
+      {
+        "name": "Inquirer",
+        "tier": 2,
+        "url": "https://newsinfo.inquirer.net/2362608/in-negros-evacuation-starts-around-kanlaon",
+        "pole": "international"
+      },
+      {
+        "name": "GMA News",
+        "tier": 2,
+        "url": "https://www.gmanetwork.com/news/topstories/regions/1013685/phivolcs-218-volcanic-earthquakes-logged-in-kanlaon/story/",
+        "pole": "international",
+        "publishedAt": "2026-12-25T04:13:42Z"
       }
     ],
-    "eventConfidence": "official_claim",
+    "eventConfidence": "verified",
     "media": [],
-    "lastUpdated": "2026-12-24T21:30:00Z"
+    "lastUpdated": "2026-12-25T14:11:21Z"
+  },
+  {
+    "id": "pump-price-rollback-dec-22",
+    "year": "Dec 22, 2026",
+    "title": "Los precios de la gasolina bajan por segunda semana, con el diésel al menos ₱3.25 más barato por litro",
+    "type": "energy-crisis",
+    "detail": "Las petroleras redujeron precios a las 6 a. m. del 22 de diciembre: el diésel al menos ₱3.25 por litro, el queroseno ₱2.70 y la gasolina ₱0.40, los mínimos fijados por el Departamento de Energía (DOE). Algunas empresas bajaron el diésel ₱3.30. Al 15 de diciembre, los aumentos netos en el año seguían en ₱49.83 por litro para el diésel y ₱50.85 para la gasolina, reporta GMA News.",
+    "whyItMatters": "La rebaja alivia los costos del combustible antes de Navidad, aunque el diésel y la gasolina aún acumulan fuertes aumentos netos en el año.",
+    "sources": [
+      {
+        "name": "GMA News",
+        "tier": 2,
+        "url": "https://www.gmanetwork.com/news/money/economy/1013327/pump-prices-down-for-2nd-straight-week-on-tuesday-dec-22-2026/story/",
+        "pole": "international",
+        "publishedAt": "2026-12-21T13:26:02Z"
+      }
+    ],
+    "confidence": "high",
+    "eventConfidence": "official_claim",
+    "confidenceReason": "One tier-2 report (GMA News) of the company announcements and the DOE minimums.",
+    "media": []
   }
 ]

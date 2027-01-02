@@ -26,54 +26,34 @@
   {
     "id": "years-islamic-republic",
     "label": "Anos da República Islâmica",
-    "value": "47 years",
+    "value": "47",
     "color": "blue",
     "source": "Islamic Republic declared 1 April 1979",
     "contested": false,
-    "lastUpdated": "2026-05-09"
-  },
-  {
-    "id": "peace-negotiations-status",
-    "label": "Negociações de paz EUA-Irã",
-    "value": "No deal — Iran offers 7-day Hormuz reopening plan",
-    "color": "red",
-    "source": "Al Jazeera / NPR / CBS News (Sep 23-25, 2026)",
-    "contested": true,
-    "contestNote": "O cessar-fogo de 60 dias ruiu em 8 de julho depois que o Irã atacou embarcações comerciais no Estreito de Ormuz sem autorização do marco dos EUA; Trump declarou o acordo 'encerrado' na cúpula da OTAN em Ancara. O Irã chegou, em vez disso, a um arranjo bilateral quase final com Omã para gerir conjuntamente o tráfego de navios em Ormuz, que veta embarcações dos EUA e de Israel. Em 24 de ago., os EUA lançaram a 'Operation Economic Outcast', campanha de sanções com mais de 60 alvos, em vez de retomar as negociações.",
-    "delta": "At the UN, Trump said Sep 22 he was weighing whether to 'annihilate' Iran; Pezeshkian responded Sep 23 that Iran would 'never bow.' Araghchi met US envoys Witkoff and Kushner in Qatar-mediated talks and on Sep 25 proposed a 7-day plan to reopen Hormuz in exchange for a regional truce, $12B+ in unfrozen assets and an end to the naval blockade. Rubio said it was not a breakthrough. The US Senate separately rejected 49-50 a resolution to curb Trump's war powers over Iran on Sep 24.",
-    "deltaNote": "Autoridades iranianas dizem que o alívio de sanções é 'desesperadamente necessário' enquanto o bloqueio empurra a economia ao colapso, mas Teerã mantém pré-condições maximalistas antes de dialogar diretamente com Washington. Trump disse que nenhum acordo é provável antes das eleições de meio de mandato de novembro.",
-    "trend": "down",
-    "lastUpdated": "2026-09-25"
-  },
-  {
-    "id": "supreme-leader-health-status",
-    "label": "Situação pública do Líder Supremo",
-    "value": "Unconfirmed — no in-person appearance since March",
-    "color": "amber",
-    "source": "Anadolu Agency / The Week / Iran International / Al Jazeera / CBS News (Aug 8-30, 2026)",
-    "contested": true,
-    "contestNote": "Mojtaba Khamenei não fez nenhuma aparição pública confirmada desde que foi nomeado Líder Supremo em março de 2026, após o ataque de 28 de fev. que matou seu pai e, segundo relatos, o feriu. A mídia israelense o descreveu em 'estado extremamente crítico' no início de agosto; a Mehr News do Irã divulgou dias depois um vídeo sem data de 12 segundos mostrando-o com assessores, o que esclareceu pouco, dada a falta de marcadores de data/local. O presidente Pezeshkian disse que a comunicação com ele é 'muito difícil'. Trump alegou que ele está '90% morto'. Em 30 de ago., uma mensagem escrita atribuída a Khamenei — marcando seis meses desde o início da guerra — pediu aos Estados muçulmanos que 'identifiquem seu verdadeiro inimigo'; era apenas texto, sem vídeo ou áudio.",
-    "delta": "Aug 30 written message is the most recent proof-of-activity, but still no confirmed in-person appearance or verified voice/video recording since taking office",
-    "trend": "stable",
-    "lastUpdated": "2026-08-30"
+    "lastUpdated": "2026-05-09",
+    "dayCounter": {
+      "from": "1979-04-01",
+      "mode": "yearsSince"
+    }
   },
   {
     "id": "inflation-rate",
-    "label": "Taxa de inflação anual",
-    "value": "91% (point-to-point, Nov 2026); food 114%",
+    "label": "Inflação ponto a ponto (até 21 dez. 2026)",
+    "value": "94.9%",
     "color": "red",
-    "source": "Statistical Centre of Iran via Euronews (Dec 14, 2026)",
+    "source": "Trend News Agency (Dec 29, 2026)",
     "contested": true,
-    "contestNote": "As estimativas variam conforme a metodologia: os números oficiais de 12 meses no início de 2026 ficaram em cerca de 54%, enquanto as medições ponto a ponto/anualizadas colocam a taxa perto de 84-88% até meados de 2026. Só a inflação de alimentos chegou a 128% em agosto. Pão +140%, carne vermelha +135%, óleos/gorduras +219% em 12 meses. A projeção do FMI para o ano de 2026 era de 68,9% antes da escalada do bloqueio em julho-agosto.",
-    "delta": "Up from 88.7% in October; Statistical Centre annual 80%, Central Bank 85.8% headline / 74.5% annual (Nov)",
+    "contestNote": "As estimativas variam conforme o método: no início de 2026, a média oficial de 12 meses ficava perto de 54%, enquanto a taxa ponto a ponto era de 84% a 88%. Só a inflação de alimentos chegou a 128% em agosto.",
+    "delta": "Up 3.9 points from 91% in the month to Nov 21",
     "deltaDetail": {
-      "value": 2.3,
+      "value": 3.9,
       "direction": "up",
-      "period": "since Oct 2026"
+      "period": "since Nov 2026"
     },
     "deltaNote": "A projeção anual do FMI de 68,9% agora parece conservadora, dadas taxas persistentemente acima de 84% em meio à paralisação das exportações da ilha de Kharg e ao bloqueio naval.",
     "trend": "up",
-    "lastUpdated": "2026-12-19"
+    "lastUpdated": "2026-12-31",
+    "sourceUrl": "https://www.trend.az/iran/4262686.html"
   },
   {
     "id": "rial-exchange-rate-2026",
@@ -84,13 +64,15 @@
     "contested": false,
     "delta": "Crossed 3 million per USD in late Nov, from ~2.6 million a week earlier and ~2.335 million on Sep 26",
     "deltaDetail": {
-      "value": 665000,
+      "value": -665000,
       "direction": "down",
       "period": "since Sep 26"
     },
     "deltaNote": "A taxa pré-conflito era de cerca de 580.000 IRR/USD. Autoridades do regime reconheceram o impacto devastador do bloqueio no comércio; os preços de bens básicos subiram mais de 400% desde o início do conflito.",
     "trend": "down",
-    "lastUpdated": "2026-12-19"
+    "lastUpdated": "2026-12-31",
+    "sourceUrl": "https://www.aljazeera.com/economy/2026/11/29/irans-currency-hits-new-grim-milestone-of-3-million-rials-to-the-dollar",
+    "static": true
   },
   {
     "id": "proven-oil-reserves",
@@ -110,8 +92,12 @@
     "source": "World Bank (SP.POP.TOTL), 2025",
     "contested": false,
     "trend": "up",
-    "lastUpdated": "2026-12-24",
-    "deltaDetail": {"value":4.5,"direction":"up","period":"since 2026-05-09"},
+    "lastUpdated": "2027-01-01",
+    "deltaDetail": {
+      "value": 0.85,
+      "direction": "up",
+      "period": "vs 2024"
+    },
     "sourceUrl": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=IR"
   },
   {
@@ -136,15 +122,16 @@
   },
   {
     "id": "executions-2025-2026",
-    "label": "Execuções em 2025 / 2026 até o momento",
-    "value": "2,159 (2025) / 549+ in 2026 through Sep 10 / 78 documented Aug 23-Sep 22",
+    "label": "Execuções em 2026 (contagem preliminar da HRA)",
+    "value": "1,303+",
     "color": "red",
-    "source": "Iran Human Rights (Oslo) / Human Rights Watch / NCRI (Sep 25, 2026)",
-    "contested": false,
-    "contestNote": "O número do Irã em 2025 é o mais alto desde 1981. As execuções políticas dispararam a níveis não vistos desde os anos 1980. A HRW e o Abdorrahman Boroumand Center documentaram pelo menos 59 homens executados por acusações políticas entre março e agosto de 2026, 29 ligados aos protestos de dezembro de 2025 a janeiro de 2026. O NCRI registrou separadamente 78 execuções em 24 prisões entre 23 de ago. e 22 de set., incluindo 6 mulheres e 9 cidadãos baluchis. Os totais reais são maiores, pois o regime oculta dados de execuções e não dá aviso prévio às famílias.",
-    "delta": "NCRI documented 78 executions Aug 23-Sep 22 (incl. 6 women, 9 Baluch citizens); student Najmeh Amini, 23, was sentenced to death Sep 16 after 8 months' detention in Mashhad following denial of a lawyer of her choosing",
-    "deltaNote": "O relatório 'Architects of Atrocities' da Anistia Internacional de 16 de set. nomeou 87 autoridades responsáveis por crimes contra a humanidade na repressão de 2022, constatando que a repressão de 2025-2026 tem as 'mesmas características', mas em escala ainda maior. O Judiciário começou a demolir a Prisão de Gohardasht (Karaj) em 13 de set., parte de um padrão mais amplo de destruição de provas em locais de detenção e valas comuns.",
-    "trend": "up",
-    "lastUpdated": "2026-09-25"
+    "source": "Human Rights Activists in Iran, via Iran International (Dec 25, 2026)",
+    "contested": true,
+    "contestNote": "A HRA contabiliza pelo menos 1.303 execuções. A Hengaw, contando apenas os casos que verificou, relata pelo menos 790. A mídia estatal anunciou só uma pequena parte delas.",
+    "deltaNote": "A HRA diz que o total é 32,2% menor que no mesmo período de 2025 e o segundo maior que registrou desde 2016.",
+    "trend": "down",
+    "lastUpdated": "2026-12-31",
+    "sourceUrl": "https://www.iranintl.com/en/202612251706",
+    "static": true
   }
 ]

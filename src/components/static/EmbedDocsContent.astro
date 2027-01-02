@@ -179,13 +179,13 @@ const responsive = iframeSnippet(slug, name, { lang: defaultLang }, site, 'respo
     {es ? (
       <ul>
         <li><strong>{EMBED_SIZE.width} × {EMBED_SIZE.height} px</strong>: el tamaño del código de arriba; sirve en columnas laterales y en el cuerpo del artículo.</li>
-        <li><strong>{EMBED_MIN_SIZE.width} × {EMBED_MIN_SIZE.height} px</strong> como mínimo. Con menos, la tarjeta corta su pie y la etiqueta de IA.</li>
+        <li><strong>{EMBED_MIN_SIZE.width} × {EMBED_MIN_SIZE.height} px</strong> como mínimo: ahí cabe una cifra, a veces dos. Con menos, la tarjeta corta su pie y la etiqueta de IA.</li>
         <li>La tarjeta mide como máximo 350 px de ancho y se centra; un marco más ancho solo añade margen.</li>
       </ul>
     ) : (
       <ul>
         <li><strong>{EMBED_SIZE.width} × {EMBED_SIZE.height} px</strong>: the size in the code above; fits sidebars and article bodies.</li>
-        <li><strong>{EMBED_MIN_SIZE.width} × {EMBED_MIN_SIZE.height} px</strong> at the least. Smaller, and the card clips its footer and the AI label.</li>
+        <li><strong>{EMBED_MIN_SIZE.width} × {EMBED_MIN_SIZE.height} px</strong> at the least: it has room for one figure, sometimes two. Smaller, and the card clips its footer and the AI label.</li>
         <li>The card is at most 350 px wide and centres itself; a wider frame only adds margin.</li>
       </ul>
     )}

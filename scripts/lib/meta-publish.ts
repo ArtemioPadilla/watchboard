@@ -12,8 +12,10 @@
  *     `pages_manage_posts` (Page video), reviewed;
  *   - a long-lived Page access token → META_PAGE_ACCESS_TOKEN.
  *
- * The Graph API does not accept a file upload for Reels: `video_url` must be
- * a public URL Meta's servers can fetch. daily-video.yml publishes the MP4 as
+ * Reels go by `video_url`, a public URL Meta's servers can fetch. Sending the
+ * file itself (upload_type=resumable) was tried on 2027-01-01: Meta processes
+ * it within the request and answered ProcessingFailedError after 36 s for an
+ * 84 s video (others report the same limit), so it is no way for long ones. daily-video.yml publishes the MP4 as
  * a GitHub release asset first (scripts/ci/host-release-asset.ts) and passes
  * that URL in META_VIDEO_URL.
  *
@@ -21,7 +23,8 @@
  * The daily brief is 1080×1920, ~25 s, ~12–20 MB — inside every limit.
  */
 
-export const DEFAULT_API_VERSION = 'v21.0';
+/** v21.0 expires on 21 Jan 2027 (Meta's changelog); v27.0 answers and is what the publishing docs use (30 Dec 2026). */
+export const DEFAULT_API_VERSION = 'v27.0';
 export const DEFAULT_API_BASE = 'https://graph.facebook.com';
 /** Instagram caption limit. Hashtags count toward it; ≤ 30 hashtags. */
 export const IG_CAPTION_MAX = 2200;
@@ -127,7 +130,7 @@ export function buildIgPublishRequest(cfg: MetaConfig, containerId: string): Gra
 }
 
 export function buildIgPermalinkRequest(cfg: MetaConfig, mediaId: string): GraphRequest {
-  return { method: 'GET', url: `${base(cfg)}/${mediaId}?${form({ fields: 'permalink', access_token: cfg.accessToken })}` };
+  return { method: 'GET', url: `${base(cfg)}/${mediaId}?${form({ fields: 'permalink,media_url', access_token: cfg.accessToken })}` };
 }
 
 export function buildFbVideoRequest(cfg: MetaConfig, input: { videoUrl: string; description: string; title?: string }): GraphRequest {
@@ -178,6 +181,12 @@ export type ContainerStatus = 'IN_PROGRESS' | 'FINISHED' | 'ERROR' | 'EXPIRED' |
 export interface PublishResult {
   id: string;
   url: string;
+  /**
+   * Instagram's own copy, when it says where it is: what people see. FINISHED
+   * does not mean whole: on 2027-01-01 it published 6 of a video's 84 seconds,
+   * while Facebook took all of it from the same URL. The caller measures this.
+   */
+  mediaUrl?: string;
 }
 
 /**
@@ -215,13 +224,15 @@ export async function publishInstagramReel(
   if (!published?.id) throw new GraphError('media_publish returned no id', 200);
 
   let url = `https://www.instagram.com/reel/${published.id}/`;
+  let mediaUrl: string | undefined;
   try {
-    const p = await graphCall<{ permalink?: string }>(buildIgPermalinkRequest(cfg, published.id), cfg, deps.fetch);
+    const p = await graphCall<{ permalink?: string; media_url?: string }>(buildIgPermalinkRequest(cfg, published.id), cfg, deps.fetch);
     if (p.permalink) url = p.permalink;
+    mediaUrl = p.media_url;
   } catch (e) {
     log(`[instagram] permalink lookup failed (non-fatal): ${e instanceof Error ? e.message : String(e)}`);
   }
-  return { id: published.id, url };
+  return { id: published.id, url, ...(mediaUrl ? { mediaUrl } : {}) };
 }
 
 /** One call: Meta fetches `file_url` and processes asynchronously; the id is final. */

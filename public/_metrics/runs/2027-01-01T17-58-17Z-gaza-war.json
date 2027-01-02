@@ -1,0 +1,39 @@
+{
+  "timestamp": "2027-01-01T17:58:17Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "gaza-war"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 0,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://bsky.app/profile/cnn.com/post/3n62l3h4ee62u",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://elcomercio.pe/mundo/oriente-medio/israel-mata-a-19-gazaties-en-el-primer-dia-de-2027-el-maximo-desde-la-llegada-de-gadi-eisenkot-hamas-franja-de-gaza-ultimas-noticia/",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}

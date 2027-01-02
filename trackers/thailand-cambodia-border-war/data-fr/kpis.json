@@ -2,42 +2,41 @@
   {
     "id": "kpi-total-killed",
     "label": "Nombre total estimé de morts",
-    "value": "140+",
+    "value": "149+",
     "color": "red",
-    "source": "Aggregated independent media/WHO estimates",
+    "source": "Reuters via Arab News, Feb 13, 2026",
     "contested": true,
-    "contestNote": "Les décomptes des gouvernements thaïlandais et cambodgien diffèrent ; les estimations indépendantes combinent les phases de juillet (plus de 43) et de décembre (plus de 101).",
+    "contestNote": "Au moins 149 personnes tuées dans les affrontements frontaliers, selon le décompte de Reuters en février 2026. Les bilans des gouvernements thaïlandais et cambodgien diffèrent, et le Cambodge n'a pas publié ses pertes militaires pour décembre 2025.",
     "trend": "stable",
-    "lastUpdated": "2026-08-20T12:00:00.000Z"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.arabnews.com/node/2632900/world"
   },
   {
     "id": "kpi-peak-displaced",
     "label": "Pic de déplacement (déc. 2025)",
-    "value": "644,589",
+    "value": "649,163",
     "color": "amber",
-    "source": "Cambodia National Committee for Disaster Management (NCDM)",
+    "source": "NCDM via UN Humanitarian Response Forum (Dec 27, 2025)",
     "contested": true,
-    "contestNote": "Le pic officiel du NCDM (25-27 déc. 2025) est supérieur aux estimations agrégées antérieures de Reuters/AP de plus de 500 000 ; environ 85 % du total du pic étaient rentrés chez eux à la date du rapport de situation de World Vision de juillet 2026.",
+    "contestNote": "Décompte officiel du Cambodge pour le 27 décembre 2025, tel que rapporté par l'ONU ; deux jours plus tôt, il était de 644 589. Environ 85 % étaient rentrés chez eux en juillet 2026, selon World Vision.",
     "delta": "20,923 still unable to return as of Jul 8, 2026",
     "deltaNote": "Baisse progressive depuis le cessez-le-feu du 27 déc. 2025",
     "trend": "down",
-    "lastUpdated": "2026-09-19T00:00:00.000Z",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://cambodia.un.org/sites/default/files/2026-01/13th-HRF%20Situation%20Report%202%20Jan%202026%20Fianl_0.pdf"
   },
   {
     "id": "kpi-still-displaced",
-    "label": "Toujours dans l'impossibilité de rentrer (juil. 2026)",
-    "value": "20,923",
+    "label": "Toujours dans l'impossibilité de rentrer (sept. 2026)",
+    "value": "18,625",
     "color": "amber",
-    "source": "World Vision International Situation Report #25",
+    "source": "Cambodia's Interior Ministry via Cambodianess, Sep 22, 2026",
     "contested": false,
-    "deltaDetail": {
-      "value": -388077,
-      "direction": "down",
-      "period": "since Jan 1, 2026"
-    },
+    "contestNote": "Cambodgiens qui, selon le ministère de l'Intérieur le 21 septembre 2026, ne pouvaient pas rentrer chez eux à cause des forces thaïlandaises, ce que la Thaïlande conteste. World Vision en comptait 20 923 en juillet, et CamboJA News en évaluait le nombre à environ 20 000 le 24 décembre 2026.",
     "trend": "down",
-    "lastUpdated": "2026-09-19T00:00:00.000Z"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://cambodianess.com/index.php/article/more-than-6000-children-displaced-despite-ceasefire"
   },
   {
     "id": "kpi-ceasefire-day-count",
@@ -58,11 +57,12 @@
     "label": "Enfants cambodgiens déplacés dans l'impossibilité de rentrer",
     "value": "6,066",
     "color": "amber",
-    "source": "Cambodia Ministry of Information",
+    "source": "Cambodia's Interior Ministry via Cambodianess, Sep 22, 2026",
     "contested": false,
-    "contestNote": "Sous-ensemble des quelque 20 000 civils dont le Cambodge dit qu'ils restent empêchés d'accéder aux villages occupés ; la Thaïlande conteste la qualification d'occupation.",
+    "contestNote": "Partie des 18 625 personnes qui, selon le Cambodge le 21 septembre 2026, ne pouvaient pas rentrer chez elles. La Thaïlande conteste occuper leurs villages.",
     "trend": "stable",
-    "lastUpdated": "2026-09-09T00:00:00.000Z"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://cambodianess.com/index.php/article/more-than-6000-children-displaced-despite-ceasefire"
   },
   {
     "id": "kpi-fence-length-planned",
@@ -77,32 +77,35 @@
       "value": 0,
       "direction": "flat",
       "period": "since Sep 2026"
-    }
+    },
+    "sourceUrl": "https://khaosodenglish.com/news/2026/12/02/thai-military-tests-automated-system-for-cambodia-border-fence"
   },
   {
     "id": "kpi-bilateral-trade",
     "label": "Valeur des échanges bilatéraux 2024",
-    "value": "366.7B baht (~$10B)",
+    "value": "367.2B baht (~$10B)",
     "color": "amber",
-    "source": "ITD Thailand",
+    "source": "The Nation (Thailand)",
     "contested": false,
     "delta": "Land trade down from $1.9B to $0.9B, Q2 to Q4 2025",
     "deltaNote": "Fermetures de la frontière lors des escalades",
     "trend": "down",
-    "lastUpdated": "2026-08-20T12:00:00.000Z",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://www.nationthailand.com/business/economy/40054070"
   },
   {
     "id": "kpi-us-tariff-rate",
-    "label": "Taux de droits de douane américains",
-    "value": "19%",
-    "color": "green",
-    "source": "US Trade Representative",
+    "label": "Droits de douane américains sur les produits thaïlandais / cambodgiens",
+    "value": "12.5% / 10%",
+    "color": "amber",
+    "source": "The Nation (Thailand), Jul 24, 2026",
     "contested": false,
-    "delta": "Down from 36% threatened",
-    "deltaNote": "Réduit après le maintien du cessez-le-feu du 28 juil. 2025",
+    "delta": "Down from 19% for both countries in 2025",
+    "deltaNote": "La Cour suprême des États-Unis a annulé les droits antérieurs en février 2026, et ces taux sont entrés en vigueur le 24 juillet 2026. Washington a depuis proposé un plafond de 18 % pour les deux pays, avec une audience le 25 janvier 2027.",
     "trend": "down",
-    "lastUpdated": "2026-08-20T12:00:00.000Z"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.nationthailand.com/business/40068980"
   },
   {
     "id": "kpi-conflict-day-count",

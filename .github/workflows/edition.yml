@@ -34,6 +34,12 @@ concurrency:
   group: edition
   cancel-in-progress: false
 
+# The sessions here get everything they need in their prompt. CLAUDE.md is for
+# whoever edits the code: it was 90,000 tokens in each one, read again at every
+# turn (tests/ci/claude-md-off.test.ts).
+env:
+  CLAUDE_CODE_DISABLE_CLAUDE_MDS: '1'
+
 jobs:
   edition:
     runs-on: ubuntu-latest
@@ -114,7 +120,7 @@ jobs:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           show_full_output: false
           claude_args: >-
-            --allowedTools "Read,Edit(/.edition/raw.json)"
+            --allowedTools "Read,Edit(/.edition/raw.json)" --disallowedTools "Read(//proc/**)"
             --max-turns 12 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-6' }}
           prompt: |
             Write the texts of today's Watchboard edition. Work alone: no sub-agents or background tasks, and read no file other than the context file named below.

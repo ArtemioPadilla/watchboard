@@ -8,7 +8,8 @@
  * tracker for each `new_tracker` decision. Nobody chose between them, so a
  * 60-day auto-close decided by default.
  *
- * Now both detectors only PROPOSE. This module — pure, deterministic, no LLM —
+ * Now the detectors only PROPOSE (a third since 29 Dec 2026: names the network
+ * finds growing in several topics with none of their own, network-proposals.ts). This module — pure, deterministic, no LLM —
  * decides, and every story leaves the queue by exactly one of three exits:
  *
  *   fold    the story belongs to an existing tracker: it becomes a
@@ -85,7 +86,7 @@ const DAY_MS = 86_400_000;
 // ── Types ──
 
 export type StoryStatus = 'queued' | 'folded' | 'drafted' | 'expired' | 'rejected';
-export type SightingSource = 'scout' | 'heavy' | 'manual' | 'migration';
+export type SightingSource = 'network' | 'drawer' | 'scout' | 'heavy' | 'manual' | 'migration';
 
 export interface Sighting {
   at: string;
@@ -167,6 +168,8 @@ export interface TrackerInfo {
   endDate?: string;
   tags?: string[];
   searchContext?: string;
+  /** The drawer for news without a topic: no story is folded into it. */
+  catchAll?: boolean;
 }
 
 export const emptyState = (now: Date): QueueState => ({
@@ -315,7 +318,7 @@ export interface RouteContext {
 
 /** Same index inputs as the light scan (scripts/hourly-light-scan.ts). */
 export function buildRouteContext(trackers: TrackerInfo[]): RouteContext {
-  const foldable = trackers.filter((t) => t.status === 'active' || t.status === 'draft');
+  const foldable = trackers.filter((t) => (t.status === 'active' || t.status === 'draft') && !t.catchAll);
   const indices = buildKeywordIndices(foldable.map((t) => ({
     slug: t.slug,
     keywords: [...(t.tags ?? []), ...(t.name ? [t.name] : [])],
@@ -491,7 +494,10 @@ export function step(state: QueueState, { ctx, lastRuns, now }: StepInput): Queu
         s.fold.lastRunSeen = run;
       }
     }
-    if (s.status === 'queued' && !s.ownTracker && !isShock(s)) {
+    // A name of the network is told by several topics already: folding it into one would only hide it.
+    // One that goes on in the drawer (other-news) is there because the triage found no topic for it.
+    const spread = s.sightings.every((x) => x.source === 'network') || s.sightings.some((x) => x.source === 'drawer');
+    if (s.status === 'queued' && !s.ownTracker && !spread && !isShock(s)) {
       const r = routeStory(s, ctx, now);
       if (r) {
         s.status = 'folded';

@@ -8,58 +8,62 @@
     "contested": false,
     "delta": "+4pp vs. November 2026; highest of her term (28% disapprove)",
     "deltaDetail": {"value": 4, "direction": "up", "period": "30d"},
-    "deltaNote": "Pic à 85 % en févr. 2025 ; recul à 72 % en mars 2026 ; 54 % en mars 2026 ; 51 % fin avril ; passée sous 50 % pour la première fois début juillet sur fond de préoccupations liées à l'inflation et au pouvoir d'achat ; remontée à 57 % au 6 août alors que l'inflation globale est tombée à 3,12 % (plus bas depuis mai 2020) et que Sheinbaum durcissait ses critiques de l'ICE après le meurtre de Lorenzo Salgado Araujo à Houston le 7 juillet. L'écart entre instituts s'est creusé plus tard en août : la mesure d'août de SRC la place à 55,5 % d'approbation / 44,5 % de désapprobation — son plus bas de l'année selon la méthodologie de cette firme — tandis que MetricsMx (26 août) affichait 73,0 % et que la comparaison internationale de CB GlobalData (août) indiquait 66,5 %, deuxième taux le plus élevé d'Amérique latine.",
+    "deltaNote": "Elle a culminé à 85 % en février 2025 et est passée sous les 50 % pour la première fois début juillet 2026. Les sondeurs divergent : en août, trois d'entre eux allaient de 55,5 % à 73,0 %.",
     "trend": "up",
-    "lastUpdated": "2026-12-20"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.bloomberglinea.com/latinoamerica/mexico/sheinbaum-alcanza-su-mayor-aprobacion-tras-alza-del-salario-minimo/"
   },
   {
     "id": "homicide-rate",
     "label": "Taux d'homicides (pour 100 000)",
-    "value": "17.5",
+    "value": "22.6",
     "color": "amber",
-    "source": "SNSP / INEGI; García Harfuch security balance, H1 2026 report; Sheinbaum Second Government Report, September 1, 2026",
+    "source": "INEGI final 2025 death-registry count (Publimetro, Nov 10, 2026)",
     "contested": true,
-    "contestNote": "S1 2026 (janv.–juin) : 8 988 homicides à l'échelle nationale, moyenne quotidienne de 49,7 — en baisse de 30,1 % par rapport à la même période de 2025. Juin seul a affiché une moyenne de 45,4 par jour, le mois de juin le plus bas en 12 ans et une baisse de 48 % depuis septembre 2024. Lors de son deuxième rapport de gouvernement du 1er septembre, Sheinbaum a réitéré la baisse de 51 % de la moyenne quotidienne d'homicides depuis le début de son mandat (aussi présentée comme environ 44 morts de moins par jour), ainsi qu'une baisse de 32 % des délits à fort impact, 63 000 personnes arrêtées pour des crimes depuis octobre 2024, 207 arrestations de cibles prioritaires, 32 824 armes à feu et 519 tonnes de drogues saisies, et 2 725 laboratoires clandestins démantelés. 54 % des homicides sont concentrés dans 8 États, dont Guanajuato, la Basse-Californie et Chihuahua en tête ; les homicides ont reculé dans 29 des 32 États (seuls Oaxaca, Colima et Tlaxcala ont connu une hausse). Le PAN et le PRI ont contesté le récit général sur la sécurité lors du rapport du 1er septembre, citant la persistance des disparitions et l'attentat à la voiture piégée du 30 août à Ojocaliente, Zacatecas (17e attaque à l'engin explosif contre les forces de sécurité dans l'État en deux ans). Les critiques notent : les disparitions augmentent toujours ; le conflit du cartel de Sinaloa se poursuit ; des analystes indépendants mettent en garde contre d'éventuels effets de reclassification.",
-    "delta": "-51% in daily average homicides since Sept 2024 (~44 fewer deaths/day), per Sept 1 Second Government Report",
+    "contestNote": "L'INEGI compte les décès enregistrés en 2025. Le taux préliminaire du gouvernement selon le SESNSP, fondé sur les dossiers d'enquête, était de 12,9 pour 2026 à fin septembre. Les critiques affirment que les disparitions augmentent, et des analystes avertissent que certains homicides pourraient être reclassés.",
+    "delta": "-3.2 per 100k in 2025 vs. 2024 (INEGI final counts)",
+    "deltaDetail": {"value": -3.2, "direction": "down", "period": "since 2024"},
     "trend": "down",
-    "lastUpdated": "2026-09-01T16:00:00Z"
+    "lastUpdated": "2026-12-31",
+    "sourceUrl": "https://www.publimetro.com.mx/nacional/2026/11/10/homicidios-sinaloa-2025-inegi-aumento/"
   },
   {
     "id": "total-homicides-2025",
-    "label": "Total des homicides (2025)",
-    "value": "23,374",
+    "label": "Victimes d'homicide en 2025 (SESNSP)",
+    "value": "23,612",
     "color": "amber",
-    "source": "SNSP, full-year 2025",
+    "source": "SESNSP (Excélsior, Nov 10, 2026)",
     "contested": true,
     "contestNote": "Plus bas depuis 2016, mais les disparitions sont en hausse de 16 % par rapport à la dernière année d'AMLO ; six États ont connu une hausse des homicides",
     "trend": "down",
-    "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://www.excelsior.com.mx/nacional/diferencia-cifras-homicidio-2025",
+    "deltaNote": "L'INEGI, qui compte les certificats de décès, en a enregistré 29 488."
   },
   {
     "id": "gdp-growth-2025",
-    "label": "Croissance du PIB (T1 2026 / T2 2026 / prévision pour l'année 2026)",
-    "value": "-0.8% QoQ / +1.4% QoQ / 0.8–1.6%",
+    "label": "Croissance trimestrielle du PIB",
+    "value": "+0.9%",
     "color": "amber",
-    "source": "INEGI Q2 2026 preliminary (July 30) and as revised in Sheinbaum's Second Government Report (Sept 1); OECD Economic Outlook June 3, 2026; Citi Encuesta de Expectativas May 21, 2026",
+    "source": "INEGI (Expansión, Nov 23, 2026)",
     "contested": true,
-    "contestNote": "T1 2026 : -0,8 % sur un trimestre, +0,2 % sur un an (tous les secteurs en recul). La publication préliminaire du T2 2026 (30 juillet) a montré +2,1 % sur un an / +1,5 % sur un trimestre ; le Deuxième rapport de gouvernement de Sheinbaum du 1er septembre a cité un chiffre révisé de +1,9 % sur un an / +1,4 % sur un trimestre pour le même trimestre — toujours le plus fort rebond trimestriel depuis le T4 2020, soutenu par les dépenses de consommation et de tourisme liées à la Coupe du monde. L'opposition du PAN a répliqué lors du rapport du 1er sept. que l'administration Sheinbaum affiche en moyenne 0,8 % de croissance contre 1,1 % pour AMLO. Les prévisions indépendantes pour l'ensemble de 2026 restent plus prudentes : OCDE 0,8 % (la plus pessimiste), Citi 1,1 %, FMI 1,6 %, BBVA 1,8 % — reflétant l'incertitude persistante autour de la révision de l'ACEUM et des droits de douane.",
-    "delta": "Q2 2026: +1.9% YoY / +1.4% QoQ (Second Government Report figure, revised from preliminary +2.1%/+1.5%)",
-    "deltaNote": "Rebond tiré par les dépenses liées à la Coupe du monde et par une consommation intérieure résiliente ; la révision de l'ACEUM a manqué son échéance du 1er juillet, maintenant des prévisions prudentes pour l'ensemble de l'année.",
+    "delta": "Q3 2026; +3.3% on a year earlier, +1.4% in the second quarter",
     "trend": "up",
-    "lastUpdated": "2026-09-01T16:00:00Z"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://expansion.mx/economia/2026/11/23/pib-de-mexico-crece-0-9-tercer-trimestre-pierde-ritmo-inegi"
   },
   {
     "id": "inflation-rate",
     "label": "Inflation annuelle",
-    "value": "3.88%",
+    "value": "4.68%",
     "color": "amber",
-    "source": "INEGI via Rio Times, November 2026 annual rate (released Dec 9, 2026)",
+    "source": "INEGI, first half of December 2026",
     "contested": false,
-    "delta": "Up from 3.26% in first half of August 2026",
-    "deltaDetail": {"value": 0.62, "direction": "up", "period": "since 2026-08-24"},
+    "delta": "up from 3.72% a year earlier",
     "trend": "up",
-    "lastUpdated": "2026-12-21"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/inpc/inpc_1q2026_12.pdf"
   },
   {
     "id": "fdi-2025",
@@ -72,7 +76,8 @@
     "delta": "+11% vs all-2024 ($36.87B)",
     "trend": "up",
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://expansion.mx/economia/2025/11/19/por-que-mexico-rompio-record-inversion-extranjera"
   },
   {
     "id": "banxico-rate",
@@ -83,21 +88,21 @@
     "contested": false,
     "delta": "−25 bp (Nov 5, 2026)",
     "trend": "down",
-    "lastUpdated": "2026-12-23",
+    "lastUpdated": "2026-12-25",
     "deltaDetail": {"value":-0.25,"direction":"down","period":"since Aug 6, 2026"},
     "sourceUrl": "https://data.bis.org/topics/CBPOL/BIS,WS_CBPOL,1.0/D.MX"
   },
   {
     "id": "peso-usd-rate",
     "label": "Taux de change peso / USD",
-    "value": "20.05 MXN",
+    "value": "20.03 MXN",
     "color": "amber",
-    "source": "ECB reference rate USD/MXN (Frankfurter), 2026-12-23",
+    "source": "ECB reference rate USD/MXN (Frankfurter), Dec 31, 2026",
     "contested": false,
     "trend": "up",
-    "lastUpdated": "2026-12-24",
-    "deltaDetail": {"value":0.02,"direction":"up","period":"since 2026-12-23"},
-    "sourceUrl": "https://api.frankfurter.dev/v1/latest?base=USD&symbols=MXN"
+    "lastUpdated": "2026-12-31",
+    "deltaDetail": {"value":0.38,"direction":"up","period":"vs Dec 3, 2026"},
+    "sourceUrl": "https://api.frankfurter.dev/v1/2026-11-21..2026-12-31?base=USD&symbols=MXN"
   },
   {
     "id": "budget-deficit-2024",
@@ -106,7 +111,7 @@
     "color": "red",
     "source": "SHCP, 2024 fiscal year; 2027 Economic Package delivered to Congress, September 8, 2026",
     "contested": false,
-    "delta": "Record high; fell to 4.9% of GDP in 2025 (short of the original 3.9% target). The 2027 Economic Package Finance Secretary Édgar Amador delivered to the Chamber of Deputies on September 8 — presented by Sheinbaum at her September 9 mañanera along with a new Digital Economy Law to curb cash use — sets Public Sector Financial Requirements at 4.1% of GDP for 2026 and 3.9% for 2027 (1.358 trillion pesos, wider than the 3.5% previewed September 3), on 10.636 trillion pesos in net spending, 9.157 trillion pesos in revenue, and 1.5%–2.5% GDP growth forecast for 2027. Public debt is projected to reach 55.8% of GDP in 2027. Sheinbaum again pledged no new taxes and no cuts to investment, health, education or welfare spending.",
+    "delta": "Record high; fell to 4.9% of GDP in 2025 (short of the original 3.9% target). The 2027 Economic Package sets it at 4.1% of GDP for 2026 and 3.9% for 2027.",
     "deltaDetail": {
       "value": -0.2,
       "direction": "down",
@@ -114,41 +119,43 @@
     },
     "trend": "down",
     "lastUpdated": "2026-09-09T20:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://imco.org.mx/hacienda-en-la-mira-al-cierre-de-2024"
   },
   {
     "id": "unemployment-rate",
     "label": "Taux de chômage",
-    "value": "2.7%",
+    "value": "2.8%",
     "color": "green",
-    "source": "Sheinbaum Second Government Report, September 1, 2026; INEGI",
-    "contested": true,
-    "contestNote": "Le rapport de Sheinbaum du 1er sept. citait un chômage de 2,7 % (deuxième plus bas des pays de l'OCDE), avec environ 60 millions de personnes employées et 86 765 nouveaux emplois formels nets (août par rapport à juillet). C'est légèrement plus que les 2,5 % cités lors de la mañanera du 28 mai. Un article d'Infobae du 28 avril notait que des analystes indépendants avaient déjà contesté la présentation gouvernementale d'un chômage à un « minimum historique » au regard de la propre série sous-jacente de l'INEGI.",
-    "delta": "60M employed nationally per Sept 1 report; +86,765 formal jobs Aug vs. Jul 2026",
-    "trend": "stable",
-    "lastUpdated": "2026-09-01T16:00:00Z"
+    "source": "INEGI, November 2026 (Infobae, Dec 24, 2026)",
+    "contested": false,
+    "delta": "+0.1 pp vs. November 2025",
+    "deltaDetail": {"value": 0.1, "direction": "up", "period": "since Nov 2025"},
+    "trend": "up",
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.infobae.com/mexico/2026/12/24/desempleo-en-mexico-aumenta-a-28-en-noviembre-personas-de-25-a-44-anos-concentran-la-mitad/"
   },
   {
     "id": "pemex-debt",
-    "label": "Dette totale de Pemex",
-    "value": "~$75B",
+    "label": "Dette financière de Pemex",
+    "value": "$77.6B",
     "color": "amber",
-    "source": "Pemex / Sheinbaum mañanera, May 14, 2026; Bloomberg",
+    "source": "Pemex, end of Q3 2026 (La Razón, Nov 2026)",
     "contested": true,
-    "contestNote": "Le gouvernement a dépensé 137 Md$ de fonds publics pour Pemex depuis 2019. Le directeur sortant Rodríguez Padilla (oct. 2024–mai 2026) a réduit la dette financière d'environ 23 Md$ à ~75 Md$ ; les perspectives de crédit se sont améliorées pour la première fois en dix ans. Le nouveau directeur Carpio Fragoso (ancien directeur financier) a été confirmé le 15 mai. L'AIE prévoit que le Mexique deviendra importateur net de pétrole d'ici 2030.",
-    "delta": "~$23B reduction under Rodríguez Padilla's 1.5-year tenure",
+    "contestNote": "En baisse de 8,9 % par rapport à la fin de 2025, selon l'entreprise. Le gouvernement a dépensé 137 milliards de dollars de fonds publics pour Pemex depuis 2019.",
     "trend": "down",
-    "lastUpdated": "2026-05-15T14:22:00Z"
+    "lastUpdated": "2026-12-29"
   },
   {
     "id": "fentanyl-seizure-decline",
     "label": "Baisse des saisies de fentanyl aux États-Unis",
-    "value": "-53%",
+    "value": "-66%",
     "color": "green",
-    "source": "DEA / CBP, Jan–Jun 2025 vs. 2024",
+    "source": "Mexico SRE and FGR release on bilateral security group (Dec 7, 2026)",
     "contested": true,
-    "contestNote": "Les experts débattent de la cause : succès de l'application de la loi ou changement de la demande ; les cartels maintiennent leur capacité de production",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "contestNote": "Plus de 66 %, en comparant octobre 2026 à octobre 2024 à la frontière sud des États-Unis. Les totaux nationaux du CBP par exercice budgétaire ont moins baissé, de 12 000 livres pour l'exercice 2025 à 11 200 pour l'exercice 2026. Les experts débattent de la part de la répression et de la demande dans cette baisse.",
+    "lastUpdated": "2026-12-31",
+    "sourceUrl": "https://www.gob.mx/sre/prensa/mexico-and-the-united-states-hold-second-session-of-the-bilateral-security-implementation-group"
   },
   {
     "id": "minimum-wage-monthly",
@@ -160,19 +167,20 @@
     "delta": "12 consecutive months of increases above inflation; real purchasing power gain of +56.7% since 2021 (highest OECD rate in that period)",
     "deltaNote": "Le salaire minimum a plus que doublé en termes réels depuis 2018 ; le taux de 2026 est de 9 582 pesos/mois (≈550 $ US à 17,33 MXN/USD). Cité par Sheinbaum lors du deuxième rapport de gouvernement le 31 mai.",
     "trend": "up",
-    "lastUpdated": "2026-06-01T16:54:12Z"
+    "lastUpdated": "2026-12-25"
   },
   {
     "id": "international-tourist-arrivals-h1-2026",
     "label": "Arrivées de touristes internationaux (S1 2026)",
     "value": "51.1M",
     "color": "green",
-    "source": "Sectur, H1 2026 tourism balance (presented at Sheinbaum mañanera, Aug 20, 2026)",
+    "source": "Excélsior, citing Sectur, Aug 2026",
     "contested": false,
     "delta": "+7.7% YoY vs H1 2025",
     "deltaNote": "Record pour la période janv.-juin : 51,1 millions de visiteurs internationaux (voyageurs + touristes), dont 24,5 millions de touristes avec nuitée (+4,6 % en glissement annuel) et 6,6 millions de passagers de croisière (+15,2 % en glissement annuel, environ 575 M$ de dépenses de croisière). Impact économique total du tourisme estimé à 18,78 Md$ pour la période.",
     "trend": "up",
     "lastUpdated": "2026-08-20T15:30:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.excelsior.com.mx/nacional/mexico-consolida-turismo-mundial"
   }
 ]

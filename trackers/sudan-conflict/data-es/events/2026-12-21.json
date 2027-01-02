@@ -40,11 +40,15 @@
         "tier": 3,
         "url": "https://reliefweb.int/report/sudan/who-scales-emergency-health-response-violence-drives-mass-displacement-sudans-blue-nile-state",
         "pole": "international"
+      },
+      {
+        "name": "UN News",
+        "tier": 1,
+        "url": "https://news.un.org/en/story/2026/12/1169061",
+        "pole": "international"
       }
     ],
-    "eventConfidence": "unverified",
-    "status": "unverified",
-    "confidenceReason": "Only source is a WHO press release hosted on ReliefWeb (tier 3 domain); the WHO's own page was not cited, so no tier 1-2 source or second independent source.",
+    "eventConfidence": "verified",
     "media": [
       {
         "type": "image",
@@ -81,6 +85,110 @@
     "eventConfidence": "official_claim",
     "confidence": "medium",
     "confidenceReason": "Tolls differ between agencies (Reuters 30+, AFP 43); the company statement that all trapped miners were rescued sits uneasily with the death toll.",
+    "media": []
+  },
+  {
+    "id": "army-chief-of-staff-vows-crush-rsf-ethiopia-tensions-dec-22",
+    "year": "Dec 21, 2026",
+    "title": "El jefe del Estado Mayor del ejército de Sudán promete retomar Darfur y aplastar a las RSF",
+    "type": "diplomacy.statement",
+    "detail": "El teniente general Yasser al-Atta, jefe del Estado Mayor del ejército, dijo a las tropas en Damazin el lunes 21 de diciembre de 2026 que las operaciones para retomar Darfur de manos de las Fuerzas de Apoyo Rápido (RSF) eran inminentes. Nombró El Fasher, El Geneina y Zalingei entre los objetivos, informó Asharq Al-Awsat. Su visita se dio mientras las RSF difundían videos en los que afirmaban que sus fuerzas se acercaban a la ciudad.",
+    "sources": [
+      {
+        "name": "Asharq Al-Awsat",
+        "tier": 2,
+        "url": "https://english.aawsat.com/arab-world/5355885-sudanese-army-vows-retake-darfur-tensions-chad-escalate",
+        "pole": "middle_eastern"
+      },
+      {
+        "name": "The Rio Times",
+        "tier": 3,
+        "url": "https://www.riotimesonline.com/sudan-army-chief-atta-damazin-vows-crush-rsf/",
+        "pole": "western"
+      }
+    ],
+    "eventConfidence": "official_claim",
+    "media": [
+      {
+        "type": "image",
+        "url": "https://english.aawsat.com/arab-world/5355885-sudanese-army-vows-retake-darfur-tensions-chad-escalate",
+        "thumbnail": "https://static.srpcdigital.com/styles/1037xauto/public/2026-12/1922027_0.jpeg.webp?VersionId=PpI_tJcpBF0gvKnVEg13H2MJm4NmLHSO",
+        "caption": "Sudan's army vows to retake Darfur",
+        "source": "Asharq Al-Awsat",
+        "width": 1500,
+        "height": 799,
+        "format": "webp",
+        "bytes": 160590
+      }
+    ]
+  },
+  {
+    "id": "un-security-council-warned-sudan-war-regionalization-dec-21",
+    "year": "Dec 21, 2026",
+    "title": "Funcionarios de la ONU advierten al Consejo de Seguridad que la guerra de Sudán corre el riesgo de extenderse por la región",
+    "type": "diplomacy.statement",
+    "detail": "Funcionarios de la ONU dijeron al Consejo de Seguridad el lunes 21 de diciembre de 2026 que los combates en el estado del Nilo Azul y una acumulación militar en la frontera con Etiopía elevan el riesgo de un conflicto más amplio. Se estima que más de 19 millones de personas padecen inseguridad alimentaria grave. El subsecretario general de la ONU Martin Kimani dijo que los drones causaron más de 1,630 de las más de 2,230 muertes de civiles registradas de enero a octubre.",
+    "sources": [
+      {
+        "name": "Arab News",
+        "tier": 2,
+        "url": "https://www.arabnews.com/middle-east/weapons-keep-flowing-into-sudan-as-hunger-stalks-millions-un-security-council-warned-3017318",
+        "pole": "middle_eastern"
+      }
+    ],
+    "eventConfidence": "official_claim",
+    "whyItMatters": "Los drones se han convertido en la principal causa de muerte de civiles en esta guerra, y la ONU teme ahora que arrastre a los estados vecinos.",
+    "media": []
+  },
+  {
+    "id": "chad-warns-sudan-self-defense-security-council-dec-21",
+    "year": "Dec 21, 2026",
+    "title": "Chad dice al Consejo de Seguridad que se reserva el derecho a la legítima defensa frente a Sudán",
+    "type": "diplomacy.statement",
+    "detail": "El representante de Chad dijo al Consejo de Seguridad de la ONU el 21 de diciembre de 2026 que su país se reserva el derecho a la legítima defensa y exigió que Sudán retire sus acusaciones de apoyo a las Fuerzas de Apoyo Rápido (RSF). El embajador de Sudán acusó a Chad de ayudar a las RSF a reclutar combatientes y a mover armas y combustible, y calificó la advertencia de “declaración de guerra”. Chad negó las acusaciones y dijo que es neutral.",
+    "sources": [
+      {
+        "name": "Asharq Al-Awsat",
+        "tier": 2,
+        "url": "https://english.aawsat.com/arab-world/5355885-sudanese-army-vows-retake-darfur-tensions-chad-escalate",
+        "pole": "middle_eastern"
+      },
+      {
+        "name": "Afreeque",
+        "tier": 3,
+        "url": "https://afreeque.com/en/news/chad-invokes-right-to-self-defence-against-sudan-at-un",
+        "pole": "international"
+      }
+    ],
+    "eventConfidence": "official_claim",
+    "whyItMatters": "Sudán está ahora en disputa abierta con dos vecinos, Chad y Etiopía, por el apoyo a las RSF.",
+    "media": []
+  },
+  {
+    "id": "zalingei-drone-strike-three-killed-dec-21",
+    "year": "Dec 21, 2026",
+    "title": "Un ataque con dron en Zalingei mata a tres, informan medios locales",
+    "type": "conflict.assault",
+    "detail": "Un ataque con dron en Zalingei, la capital de Darfur Central, mató a tres civiles e hirió a 15 la noche del lunes 21 de diciembre de 2026, dijo una fuente médica al medio sudanés Darfur24. Alcanzó una reunión de personas cerca de los ministerios del gobierno, y el medio dijo que se creía que el ejército estaba detrás. Un líder comunitario dijo que no había fuerzas militares presentes. Radio Dabanga también contó tres muertos, pero fechó el ataque el martes. El ejército no había respondido públicamente.",
+    "sources": [
+      {
+        "name": "The Rio Times",
+        "tier": 3,
+        "url": "https://www.riotimesonline.com/darfur-drone-strikes-sisban-zalingei-mustariha/",
+        "pole": "western"
+      },
+      {
+        "name": "Darfur24",
+        "tier": 3,
+        "url": "https://darfur24.com/en/2026/12/23/drone-strike-kills-three-injures-15-in-zalingei/",
+        "pole": "international"
+      }
+    ],
+    "weaponTypes": ["drone"],
+    "eventConfidence": "unverified",
+    "status": "unverified",
+    "confidenceReason": "The toll rests on an unnamed medical source quoted by Darfur24; Radio Dabanga gives the same number of dead but another day and target.",
+    "whyItMatters": "Forma parte de una serie de ataques con drones en todo Darfur en los días posteriores al ataque al mercado de Nyala.",
     "media": []
   }
 ]

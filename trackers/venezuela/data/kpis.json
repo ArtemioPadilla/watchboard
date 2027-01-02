@@ -4,23 +4,26 @@
     "label": "Venezuelans Displaced",
     "value": "7.9M",
     "color": "red",
-    "source": "UNHCR / R4V (2024)",
+    "source": "UNHCR estimate via El Nacional (Dec 18, 2026)",
     "contested": false,
     "delta": "+400K vs 2023",
     "trend": "up",
-    "lastUpdated": "2026-04-24T00:00:00Z"
+    "lastUpdated": "2026-12-31",
+    "sourceUrl": "https://www.elnacional.com/2026/12/migrantes-venezolanos-exigen-proteccion-derecho-al-voto-y-participacion-en-la-transicion-democratica/"
   },
   {
     "id": "oil-production",
     "label": "Daily Oil Output",
-    "value": "~900K–1.2M bpd",
+    "value": "1.15–1.25M bpd",
     "color": "amber",
-    "source": "EIA / Chevron / PDVSA (May 2026)",
+    "source": "OPEC monthly report via Bloomberg Línea (Dec 14, 2026)",
     "contested": true,
-    "contestNote": "Chevron agreed with Venezuela on September 2 to invest over $7B in five years and double its joint output to ~600K bpd. The country's production had already risen 15% so far in 2026.",
-    "delta": "−67% vs 1998 peak (3.3M bpd); +29% vs 2020 low",
+    "contestNote": "November crude output: OPEC's secondary sources estimate 1.148M bpd, while Venezuela reported 1.247M bpd to OPEC. The secondary-source figure fell 15K bpd from October; the official one rose 23K bpd.",
+    "delta": "+323K bpd since Jan 2026 (official figures)",
+    "deltaDetail": { "value": 323000, "direction": "up", "period": "since Jan 2026" },
     "trend": "up",
-    "lastUpdated": "2026-09-02T00:00:00.000Z"
+    "lastUpdated": "2026-12-31",
+    "sourceUrl": "https://www.bloomberglinea.com/latinoamerica/venezuela/produccion-petrolera-de-venezuela-cae-a-114-millones-de-bpd-segun-opep-mientras-pdvsa-reporta-un-aumento/"
   },
   {
     "id": "inflation-peak",
@@ -78,14 +81,16 @@
   {
     "id": "remittances",
     "label": "Annual Remittances",
-    "value": "~$4.6B",
+    "value": "~$3.2B",
     "color": "blue",
-    "source": "World Bank (2023)",
+    "source": "Ecoanalítica via El Nacional (Dec 14, 2026)",
     "contested": false,
-    "trend": "up",
-    "delta": "+15% vs 2022",
-    "deltaNote": "Largest single source of household income for many families",
-    "lastUpdated": "2026-04-24T00:00:00Z"
+    "trend": "stable",
+    "delta": "$0B vs 2025 (~$3.2B)",
+    "deltaDetail": { "value": 0, "direction": "flat", "period": "since 2025" },
+    "deltaNote": "Private projection for full-year 2026, not an official count. The $4.6B shown earlier came from a different source, so the gap is not a measured fall.",
+    "lastUpdated": "2026-12-31",
+    "sourceUrl": "https://www.elnacional.com/2026/12/las-remesas-llegan-a-dos-tercios-de-los-hogares-pero-cubren-solo-lo-basico/"
   },
   {
     "id": "minimum-wage",

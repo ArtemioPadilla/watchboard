@@ -32,7 +32,7 @@ import { eventArticleDates, eventMetaDescription, eventPageTitle, latestInTracke
 import type { EventPageProps } from '../../lib/event-page-node';
 import { eventRow, stepRow } from '../../lib/event-link';
 import { eventPermalink } from '../../lib/event-slug';
-import { citation, claimKind, dateNote, EVENT_TEXT, longDay, otherOutlets, placeView, shortDay, sourceNote, sourceWord, sourcing, topicPath, type EventLocale } from '../../lib/event-view';
+import { carriedBy, citation, claimKind, dateNote, EVENT_TEXT, longDay, otherOutlets, placeView, shortDay, sourceNote, sourceWord, sourcing, topicPath, type EventLocale } from '../../lib/event-view';
 import { glossarist } from '../../lib/glossary';
 import { jsonLd } from '../../lib/json-ld';
 import { paragraphs } from '../../lib/paragraphs';
@@ -53,8 +53,8 @@ interface Props extends EventPageProps { locale?: EventLocale }
 
 const { config, event, adjacentEvents, allEvents = [], ogCutoff, alsoIn: alsoInEntries = [], story = { before: [], after: [] }, storyline, place, why, locale = 'en' } = Astro.props;
 const w = EVENT_TEXT[locale];
-// What the files keep in English only: captions and the note on the sources.
-const english = locale === 'en' ? undefined : 'en';
+// A photo's caption shows in the page's language or not at all: the credit stays. One without a photo is the only text there is.
+const caption = (m: { caption?: string; image?: string }) => { const said = m.caption ? localText(m.caption, locale) : undefined; return said?.lang && m.image ? undefined : said; };
 const graph = pageGraph();
 const keyActors = eventActors(graph, config.slug, event.id, locale);
 const offices = keyActors.flatMap((a) => officesHeld(a.id, event.resolvedDate, locale).map((o) => ({ ...o, name: a.label })));
@@ -84,12 +84,14 @@ const noteSaid = note.text ? localText(note.text, locale) : undefined;
 const explain = glossarist(locale, config.slug);
 const said = { title: explain(event.title), detail: paragraphs(event.detail).map((p) => explain(p)), why: explain(why ?? '') };
 const others = coverage ? otherOutlets(coverage.items, event.sources) : 0;
+const carried = coverage ? carriedBy(coverage.items, event.sources) : 0;
 const where = placeView(place, config.map ? { center: config.map.center, bounds: config.map.bounds, country: config.country } : undefined, { slug: config.slug, day: event.resolvedDate, locale, basePath });
 // Its own story when a link says so; else what is next to it by date, under
 // a heading that claims no more than that.
 const hasStory = story.before.length + story.after.length > 0;
 const steps = (own: typeof story.before, byDate: typeof adjacentEvents.prev) =>
-  hasStory ? own.map((s) => stepRow(s, locale, basePath)) : byDate.map((e) => eventRow(config.slug, e, locale, basePath));
+  // In the drawer for news without a topic, what is next by date is another story.
+  hasStory ? own.map((s) => stepRow(s, locale, basePath)) : config.catchAll ? [] : byDate.map((e) => eventRow(config.slug, e, locale, basePath));
 const before = steps(story.before, adjacentEvents.prev);
 const after = steps(story.after, adjacentEvents.next);
 // Media as every other surface shows it (usableMedia): `suspect` items gone,
@@ -206,7 +208,7 @@ const pageTitle = eventPageTitle(event.title, topic);
 const pageDescription = eventMetaDescription(event.detail);
 ---
 
-<BaseLayout title={pageTitle} description={pageDescription} locale={locale} trackerSlug={config.slug} ogImage={ogImageUrl} ogType="article">
+<BaseLayout title={pageTitle} ogTitle={event.title} description={pageDescription} locale={locale} trackerSlug={config.slug} ogImage={ogImageUrl} ogType="article">
   <Fragment slot="head">
     {/* og:type, og:image, twitter:image and the canonical come from
         BaseLayout: a second one here came after it and crawlers took the
@@ -270,12 +272,12 @@ const pageDescription = eventMetaDescription(event.detail);
                 <figure class="media-item">
                   {item.image && item.type !== 'video' ? (
                     <a href={item.url} target="_blank" rel="noopener noreferrer">
-                      <img src={item.image} alt={item.caption || event.title} loading="lazy" width="600" height="338" referrerpolicy="no-referrer" />
+                      <img src={item.image} alt={caption(item)?.text ?? event.title} loading="lazy" width="600" height="338" referrerpolicy="no-referrer" />
                     </a>
                   ) : item.type === 'video' ? (
                     item.image ? (
                       <a href={item.url} target="_blank" rel="noopener noreferrer" class="video-poster">
-                        <img src={item.image} alt={item.caption || event.title} loading="lazy" referrerpolicy="no-referrer" />
+                        <img src={item.image} alt={caption(item)?.text ?? event.title} loading="lazy" referrerpolicy="no-referrer" />
                         <span class="video-poster-play" aria-hidden="true">&#9654;</span>
                       </a>
                     ) : (
@@ -288,8 +290,8 @@ const pageDescription = eventMetaDescription(event.detail);
                       <span class="article-icon" aria-hidden="true">&#128196;</span><span>{w.read}</span>
                     </a>
                   )}
-                  {(item.caption || (item.image && photoCredit(item))) && (
-                    <figcaption>{item.caption && <span lang={english}>{item.caption} </span>}{photoCredit(item) && <cite>{item.image ? `${t('site.photo', locale)}: ` : ''}{photoCredit(item)}</cite>}</figcaption>
+                  {(caption(item) || (item.image && photoCredit(item))) && (
+                    <figcaption>{caption(item) && <span lang={caption(item)!.lang}>{caption(item)!.text} </span>}{photoCredit(item) && <cite>{item.image ? `${t('site.photo', locale)}: ` : ''}{photoCredit(item)}</cite>}</figcaption>
                   )}
                 </figure>
               ))}
@@ -412,11 +414,11 @@ const pageDescription = eventMetaDescription(event.detail);
       </aside>
 
       <div class="event-more">
-        <KeyActors actors={keyActors} heading={t('graph.keyActors', locale)} offices={{ heading: w.offices, rows: offices }} hrefFor={(id) => (hasEntityPage(id) ? entityPath(id, locale, basePath) : undefined)} explore={{ href: explorerPagePath(locale, basePath, keyActors[0] ? { k: 'e', id: keyActors[0].id } : { k: 't', id: config.slug }), label: exploreLinkLabel(locale) }} />
+        <KeyActors actors={keyActors} heading={t('graph.keyActors', locale)} offices={{ heading: w.offices, rows: offices }} hrefFor={(id) => (hasEntityPage(id) ? entityPath(id, locale, basePath) : undefined)} explore={config.catchAll && !keyActors[0] ? undefined : { href: explorerPagePath(locale, basePath, keyActors[0] ? { k: 'e', id: keyActors[0].id } : { k: 't', id: config.slug }), label: exploreLinkLabel(locale) }} />
 
-        <AlsoIn entries={alsoInEntries} locale={locale} basePath={basePath} explore={{ href: explorerPagePath(locale, basePath, eventExploreNode(graph.graph, config.slug, event.id)), label: exploreLinkLabel(locale) }} />
+        <AlsoIn entries={alsoInEntries} locale={locale} basePath={basePath} explore={config.catchAll ? undefined : { href: explorerPagePath(locale, basePath, eventExploreNode(graph.graph, config.slug, event.id)), label: exploreLinkLabel(locale) }} />
 
-        {coverage && <div id="coverage"><StoryCoverage view={coverage} locale={locale} methodologyHref={`${methodology}#story-coverage`} /></div>}
+        {coverage && <div id="coverage"><StoryCoverage view={coverage} total={carried} locale={locale} methodologyHref={`${methodology}#story-coverage`} /></div>}
 
         {/* "More about": the event's actors that have an entity page (ON-10). */}
         {moreAbout.length > 0 && (

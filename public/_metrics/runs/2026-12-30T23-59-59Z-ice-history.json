@@ -1,0 +1,23 @@
+{
+  "timestamp": "2026-12-30T23:59:59Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "ice-history"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "sourceFetch": [
+    {
+      "url": "https://bsky.app/profile/theintercept.com/post/3n5vzca6res2w",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}

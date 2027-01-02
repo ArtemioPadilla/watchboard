@@ -1,0 +1,619 @@
+{
+ "format": "recap",
+ "year": 2026,
+ "lang": "en",
+ "hook": {
+  "say": "Seventeen stories that shaped 2026. One didn’t happen on Earth.",
+  "highlight": "didn’t happen on Earth."
+ },
+ "stories": [
+  {
+   "id": "maduro",
+   "date": "2026-01-03",
+   "lead": "January",
+   "text": "US forces capture Nicolás Maduro in Caracas.",
+   "highlight": "Nicolás Maduro",
+   "figure": {
+    "value": "150+",
+    "label": "aircraft took part"
+   },
+   "place": {
+    "name": "Caracas",
+    "lon": -66.9,
+    "lat": 10.49
+   },
+   "focus": [
+    "Venezuela"
+   ],
+   "cam": {
+    "lon": -66.9,
+    "lat": 10.5,
+    "scale": 2600
+   },
+   "tone": "news",
+   "photo": {
+    "src": "formats/recap-2026/maduro.jpg",
+    "credit": "Photo: US Air Force, Jan 3",
+    "at": "50% 70%"
+   },
+   "source": {
+    "name": "PBS NewsHour",
+    "tier": 2,
+    "url": "https://www.pbs.org/newshour/world/how-u-s-forces-captured-venezuelan-leader-nicolas-maduro-in-caracas"
+   }
+  },
+  {
+   "id": "mencho",
+   "date": "2026-02-22",
+   "lead": "February",
+   "text": "Cartel leader El Mencho dies after a Mexican army raid.",
+   "highlight": "El Mencho",
+   "figure": {
+    "value": "$15M",
+    "label": "was the US reward for him"
+   },
+   "place": {
+    "name": "Tapalpa, Jalisco",
+    "lon": -103.76,
+    "lat": 19.89
+   },
+   "focus": [
+    "Mexico"
+   ],
+   "cam": {
+    "lon": -103.8,
+    "lat": 20.2,
+    "scale": 2600
+   },
+   "tone": "news",
+   "photo": {
+    "src": "formats/recap-2026/mencho.jpg",
+    "credit": "El Mencho · Photo: SFPD, 1989",
+    "portrait": true,
+    "at": "50% 25%"
+   },
+   "source": {
+    "name": "France 24",
+    "tier": 2,
+    "url": "https://www.france24.com/en/americas/20260222-mexican-army-kills-drug-kingpin-el-mencho-during-operation-to-capture-him"
+   }
+  },
+  {
+   "id": "iran",
+   "date": "2026-02-28",
+   "text": "The US and Israel attack Iran. Khamenei is killed.",
+   "highlight": "attack Iran",
+   "figure": {
+    "value": "16.1M",
+    "label": "barrels a day cut from world oil supply at the height"
+   },
+   "place": {
+    "name": "Tehran",
+    "lon": 51.39,
+    "lat": 35.69
+   },
+   "focus": [
+    "Iran"
+   ],
+   "cam": {
+    "lon": 51.4,
+    "lat": 34,
+    "scale": 2100
+   },
+   "tone": "news",
+   "photo": {
+    "src": "formats/recap-2026/iran.jpg",
+    "credit": "Photo: M. Barno / Avash, Mar 3 · CC BY 4.0",
+    "at": "50% 35%"
+   },
+   "source": {
+    "name": "France 24",
+    "tier": 2,
+    "url": "https://www.france24.com/en/americas/20261231-ten-events-that-defined-2026-war-in-iran-french-student-protests-and-the-us-midterms-blunami"
+   }
+  },
+  {
+   "id": "sudan",
+   "date": "2026-03-20",
+   "lead": "March",
+   "text": "A strike on a hospital in Sudan kills 70 people.",
+   "highlight": "70 people",
+   "figure": {
+    "value": "146",
+    "label": "more were injured, WHO says"
+   },
+   "place": {
+    "name": "Al Daein",
+    "lon": 26.13,
+    "lat": 11.46
+   },
+   "focus": [
+    "Sudan"
+   ],
+   "cam": {
+    "lon": 27.5,
+    "lat": 12.8,
+    "scale": 2300
+   },
+   "tone": "news",
+   "photo": {
+    "src": "formats/recap-2026/sudan.jpg",
+    "credit": "Al Daein · Image: EOX / Copernicus 2016 · CC BY 4.0",
+    "at": "50% 42%"
+   },
+   "source": {
+    "name": "UN News",
+    "tier": 1,
+    "url": "https://news.un.org/en/story/2026/03/1167189"
+   }
+  },
+  {
+   "id": "artemis",
+   "date": "2026-04-06",
+   "lead": "April",
+   "text": "Four astronauts fly around the Moon and back.",
+   "highlight": "around the Moon",
+   "figure": {
+    "value": "400,000+",
+    "label": "km from Earth, farther than anyone before"
+   },
+   "place": {
+    "name": "Florida",
+    "lon": -80.6,
+    "lat": 28.57
+   },
+   "focus": [
+    "United States of America"
+   ],
+   "cam": {
+    "lon": -82,
+    "lat": 24,
+    "scale": 560
+   },
+   "tone": "good",
+   "moon": true,
+   "photo": {
+    "src": "formats/recap-2026/artemis.jpg",
+    "credit": "Photo: NASA, Apr 6",
+    "at": "50% 62%"
+   },
+   "source": {
+    "name": "NASA",
+    "tier": 1,
+    "url": "https://www.nasa.gov/news-release/nasas-artemis-ii-crew-eclipses-record-for-farthest-human-spaceflight/"
+   }
+  },
+  {
+   "id": "orban",
+   "date": "2026-04-12",
+   "text": "Hungary votes out Viktor Orbán after 16 years.",
+   "highlight": "Viktor Orbán",
+   "figure": {
+    "value": "141 of 199",
+    "label": "seats go to the Tisza party"
+   },
+   "place": {
+    "name": "Budapest",
+    "lon": 19.04,
+    "lat": 47.5
+   },
+   "focus": [
+    "Hungary"
+   ],
+   "cam": {
+    "lon": 19.05,
+    "lat": 47.4,
+    "scale": 3400
+   },
+   "tone": "news",
+   "photo": {
+    "src": "formats/recap-2026/orban.jpg",
+    "credit": "Magyar & Orbán · Photo: A. Rolland / European Parliament, 2024",
+    "at": "50% 8%"
+   },
+   "source": {
+    "name": "Reuters",
+    "tier": 2,
+    "url": "https://www.thestar.com.my/news/world/2026/04/19/magyar039s-parliamentary-majority-in-hungary-increases-after-final-count"
+   }
+  },
+  {
+   "id": "ebola",
+   "date": "2026-05-17",
+   "lead": "May",
+   "text": "An Ebola emergency is declared in Congo and Uganda.",
+   "highlight": "Ebola emergency",
+   "figure": {
+    "value": "7,184",
+    "label": "confirmed deaths in Congo by Dec 28"
+   },
+   "place": {
+    "name": "Ituri",
+    "lon": 30.25,
+    "lat": 1.57
+   },
+   "focus": [
+    "Dem. Rep. Congo",
+    "Uganda"
+   ],
+   "cam": {
+    "lon": 29.5,
+    "lat": 1.2,
+    "scale": 2000
+   },
+   "tone": "news",
+   "photo": {
+    "src": "formats/recap-2026/ebola.jpg",
+    "credit": "Ebola virus · Photo: C. Goldsmith / CDC",
+    "at": "50% 45%"
+   },
+   "source": {
+    "name": "UN News",
+    "tier": 1,
+    "url": "https://news.un.org/en/story/2026/12/1169090"
+   }
+  },
+  {
+   "id": "quake",
+   "date": "2026-06-24",
+   "lead": "June",
+   "text": "Twin earthquakes devastate northern Venezuela.",
+   "highlight": "Twin earthquakes",
+   "figure": {
+    "value": "6,509",
+    "label": "dead, the official toll on Aug 24"
+   },
+   "place": {
+    "name": "Yaracuy",
+    "lon": -68.74,
+    "lat": 10.34
+   },
+   "focus": [
+    "Venezuela"
+   ],
+   "cam": {
+    "lon": -68.4,
+    "lat": 10.3,
+    "scale": 2800
+   },
+   "tone": "news",
+   "photo": {
+    "src": "formats/recap-2026/quake.jpg",
+    "credit": "Photo: US Marine Corps, Jun 29",
+    "at": "50% 45%"
+   },
+   "source": {
+    "name": "Amnesty International",
+    "tier": 3,
+    "url": "https://www.amnesty.org/en/latest/news/2026/09/venezuela-a-tres-meses-del-doble-terremoto-sigue-ausente-una-respuesta-centrada-en-derechos-humanos/"
+   }
+  },
+  {
+   "id": "heat",
+   "date": "2026-07-05",
+   "when": "SUMMER",
+   "text": "France counts almost 8,000 excess deaths in a summer of heat.",
+   "highlight": "8,000 excess deaths",
+   "figure": {
+    "value": "45.2°C",
+    "label": "the peak, in central France"
+   },
+   "place": {
+    "name": "France",
+    "lon": 2.4,
+    "lat": 46.8
+   },
+   "focus": [
+    "France"
+   ],
+   "cam": {
+    "lon": 2.4,
+    "lat": 46.8,
+    "scale": 2500
+   },
+   "tone": "news",
+   "photo": {
+    "src": "formats/recap-2026/heat.jpg",
+    "credit": "Photo: FreCha, Paris, Jun 26 · CC BY-SA 4.0",
+    "at": "50% 50%"
+   },
+   "source": {
+    "name": "AFP",
+    "tier": 2,
+    "url": "https://www.france24.com/en/live-news/20260916-almost-8-000-excess-deaths-in-france-s-scorched-summer-statistics"
+   }
+  },
+  {
+   "id": "cup",
+   "date": "2026-07-19",
+   "lead": "July",
+   "text": "Spain beat Argentina to win the World Cup.",
+   "highlight": "Spain",
+   "figure": {
+    "value": "1–0",
+    "label": "after extra time"
+   },
+   "place": {
+    "name": "MetLife Stadium",
+    "lon": -74.07,
+    "lat": 40.81
+   },
+   "focus": [
+    "United States of America"
+   ],
+   "cam": {
+    "lon": -74.07,
+    "lat": 40.81,
+    "scale": 2100
+   },
+   "tone": "good",
+   "photo": {
+    "src": "formats/recap-2026/cup.jpg",
+    "credit": "Photo: The White House, Jul 19",
+    "at": "50% 42%"
+   },
+   "source": {
+    "name": "CBS News",
+    "tier": 2,
+    "url": "https://www.cbsnews.com/news/2026-fifa-world-cup-final-spain-argentina-sunday/"
+   }
+  },
+  {
+   "id": "nepal",
+   "date": "2026-08-26",
+   "lead": "August",
+   "text": "A glacier collapse unleashes a deadly flood in Nepal.",
+   "highlight": "glacier collapse",
+   "figure": {
+    "value": "4,568",
+    "label": "dead, by the official count of Dec 24"
+   },
+   "place": {
+    "name": "Nepal",
+    "lon": 85.38,
+    "lat": 28.2
+   },
+   "focus": [
+    "Nepal"
+   ],
+   "cam": {
+    "lon": 85.4,
+    "lat": 28.2,
+    "scale": 2900
+   },
+   "tone": "news",
+   "photo": {
+    "src": "formats/recap-2026/nepal.jpg",
+    "credit": "Gyirong Port, Tibet side · Photo: CCTV, Aug 26",
+    "at": "50% 45%"
+   },
+   "source": {
+    "name": "Al Jazeera",
+    "tier": 2,
+    "url": "https://www.aljazeera.com/news/2026/12/24/death-toll-from-nepal-flood-disaster-rises-to-4568"
+   }
+  },
+  {
+   "id": "students",
+   "date": "2026-09-25",
+   "when": "SEP",
+   "lead": "September",
+   "text": "Student protests spread from France across Europe.",
+   "highlight": "Student protests",
+   "figure": {
+    "value": "25",
+    "label": "European countries reached"
+   },
+   "place": {
+    "name": "Paris",
+    "lon": 2.35,
+    "lat": 48.86
+   },
+   "focus": [
+    "France"
+   ],
+   "cam": {
+    "lon": 2.35,
+    "lat": 48.86,
+    "scale": 2300
+   },
+   "tone": "news",
+   "photo": {
+    "src": "formats/recap-2026/students.jpg",
+    "credit": "Photo: Aurelio Cárdenas, Oct 2 · CC BY 4.0",
+    "at": "50% 45%"
+   },
+   "source": {
+    "name": "France 24",
+    "tier": 2,
+    "url": "https://www.france24.com/en/americas/20261231-ten-events-that-defined-2026-war-in-iran-french-student-protests-and-the-us-midterms-blunami"
+   }
+  },
+  {
+   "id": "lula",
+   "date": "2026-10-25",
+   "lead": "October",
+   "text": "Brazil gives Lula a fourth term.",
+   "highlight": "Lula",
+   "figure": {
+    "value": "51.7%",
+    "label": "of the runoff vote, to 48.2%"
+   },
+   "place": {
+    "name": "Brasília",
+    "lon": -47.88,
+    "lat": -15.79
+   },
+   "focus": [
+    "Brazil"
+   ],
+   "cam": {
+    "lon": -47.9,
+    "lat": -13.5,
+    "scale": 1500
+   },
+   "tone": "news",
+   "photo": {
+    "src": "formats/recap-2026/lula.jpg",
+    "credit": "Lula · Photo: Ricardo Stuckert / PR, 2023 · CC BY 2.0",
+    "portrait": true,
+    "at": "50% 12%"
+   },
+   "source": {
+    "name": "France 24",
+    "tier": 2,
+    "url": "https://www.france24.com/en/americas/20261026-brazil-s-president-lula-da-silva-beats-flavio-bolsonaro-to-win-re-election"
+   }
+  },
+  {
+   "id": "midterms",
+   "date": "2026-11-03",
+   "lead": "November",
+   "text": "Democrats win both houses of the US Congress.",
+   "highlight": "Democrats",
+   "figure": {
+    "value": "260",
+    "label": "House seats, to 175 for Republicans"
+   },
+   "place": {
+    "name": "Washington",
+    "lon": -77,
+    "lat": 38.9
+   },
+   "focus": [
+    "United States of America"
+   ],
+   "cam": {
+    "lon": -77,
+    "lat": 38.9,
+    "scale": 1500
+   },
+   "tone": "news",
+   "photo": {
+    "src": "formats/recap-2026/midterms.jpg",
+    "credit": "Jeffries & Schumer · Photo: Office of Hakeem Jeffries, 2025",
+    "at": "50% 8%"
+   },
+   "source": {
+    "name": "NBC News",
+    "tier": 2,
+    "url": "https://www.nbcnews.com/politics/2026-election/live-blog/live-updates-louisiana-runoff-races-complete-2026-house-elections-rcna614244"
+   }
+  },
+  {
+   "id": "whale",
+   "date": "2026-12-03",
+   "lead": "December",
+   "text": "The sei whale is slowly recovering from whaling.",
+   "highlight": "recovering",
+   "figure": {
+    "value": "~45,000",
+    "label": "adults, up from ~15,000 in the 1970s"
+   },
+   "place": {
+    "name": "South Atlantic",
+    "lon": -25,
+    "lat": -38
+   },
+   "focus": [],
+   "cam": {
+    "lon": -25,
+    "lat": -38,
+    "scale": 800
+   },
+   "tone": "good",
+   "photo": {
+    "src": "formats/recap-2026/whale.jpg",
+    "credit": "Photo: Christin Khan / NOAA, 2014",
+    "at": "50% 45%"
+   },
+   "source": {
+    "name": "IUCN",
+    "tier": 3,
+    "url": "https://iucn.org/press-release/202612/sei-whale-and-arabian-oryx-recoveries-highlight-conservation-wins-iucn-red"
+   }
+  },
+  {
+   "id": "israel",
+   "date": "2026-12-10",
+   "text": "Israel’s parliament votes Netanyahu out of office.",
+   "highlight": "Netanyahu",
+   "figure": {
+    "value": "58–50",
+    "label": "for Gadi Eisenkot’s government"
+   },
+   "place": {
+    "name": "Jerusalem",
+    "lon": 35.21,
+    "lat": 31.78
+   },
+   "focus": [
+    "Israel"
+   ],
+   "cam": {
+    "lon": 35.2,
+    "lat": 31.6,
+    "scale": 5200
+   },
+   "tone": "news",
+   "photo": {
+    "src": "formats/recap-2026/israel.jpg",
+    "credit": "Gadi Eisenkot · Photo: Yahav Trudler, 2026 · CC BY-SA 3.0",
+    "portrait": true,
+    "at": "50% 10%"
+   },
+   "source": {
+    "name": "Al Jazeera",
+    "tier": 2,
+    "url": "https://www.aljazeera.com/news/2026/12/10/israels-gadi-eisenkot-wins-confidence-vote-ousting-netanyahu-as-pm"
+   }
+  },
+  {
+   "id": "cuba",
+   "date": "2026-12-28",
+   "text": "The US bombs Havana’s port. Cuba cuts ties.",
+   "highlight": "bombs Havana’s port",
+   "figure": {
+    "value": "32",
+    "label": "bombs were dropped, the US says"
+   },
+   "place": {
+    "name": "Havana",
+    "lon": -82.35,
+    "lat": 23.14
+   },
+   "focus": [
+    "Cuba"
+   ],
+   "cam": {
+    "lon": -81.5,
+    "lat": 22.4,
+    "scale": 2600
+   },
+   "tone": "news",
+   "photo": {
+    "src": "formats/recap-2026/cuba.jpg",
+    "credit": "Havana shipyard · Image: Pentagon, Dec 27",
+    "at": "50% 48%"
+   },
+   "source": {
+    "name": "CBS News",
+    "tier": 2,
+    "url": "https://www.cbsnews.com/news/cuba-drone-strike-weapons-destroyed-abilities/"
+   }
+  }
+ ],
+ "outro": {
+  "say": "Still open as the year ends: Iran, Ukraine, Gaza, Sudan and Cuba. The sources are at watchboard.dev.",
+  "title": "STILL OPEN · DEC 31, 2026",
+  "open": [
+   "Iran",
+   "Ukraine",
+   "Gaza",
+   "Sudan",
+   "Cuba"
+  ],
+  "foot": "Every story, with its sources"
+ },
+ "aiLabel": "AI-generated summary from cited sources · synthetic voice"
+}

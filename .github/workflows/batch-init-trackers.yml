@@ -17,6 +17,12 @@ permissions:
   contents: write
   actions: write
 
+# The sessions here get everything they need in their prompt. CLAUDE.md is for
+# whoever edits the code: it was 90,000 tokens in each one, read again at every
+# turn (tests/ci/claude-md-off.test.ts).
+env:
+  CLAUDE_CODE_DISABLE_CLAUDE_MDS: '1'
+
 jobs:
   init-all:
     runs-on: ubuntu-latest
@@ -188,7 +194,7 @@ jobs:
           # No bare Write or Edit: the rules built by the snapshot step,
           # README.md and the JSON files of each new tracker.
           claude_args: >-
-            --allowedTools "Read,${{ steps.confine.outputs.edit_rules }},Glob,Grep,WebSearch,WebFetch"
+            --allowedTools "Read,${{ steps.confine.outputs.edit_rules }},Glob,Grep,WebSearch,WebFetch" --disallowedTools "Read(//proc/**)"
             --max-turns 200 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-6' }}
 
       - name: Confine the agent's writes

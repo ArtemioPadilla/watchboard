@@ -1,5 +1,6 @@
 /**
  * Usage: npx tsx scripts/ci/parse-triage-plan.ts <action-plan.json> <matrix-out.json>
+ *          [--state <heavy-state.json> --candidates <hourly-candidates.json> --queue <pending-candidates.json>]
  *
  * Reads the hourly triage agent's plan, drops entries whose tracker slug is
  * invalid or unusable (scripts/lib/triage-plan.ts), writes the matrix entries
@@ -10,10 +11,18 @@
  *
  * New-tracker decisions never reach the matrix: they go to the story queue
  * through the audit file (see actMatrix in scripts/lib/triage-plan.ts).
+ *
+ * With --state, in savings mode, updates for topics few people read wait there
+ * up to a day and go together (scripts/lib/quiet-topics.ts).
  */
 import { appendFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { actMatrix, parseTriagePlan } from '../lib/triage-plan.js';
+import { holdQuiet, type QuietState } from '../lib/quiet-topics.js';
+import { topicReaders } from '../lib/topic-readers.js';
+import { HIGH_THRESHOLD } from '../../src/lib/keyword-match.js';
+import { loadPending } from '../hourly-types.js';
+import { savingsMode } from './savings-mode.js';
 import { isFrozen, type FreezerConfig } from '../lib/freezer.js';
 
 const [planPath, outPath] = process.argv.slice(2);
@@ -43,7 +52,34 @@ const { entries: kept, dropped } = parseTriagePlan(
   slug => isFrozen(readConfig(slug) as FreezerConfig | undefined),
 );
 
-const { matrix: entries, queued } = actMatrix(kept);
+const { matrix, queued } = actMatrix(kept);
+const flag = (name: string): string | undefined => (process.argv.includes(name) ? process.argv[process.argv.indexOf(name) + 1] : undefined);
+const statePath = flag('--state');
+let entries = matrix;
+if (statePath && existsSync(statePath) && savingsMode()) {
+  const state = JSON.parse(readFileSync(statePath, 'utf8')) as { quiet?: QuietState };
+  const candidatesPath = flag('--candidates');
+  const candidates: { url?: string; relevance?: number }[] = candidatesPath && existsSync(candidatesPath) ? JSON.parse(readFileSync(candidatesPath, 'utf8')) : [];
+  // What the light scan queued carries its score on the queue entry; what this scan polled, on the candidate.
+  const queuePath = flag('--queue');
+  const alerts = new Set([
+    ...candidates.flatMap((c) => (c.url && (c.relevance ?? 0) >= HIGH_THRESHOLD ? [c.url] : [])),
+    ...(queuePath ? loadPending(queuePath).entries.flatMap((e) => (e.score >= HIGH_THRESHOLD ? [e.candidate.url] : [])) : []),
+  ]);
+  const q = holdQuiet({
+    matrix,
+    state: state.quiet,
+    readers: topicReaders(process.cwd()),
+    exempt: (slug) => readConfig(slug)?.catchAll === true,
+    urgent: (data) => ((JSON.parse(data) as { events?: { sources?: unknown }[] }).events ?? []).some((e) => Array.isArray(e.sources) && e.sources.some((u) => alerts.has(u as string))),
+    open: (slug) => readConfig(slug)?.status === 'active' && !isFrozen(readConfig(slug) as FreezerConfig | undefined),
+    now: new Date(),
+  });
+  entries = q.run;
+  writeFileSync(statePath, JSON.stringify({ ...state, quiet: q.state }, null, 2) + '\n');
+  if (q.heldNow.length) console.error(`::notice::few readers, one session a day: ${q.heldNow.join(', ')} wait(s)`);
+  if (q.released.length) console.error(`::notice::goes now with what waited: ${q.released.join(', ')}`);
+}
 for (const q of queued) {
   console.error(`::notice::new tracker ${q.tracker} goes to the story queue, not to the act matrix (docs/proposals/trackers-scout-raiz.md)`);
 }

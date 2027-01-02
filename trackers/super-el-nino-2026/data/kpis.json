@@ -2,14 +2,14 @@
   {
     "id": "nino34-anomaly",
     "label": "Niño 3.4 SST Anomaly",
-    "value": "+3.6°C (week of Dec 16)",
+    "value": "+3.6°C (week of Dec 23)",
     "color": "red",
-    "source": "NOAA CPC weekly file (Dec 16, 2026)",
+    "source": "NOAA CPC weekly file (Dec 23, 2026)",
     "contested": false,
     "delta": "+0.3°C vs wk centered Oct 14",
-    "deltaNote": "Highest reading in NOAA's weekly file, which starts in 1981; the previous week read the same. Index choice matters: relative-index series (e.g. CPC) read lower for the same week.",
+    "deltaNote": "Highest reading in NOAA's weekly file, which starts in 1981; the two previous weeks read the same. Index choice matters: relative-index series (e.g. CPC) read lower for the same week.",
     "trend": "up",
-    "lastUpdated": "2026-12-25",
+    "lastUpdated": "2026-12-31",
     "deltaDetail": {
       "value": 0.3,
       "direction": "up",
@@ -29,7 +29,7 @@
   },
   {
     "id": "historic-event-probability",
-    "label": "Probability of Historic Event Exceeding 1950–Present Record",
+    "label": "Chance of a Historic El Niño (RONI +2.5°C or more)",
     "value": "~25% (1 in 4)",
     "color": "red",
     "source": "NOAA Climate Prediction Center (Dec 10, 2026)",
@@ -42,7 +42,7 @@
       "period": "since Oct 8"
     },
     "trend": "down",
-    "lastUpdated": "2026-12-25",
+    "lastUpdated": "2026-12-31",
     "sourceUrl": "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml"
   },
   {
@@ -104,18 +104,18 @@
   {
     "id": "cocoa-price-kpi",
     "label": "Cocoa Price",
-    "value": "$5,700/tonne",
+    "value": "$5,179/tonne",
     "color": "red",
-    "source": "Trading Economics (Dec 25, 2026)",
+    "source": "Trading Economics (Dec 31, 2026)",
     "contested": false,
-    "delta": "+5.1% in a month, -4.2% in a year",
+    "delta": "-$495/tonne since Dec 28",
     "deltaDetail": {
-      "value": 3,
-      "direction": "up",
-      "period": "since Dec 24"
+      "value": -495,
+      "direction": "down",
+      "period": "since Dec 28"
     },
-    "trend": "up",
-    "lastUpdated": "2026-12-25"
+    "trend": "down",
+    "lastUpdated": "2026-12-31"
   },
   {
     "id": "wmo-el-nino-persistence-probability",
@@ -146,27 +146,38 @@
   {
     "id": "peru-anchovy-job-losses",
     "label": "Peru Anchovy Industry Jobs Projected Lost (by 2027)",
-    "value": "122,000",
+    "value": "~100,000",
     "color": "red",
-    "source": "Peru National Fisheries Society (SNP), via France 24 (Sep 1, 2026)",
+    "source": "Peru National Fisheries Society (SNP), via RPP (Oct 21, 2026)",
     "contested": false,
-    "delta": "of ~250,000 jobs the sector normally creates",
-    "deltaNote": "SNP president Jessica Luna: 'It's a devastating blow to the sector.' Fishing's share of Peru's GDP has fallen to an estimated 1.1% in 2026 from 2.1% in 2025.",
+    "delta": "-22,000 vs the Sep 1 estimate",
+    "deltaNote": "SNP projection for 2026 and 2027: 81,000 jobs this year plus 20,000 next year if the first 2027 season slips to May or June. On Dec 15, SNP president Jessica Luna said 81,000 had already been lost in 2026. The Sep 1 estimate was 122,000.",
     "trend": "down",
-    "lastUpdated": "2026-09-02T20:15:00.000Z"
+    "lastUpdated": "2026-12-30",
+    "deltaDetail": {
+      "value": -22000,
+      "direction": "down",
+      "period": "since Sep 1"
+    },
+    "sourceUrl": "https://rpp.pe/economia/economia/sociedad-nacional-de-pesqueria-hay-una-pandemia-de-la-pesca-por-el-nino-y-advierte-que-se-perderan-100000-empleos-en-el-sector-noticia-1713739"
   },
   {
     "id": "singapore-psi-unhealthy",
     "label": "Singapore 24-Hr PSI (Central Region)",
-    "value": "105 (Unhealthy)",
+    "value": "35 (Good)",
     "color": "amber",
-    "source": "NEA, via Mothership (Sep 4, 2026)",
+    "source": "NEA, via data.gov.sg (Dec 31, 2026)",
     "contested": false,
-    "delta": "First 'Unhealthy' reading since October 2023",
-    "deltaNote": "NEA activated its Haze Task Force and began issuing daily haze advisories as transboundary smoke from Sumatra and Kalimantan reached Singapore, marking the fourth country (after Indonesia, Malaysia, and the Philippines) hit by the regional haze crisis.",
-    "trend": "up",
-    "lastUpdated": "2026-09-04T12:37:00.000Z",
-    "sourceUrl": "https://mothership.sg/2026/09/nea-daily-haze-advisories-sep-2026/"
+    "delta": "-70 vs Sep 4 reading",
+    "deltaNote": "NEA's 24-hour PSI for the central region at 4pm Singapore time on Dec 31; readings of 0 to 50 are in the Good band. The Sep 4 reading of 105 was in the Unhealthy band.",
+    "trend": "down",
+    "lastUpdated": "2026-12-31",
+    "sourceUrl": "https://api-open.data.gov.sg/v2/real-time/api/psi?date=2026-12-31T16:00:00",
+    "deltaDetail": {
+      "value": -70,
+      "direction": "down",
+      "period": "since Sep 4"
+    }
   },
   {
     "id": "serian-api-trend",

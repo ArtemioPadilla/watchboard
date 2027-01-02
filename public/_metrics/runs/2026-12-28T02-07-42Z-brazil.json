@@ -1,0 +1,23 @@
+{
+  "timestamp": "2026-12-28T02:07:42Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "brazil"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "sourceFetch": [
+    {
+      "url": "https://bsky.app/profile/thehindu.com/post/3n5jf7dio562v",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}

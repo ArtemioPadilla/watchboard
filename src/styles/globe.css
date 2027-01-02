@@ -48,14 +48,15 @@ body:has(.globe-wrapper) {
 .globe-panel-sub { margin: 14px 0 6px; font-size: var(--size-note); font-weight: 600; color: var(--text-secondary); }
 .globe-choices { display: flex; flex-wrap: wrap; gap: 6px; }
 .globe-key-form { display: flex; flex: 1 1 100%; flex-wrap: wrap; align-items: center; gap: 6px; }
-.globe-key-form input { flex: 1; min-width: 0; min-height: 32px; padding: 0 0.75rem; border: 1px solid var(--border-light); border-radius: var(--radius-pill); background: transparent; color: var(--text-primary); font: 400 var(--size-control)/1.2 var(--font-text); }
+.globe-key-form input { flex: 1 1 100%; min-width: 0; min-height: 32px; padding: 0 0.75rem; border: 1px solid var(--border-light); border-radius: var(--radius-pill); background: transparent; color: var(--text-primary); font: 400 var(--size-control)/1.2 var(--font-text); }
 .globe-key-form input:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 1px; }
 .globe-key-form p { flex-basis: 100%; margin: 0; }
 .globe-key-form a { color: var(--text-primary); }
 
 /* ── What this globe is about (top centre) ── */
-.globe-header { text-align: center; pointer-events: none; }
-.globe-header-op { font: 600 var(--size-title)/1.2 var(--font-title); color: var(--text-primary); white-space: nowrap; }
+/* On its own ground: a numbered marker under "Day 1,771" read as part of it. */
+.globe-header { display: inline-block; max-width: 100%; padding: 4px 14px; border-radius: var(--radius-panel); background: var(--panel); text-align: center; pointer-events: none; }
+.globe-header-op { font: 600 var(--size-title)/1.2 var(--font-title); color: var(--text-primary); overflow-wrap: anywhere; }
 .globe-header-dateline { margin-top: 2px; font-size: var(--size-note); color: var(--text-secondary); }
 
 /* ── Figures (top right): the number, then its name, on one line ── */
@@ -70,7 +71,7 @@ body:has(.globe-wrapper) {
      edge, value and all (mrna-revolution). */
   flex: 0 1 auto;
   min-width: 0;
-  max-width: 240px;
+  max-width: 320px;
   padding: 2px 10px;
   white-space: nowrap;
   cursor: help;
@@ -116,7 +117,7 @@ body:has(.globe-wrapper) {
 
 /* A panel that folds into a button (CollapsiblePanel.tsx). */
 .globe-fold { position: relative; }
-.globe-fold-close { position: absolute; top: 4px; right: 4px; z-index: 10; min-width: 24px; min-height: 24px; padding: 0; border: 0; background: none; color: var(--text-secondary); font-size: var(--size-control); line-height: 1; cursor: pointer; }
+.globe-fold-close { position: absolute; top: 0; right: 0; z-index: 10; min-width: 44px; min-height: 44px; padding: 0; border: 0; background: none; color: var(--text-secondary); font-size: var(--size-control); line-height: 1; cursor: pointer; }
 .globe-fold-close:hover { color: var(--text-primary); }
 
 /* A tracker with nothing mapped: the 2D map's notice, fixed over the globe. */

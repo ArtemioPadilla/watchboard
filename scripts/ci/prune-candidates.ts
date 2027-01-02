@@ -41,7 +41,7 @@ export function loadInputs(trackersDir: string): PruneInput[] {
   const out: PruneInput[] = [];
   for (const slug of readdirSync(trackersDir).sort()) {
     const config = readJson(join(trackersDir, slug, 'tracker.json')) as Record<string, any> | undefined;
-    if (!config || typeof config !== 'object') continue;
+    if (!config || typeof config !== 'object' || config.catchAll) continue;
     const data = join(trackersDir, slug, 'data');
     const eventsDir = join(data, 'events');
     const log = (readJson(join(data, 'update-log.json')) ?? {}) as Record<string, unknown>;

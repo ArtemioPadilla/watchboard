@@ -4,7 +4,7 @@
  * the filter of /topics/, the list of the map, the 404 page and the search.
  */
 import { describe, expect, it } from 'vitest';
-import { cards, topicMeant, topicLabel, vocabulary } from '../src/lib/topic-names';
+import { cards, namedIn, topicMeant, topicLabel, vocabulary } from '../src/lib/topic-names';
 import { entityNames, topicNames } from '../src/lib/topic-names-node';
 import { meant, rank } from '../src/lib/match';
 
@@ -52,6 +52,15 @@ describe('thirty searches and what they find first', () => {
     ['Maduro', 'Q58132'],
   ])('%s → %s', (query, first) => {
     expect(cards(query, topics, entities, 'es', '/')[0]?.id).toBe(first);
+  });
+
+  it('a query of two things leads to the topic one of its words names', () => {
+    const ids = (q: string) => namedIn(q, topics, entities, 'es', '/').map((c) => c.id);
+    expect(ids('ICE Chicago')[0]).toBe('ice-history');
+    expect(namedIn('ICE Chicago', topics, entities, 'es', '/')[0].rest).toBe('Chicago');
+    expect(ids('muertos en Gaza')[0]).toBe('gaza-war');
+    expect(ids('guerra')).toEqual([]);
+    expect(cards('11 de septiembre', topics, entities, 'es', '/').map((c) => c.id)).toContain('chile-allende-pinochet');
   });
 
   it('México with an accent finds what mexico does', () => {

@@ -63,7 +63,8 @@ if ! curl -sf -m "$warmup_timeout" -o /dev/null "$url/v1/systemone" \
      -d '{"state":"warm-up","questions":{"q":{"type":"noul","instructions":"Is this a test?"}}}'; then
   fail "the warm-up request to /v1/systemone failed or took longer than ${warmup_timeout} s"
 fi
-echo "decision model server: warm-up answered in $(( $(date +%s) - warm )) s"
+warmup=$(( $(date +%s) - warm ))
+echo "decision model server: warm-up answered in ${warmup} s"
 
 # The speed probe: an ordinary short request, which takes a second once warm.
 slow_after="${DECIDER_SLOW_PROBE_S:-3}"
@@ -85,5 +86,6 @@ if [ "$slow" = true ]; then
 fi
 if [ -n "${GITHUB_OUTPUT:-}" ]; then
   echo "slow=${slow}" >> "$GITHUB_OUTPUT"
+  echo "warmup_seconds=${warmup}" >> "$GITHUB_OUTPUT"
   echo "probe_seconds=${took}" >> "$GITHUB_OUTPUT"
 fi

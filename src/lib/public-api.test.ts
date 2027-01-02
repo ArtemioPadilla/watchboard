@@ -53,3 +53,9 @@ describe('breaking.json', () => {
     expect(breakingItem(input({ ids: ['old'] }), now)).toBeNull();
   });
 });
+
+it('gives each event its page, when it has a day', () => {
+  const [day, month] = apiEvents([{ events: [ev('Strike_1', 'Dec 24, 2026'), ev('m', 'March 1916')] }], TODAY, 'gaza-war');
+  expect(day.eventUrl).toBe('https://watchboard.dev/gaza-war/events/2026-12-24-strike-1/');
+  expect(month.eventUrl).toBeUndefined();
+});

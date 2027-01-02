@@ -25,16 +25,16 @@
   },
   {
     "id": "france-public-debt",
-    "label": "Public Debt (% GDP, 2024)",
-    "value": "113.2%",
+    "label": "Public Debt (% GDP, 2025)",
+    "value": "115.7%",
     "color": "red",
-    "source": "Eurostat, Oct 21, 2025",
+    "source": "Eurostat, Oct 21, 2026",
     "contested": false,
     "trend": "up",
     "deltaNote": "Third highest in the EU, after Greece and Italy; the Maastricht limit is 60%",
-    "lastUpdated": "2026-12-24",
+    "lastUpdated": "2026-12-30",
     "static": true,
-    "sourceUrl": "https://www.ksh.hu/en/first-releases/krm/eurostat_press_release_2025_10_21.pdf"
+    "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10dd_edpt1?format=JSON&lang=EN&geo=FR&na_item=GD&unit=PC_GDP&sector=S13&sinceTimePeriod=2023"
   },
   {
     "id": "france-macron-approval",
@@ -46,7 +46,8 @@
     "trend": "up",
     "delta": "+1pp",
     "deltaNote": "Down from 66% approval at 2017 election; ticked up slightly from July's post-pension-reform-crisis lows, but distrust remains at 71% (48% 'no confidence at all') as the 2027 campaign begins in earnest",
-    "lastUpdated": "2026-08-26T00:00:00.000Z"
+    "lastUpdated": "2026-08-26T00:00:00.000Z",
+    "static": true
   },
   {
     "id": "france-nuclear-warheads",
@@ -63,10 +64,10 @@
     "label": "Unemployment Rate (IMF 2026 Proj.)",
     "value": "8.4%",
     "color": "red",
-    "source": "IMF World Economic Outlook (DataMapper LUR), 2026 projection",
+    "source": "IMF World Economic Outlook (DataMapper LUR), 2026",
     "contested": false,
     "trend": "up",
-    "lastUpdated": "2026-12-25",
+    "lastUpdated": "2027-01-01",
     "deltaDetail": {"value":0.7,"direction":"up","period":"vs 2025"},
     "sourceUrl": "https://www.imf.org/external/datamapper/LUR@WEO/FRA"
   },

@@ -8,19 +8,19 @@
     "contested": true,
     "contestNote": "Environ 60 % attribués à des causes indirectes (famine, maladie, manque de soins) ; la coalition dirigée par l'Arabie saoudite conteste la méthodologie des causes indirectes. Le décompte plus restreint d'ACLED, limité à la violence directe, a recensé séparément plus de 70 000 morts directes. Chiffre antérieur à l'escalade de 2026.",
     "trend": "up",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.aljazeera.com/news/2021/11/23/un-yemen-recovery-possible-in-one-generation-if-war-stops-now"
   },
   {
     "id": "marib-hadramout-troops-killed-aug6",
     "label": "Soldats gouvernementaux tués, Marib/Hadramout (6 août)",
-    "value": "30–58",
+    "value": "38–58",
     "color": "red",
-    "source": "Yemeni government / AFP military source / Houthi claim",
+    "source": "AFP via Hürriyet Daily News, Aug 7, 2026",
     "contested": true,
-    "contestNote": "Le gouvernement a confirmé 30 morts et 50 blessés ; une source militaire anonyme a indiqué à l'AFP que le bilan pourrait atteindre 58 ; les Houthis revendiquent 45 morts. L'épisode le plus meurtrier du conflit depuis des années.",
-    "delta": "+30",
-    "trend": "up",
-    "lastUpdated": "2026-12-22"
+    "contestNote": "Des sources médicales ont compté 38 morts et une source militaire a indiqué à l'AFP au moins 58 ; le gouvernement avait d'abord annoncé 30. Les Houthis en ont revendiqué 45.",
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.hurriyetdailynews.com/houthi-attacks-kill-at-least-58-yemeni-government-troops-225327"
   },
   {
     "id": "tihamah-shipping-deaths",
@@ -32,7 +32,8 @@
     "delta": "+6",
     "deltaNote": "4 membres d'équipage (3 Pakistanais, 1 Indonésien) + 2 sauveteurs des garde-côtes yéménites tués sur le cargo Tihamah. Première attaque houthiste meurtrière contre la navigation depuis le début de la guerre en Iran le 28 févr.",
     "trend": "up",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.aljazeera.com/news/2026/8/12/six-killed-in-houthi-attack-on-bab-al-mandeb-ship-yemens-government-says"
   },
   {
     "id": "najran-civilians-wounded",
@@ -43,7 +44,8 @@
     "contested": false,
     "deltaNote": "7 Saoudiens (dont un enfant de 4 ans avec des brûlures au 2e degré), 1 Yéménite, 2 Égyptiens, 1 Pakistanais. Le bilan civil le plus lourd en Arabie saoudite depuis plus de quatre ans.",
     "trend": "stable",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://gulfnews.com/world/mena/houthi-attack-injures-11-civilians-in-saudi-riyadh-led-coalition-1.500633184"
   },
   {
     "id": "yemen-humanitarian-need",
@@ -54,47 +56,49 @@
     "contested": false,
     "deltaNote": "Comprend 5,2 millions de personnes déplacées internes, 329 000 migrants et 63 000 réfugiés/demandeurs d'asile. L'appel de 2026 est financé à 23,5 % (508,1 millions de dollars sur 2,16 milliards de dollars au 6 déc., selon l'OCHA via Al Jazeera).",
     "trend": "up",
-    "lastUpdated": "2026-12-20"
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://yemen.un.org/en/312711-ocha-yemen-yemen-humanitarian-needs-and-response-plan-2026-march-2026"
   },
   {
     "id": "brent-crude-price",
     "label": "Cours du Brent",
-    "value": "$83.17/bbl",
+    "value": "$88.09",
     "color": "amber",
-    "source": "Nation Thailand (Brent settle), Dec 15, 2026",
+    "source": "U.S. Energy Information Administration, 2026-12-29",
     "contested": false,
-    "delta": "-1.61",
-    "deltaNote": "A clôturé à 83,17 $ le 15 déc., son plus bas de clôture en quatre mois, en baisse de 1,9 % par rapport à 84,78 $, les craintes sur la demande et les prévisions de surproduction pour 2027 l'emportant sur les risques pour la navigation au Moyen-Orient.",
-    "trend": "down",
-    "lastUpdated": "2026-12-19",
-    "deltaDetail": {
-      "value": -1.61,
-      "direction": "down",
-      "period": "24h"
-    }
+    "delta": "-2.2% since Dec 24, -11.8% in 30 days, -23.3% in 90 days",
+    "lastUpdated": "2026-12-30"
   },
   {
     "id": "red-sea-coalition-members",
     "label": "Signataires de la coalition de défense maritime de la mer Rouge",
-    "value": "14 nations",
+    "value": "15 nations",
     "color": "blue",
-    "source": "Al Jazeera / The Hill",
+    "source": "Saudi Defence Ministry via Al Jazeera, Aug 14, 2026",
     "contested": false,
-    "deltaNote": "43 des 51 États invités ainsi que l'UE ont participé au sommet de Riyad du 30 juil. ; 14 ont signé la déclaration fondatrice, dont la Turquie, l'Égypte, le Pakistan, la Jordanie et le Bangladesh. Les Émirats arabes unis et Oman n'ont pas rejoint.",
-    "trend": "stable",
-    "lastUpdated": "2026-08-10T00:00:00.000Z"
+    "delta": "+1 nation",
+    "deltaDetail": {
+      "value": 1,
+      "direction": "up",
+      "period": "since Jul 30"
+    },
+    "deltaNote": "15 pays avaient signé la déclaration commune et 13 avaient formellement adhéré, a indiqué le ministère saoudien de la Défense le 13 août. Les Émirats arabes unis et Oman n'ont pas adhéré au lancement.",
+    "trend": "up",
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.aljazeera.com/news/2026/8/14/saudi-arabia-announces-start-of-red-sea-defence-alliance-will-it-work"
   },
   {
     "id": "us-strikes-civilian-toll-2025",
     "label": "Civils tués/blessés, frappes américaines (campagne 2025)",
-    "value": "153 killed / ~250 wounded",
+    "value": "153 killed / 243 wounded",
     "color": "red",
-    "source": "Pentagon review via Washington Post, Aug 11, 2026",
+    "source": "Al Jazeera, citing the Pentagon review, Aug 12, 2026",
     "contested": true,
     "contestNote": "Première reconnaissance publique par l'administration Trump de dommages civils importants causés par les opérations américaines. Le Pentagone a conclu que 3 frappes d'avril 2025 avaient « plus probablement qu'improbablement » causé des dommages civils, mais a refusé les indemnités de condoléances ; 15 autres incidents restent sous enquête.",
     "trend": "stable",
-    "lastUpdated": "2026-08-11T00:00:00.000Z",
-    "static": true
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://www.aljazeera.com/news/2026/8/12/us-strikes-in-yemen-killed-153-civilians-in-2025-says-pentagon-review"
   },
   {
     "id": "yemen-food-insecurity",
@@ -105,13 +109,14 @@
     "contested": false,
     "deltaNote": "Cité avec un avertissement selon lequel le Yémen risque un retour à un conflit de grande ampleur ; distinct du chiffre plus large de plus de 22 millions pour l'ensemble des besoins humanitaires.",
     "trend": "up",
-    "lastUpdated": "2026-12-20",
+    "lastUpdated": "2026-12-25",
     "deltaDetail": {
       "value": 0.3,
       "direction": "up",
       "period": "since Aug 17"
     },
-    "delta": "+0.3M"
+    "delta": "+0.3M",
+    "sourceUrl": "https://www.aljazeera.com/news/2026/12/12/why-have-they-cut-aid-hungry-yemenis-struggle-to-feed-families-amid-war"
   },
   {
     "id": "yemeni-govt-operations-24h",
@@ -122,7 +127,9 @@
     "contested": true,
     "contestNote": "Bilan des opérations et des pertes (combattants/commandants « neutralisés ») communiqué par le gouvernement ; non vérifié de manière indépendante. Fait suite à 181 opérations revendiquées le 16 août.",
     "trend": "stable",
-    "lastUpdated": "2026-08-20T00:00:00.000Z"
+    "lastUpdated": "2026-08-20T00:00:00.000Z",
+    "static": true,
+    "sourceUrl": "https://www.aljazeera.com/news/2026/8/20/houthis-and-government-trade-attacks-as-yemen-slides-back-to-full-scale-war"
   },
   {
     "id": "jazan-refinery-strikes-count",
@@ -137,63 +144,70 @@
       "direction": "up",
       "period": "since Sep 8"
     },
-    "deltaNote": "Frappes des 27 juil., 9 août, 8 sept. et 26 nov. 2026 confirmées par les autorités saoudiennes ; le projectile du 26 nov. a tué un ouvrier et interrompu certaines opérations.",
+    "deltaNote": "Signalées les 27 juillet, 9 août, 8 septembre et 26 novembre 2026 ; la dernière a tué un ouvrier et interrompu certaines activités. Le décompte est le nôtre ; l'Arabie saoudite ne les a pas toutes confirmées.",
     "trend": "up",
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-12-25"
   },
   {
     "id": "yemen-flareup-casualties-who",
-    "label": "Tués/blessés au Yémen depuis le 23 août (OMS)",
-    "value": "728",
+    "label": "Tués ou blessés au Yémen depuis août (OMS)",
+    "value": "16,395",
     "color": "red",
-    "source": "World Health Organization, via Al Jazeera, Sep 8, 2026",
+    "source": "World Health Organization, via Anadolu Agency, Dec 28, 2026",
     "contested": false,
+    "delta": "+1,408",
+    "deltaDetail": {
+      "value": 1408,
+      "direction": "up",
+      "period": "since Dec 8"
+    },
+    "deltaNote": "Compte ensemble les tués et les blessés d'août au 20 décembre : 2 874 tués et 13 521 blessés.",
     "trend": "up",
-    "lastUpdated": "2026-09-08T00:00:00.000Z"
+    "lastUpdated": "2026-12-28",
+    "sourceUrl": "https://aa.com.tr/en/middle-east/5-killed-9-injured-in-houthi-shelling-and-sniper-attacks-in-yemen-s-taiz-province/4172820"
   },
   {
     "id": "saudi-civilians-wounded-sep-offensive",
-    "label": "Civils saoudiens blessés, offensive de sept. 2026 (8 sept. + 14-15 sept.)",
-    "value": "86",
+    "label": "Civils saoudiens blessés dans les attaques du 8 septembre 2026",
+    "value": "73",
     "color": "red",
-    "source": "Saudi-led Coalition Joint Forces Command / Al Jazeera",
+    "source": "Al Jazeera, Sep 8, 2026",
     "contested": false,
-    "delta": "+86",
-    "deltaDetail": {
-      "value": 86,
-      "direction": "up",
-      "period": "Sep 8–15"
-    },
-    "deltaNote": "73 blessés lors de la salve du 8 sept. sur Abha, Khamis Mushait, Jazan et Najran ; 13 autres blessés lors des frappes des 14-15 sept. sur Khamis Mushait, Abha et Taïf.",
-    "trend": "up",
-    "lastUpdated": "2026-12-22"
+    "deltaNote": "Des missiles et des drones ont frappé Abha, Khamis Mushait, Jazan et Najran. Des attaques ultérieures ce mois-là ont fait d'autres blessés.",
+    "lastUpdated": "2026-12-25",
+    "sourceUrl": "https://www.aljazeera.com/news/2026/9/8/houthi-attacks-on-saudi-arabia-have-wounded-73-civilians-official-says",
+    "static": true
   },
   {
     "id": "yemen-displaced-since-sep1",
     "label": "Déplacés par la reprise des combats depuis août",
-    "value": "378,000+",
+    "value": "~430,000",
     "color": "amber",
-    "source": "UNICEF Yemen flash update (Sep 3–Nov 29, 2026); The National, Nov 26, 2026",
+    "source": "UN OCHA, via TASS, Dec 23, 2026",
     "contested": false,
-    "deltaNote": "L'UNICEF compte environ 378 000 personnes (63 000 ménages) déplacées du 3 sept. au 29 nov., dont 87 % accueillies à Taëz, Lahij et Aden ; l'OIM en avait précédemment indiqué plus de 340 000 depuis août. Les périodes diffèrent, les totaux ne sont donc pas strictement comparables.",
+    "delta": "+52,000",
+    "deltaNote": "Personnes ayant fui leur domicile depuis début août. Taëz est parmi les zones les plus touchées. L'UNICEF en avait compté environ 378 000 du 3 septembre au 29 novembre, sur une période différente.",
     "trend": "up",
-    "lastUpdated": "2026-12-16",
+    "lastUpdated": "2026-12-26",
     "deltaDetail": {
-      "value": 38000,
+      "value": 52000,
       "direction": "up",
-      "period": "since Nov 15"
-    }
+      "period": "since Nov 29"
+    },
+    "sourceUrl": "https://tass.com/world/2239753"
   },
   {
     "id": "houthi-fighters-killed-marib-3days",
     "label": "Combattants houthistes tués, front de Marib (19-21 sept., 3 jours)",
     "value": "50+",
     "color": "amber",
-    "source": "Yemeni military sources / AFP",
+    "source": "Keystone-SDA via Bluewin, Sep 21, 2026",
     "contested": true,
     "contestNote": "Revendication du gouvernement/des milices alliées depuis les fronts d'Al-Mashjah et de Kahboub ; aucune confirmation indépendante ou du côté houthiste du bilan.",
     "trend": "up",
-    "lastUpdated": "2026-09-21T00:00:00.000Z"
+    "lastUpdated": "2026-09-21T00:00:00.000Z",
+    "static": true,
+    "sourceUrl": "https://www.bluewin.ch/en/news/fighting-in-yemen-s-oil-rich-marib-province-li.3607785"
   },
   {
     "id": "days-since-truce-broken",

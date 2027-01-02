@@ -14,5 +14,6 @@ describe('translated addresses', () => {
     }
     expect(toLocalePath('/today/', 'fr')).toBe('/today/');
     expect(toLocalePath('/today', 'es')).toBe('/hoy/');
+    expect([toLocalePath('/topics/', 'fr'), toLocalePath('/topics/', 'pt'), fromLocalePath('/sujets/', 'fr')]).toEqual(['/sujets/', '/temas/', '/topics/']);
   });
 });

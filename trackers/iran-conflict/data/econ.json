@@ -2,9 +2,9 @@
   {
     "id": "wti_crude",
     "label": "WTI Crude",
-    "value": "$86.64",
-    "change": "+2.6% since Dec 21, -1.1% in 30 days, +1.7% in 90 days",
-    "direction": "up",
+    "value": "$80.90",
+    "change": "-1.8% since Dec 28, -3.0% in 30 days, -18.9% in 90 days",
+    "direction": "down",
     "sparkData": [
       71.23,
       76,
@@ -12,19 +12,19 @@
       91,
       103,
       109.5,
-      97.0,
-      103.0,
-      100.0,
-      99.0,
-      97.0,
-      101.0,
-      104.0,
-      107.0,
-      104.0,
-      100.0,
-      96.0,
-      92.0,
-      88.0,
+      97,
+      103,
+      100,
+      99,
+      97,
+      101,
+      104,
+      107,
+      104,
+      100,
+      96,
+      92,
+      88,
       83.85,
       88.3,
       87.2,
@@ -34,33 +34,99 @@
       101.1,
       109.64,
       102.45,
-      104.0,
-      106.0,
-      104.0,
+      104,
+      106,
+      104,
       102.27,
       101.5,
       100.8,
       94.5,
       105.2,
       109.5,
-      108.0,
-      106.0,
+      108,
+      106,
       105.5,
       103.5,
-      97.0,
-      93.0,
-      88.0,
-      85.0,
-      88.0,
-      89.0,
-      92.0,
-      86.0,
-      80.0
+      97,
+      93,
+      88,
+      85,
+      88,
+      89,
+      92,
+      86,
+      80
     ],
     "color": "#e67e22",
-    "source": "US EIA, WTI spot price at Cushing (FRED), Dec 22, 2026",
-    "lastUpdated": "2026-12-24",
-    "sourceUrl": "https://fred.stlouisfed.org/series/DCOILWTICO"
+    "source": "U.S. Energy Information Administration, 2026-12-29",
+    "lastUpdated": "2026-12-30",
+    "series": [
+      {
+        "date": "2026-01-09",
+        "value": 58.96
+      },
+      {
+        "date": "2026-02-06",
+        "value": 63.77
+      },
+      {
+        "date": "2026-03-06",
+        "value": 90.77
+      },
+      {
+        "date": "2026-04-07",
+        "value": 114.58
+      },
+      {
+        "date": "2026-05-01",
+        "value": 105.38
+      },
+      {
+        "date": "2026-06-05",
+        "value": 94.32
+      },
+      {
+        "date": "2026-07-02",
+        "value": 69.73
+      },
+      {
+        "date": "2026-08-07",
+        "value": 79.77
+      },
+      {
+        "date": "2026-09-04",
+        "value": 92.69
+      },
+      {
+        "date": "2026-10-02",
+        "value": 97.89
+      },
+      {
+        "date": "2026-11-06",
+        "value": 94.37
+      },
+      {
+        "date": "2026-12-04",
+        "value": 85.15
+      },
+      {
+        "date": "2026-12-11",
+        "value": 79
+      },
+      {
+        "date": "2026-12-18",
+        "value": 83.67
+      },
+      {
+        "date": "2026-12-22",
+        "value": 86.64
+      }
+    ],
+    "seriesSource": {
+      "name": "US EIA",
+      "url": "https://www.eia.gov/dnav/pet/hist/RWTCD.htm",
+      "tier": 1
+    }
   },
   {
     "id": "gold_spot",
@@ -129,7 +195,7 @@
     "id": "gas_price_us",
     "label": "US Gasoline Price",
     "value": "$3.32/gal",
-    "change": "",
+    "change": "from $3.324/gal (Dec 21, 2026)",
     "direction": "down",
     "sparkData": [
       2.95,
@@ -153,9 +219,76 @@
       4.06
     ],
     "color": "#e74c3c",
-    "source": "US EIA weekly regular gasoline price (FRED), Dec 21, 2026",
-    "lastUpdated": "2026-12-24",
-    "sourceUrl": "https://fred.stlouisfed.org/series/GASREGW"
+    "source": "US EIA (Dec 28, 2026)",
+    "lastUpdated": "2026-12-30T04:51:19.417Z",
+    "sourceUrl": "https://fred.stlouisfed.org/series/GASREGW",
+    "series": [
+      {
+        "date": "2026-01-05",
+        "value": 2.796
+      },
+      {
+        "date": "2026-02-02",
+        "value": 2.867
+      },
+      {
+        "date": "2026-03-02",
+        "value": 3.015
+      },
+      {
+        "date": "2026-04-06",
+        "value": 4.12
+      },
+      {
+        "date": "2026-05-11",
+        "value": 4.5
+      },
+      {
+        "date": "2026-06-01",
+        "value": 4.305
+      },
+      {
+        "date": "2026-07-06",
+        "value": 3.777
+      },
+      {
+        "date": "2026-08-03",
+        "value": 4.079
+      },
+      {
+        "date": "2026-09-21",
+        "value": 4.478
+      },
+      {
+        "date": "2026-10-05",
+        "value": 4.354
+      },
+      {
+        "date": "2026-11-02",
+        "value": 4.153
+      },
+      {
+        "date": "2026-12-07",
+        "value": 3.464
+      },
+      {
+        "date": "2026-12-14",
+        "value": 3.393
+      },
+      {
+        "date": "2026-12-21",
+        "value": 3.324
+      },
+      {
+        "date": "2026-12-28",
+        "value": 3.318
+      }
+    ],
+    "seriesSource": {
+      "name": "US EIA",
+      "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=EMM_EPMR_PTE_NUS_DPG&f=W",
+      "tier": 1
+    }
   },
   {
     "id": "iea_reserve_release",

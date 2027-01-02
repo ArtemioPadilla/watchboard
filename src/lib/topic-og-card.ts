@@ -5,7 +5,7 @@
  *
  * Produces a 1200x630 PNG per non-draft tracker at build time using satori (SVG)
  * and @resvg/resvg-js (PNG). The card features an earth-texture background cropped
- * to the tracker's geographic region, KPI panels, and WATCHBOARD branding on a
+ * to the tracker's geographic region with its countries outlined (topic-region.ts), KPI panels, and WATCHBOARD branding on a
  * dark cinematic overlay. Every input is a file in this repository: the build
  * makes no network request here (see "No remote images" below).
  *
@@ -33,6 +33,7 @@ import { SATORI_LEGACY_DEFAULTS } from './satori-defaults';
 import { renderOgPng } from './og-render-pool';
 import { fallbackOgPng } from './og-fallback-png';
 import { OG_HEIGHT as HEIGHT, OG_WIDTH as WIDTH, ogCardKpis, ogDayBadge, ogDescription, ogGradientStrips, ogKpiLabel, ogMapWindow } from './og-card';
+import { regionOverlay, topicCountries, type CountryShapes } from './topic-region';
 import { topicOpen } from './page-frame';
 import { metaEnglish, NO_FALLBACK } from './fallback-lang';
 import { localText, localValue, topicName } from './local-text';
@@ -76,12 +77,17 @@ function el(
 }
 
 // ── Earth texture background processing ──
+let shapes: CountryShapes | undefined;
+const countryShapes = (): CountryShapes => (shapes ??= (JSON.parse(readFileSync(join(process.cwd(), 'src/data/country-shapes.json'), 'utf8')) as { shapes: CountryShapes }).shapes);
+
 const bgCache = new Map<string, string>();
 
 async function processEarthBackground(
   bounds: { lonMin: number; lonMax: number; latMin: number; latMax: number },
+  topic: { slug: string; country?: string; color?: string },
 ): Promise<string> {
-  const cacheKey = `${bounds.lonMin},${bounds.lonMax},${bounds.latMin},${bounds.latMax}`;
+  // The topic too: its outline is part of the picture.
+  const cacheKey = `${topic.slug}:${bounds.lonMin},${bounds.lonMax},${bounds.latMin},${bounds.latMax}`;
   if (bgCache.has(cacheKey)) return bgCache.get(cacheKey)!;
 
   const texturePath = join(process.cwd(), 'public/textures/earth-dark-blend-4k.webp');
@@ -107,11 +113,14 @@ async function processEarthBackground(
       .composite([{ input: a, left: 0, top: 0 }, { input: b, left: beforeEdge, top: 0 }]).png().toBuffer());
   }
 
+  const outline = regionOverlay(topicCountries(topic), countryShapes(), win, topic.color);
   const processed = await crop
     .linear(2.0, 0)
     .modulate({ brightness: 1.3 })
     .blur(1.0)
     .resize(WIDTH, HEIGHT, { fit: 'fill' })
+    // sharp composites last, whatever the order here: on the resized picture.
+    .composite(outline ? [{ input: Buffer.from(outline) }] : [])
     .png()
     .toBuffer();
 
@@ -490,7 +499,7 @@ export async function topicCardPng(config: TrackerConfig, locale: CardLocale = '
         lonMax: mapBounds.lonMax,
         latMin: mapBounds.latMin,
         latMax: mapBounds.latMax,
-      });
+      }, config);
     } catch {
       // Background processing failure is non-fatal; falls back to solid dark bg
     }

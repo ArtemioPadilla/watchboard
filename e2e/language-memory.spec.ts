@@ -20,12 +20,12 @@ test.describe('the language a reader chose', () => {
 
   test('from French, a page in English only has the way back', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 800 });
-    await page.goto('./metrics/');
+    await page.goto('./roadmap/');
     await expect(page.locator('.lang-switch')).toBeHidden();
     await page.goto('./fr/');
     await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
     await page.waitForLoadState('load');
-    await page.goto('./metrics/');
+    await page.goto('./roadmap/');
     await expect(page.locator('.lang-switch a[hreflang="fr"]')).toBeVisible();
     await expect(page.locator('.sh-brand')).toHaveAttribute('href', '/fr/');
   });

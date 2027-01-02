@@ -5,6 +5,7 @@
  * picture; what the voice says is also there as text.
  */
 import { duration, VIDEO_TEXT, videoStem, videoTitle, type SiteVideo, type VideoLocale } from '../../lib/site-videos';
+import ShareButton from './ShareButton.astro';
 import { topicName } from '../../lib/local-text';
 import { loadTrackerConfig } from '../../lib/tracker-registry';
 import { homeDay } from '../../lib/home-edition';
@@ -32,7 +33,7 @@ const stories = v.stories.map((s) => {
 // A deep dive tells one story, and its title is the headline.
 const list = v.format === 'brief' ? stories : stories.filter((s) => s.href);
 ---
-<article class:list={['vp', on && 'in-topic']} data-testid="video-player">
+<article id={videoStem(v).replace('.', '-')} class:list={['vp', on && 'in-topic']} data-testid="video-player">
   <video controls playsinline preload="none" width="720" height="1280" poster={`${file}.jpg`} src={`${file}.mp4`} data-video={videoStem(v)} aria-label={`${title}, ${homeDay(v.date, locale)}`}></video>
   <div class="vp-about">
     <p class="vp-kind">{v.format === 'deepdive' && `${w.explained} · `}<time datetime={v.date}>{homeDay(v.date, locale)}</time> · {duration(v.seconds)}</p>
@@ -42,12 +43,19 @@ const list = v.format === 'brief' ? stories : stories.filter((s) => s.href);
         {list.map((s) => <li>{s.href ? <a href={s.href}>{s.name}</a> : <strong>{s.name}</strong>}{v.format === 'brief' && <span>{s.headline}</span>}</li>)}
       </ul>
     )}
+    <p class="vp-share"><ShareButton url={new URL(`${basePath}${locale === 'es' ? 'es/' : ''}videos/#${videoStem(v).replace('.', '-')}`, Astro.site ?? 'https://watchboard.dev').href} title={title} locale={locale} /></p>
     <details class="vp-script"><summary>{w.script}</summary>{v.script.map((p) => <p>{p}</p>)}</details>
   </div>
 </article>
 {on && <p class="vp-all"><a href={`${basePath}${locale === 'es' ? 'es/' : ''}videos/`}>{w.all}</a></p>}
 
+<script>
+  import { playOneAtATime } from '../../lib/site-videos-client';
+  playOneAtATime(document);
+</script>
+
 <style>
+  .vp-share { margin: 0 0 12px; }
   .vp { display: grid; grid-template-columns: minmax(0, 270px) minmax(0, 1fr); gap: 24px; align-items: start; }
   .vp video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: var(--radius-panel); background: var(--bg-card); }
   .vp-all { margin: 14px 0 0; }

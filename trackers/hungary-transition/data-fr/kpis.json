@@ -15,23 +15,25 @@
     "label": "Part des voix de Tisza",
     "value": "53.2%",
     "color": "green",
-    "source": "CGTN (Apr 19, 2026), final count",
+    "source": "International IDEA, April 2026",
     "contested": false,
     "delta": "+14.6 pts over Fidesz",
     "deltaDetail": { "value": -0.4, "direction": "down", "period": "since election-night count (53.6%)" },
     "trend": "down",
-    "lastUpdated": "2026-12-23"
+    "lastUpdated": "2026-12-23",
+    "sourceUrl": "https://www.idea.int/democracytracker/report/hungary/april-2026"
   },
   {
     "id": "tisza-parliamentary-seats",
     "label": "Sièges de Tisza au Parlement",
     "value": "141 / 199",
     "color": "blue",
-    "source": "Reuters",
+    "source": "International IDEA, April 2026",
     "contested": false,
     "delta": "Supermajority — 140 voted to confirm Magyar as PM",
     "trend": "up",
-    "lastUpdated": "2026-12-23"
+    "lastUpdated": "2026-12-23",
+    "sourceUrl": "https://www.idea.int/democracytracker/report/hungary/april-2026"
   },
   {
     "id": "frozen-eu-funds",
@@ -41,7 +43,7 @@
     "source": "European Commission / Euronews / Bloomberg",
     "contested": false,
     "delta": "All 27 super-milestones met by Aug 31 deadline — €10B RRF + €6.4B cohesion funds",
-    "deltaNote": "Le ministre des Finances Kármán a confirmé que la Hongrie a rempli les 27 super-jalons (EPPO, Autorité d'intégrité/NVVH, réforme des marchés publics) avant l'échéance du 31 août 2026. Demandes de paiement attendues fin septembre ; décaissements attendus achevés d'ici fin décembre 2026. Perspective positive de Moody's émise le 24 mai. 20 nov. : la Commission a validé le paiement de 10 Md€ de la FRR (126 jalons sur 127) ; 2,2 Md€ de fonds de cohésion restent bloqués (Euronews).",
+    "deltaNote": "La Hongrie a rempli les 27 super-jalons avant l'échéance du 31 août 2026. Le 20 novembre, la Commission a validé un paiement de 10 milliards d'euros ; 2,2 milliards d'euros de fonds de cohésion restent bloqués.",
     "trend": "up",
     "lastUpdated": "2026-12-13",
     "sourceUrl": "https://www.euronews.com/my-europe/2026/05/29/hungary-unlocks-164bn-in-eu-funds-after-magyar-secures-deal-with-brussels"
@@ -51,11 +53,13 @@
     "label": "Participation à l'élection de 2026",
     "value": "79.6%",
     "color": "green",
-    "source": "NPR",
+    "source": "International IDEA, April 2026",
     "contested": false,
     "delta": "Record since 1990",
     "trend": "up",
-    "lastUpdated": "2026-12-23"
+    "lastUpdated": "2026-12-23",
+    "sourceUrl": "https://www.idea.int/democracytracker/report/hungary/april-2026",
+    "static": true
   },
   {
     "id": "days-since-inauguration",
@@ -64,7 +68,6 @@
     "color": "green",
     "source": "Al Jazeera",
     "contested": false,
-    "deltaNote": "La Hongrie a officiellement notifié à Bruxelles le 9 sept. qu'elle a rempli les conditions de remédiation en matière d'État de droit, ouvrant la voie à 4,2 Md€ de fonds de cohésion bloqués. La Hongrie a bloqué un nouveau groupe de négociation d'adhésion de l'Ukraine le 9 sept. dans l'attente de la mise en œuvre des droits des minorités. Orbán a relancé la stratégie d'opposition du Fidesz lors du rassemblement de Kötcse du 12 sept. et, dans une interview du 13 sept., a menacé le personnel anticorruption du NVVH d'une future « reddition de comptes » — une escalade faisant suite à la fuite de Hadházy du 10 sept. alléguant que la sélection d'Unger avait été truquée.",
     "trend": "up",
     "lastUpdated": "2026-12-13",
     "dayCounter": {
@@ -75,13 +78,14 @@
   {
     "id": "orban-years-democratic-backsliding",
     "label": "Baisse du score Freedom House",
-    "value": "70 → 49",
+    "value": "25 points",
     "color": "red",
-    "source": "Freedom House Nations in Transit 2023",
+    "source": "Freedom House (Apr 28, 2026)",
     "contested": true,
-    "contestNote": "Le gouvernement hongrois conteste la méthodologie de Freedom House, la jugeant politiquement biaisée",
-    "delta": "Downgraded to 'Transitional/Hybrid Regime' in 2020; reform expected under Magyar",
+    "contestNote": "Compte les points perdus sur l'échelle à 100 points de Freedom in the World entre 2010 et 2025. Le gouvernement Orbán a contesté la méthodologie de Freedom House, la jugeant politiquement biaisée.",
+    "delta": "65 of 100 points in the 2026 report; Partly Free since 2019",
     "trend": "down",
-    "lastUpdated": "2026-04-26T12:00:00.000Z"
+    "lastUpdated": "2026-12-31",
+    "sourceUrl": "https://freedomhouse.org/article/after-election-revitalizing-hungarian-democracy-and-lessons-opposition-victory"
   }
 ]

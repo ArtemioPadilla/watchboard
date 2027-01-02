@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-30T07:42:05Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "super-el-nino-2026"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQNEZkSFI3YlBLQjZtMXdFQXk4X1dYWHpRS2l0Z2hwUlhvS1JCUlFYcnlrQUZGcF84bjJ6Wk1jUWNyTXI1TldmOWdzeVNJLWFYdUVSQ2VYQ1BlREczRmdxZk9zcHhtWENwbHJ4WDBtUVV4UnUtYXAySko3UlhRLW92cFFDMUNwT1JsMkExWkNTRERSbm5kdkxlRjhjMnBuQjR1RE5mdUw4ZkZWbXVUMF9memxRdWZ4VzY3VUlF0gHAAUFVX3lxTE9XbXVNelUyRDV0cU4tOTRhLVpjU0lrWDVOVG9hT0NqWE5POFZOaTRDLTFNWmVXVEw3ajhnYlJZLTZtaUNUX0c3YlpjQmNmX2ZDcGFub0dzYktmVXhSN05uMnNfa0JKQllIQmZ0TzI1N3kyMHZRb2RjWDE4VnlfOEtYXzhkTmlYNkdkdEM5ejloMkN6TldGMVdlR0xPYUNua09wVjZJSy1GYmhSMDFMV2JrWHpsRUUxYVFXX2twX3pBQw?oc=5",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}

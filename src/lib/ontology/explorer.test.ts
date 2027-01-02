@@ -13,7 +13,7 @@ import {
   toExplorerArcs,
   type ExplorerEventInput,
 } from './explorer';
-import { evidenceText, exploreLinkLabel, formatDay, formatRowDay, strongestLine, xs } from './explorer-i18n';
+import { evidenceText, exploreLinkLabel, formatDay, formatRowDay, stepsText, xs } from './explorer-i18n';
 import { countedNeighbours, matchingRows, rowsWith } from './explorer-view';
 
 const input: GraphInput = {
@@ -111,6 +111,8 @@ describe('search index', () => {
 
   it('search names drop duplicates, two-letter codes and stop at the cap', () => {
     expect(searchNames('Iran', undefined, ['IRAN', 'Irán', 'IR', 'the Iran', undefined])).toBeUndefined();
+    // Inside a longer name it is found all the same; a nickname of one word stays.
+    expect(searchNames('Trump', undefined, ['Trump Presidencies', 'Donald Trump Presidencies', 'Potus', 'Potus 47'])).toEqual(['donald trump presidencies', 'potus', 'potus 47']);
     const many = searchNames('X', undefined, Array.from({ length: 40 }, (_, i) => `name ${i}`))!;
     expect(many).toHaveLength(MAX_SEARCH_NAMES);
   });
@@ -289,10 +291,10 @@ describe('strings', () => {
   });
 
   it('fr/pt fall back to English inside the explorer but not on the entry link', () => {
-    expect(xs('title', 'fr')).toBe('Explore connections');
+    expect(xs('title', 'fr')).toBe('The network');
     expect(xs('countsEntity', 'es', { events: 3, trackers: 2 })).toBe('3 noticias en 2 temas.');
-    expect(strongestLine(8, 'es')).toBe('Las ocho conexiones más fuertes:');
-    expect(strongestLine(1, 'en')).toBe('Its only connection:');
+    expect(stepsText(2, 'es')).toBe('a 2 pasos');
+    expect(stepsText(1, 'en')).toBe('direct connection');
     expect(formatRowDay('2026-12-23', 'es', '2026-12-24')).toBe('23 dic');
     expect(formatRowDay('2025-12-23', 'en', '2026-12-24')).toBe('Dec 23, 2025');
     expect(exploreLinkLabel('pt')).toBe('Explorar conexões');

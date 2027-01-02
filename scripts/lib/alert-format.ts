@@ -537,8 +537,8 @@ export function trackerUrl(slug: string, utm?: string, lang: AlertLang = 'en'): 
 
 /** Labels of an alert, by language. */
 const WORDS: Record<AlertLang, { disclosure: string; via: string; sources: string; source: string; on: string }> = {
-  en: { disclosure: ALERT_DISCLOSURE, via: 'via', sources: 'sources', source: 'source', on: 'on Watchboard' },
-  es: { disclosure: ALERT_DISCLOSURE_ES, via: 'vía', sources: 'fuentes', source: 'fuente', on: 'en Watchboard' },
+  en: { disclosure: ALERT_DISCLOSURE, via: 'via', sources: 'sources', source: 'source', on: 'on Watchboard: what came before' },
+  es: { disclosure: ALERT_DISCLOSURE_ES, via: 'vía', sources: 'fuentes', source: 'fuente', on: 'en Watchboard: lo que venía de antes' },
 };
 
 export function ogImageUrl(slug: string): string {
@@ -631,7 +631,7 @@ export interface TelegramAlertMessage {
  *   🇺🇦 <b>Headline</b>
  *
  *   Previously on the tracker (Dec 12): …
- *   <a>Ukraine tracker on Watchboard</a>
+ *   <a>Ukraine tracker on Watchboard: what came before</a>
  *
  *   <i>Automated alert, not yet verified · BBC (tier 2) · <a>source</a></i>
  */

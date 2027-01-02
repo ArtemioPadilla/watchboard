@@ -32,14 +32,14 @@
  *   META_PAGE_ACCESS_TOKEN   — long-lived Page token (instagram_content_publish + pages_manage_posts)
  *   META_IG_USER_ID          — Instagram professional account id (enables the instagram adapter)
  *   META_FB_PAGE_ID          — Facebook Page id (enables the facebook adapter)
- *   META_VIDEO_URL           — public URL of this run's MP4; Meta fetches it (no file upload API for Reels).
+ *   META_VIDEO_URL           — public URL of this run's MP4; Meta fetches it from there.
  *                              daily-video.yml sets it from scripts/ci/host-release-asset.ts.
  */
 import { BskyAgent, RichText } from '@atproto/api';
 import { readFileSync, writeFileSync, existsSync, mkdirSync, statSync } from 'fs';
 import { join, basename, resolve } from 'path';
 import { fileURLToPath } from 'url';
-import { execSync } from 'child_process';
+import { execFileSync } from 'child_process';
 import { PATHS } from './social-types.js';
 import { buildIgCaption, metaConfigFromEnv, publishFacebookVideo, publishInstagramReel } from './lib/meta-publish.js';
 import { createWithRetry, makeTid } from './lib/bsky-retry.js';
@@ -138,9 +138,9 @@ function loadBreakingData(): { date: string; format?: string; trackers: Array<{ 
 
 function getVideoDuration(videoPath: string): number {
   try {
-    const output = execSync(
-      `ffprobe -v error -show_entries format=duration -of csv=p=0 "${videoPath}"`,
-      { encoding: 'utf8', timeout: 15000 },
+    const output = execFileSync(
+      'ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', videoPath],
+      { encoding: 'utf8', timeout: 30000 },
     );
     return Math.round(parseFloat(output.trim()));
   } catch {
@@ -398,7 +398,7 @@ export function buildBlueskyPostText(meta: VideoMeta, type: VideoType = VIDEO_TY
   return buildBlueskyVideoText({ date: meta.date, trackers: meta.trackers }, briefKind(type), lexicon);
 }
 
-async function uploadAndProcessVideo(
+export async function uploadAndProcessVideo(
   agent: BskyAgent,
   videoPath: string,
   altText: string,
@@ -585,7 +585,7 @@ export function withLinkFacet(
   return [...kept, own as unknown as Facet].sort((a, b) => a.index.byteStart - b.index.byteStart);
 }
 
-async function createBlueskyPost(
+export async function createBlueskyPost(
   agent: BskyAgent,
   handle: string,
   text: string,
@@ -657,6 +657,15 @@ function metaEnabled(kind: 'instagram' | 'facebook'): { enabled: boolean; reason
   return { enabled: true };
 }
 
+/** Videos a platform published cut short: recorded as posted, and the run fails at the end. */
+const cutPosts: string[] = [];
+
+/** What is wrong with the copy a platform shows, or null: 0 seconds means it could not be measured. */
+export function shownShort(sent: number, shown: number): string | null {
+  if (!shown || !sent || shown >= sent - 2) return null;
+  return `${shown} of ${sent} seconds`;
+}
+
 function createInstagramAdapter(lexicon?: CaseLexicon): SocialPlatform {
   const gate = metaEnabled('instagram');
   if (!gate.enabled) console.log(`[instagram] disabled: ${gate.reason}`);
@@ -672,6 +681,11 @@ function createInstagramAdapter(lexicon?: CaseLexicon): SocialPlatform {
         sleep,
         log: (l) => console.log(l),
       });
+      const short = shownShort(meta.duration, result.mediaUrl ? getVideoDuration(result.mediaUrl) : 0);
+      if (short) {
+        cutPosts.push(short);
+        console.log(`::error::Instagram shows ${short} (${result.url}) — delete it there by hand`);
+      }
       return { url: result.url };
     },
   };
@@ -897,6 +911,7 @@ async function main(): Promise<void> {
     console.log(`::error::Video not posted to: ${missing.join(', ')}`);
     process.exit(2);
   }
+  if (cutPosts.length > 0) process.exit(2);
 }
 
 // Only when run as a script. Importing this module used to run the whole

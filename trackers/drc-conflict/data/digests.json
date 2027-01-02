@@ -1,5 +1,121 @@
 [
   {
+    "date": "2027-01-01",
+    "title": "Breaking: Rwanda has sent more troops into DR Congo despite the peace deal, UN experts say, as reported on 2026-12-31.",
+    "summary": "Rwanda has sent more troops into DR Congo despite the peace deal, UN experts say, as reported on 2026-12-31.",
+    "sectionsUpdated": [
+      "events",
+      "meta"
+    ],
+    "source": "breaking",
+    "eventIds": [
+      "congo-rebel-alliance-one-month-humanitarian-pause-dec-31",
+      "un-experts-rwanda-expands-military-presence-congo-dec-31"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2027-01-01T11:26:56.840Z",
+      "pipeline": "hourly-scan"
+    }
+  },
+  {
+    "date": "2026-12-31",
+    "title": "Breaking: A UN report says Rwanda is deepening its role in the Congo conflict despite a peace push, reported on 31 December 2026.",
+    "summary": "A UN report says Rwanda is deepening its role in the Congo conflict despite a peace push, reported on 31 December 2026.",
+    "summaryEs": "Un informe de la ONU señala que Ruanda está profundizando su papel en el conflicto del Congo pese al impulso de paz, según se reportó el 31 de diciembre de 2026.",
+    "sectionsUpdated": [
+      "events",
+      "meta"
+    ],
+    "source": "breaking",
+    "eventIds": [
+      "un-experts-rwanda-expands-military-presence-congo-dec-31"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-31T11:13:02.000Z",
+      "pipeline": "hourly-scan"
+    }
+  },
+  {
+    "date": "2026-12-30",
+    "title": "DRC Conflict Update — Dec 30, 2026",
+    "summary": "Burundi's president said on Dec 28 that the FRN rebels, a coalition that includes M23, would join a dialogue if Kinshasa agrees; the government had not publicly replied by Dec 30. Local sources say the rebels took Katabona, near Uvira, on Dec 27. Fighting was also reported in Masisi and Walikale in North Kivu, and army drone strikes in Fizi.",
+    "sectionsUpdated": [
+      "events",
+      "kpis",
+      "map-points",
+      "casualties",
+      "claims",
+      "political",
+      "meta"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-30T14:26:41Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
+    "date": "2026-12-29",
+    "title": "DRC Conflict Tracker Update — Tue Dec 29, 2026",
+    "summary": "The Congolese army carried out drone strikes on Point Zéro, a rebel-held area in Fizi territory, South Kivu, on Dec 29, according to local reports cited by The Defense Post.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-30T14:46:55.299Z",
+      "pipeline": "ensure-digests"
+    }
+  },
+  {
+    "date": "2026-12-28",
+    "title": "DRC Conflict Tracker Update — Mon Dec 28, 2026",
+    "summary": "Burundi's president says FRN rebels are ready to talk if Kinshasa agrees. Front for the Refoundation of the Nation (FRN) rebels and Wazalendo militia fought on Dec 28 at Rusamambu, Kateku and Kalonge, in Walikale territory.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-30T14:46:55.299Z",
+      "pipeline": "ensure-digests"
+    }
+  },
+  {
+    "date": "2026-12-27",
+    "title": "DRC Conflict Tracker Update — Sun Dec 27, 2026",
+    "summary": "FRN rebels take Katabona in the hills above Uvira, local sources say.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-30T14:46:55.299Z",
+      "pipeline": "ensure-digests"
+    }
+  },
+  {
+    "date": "2026-12-26",
+    "title": "DRC Conflict Tracker Update — Sat Dec 26, 2026",
+    "summary": "Army holds Nzanganano after two days of fighting with FRN rebels in Masisi.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-30T14:46:55.299Z",
+      "pipeline": "ensure-digests"
+    }
+  },
+  {
     "date": "2026-12-25",
     "title": "DRC Conflict Update — Dec 25, 2026",
     "summary": "Rebels of the FRN, which includes M23, are pushing towards Uvira, and fighting reached the Uvira highlands on Dec 25. Kinshasa says it cannot oppose a humanitarian truce but wants Rwanda to commit, and has sent envoys to Qatar over the stalled talks. Floods in Kinshasa killed at least 115 people, authorities said.",
@@ -37,6 +153,20 @@
       "model": "claude",
       "generatedAt": "2026-12-25T07:12:55.344Z",
       "pipeline": "hourly-scan"
+    }
+  },
+  {
+    "date": "2026-12-24",
+    "title": "DRC Conflict Tracker Update — Thu Dec 24, 2026",
+    "summary": "FRN drones hit army positions in Walikale territory. FRN rebels attack army positions at Kabirangiriro in Walikale territory. Local rights group counts over 1,500 killed by the ADF in Mambasa in 2026.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-27T14:30:14.703Z",
+      "pipeline": "ensure-digests"
     }
   },
   {
@@ -629,76 +759,6 @@
     "date": "2026-09-07",
     "title": "DRC Conflict Tracker Update — Mon Sep 7, 2026",
     "summary": "AFC/M23 took control of the Humura commercial center in the Nyamaboko 1er grouping of Masisi territory, North Kivu, on Sept 6-7 after violent clashes with Wazalendo fighters.",
-    "sectionsUpdated": [
-      "events"
-    ]
-  },
-  {
-    "date": "2026-09-06",
-    "title": "DRC Conflict Tracker Update — Sun Sep 6, 2026",
-    "summary": "AFC/M23 Fighting Resumes at Walikale's Kisimba Grouping and Spreads to Masisi, Driving New Displacement.",
-    "sectionsUpdated": [
-      "events"
-    ]
-  },
-  {
-    "date": "2026-09-03",
-    "title": "DRC Conflict Tracker Update — Thu Sep 3, 2026",
-    "summary": "AFC/M23 and FARDC-Wazalendo Clash at Chinono, Kalehe Territory.",
-    "sectionsUpdated": [
-      "events"
-    ]
-  },
-  {
-    "date": "2026-09-02",
-    "title": "DRC Conflict Tracker Update — Wed Sep 2, 2026",
-    "summary": "Nangaa Says Doha Process 'Not Dead,' Accuses Tshisekedi of Stalling.",
-    "sectionsUpdated": [
-      "events"
-    ]
-  },
-  {
-    "date": "2026-09-01",
-    "title": "DRC Conflict Tracker Update — Tue Sep 1, 2026",
-    "summary": "FARDC Retakes Four Uvira Highlands Villages, Discovers Mass Grave at Masango. APDEF: ADF Kill 43 Civilians Across 15 Mambasa-Area Villages in Six-Day Campaign. President Félix Tshisekedi held talks with Israeli Prime Minister Benjamin Netanyahu and President Isaac Herzog in Jerusalem on Sept 1, days after launching DRC's national dialogue.",
-    "sectionsUpdated": [
-      "events"
-    ]
-  },
-  {
-    "date": "2026-08-31",
-    "title": "DRC Conflict Tracker Update — Mon Aug 31, 2026",
-    "summary": "DRC Ebola Outbreak Surpasses 6,000 Confirmed Cases, Nearly 3,000 Deaths.",
-    "sectionsUpdated": [
-      "events"
-    ]
-  },
-  {
-    "date": "2026-08-30",
-    "title": "DRC Conflict Tracker Update — Sun Aug 30, 2026",
-    "summary": "DRC civil society and the Justes Patriotes pour la République (JPR) party welcomed President Tshisekedi's clarifications on the format of his national dialogue, in remarks reported Aug 30.",
-    "sectionsUpdated": [
-      "events"
-    ]
-  },
-  {
-    "date": "2026-08-29",
-    "title": "DRC Conflict Tracker Update — Aug 29, 2026",
-    "summary": "President Tshisekedi launched a three-month national dialogue on Aug 28 that explicitly excludes AFC/M23, days after Kinshasa suspended academic activity at 11 public universities in M23-held Goma and Bukavu — moves running on a track separate from the Aug 22 DRC-M23 joint statement agreeing a sequenced Doha roadmap. The ICJ set a 2027-2028 filing timetable for DRC's case against Rwanda, pushing any judgment to 2029 or later. DRC's Ebola outbreak reached 5,794 confirmed cases and 2,786 deaths as of the Aug 27 report, alongside a new frontline-worker vaccination campaign launched in Kisangani. Backfilled events for the Aug 22, 27 and 28 gap days; updated timeline, KPIs, casualties, claims and political sections accordingly.",
-    "sectionsUpdated": [
-      "events",
-      "timeline",
-      "kpis",
-      "casualties",
-      "claims",
-      "political",
-      "meta"
-    ]
-  },
-  {
-    "date": "2026-08-28",
-    "title": "DRC Conflict Tracker Update — Fri Aug 28, 2026",
-    "summary": "Tshisekedi Launches Three-Month National Dialogue, Excludes M23.",
     "sectionsUpdated": [
       "events"
     ]

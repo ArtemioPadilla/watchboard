@@ -5,6 +5,9 @@
  */
 import type { Locale } from '../i18n/translations';
 import { loadTrackerData } from './data';
+import { coverageViewFor } from './coverage/coverage-node';
+import { carriedBy } from './event-view';
+import type { Source } from './schemas';
 import { economyFacts, type Edition } from './edition';
 import { loadEditions } from './edition-node';
 import { editionView, type EditionLocale, type EditionView, type EventInfo, type TrackerInfo } from './edition-view';
@@ -22,6 +25,7 @@ import { loadUpcoming } from './upcoming-node';
 
 export { loadEditions };
 
+const sourcesOf = new Map<string, Source[]>();
 let events: Map<string, Map<string, EventInfo>> | null = null;
 
 /** The event as the site has it now, or null when it was merged, withdrawn or has no page. */
@@ -35,12 +39,19 @@ export function editionEvent(tracker: string, id: string): EventInfo | null {
       for (const ev of flattenTimelineEvents(loadTrackerData(tracker, config.eraLabel).timeline)) {
         const picture = firstLargeThumbnail(ev.media, { width: 960 });
         const published = firstPublished(ev.sources, ev.resolvedDate);
+        sourcesOf.set(`${tracker}/${ev.id}`, ev.sources);
         own.set(ev.id, { day: ev.resolvedDate, ...(published ? { published } : {}), ...(hasSpanishPage({ tracker, id: ev.id, day: ev.resolvedDate }) ? { es: true as const } : {}), ...(picture?.thumbnail ? { image: { src: picture.thumbnail, credit: photoCredit(picture) } } : {}) });
       }
     }
     events.set(tracker, own);
   }
-  return own.get(id) ?? null;
+  const ev = own.get(id);
+  if (ev && ev.outlets === undefined) {
+    const told = sourcesOf.get(`${tracker}/${id}`);
+    const items = coverageViewFor(tracker, id, null)?.items ?? [];
+    ev.outlets = told ? carriedBy(items, told) : 0;
+  }
+  return ev ?? null;
 }
 
 export function editionTracker(slug: string, locale: Locale): TrackerInfo | null {
@@ -60,7 +71,7 @@ export function editionDatesOf(view: EditionView, locale: EditionLocale, basePat
       const home = `${basePath}${locale === 'es' ? 'es/' : ''}${t.slug}/`;
       const ev = r.eventId ? editionEvent(t.slug, r.eventId) : null;
       const page = ev && (locale === 'en' || ev.es) ? eventLink({ tracker: t.slug, id: r.eventId!, day: ev.day }, locale, basePath).href : undefined;
-      return { slug: t.slug, row: dateRow(t.slug, r, { locale, basePath, today, href: page, topic: { name: editionTracker(t.slug, locale)?.name ?? t.shortName, href: home } }) };
+      return { slug: t.slug, english: r.title, ...(r.until ? { until: r.until } : {}), row: dateRow(t.slug, r, { locale, basePath, today, href: page, topic: { name: editionTracker(t.slug, locale)?.name ?? t.shortName, href: home } }) };
     }));
   return editionDates(view.next, ahead, { locale, today });
 }

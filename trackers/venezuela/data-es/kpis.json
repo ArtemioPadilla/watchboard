@@ -4,23 +4,26 @@
     "label": "Venezolanos desplazados",
     "value": "7.9M",
     "color": "red",
-    "source": "UNHCR / R4V (2024)",
+    "source": "UNHCR estimate via El Nacional (Dec 18, 2026)",
     "contested": false,
     "delta": "+400K vs 2023",
     "trend": "up",
-    "lastUpdated": "2026-04-24T00:00:00Z"
+    "lastUpdated": "2026-12-31",
+    "sourceUrl": "https://www.elnacional.com/2026/12/migrantes-venezolanos-exigen-proteccion-derecho-al-voto-y-participacion-en-la-transicion-democratica/"
   },
   {
     "id": "oil-production",
     "label": "Producción diaria de petróleo",
-    "value": "~900K–1.2M bpd",
+    "value": "1.15–1.25M bpd",
     "color": "amber",
-    "source": "EIA / Chevron / PDVSA (May 2026)",
+    "source": "OPEC monthly report via Bloomberg Línea (Dec 14, 2026)",
     "contested": true,
-    "contestNote": "Chevron acordó con Venezuela el 2 de septiembre invertir más de 7,000 millones de dólares en cinco años y duplicar su producción conjunta a unos 600,000 barriles diarios. La producción del país ya había subido 15% en 2026.",
-    "delta": "−67% vs 1998 peak (3.3M bpd); +29% vs 2020 low",
+    "contestNote": "Producción de crudo en noviembre: las fuentes secundarias de la OPEP estiman 1.148M bpd, mientras que Venezuela reportó a la OPEP 1.247M bpd. La cifra de las fuentes secundarias bajó 15K bpd respecto a octubre; la oficial subió 23K bpd.",
+    "delta": "+323K bpd since Jan 2026 (official figures)",
+    "deltaDetail": { "value": 323000, "direction": "up", "period": "since Jan 2026" },
     "trend": "up",
-    "lastUpdated": "2026-09-02T00:00:00.000Z"
+    "lastUpdated": "2026-12-31",
+    "sourceUrl": "https://www.bloomberglinea.com/latinoamerica/venezuela/produccion-petrolera-de-venezuela-cae-a-114-millones-de-bpd-segun-opep-mientras-pdvsa-reporta-un-aumento/"
   },
   {
     "id": "inflation-peak",
@@ -78,14 +81,16 @@
   {
     "id": "remittances",
     "label": "Remesas anuales",
-    "value": "~$4.6B",
+    "value": "~$3.2B",
     "color": "blue",
-    "source": "World Bank (2023)",
+    "source": "Ecoanalítica via El Nacional (Dec 14, 2026)",
     "contested": false,
-    "trend": "up",
-    "delta": "+15% vs 2022",
-    "deltaNote": "La mayor fuente individual de ingresos del hogar para muchas familias",
-    "lastUpdated": "2026-04-24T00:00:00Z"
+    "trend": "stable",
+    "delta": "$0B vs 2025 (~$3.2B)",
+    "deltaDetail": { "value": 0, "direction": "flat", "period": "since 2025" },
+    "deltaNote": "Proyección privada para todo 2026, no un conteo oficial. Los 4,600 millones de dólares mostrados antes provenían de otra fuente, así que la diferencia no es una caída medida.",
+    "lastUpdated": "2026-12-31",
+    "sourceUrl": "https://www.elnacional.com/2026/12/las-remesas-llegan-a-dos-tercios-de-los-hogares-pero-cubren-solo-lo-basico/"
   },
   {
     "id": "minimum-wage",

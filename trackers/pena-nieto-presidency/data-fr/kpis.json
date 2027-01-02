@@ -8,7 +8,8 @@
     "contested": false,
     "delta": "Energy, Education, Telecom, Financial, Fiscal, Political, Anti-trust & more",
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://politica.expansion.mx/presidencia/2018/11/27/que-fue-de-saving-mexico-las-reformas-en-el-aire-de-enrique-pena-nieto"
   },
   {
     "id": "homicide-rate-2018",
@@ -22,7 +23,8 @@
     "trend": "up",
     "contestNote": "Record pour le Mexique moderne ; 33 341 homicides au total en 2018",
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://data.worldbank.org/indicator/VC.IHR.PSRC.P5?locations=MX"
   },
   {
     "id": "ayotzinapa-disappeared",
@@ -33,33 +35,36 @@
     "contested": true,
     "contestNote": "La « vérité historique » officielle a été démolie par le GIEI ; les auteurs et le sort des victimes demeurent contestés",
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://politica.expansion.mx/presidencia/2026/09/25/sheinbaum-presenta-primer-informe-sobre-el-caso-ayotzinapa"
   },
   {
     "id": "gdp-growth-average",
     "label": "Croissance annuelle moyenne du PIB (2013–2018)",
-    "value": "2.2%",
+    "value": "1.9%",
     "color": "amber",
-    "source": "World Bank (NY.GDP.MKTP.KD.ZG)",
+    "source": "World Bank, 2013–2018 average",
     "contested": false,
-    "delta": "-1.8 pp",
+    "delta": "-2.1 pp",
     "deltaNote": "contre la promesse de campagne de 4 %",
     "trend": "down",
-    "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG?locations=MX"
   },
   {
     "id": "approval-rating-end",
     "label": "Cote d'approbation (nov. 2018)",
-    "value": "~24%",
+    "value": "28%",
     "color": "red",
-    "source": "Reforma / El Universal polling",
+    "source": "Reforma poll via Expansión, Nov 2018",
     "contested": false,
-    "delta": "-26 pp",
+    "delta": "-22 pp",
     "deltaNote": "contre ~50 % à l'investiture (janv. 2013)",
     "trend": "down",
-    "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://politica.expansion.mx/presidencia/2018/11/29/epn-cierra-su-sexenio-presidencial-reprobado-de-acuerdo-con-encuestas"
   },
   {
     "id": "poverty-rate-2018",
@@ -72,44 +77,48 @@
     "deltaNote": "contre 45,5 % en 2012 (52,4 M encore dans la pauvreté)",
     "trend": "down",
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.coneval.org.mx/SalaPrensa/Comunicadosprensa/Documents/2019/COMUNICADO_10_MEDICION_POBREZA_2008_2018.pdf"
   },
   {
     "id": "enforced-disappearances",
-    "label": "Disparitions enregistrées (sexenio)",
-    "value": "26,000+",
+    "label": "Personnes disparues pendant le mandat et toujours introuvables",
+    "value": "36,725",
     "color": "red",
-    "source": "RNPED (Registro Nacional de Personas Desaparecidas)",
+    "source": "National registry via Expansión, Oct 2022",
     "contested": true,
     "contestNote": "Le registre officiel sous-estime probablement le total ; la société civile avance des estimations plus élevées",
-    "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://politica.expansion.mx/presidencia/2022/10/27/106-780-personas-han-desaparecido-en-mexico-desde-1964-segun-cifras-oficiales"
   },
   {
     "id": "peso-devaluation",
     "label": "Dévaluation du peso/USD (2012–2018)",
-    "value": "MXN 13.0 → 19.2",
+    "value": "MXN 12.9 → 20.3",
     "color": "red",
-    "source": "Banco de México (Banxico)",
+    "source": "IDC Online, Nov 30, 2018",
     "contested": false,
-    "delta": "+48%",
-    "deltaNote": "Pic à 21,38/USD le 9 novembre 2016 (élection de Trump)",
+    "delta": "+57%",
+    "deltaNote": "Il a culminé à 21,93 pour un dollar en janvier 2017.",
     "trend": "up",
-    "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://idconline.mx/finanzas/2018/11/30/en-el-sexenio-de-pena-cuanto-perdio-el-peso"
   },
   {
     "id": "pemex-production-decline",
     "label": "Production pétrolière de Pemex (fin du sexenio)",
     "value": "1.83 Mbpd",
     "color": "red",
-    "source": "CNH (Comisión Nacional de Hidrocarburos)",
+    "source": "Pemex Q4 2018 report via Energía a Debate",
     "contested": false,
     "delta": "-28%",
     "deltaNote": "contre 2,55 Mbpd au début (2012)",
     "trend": "down",
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://energiaadebate.com/?p=30453"
   },
   {
     "id": "corruption-index-2018",
@@ -122,17 +131,19 @@
     "deltaNote": "contre 34/100 (rang 105) en 2012 — détérioration significative",
     "trend": "down",
     "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.elfinanciero.com.mx/nacional/mexico-ultimo-lugar-de-los-paises-de-la-ocde-en-el-indice-de-percepcion-de-corrupcion/"
   },
   {
     "id": "fosas-clandestinas",
-    "label": "Fosses communes clandestines découvertes",
-    "value": "1,400+",
+    "label": "Fosses clandestines découvertes (janv. 2007 – mai 2018)",
+    "value": "1,306",
     "color": "red",
-    "source": "INEGI / CNDH",
+    "source": "CNDH via Quinto Elemento Lab, 2018",
     "contested": false,
-    "lastUpdated": "2026-03-20T00:00:00Z",
-    "static": true
+    "lastUpdated": "2026-12-25",
+    "static": true,
+    "sourceUrl": "https://quintoelab.org/?p=479"
   },
   {
     "id": "amlo-election-margin",

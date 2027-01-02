@@ -118,6 +118,16 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: npx tsx scripts/ci/state-branch.ts pull light-scan hourly-scan
 
+      # Read only: what the Telegram channels were already told, so an alert
+      # does not repeat an update (scripts/lib/channel-told.ts). Without it the
+      # scan alerts as before.
+      - name: Pull the channels' sent logs (read-only)
+        timeout-minutes: 1
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: npx tsx scripts/ci/state-branch.ts pull telegram --optional
+
       - name: Run light scan
         id: scan
         timeout-minutes: 4
@@ -266,6 +276,8 @@ jobs:
       # 0.85 or 240 min without, at most 10 dispatches a day) and is the only
       # place that calls workflow_dispatch; hourly-scan.yml's guard job
       # re-checks the interval in case two light runs raced a heavy commit.
+      # A story five major outlets tell goes on its own, past those limits
+      # (the express lane: one topic, no triage).
       # A refused dispatch turns the step red; an unreadable run list does not
       # dispatch blind and only warns.
       - name: Dispatch the heavy scan when the queue needs it
@@ -276,6 +288,8 @@ jobs:
           # With the plan spent, a high candidate still starts a heavy scan
           # every 6 h, on the other account (scripts/ci/claude-fallback.ts).
           HAS_FALLBACK_TOKEN: ${{ secrets.CLAUDE_FALLBACK_OAUTH_TOKEN != '' }}
+          # on | off; unset = the default in scripts/ci/savings-mode.ts.
+          SAVINGS_MODE: ${{ vars.SAVINGS_MODE }}
         run: npx tsx scripts/ci/heavy-dispatch.ts dispatch
 
       # A thawed tracker gets a full nightly run right away (the heavy scan

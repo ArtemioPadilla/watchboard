@@ -38,8 +38,13 @@
       "label": "United States",
       "text": "US policy 'acknowledges' (not 'recognizes') Beijing's position on Taiwan's status — a deliberate ambiguity. The Taiwan Relations Act separately commits the US to provide Taiwan with defensive arms and maintain capacity to resist any resort to force. US policy has always distinguished between formal recognition and the full range of US-Taiwan unofficial relations."
     },
-    "resolution": "Intentional strategic ambiguity persists. Biden made 6 explicit commitments to defend Taiwan militarily; Trump administration returned to ambiguity in 2025. The gap between US words and actions remains a source of deliberate policy uncertainty.",
-    "lastUpdated": "2026-03-21T06:00:00.000Z"
+    "resolution": "Still disputed as of Dec 29, 2026. Trump wrote on Dec 27 that chips are made in \"China (Taiwan!)\", while a US official said policy toward Taiwan has not changed.",
+    "sources": [
+      { "name": "NBC News", "url": "https://www.nbcnews.com/world/asia/trump-calls-taiwan-part-china-ai-chips-export-controls-rcna616707", "tier": 2 },
+      { "name": "Taipei Times", "url": "https://www.taipeitimes.com/News/front/archives/2026/12/29/2003870251", "tier": 2 }
+    ],
+    "status": "contested",
+    "lastUpdated": "2026-12-29"
   },
   {
     "id": "pla-2027-capability-timeline",
@@ -52,8 +57,16 @@
       "label": "PRC / Some Analysts",
       "text": "The '2027 threat' is US propaganda designed to justify arms sales and military budget increases. China has consistently sought peaceful reunification and has no fixed timetable for military action. Military exercises are defensive responses to US provocations. China's focus is on economic development, not conflict. The PLA already possesses sufficient capability to deter Taiwan independence — the question is will, not capability."
     },
-    "resolution": "The 2026 US Annual Threat Report assessed China does not plan a 2027 Taiwan invasion and seeks control 'without force' in the near term. US DoD, CSIS, RAND continue to assess 2027 as a major PLA modernization milestone. Whether Xi Jinping would choose to use force remains an open intelligence question beyond the near term.",
-    "lastUpdated": "2026-03-21T06:00:00.000Z"
+    "resolution": "As of Dec 31, 2026, a US intelligence assessment from March found no plan then to invade in 2027. The Pentagon's annual report says Beijing wants the PLA able to prevail in a Taiwan conflict, even with US intervention, with a goal set for August 2027.",
+    "status": "contested",
+    "sources": [
+      {
+        "name": "CNBC",
+        "url": "https://www.cnbc.com/2026/12/31/china-taiwan-military-us-pentagon-report.html",
+        "tier": 2
+      }
+    ],
+    "lastUpdated": "2027-01-01"
   },
   {
     "id": "tsmc-silicon-shield",
@@ -100,16 +113,11 @@
   {
     "id": "taiwan-independence-vs-status-quo",
     "question": "What does Taiwan's population actually want: independence, status quo, or unification?",
-    "sideA": {
-      "label": "Beijing's Characterization",
-      "text": "DPP politicians are a small minority of 'Taiwan independence' extremists manipulating public sentiment. The majority of Taiwanese people recognize their cultural and historical Chinese identity. Economic interdependence shows natural integration forces at work. Independence sentiment is manufactured by foreign interference (US arms sales, political support). True Taiwanese voices support peaceful cross-strait relations and eventual reunification."
-    },
-    "sideB": {
-      "label": "Taiwan Public Opinion / Democratic Reality",
-      "text": "Consistent polling (Election Study Center, Taiwan) shows 85-90% of Taiwan's population prefers maintaining the status quo — either indefinitely or until conditions change. Explicit independence sentiment has grown from ~8% in 2000 to ~25% in 2024; explicit unification support has fallen below 5%. Self-identification as 'Taiwanese' (not Chinese) has risen to over 60%. DPP winning 3 consecutive presidential elections reflects genuine public preference, not manipulation."
-    },
+    "sideA": {"label": "Beijing", "text": "DPP politicians are a small minority of 'Taiwan independence' extremists manipulating public sentiment. The majority of Taiwanese people recognize their cultural and historical Chinese identity. Economic interdependence shows natural integration forces at work. Independence sentiment is manufactured by foreign interference (US arms sales, political support). True Taiwanese voices support peaceful cross-strait relations and eventual reunification."},
+    "sideB": {"label": "Taipei and its pollsters", "text": "Consistent polling (Election Study Center, Taiwan) shows 85-90% of Taiwan's population prefers maintaining the status quo — either indefinitely or until conditions change. Explicit independence sentiment has grown from ~8% in 2000 to ~25% in 2024; explicit unification support has fallen below 5%. Self-identification as 'Taiwanese' (not Chinese) has risen to over 60%. DPP winning 3 consecutive presidential elections reflects genuine public preference, not manipulation."},
     "resolution": "Taiwan public opinion data consistently shows status quo preference dominating, with gradual shift toward independence identity. PRC's characterization is contradicted by democratic electoral outcomes.",
-    "lastUpdated": "2026-03-21T06:00:00.000Z"
+    "lastUpdated": "2026-03-21T06:00:00.000Z",
+    "sources": [{"name": "Election Study Center, National Chengchi University", "url": "https://esc.nccu.edu.tw/eng/PageDoc?fid=7801", "tier": 3}]
   },
   {
     "id": "taiwan-defense-spending-adequacy",

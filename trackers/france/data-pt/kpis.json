@@ -7,31 +7,34 @@
     "source": "INSEE 2025",
     "contested": false,
     "lastUpdated": "2026-04-26T00:00:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.insee.fr/fr/statistiques/8327319"
   },
   {
     "id": "france-gdp-nominal",
     "label": "PIB (nominal, 2024)",
-    "value": "$3.13 trillion",
+    "value": "$3.18 trillion",
     "color": "green",
-    "source": "IMF World Economic Outlook 2024",
+    "source": "IMF World Economic Outlook",
     "contested": false,
     "delta": "+2.1%",
     "deltaNote": "crescimento nominal 2023–2024",
-    "lastUpdated": "2026-04-26T00:00:00.000Z",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://www.imf.org/external/datamapper/NGDPD@WEO/FRA"
   },
   {
     "id": "france-public-debt",
-    "label": "Dívida pública (% do PIB, 2024)",
-    "value": "110.6%",
+    "label": "Dívida pública (% do PIB, 2025)",
+    "value": "115.7%",
     "color": "red",
-    "source": "Eurostat 2024",
+    "source": "Eurostat, Oct 21, 2026",
     "contested": false,
     "trend": "up",
-    "deltaNote": "2ª maior da UE (depois da Itália); o limite de Maastricht é 60%",
-    "lastUpdated": "2026-04-26T00:00:00.000Z",
-    "static": true
+    "deltaNote": "Terceira maior da UE, depois de Grécia e Itália; o limite de Maastricht é de 60%",
+    "lastUpdated": "2026-12-30",
+    "static": true,
+    "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10dd_edpt1?format=JSON&lang=EN&geo=FR&na_item=GD&unit=PC_GDP&sector=S13&sinceTimePeriod=2023"
   },
   {
     "id": "france-macron-approval",
@@ -43,7 +46,8 @@
     "trend": "up",
     "delta": "+1pp",
     "deltaNote": "Abaixo dos 66% de aprovação na eleição de 2017; subiu levemente das mínimas de julho após a crise da reforma da previdência, mas a desconfiança permanece em 71% (48% 'nenhuma confiança') enquanto a campanha de 2027 começa para valer",
-    "lastUpdated": "2026-08-26T00:00:00.000Z"
+    "lastUpdated": "2026-08-26T00:00:00.000Z",
+    "static": true
   },
   {
     "id": "france-nuclear-warheads",
@@ -60,10 +64,10 @@
     "label": "Taxa de desemprego (proj. do FMI para 2026)",
     "value": "8.4%",
     "color": "red",
-    "source": "IMF World Economic Outlook (DataMapper LUR), 2026 projection",
+    "source": "IMF World Economic Outlook (DataMapper LUR), 2026",
     "contested": false,
     "trend": "up",
-    "lastUpdated": "2026-12-24",
+    "lastUpdated": "2027-01-01",
     "deltaDetail": {"value":0.7,"direction":"up","period":"vs 2025"},
     "sourceUrl": "https://www.imf.org/external/datamapper/LUR@WEO/FRA"
   },
@@ -90,6 +94,7 @@
     "trend": "up",
     "deltaNote": "Maior percentual de votos da extrema direita desde a Segunda Guerra; o dobro do partido Renaissance de Macron (14,6%)",
     "lastUpdated": "2026-04-26T00:00:00.000Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://touteleurope.eu/vie-politique-des-etats-membres/elections-europeennes-2024-dissolution-de-l-assemblee-nationale-rn-en-tete-ce-qu-il-faut-retenir-des-resultats-en-france/"
   }
 ]

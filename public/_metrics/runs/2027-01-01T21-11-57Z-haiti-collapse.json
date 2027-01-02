@@ -1,0 +1,33 @@
+{
+  "timestamp": "2027-01-01T21:11:57Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "haiti-collapse"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNQVJxcWNCUTVpd0JtMjQzZHZlbTdHTTFKank5RFhBb1RuUm5acXl1S3lRS1l4Rjh4a1g0dF9JUndfN3ZkdjU3MERIWHdnZGtpb2dneGYxQkl3a1ZlYUVValN2Z1FNRy0yano3VnRPX210bHlfMkFkM2x5ZTRwWl9qanBlZUNaeENIcmpDMzZXTGNFd3drd3dya1NEMmpLekhndVVNektLbjh6QzlWaURjRkZfLS1MNDZFeGptQi1JLVVIdlVrYzg3b1c1U3dhZVJmYzhSMi1VN3VlbjhYd3gzejlrZmtpUQ?oc=5",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "timestamp": "2026-12-29T17:11:59Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "saudi-arabia"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "sourceFetch": [
+    {
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNcE5Hck9kR2J6bVdRT0xKSHdlTVpVZGtnWU1ZMW9pN0l2cHlEWFlNcmNtTHdPTHlESDMxMDJ1N2pCSHo0aFg1R0kybGlJN0d6QWxCMkppdy1MSXBIWmFDX1pPV1prRk1OaGZkSFVQWTVWVkRQZ3p3Q2tKV2tVNHJvTFF3TldZaHNjYkhqbGtsbVZQRU9qc3lnaVVabHhiaEY4ZXNqUUl0LUppbzFnS2NiaHV3?oc=5",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}

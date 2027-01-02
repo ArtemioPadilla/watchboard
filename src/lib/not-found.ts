@@ -9,8 +9,14 @@
  */
 import { localePrefix, type Locale } from '../i18n/locales';
 import { fromLocalePath, localeOfPath, toLocalePath } from './localized-paths';
-import { rank } from './match';
+import { fold, rank } from './match';
 import { loadTopicNames, topicHref, topicLabel, topicMeant, type TopicNames } from './topic-names';
+
+/** Words a reader would try in Spanish for a page whose address stayed in English: `/es/buscar/` is `/es/search/`. */
+const SPANISH_WORDS: Readonly<Record<string, string>> = {
+  buscar: 'search', busqueda: 'search', buscador: 'search', red: 'graph', grafo: 'graph', personas: 'entity', nombres: 'entity',
+  cobertura: 'coverage', correcciones: 'corrections', metodologia: 'methodology', boletin: 'newsletter', fuentes: 'sources', estado: 'metrics', votar: 'vote',
+};
 
 export interface MissingEvent { topic: string; english: string }
 
@@ -39,6 +45,9 @@ export function addressLanguage(pathname: string, basePath = '/'): 'es' | 'fr' |
  */
 export function addressesLike(pathname: string, basePath = '/'): string[] {
   const base = withSlash(basePath);
+  const word = pathname.slice(base.length).replace(/^es\//, '').replace(/\/$/, '');
+  const meant = Object.hasOwn(SPANISH_WORDS, word) ? SPANISH_WORDS[word] : undefined;
+  if (meant) return [`${base}es/${meant}/`, `${base}${meant}/`];
   const locale = addressLanguage(pathname, basePath);
   if (!locale || missingSpanishEvent(pathname, basePath)) return [];
   let path = `/${pathname.slice(base.length).replace(/^(es|fr|pt)(\/|$)/, '')}`;
@@ -63,6 +72,15 @@ export function topicLike(said: string, topics: readonly TopicNames[]): TopicNam
   const find = (q: string) => rank(topics, q, (t) => t)[0]?.item;
   const better = said && !find(said) ? topicMeant(said, topics) : undefined;
   return said ? find(better ?? said) : undefined;
+}
+
+/** `/es/ice/`: an address that is a topic's whole name and nothing else is that topic's. Two called the same: neither. */
+export function topicNamed(pathname: string, basePath: string, topics: readonly TopicNames[]): TopicNames | undefined {
+  const segs = pathname.slice(withSlash(basePath).length).split('/').filter(Boolean).filter((s, i) => i > 0 || !/^(es|fr|pt)$/.test(s));
+  if (segs.length !== 1) return undefined;
+  const name = fold(addressWords(pathname, basePath));
+  const own = topics.filter((t) => t.names.some((n) => fold(n) === name));
+  return own.length === 1 ? own[0] : undefined;
 }
 
 export async function installNotFound(doc: Document, win: Window, basePath: string): Promise<void> {
@@ -92,7 +110,13 @@ export async function installNotFound(doc: Document, win: Window, basePath: stri
 
   const said = addressWords(pathname, basePath);
   own.querySelector<HTMLInputElement>('input[name=q]')!.value = said;
-  const topic = topicLike(said, await loadTopicNames(withSlash(basePath)));
+  const topics = await loadTopicNames(withSlash(basePath));
+  const named = topicNamed(pathname, basePath, topics);
+  if (named) {
+    const url = topicHref(named.slug, lang, withSlash(basePath));
+    if (url !== pathname && await there(url)) { win.location.replace(url + win.location.search + win.location.hash); return; }
+  }
+  const topic = topicLike(said, topics);
   const offer = own.querySelector<HTMLElement>('[data-missing-topic]');
   const link = offer?.querySelector('a');
   if (!topic || !offer || !link) return;

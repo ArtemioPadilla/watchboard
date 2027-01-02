@@ -7,7 +7,7 @@
     "source": "Helion Energy / TechCrunch / GeekWire — June 4, 2026",
     "contested": false,
     "delta": "+$465M Series G (3× from Jan 2025)",
-    "deltaNote": "4 juin 2026 : série G de 465 M$ menée par Thrive Capital (Josh Kushner) avec Alta Park, Lux Capital, Peak XV, SoftBank, Sam Altman. Valorisation : 15,5 Md$ (contre 5,43 Md$). Capital total : 1,5 Md$. Centrale commerciale Orion en construction à Malaga (WA) pour une livraison à Microsoft en 2028.",
+    "deltaNote": "Levée de 465 millions de dollars menée par Thrive Capital le 4 juin 2026 ; la valorisation était auparavant de 5,43 milliards de dollars. L'entreprise construit sa centrale Orion à Malaga, dans l'État de Washington, pour alimenter Microsoft en 2028.",
     "trend": "up",
     "lastUpdated": "2026-06-04",
     "sourceUrl": "https://www.helionenergy.com/newsroom/helion-raises-465-million-series-g-funding-round-to-meet-surging-global-demand-for-power"
@@ -20,10 +20,11 @@
     "source": "Lawrence Livermore National Laboratory",
     "contested": false,
     "delta": "+173% vs Dec 2022; gain 4.13x",
-    "deltaNote": "Correction : le record confirmé du NIF est un rendement de 8,6 MJ (gain de 4,13x) obtenu avec un tir laser de 2,08 MJ le 7 avril 2025 — la 8e ignition de l'installation — selon la page officielle des records du LLNL, qui remplace le chiffre de février 2024 suivi jusque-là, soit 5,2 MJ (gain de 2,36x). La mise à niveau laser EYC (2,2→2,6 MJ) a franchi la Critical Decision-1 le 24 avril 2026 ; elle vise des rendements nettement supérieurs une fois opérationnelle à la fin des années 2020.",
+    "deltaNote": "Issu d'un tir laser de 2,08 MJ le 7 avril 2025 (gain de 4,13×), la 8e ignition de l'installation, selon la page officielle des records du LLNL.",
     "trend": "up",
     "lastUpdated": "2026-08-10",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://lasers.llnl.gov/science/pursuit-of-ignition"
   },
   {
     "id": "iter-assembly-progress",
@@ -32,7 +33,7 @@
     "color": "amber",
     "source": "ITER Organization",
     "contested": true,
-    "contestNote": "La Baseline 2024 d'ITER a repoussé le premier plasma à 2033 ; l'assemblage a été ralenti par des défauts dimensionnels de la chambre à vide et des fissures de corrosion sous contrainte de l'écran thermique. Le 5 mai 2026, le DG Barabaschi a déclaré qu'ITER respectait désormais budget et calendrier — une première dans l'histoire du projet. Le 38e Conseil ITER (25-26 juin 2026) a réaffirmé que la Baseline 2024 tient. Le 28 juillet 2026, ITER a installé le sixième des neuf modules de secteur du tokamak — les deux tiers de la chambre à plasma sont désormais en place, avec ~6 mois d'avance ; le dernier module est prévu pour mi-2027.",
+    "contestNote": "Six des neuf modules de secteur étaient en place le 28 juillet 2026 ; le dernier est prévu pour la mi-2027. Le calendrier de référence de 2024 a repoussé le premier plasma à 2033 après des défauts sur la chambre à vide et des fissures dans l'écran thermique.",
     "trend": "up",
     "lastUpdated": "2026-08-10"
   },
@@ -44,22 +45,23 @@
     "source": "Fusion Industry Association 2026 Global Fusion Industry Report + CFS Jul 30, 2026 raise",
     "contested": false,
     "delta": "+69% YoY per FIA (Jul 14); +$1B CFS round since (Jul 30)",
-    "deltaNote": "Le rapport annuel 2026 de la FIA (14 juil. 2026) chiffre le financement privé cumulé de la fusion à 14,24 Md$ depuis 2021, après un record de 4,48 Md$ levés au cours de l'année écoulée — en hausse de 69 % sur un an. Commonwealth Fusion Systems a ensuite levé 1 Md$ supplémentaire le 30 juillet 2026 (pas encore reflété dans le décompte de la FIA), portant le total du secteur à environ 15,2 Md$+ et sa propre levée cumulée à 4 Md$ — environ 30 % de l'ensemble des investissements privés dans la fusion dans le monde, et le premier tour soutenu par un fonds de pension du secteur. Deux entreprises (General Fusion, TAE Technologies) entrent en bourse au Nasdaq en 2026.",
+    "deltaNote": "Le rapport 2026 du secteur comptait 14,24 milliards de dollars depuis 2021. Commonwealth Fusion Systems a ensuite levé 1 milliard supplémentaire le 30 juillet 2026, portant son propre total à 4 milliards, soit environ 30 % du secteur.",
     "trend": "up",
     "lastUpdated": "2026-08-10"
   },
   {
     "id": "kstar-plasma-record",
     "label": "Record de durée de plasma de KSTAR",
-    "value": "102 sec @ 100M°C",
+    "value": "48 s at 100 million °C",
     "color": "green",
-    "source": "Korea Institute of Fusion Energy",
+    "source": "Korea Institute of Fusion Energy via EurekAlert, Mar 28, 2024",
     "contested": false,
-    "delta": "+113% vs 48s (2024)",
-    "deltaNote": "2 juin 2026 : KSTAR a maintenu un plasma à 100 M°C pendant 102 secondes — premier tokamak à y parvenir avec une paroi entièrement en tungstène, validant la mise à niveau du divertor achevée en 2025. Toujours en deçà de l'objectif de 300 secondes fixé pour 2026, que le KFE n'a pas révisé.",
+    "delta": "+60% vs. 30 s (2021)",
+    "deltaNote": "Établi lors de la campagne de décembre 2023 à février 2024. Au cours de la même campagne, KSTAR a maintenu un plasma à haut confinement pendant 102 secondes, à une température plus basse. L'objectif est de 300 secondes à 100 millions de degrés.",
     "trend": "up",
-    "lastUpdated": "2026-06-02",
-    "static": true
+    "lastUpdated": "2026-12-24",
+    "static": true,
+    "sourceUrl": "https://www.eurekalert.org/news-releases/1039244"
   },
   {
     "id": "east-plasma-record",
@@ -72,7 +74,8 @@
     "deltaNote": "20 janvier 2025 à 100 M°C ; plus long plasma en mode H soutenu de l'histoire",
     "trend": "up",
     "lastUpdated": "2026-04-13",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://english.hf.cas.cn/nr/bth/202501/t20250121_899051.html"
   },
   {
     "id": "private-fusion-companies",
@@ -108,7 +111,8 @@
     "deltaNote": "Atteint le 5 septembre 2021 avec 267 km de ruban YBCO ; permet la conception compacte du tokamak SPARC. SPARC achevé à environ 75 % ; premier plasma visé en 2027.",
     "trend": "up",
     "lastUpdated": "2026-04-29",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://news.mit.edu/2021/MIT-CFS-major-advance-toward-fusion-energy-0908"
   },
   {
     "id": "proxima-fusion-411m-raise",
@@ -121,7 +125,8 @@
     "deltaNote": "Le développeur munichois de stellarators Proxima Fusion a levé 411 M€ sous la direction de XTX Ventures et d'East X Ventures, avec Google et RWE comme investisseurs stratégiques. Les fonds financent « Alpha », un démonstrateur de stellarator à gain net d'énergie près de Munich, construit avec la Bavière, l'IPP Max Planck et RWE. Le rapport 2026 de la FIA chiffre le total levé par Proxima à 518 M$.",
     "trend": "up",
     "lastUpdated": "2026-07-07",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.proximafusion.com/press-news/proxima-fusion-raises-eu411-million-to-build-europes-commercial-fusion-champion"
   },
   {
     "id": "fuse-energy-faeton-x-neutron-yield",
@@ -148,19 +153,21 @@
     "deltaNote": "Démontré en comprimant un plasma confiné par une gaine de lithium, dans le cadre de la première mise à jour commerciale de General Fusion en tant que société cotée. Les objectifs à long terme sont 10 keV et le critère de Lawson pour une énergie de fusion nette. L'entreprise est entrée en bourse avec environ 150 M$ de trésorerie, finançant les jalons de LM26 jusqu'en 2028.",
     "trend": "up",
     "lastUpdated": "2026-08-18",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://generalfusion.com/post/general-fusion-provides-first-public-company-business-update/"
   },
   {
     "id": "inertia-fuel-layer-manufacturing-time",
     "label": "Durée de formation de la couche de combustible de fusion Inertia/LLNL",
     "value": "2-3 hours (from multiple days)",
     "color": "green",
-    "source": "Inertia Enterprises / Lawrence Livermore National Laboratory — August 25, 2026",
+    "source": "American Nuclear Society, Aug 25, 2026",
     "contested": false,
     "delta": "Path to under 1 hour",
     "deltaNote": "Une percée en fabrication réduit le temps de formation de la couche de combustible de « glace » cryogénique de deutérium-tritium à l'intérieur des cibles de confinement inertiel, par rapport aux plusieurs jours nécessaires au NIF. Les simulations montrent un coût négligeable sur les performances de fusion, le laser de 10 MJ prévu par Inertia étant moins sensible aux imperfections de la couche que le système de 2 MJ du NIF.",
     "trend": "up",
     "lastUpdated": "2026-08-25",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.ans.org/news/2026-08-25/article-8335/inertia-and-llnl-accelerate-fusion-fuel-manufacturing/"
   }
 ]

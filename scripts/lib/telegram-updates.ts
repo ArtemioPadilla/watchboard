@@ -1101,7 +1101,7 @@ const TOLL_WORDS: ReadonlySet<string> = new Set(['toll', 'death', 'report', 'rea
 // ── The evening roundup ────────────────────────────────────────────────────
 
 /** One roundup item as it is shown: tracker, summary, link. */
-export interface RoundupItem { update: HourlyUpdate; tracker: Pick<TrackerLike, 'slug' | 'name' | 'shortName' | 'domain' | 'events'>; link: string }
+export interface RoundupItem { update: HourlyUpdate; tracker: Pick<TrackerLike, 'slug' | 'name' | 'shortName' | 'domain' | 'events'>; link: string; /** The link is of a page in English, in the Spanish channel. */ english?: boolean }
 
 /**
  * The roundup message (parse_mode HTML, sent as text): a header that says what
@@ -1117,9 +1117,10 @@ export function formatRoundupMessage(items: RoundupItem[], lang: ChannelLang = '
   const rule = es
     ? 'Lo de mayor alcance se publica por separado: varios medios, víctimas o un hecho consumado.'
     : 'The biggest stories get their own post: several outlets, casualties or a completed event.';
-  const todayUrl = es ? `${BASE_URL}/es/hoy/?${UTM_ES}` : `${BASE_URL}/today/?${UTM}`;
+  // Where the rest is: every topic with its last headline. "Today" has five stories, none of these.
+  const allUrl = es ? `${BASE_URL}/es/temas/?${UTM_ES}` : `${BASE_URL}/topics/?${UTM}`;
   const footer = (more: number) => [
-    ...(more > 0 ? ['', es ? `Y ${more} más en <a href="${todayUrl}">Watchboard</a>.` : `And ${more} more on <a href="${todayUrl}">Watchboard</a>.`] : []),
+    ...(more > 0 ? ['', es ? `Y ${more} más en <a href="${allUrl}">Watchboard</a>.` : `And ${more} more on <a href="${allUrl}">Watchboard</a>.`] : []),
     '',
     escapeHtml(rule),
     disclosureLine({ format: 'html', ...(es ? { locale: 'es' as const } : {}) }),
@@ -1130,7 +1131,7 @@ export function formatRoundupMessage(items: RoundupItem[], lang: ChannelLang = '
     const name = es ? displayNameEs(it.tracker) : displayName(it.tracker);
     const event = es ? null : eventForUpdate(it.update, it.tracker)?.event ?? null;
     const summary = es ? (it.update.summaryEs ?? '') : event?.title || it.update.summary;
-    const line = `• ${emoji} <b>${escapeHtml(clipAtSpace(name, 40))}</b>: ${escapeHtml(clipAtWord(summary, 220))} <a href="${it.link}">→</a>`;
+    const line = `• ${emoji} <b>${escapeHtml(clipAtSpace(name, 40))}</b>: ${escapeHtml(clipAtWord(summary, 220))} <a href="${it.link}">→</a>${it.english ? ' (en inglés)' : ''}`;
     const next = [header, '', ...lines, line].join('\n') + '\n' + footer(items.length - lines.length - 1);
     if (visibleLength(next) > MESSAGE_LIMIT || next.length > MESSAGE_LIMIT * 2) break;
     lines.push(line);
@@ -1399,6 +1400,7 @@ export async function runChannelUpdates(deps: RunDeps): Promise<number> {
       tracker: bySlug.get(u.tracker) ?? { slug: u.tracker },
       outlets: Math.max(cited, event ? outlets.get(`${u.tracker}/${event.id}`) ?? 0 : 0),
       unverified: event?.status === 'unverified',
+      recorded: !!event,
       recentPosts: postsOf(u.tracker),
       now: started,
     })];
@@ -1606,8 +1608,12 @@ export async function runChannelUpdates(deps: RunDeps): Promise<number> {
       const tracker = bySlug.get(u.tracker)!;
       const found = eventForUpdate(u, tracker);
       const evUrl = found ? eventUrl(tracker.slug, found.event, lang) : null;
-      const link = evUrl && (await isLive(evUrl)) ? evUrl : lang === 'es' ? spanishTrackerUrl(tracker.slug, UTM_ES) : trackerUrl(tracker.slug);
-      items.push({ update: u, tracker, link });
+      // In Spanish, the story in Spanish; else in English, and said so: the topic's page opened with another headline.
+      const own = lang === 'es' && evUrl ? evUrl.replace(`${BASE_URL}/`, `${BASE_URL}/es/`) : null;
+      if (own && (await isLive(own))) { items.push({ update: u, tracker, link: own }); continue; }
+      const live = !!evUrl && (await isLive(evUrl));
+      const link = live ? evUrl : lang === 'es' ? spanishTrackerUrl(tracker.slug, UTM_ES) : trackerUrl(tracker.slug);
+      items.push({ update: u, tracker, link, ...(live && lang === 'es' ? { english: true } : {}) });
     }
     const { text, shown } = formatRoundupMessage(items, lang);
     const outcome = await sendUpdate({ token, chatId, text, fetchFn, silent: true });

@@ -52,6 +52,14 @@
  * the default permission mode: the action switches to `--permission-mode
  * auto` unless `allowed_bots` is set (checked above), and nothing here may
  * pass a permission mode or project settings of its own.
+ *
+ * What an agent reads: `Read` stays unrestricted but for `Read(//proc/**)`,
+ * denied in every step that has it. /proc/<pid>/environ holds the session's
+ * environment, its Claude token and the job's GitHub token included. The CLI
+ * refuses those files itself since 2.1.128; this rule does not depend on the
+ * version the action pins. A `Read` deny rule also covers Grep and Glob, wins
+ * over any allow rule and follows symlinks
+ * (code.claude.com/docs/en/permissions).
  */
 import { describe, it, expect } from 'vitest';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
@@ -91,6 +99,9 @@ const CONFINED: Record<string, string[]> = {
   'translate-data.yml#translate#translate3': ['.translate/'],
   'video-formats.yml#video#script': ['video/output/formats/script.json'],
   'video-formats.yml#video#translate': ['video/output/formats/es-strings.json'],
+  'year-recap.yml#make#pick': ['video/output/recap/$EDITION/picks.json'],
+  'year-recap.yml#make#mend': ['video/output/recap/$EDITION/picks.json'],
+  'year-recap.yml#make#photo_pick': ['video/output/recap/$EDITION/photo-picks.json'],
   'edition.yml#edition#texts': ['.edition/raw.json'],
   'sections-refresh.yml#heroes#texts': ['.sections/heroes.json'],
   'sections-refresh.yml#sources#find': ['.sections/sources.json'],
@@ -126,6 +137,9 @@ const EDIT_RULES: Record<string, string[]> = {
   'translate-data.yml#translate#translate3': ['Edit(/.translate/out-*.json)'],
   'video-formats.yml#video#script': ['Edit(/video/output/formats/script.json)'],
   'video-formats.yml#video#translate': ['Edit(/video/output/formats/es-strings.json)'],
+  'year-recap.yml#make#pick': ['Edit(/video/output/recap/${{ matrix.edition }}/picks.json)'],
+  'year-recap.yml#make#mend': ['Edit(/video/output/recap/${{ matrix.edition }}/picks.json)'],
+  'year-recap.yml#make#photo_pick': ['Edit(/video/output/recap/${{ matrix.edition }}/photo-picks.json)'],
   'edition.yml#edition#texts': ['Edit(/.edition/raw.json)'],
   'sections-refresh.yml#heroes#texts': ['Edit(/.sections/heroes.json)'],
   'sections-refresh.yml#sources#find': ['Edit(/.sections/sources.json)'],
@@ -254,6 +268,18 @@ describe('web-reading agents are confined', () => {
       }
     }
     expect(bad).toEqual([]);
+  });
+
+  it('no agent step that reads files may read /proc, where the tokens of the session are', () => {
+    let seen = 0;
+    for (const a of all) {
+      const args = String(a.s.with?.claude_args ?? '');
+      if (!toolList(args).some((t) => /^(Read|Glob|Grep)\b/.test(t))) continue;
+      seen++;
+      const denied = [...args.matchAll(/--disallowedTools\s+"([^"]*)"/g)].map((m) => m[1]);
+      expect(denied, key(a.f, a.job, a.s)).toEqual(['Read(//proc/**)']);
+    }
+    expect(seen).toBeGreaterThanOrEqual(20);
   });
 
   it('no agent step can widen its tools another way (second list, permission mode, settings, inputs)', () => {

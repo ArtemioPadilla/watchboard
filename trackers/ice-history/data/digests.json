@@ -1,5 +1,124 @@
 [
   {
+    "date": "2027-01-01",
+    "title": "ICE History Update — Jan 1, 2027",
+    "summary": "The Justice Department sued California on Dec 30 over six laws limiting federal officers. A California ban on immigration operations on state property, one of those challenged, takes effect on Jan 1. A Politico analysis found that ICE detention later ruled unlawful by judges adds up to 3,843 years.",
+    "sectionsUpdated": [
+      "events",
+      "kpis",
+      "map-points",
+      "upcoming",
+      "coverage",
+      "meta"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2027-01-01T14:25:11Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
+    "date": "2026-12-31",
+    "title": "ICE History Tracker Update — Thu Dec 31, 2026",
+    "summary": "In a year-end statement, the Department of Homeland Security (DHS) also reported more than 1.4 million arrests since January 2025.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2027-01-01T14:47:58.288Z",
+      "pipeline": "ensure-digests"
+    }
+  },
+  {
+    "date": "2026-12-30",
+    "title": "Breaking: A man shot by an ICE agent in San Antonio suffered a stroke in hospital, his lawyer said, as reported on 30 December.",
+    "summary": "A man shot by an ICE agent in San Antonio suffered a stroke in hospital, his lawyer said, as reported on 30 December.",
+    "summaryEs": "Un hombre baleado por un agente del ICE en San Antonio sufrió un derrame cerebral mientras estaba hospitalizado, informó su abogada.",
+    "sectionsUpdated": [
+      "events",
+      "meta"
+    ],
+    "source": "breaking",
+    "eventIds": [
+      "izaguirre-stroke-after-san-antonio-ice-shooting"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-30T14:13:00.991Z",
+      "pipeline": "hourly-scan"
+    }
+  },
+  {
+    "date": "2026-12-29",
+    "title": "ICE History Update — Dec 29, 2026",
+    "summary": "Cuba suspended the return flights for its migrants on Dec 28 as it broke off relations with the US. Deaths in ICE custody reached a record 33 in 2026 through Dec 26, according to a Guardian tally. A Washington Post investigation found 22 new ICE recruits named in court cases and other public records.",
+    "sectionsUpdated": [
+      "events",
+      "kpis",
+      "casualties",
+      "meta",
+      "upcoming"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-29T14:11:49Z",
+      "pipeline": "update-data"
+    }
+  },
+  {
+    "date": "2026-12-29",
+    "title": "Breaking: Federal law enforcement is using grand jury subpoenas to demand social media account details to unmask anonymous critics of the Department of Homeland Security's immigration efforts, reported on 28 December 2026.",
+    "summary": "Federal law enforcement is using grand jury subpoenas to demand social media account details to unmask anonymous critics of the Department of Homeland Security's immigration efforts, reported on 28 December 2026.",
+    "summaryEs": "Autoridades federales usan citatorios de un gran jurado para exigir a grandes empresas de redes sociales datos de cuentas e intentar identificar a críticos anónimos en internet del Departamento de Seguridad Nacional y de sus acciones migratorias, reportó CNN el 28 de diciembre.",
+    "sectionsUpdated": [
+      "events",
+      "meta"
+    ],
+    "source": "breaking",
+    "eventIds": [
+      "grand-jury-subpoenas-unmask-anonymous-dhs-critics"
+    ],
+    "provenance": {
+      "method": "llm",
+      "model": "claude",
+      "generatedAt": "2026-12-29T10:38:19.589Z",
+      "pipeline": "hourly-scan"
+    }
+  },
+  {
+    "date": "2026-12-28",
+    "title": "ICE History Tracker Update — Mon Dec 28, 2026",
+    "summary": "Federal law enforcement is using grand jury subpoenas to identify dozens of anonymous online critics of the Department of Homeland Security (DHS) and its immigration efforts, CNN reported on Dec 28. Foreign Minister Bruno Rodríguez said on Dec 28 that Cuba is suspending the flights that return Cuban migrants under its migration agreements with the United States.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-29T14:41:16.573Z",
+      "pipeline": "ensure-digests"
+    }
+  },
+  {
+    "date": "2026-12-27",
+    "title": "ICE History Tracker Update — Sun Dec 27, 2026",
+    "summary": "A Washington Post investigation published on Dec 27 found 22 new Immigration and Customs Enforcement (ICE) recruits named in criminal and civil filings and other public records, Latin Times reported. Deaths in Immigration and Customs Enforcement (ICE) custody reached 33 in 2026 through Dec 26, according to a Guardian tally reported on Dec 27.",
+    "sectionsUpdated": [
+      "events"
+    ],
+    "source": "freshness",
+    "provenance": {
+      "method": "heuristic",
+      "generatedAt": "2026-12-29T14:41:16.573Z",
+      "pipeline": "ensure-digests"
+    }
+  },
+  {
     "date": "2026-12-25",
     "title": "ICE History Update — Dec 25, 2026",
     "summary": "A Pentagon memo dated Dec 21 allows up to 800 hours of military flights for ICE deportations through September 2027. Silvestre Leon-Mateo, a 42-year-old Guatemalan, died the same day in ICE custody in Louisiana. ICE now lists 2,883 local enforcement agreements under its 287(g) program (ICE, Dec 25).",
@@ -685,109 +804,6 @@
     "provenance": {
       "method": "heuristic",
       "generatedAt": "2026-09-23T19:42:58.025Z",
-      "pipeline": "ensure-digests"
-    }
-  },
-  {
-    "date": "2026-09-22",
-    "title": "ICE History Tracker Update — Tue Sep 22, 2026",
-    "summary": "ICE Enforcement Surge Detains Dozens Across New Bedford, Dartmouth and Fall River, Massachusetts.",
-    "sectionsUpdated": [
-      "events"
-    ],
-    "source": "freshness",
-    "provenance": {
-      "method": "heuristic",
-      "generatedAt": "2026-09-25T20:13:31.443Z",
-      "pipeline": "ensure-digests"
-    }
-  },
-  {
-    "date": "2026-09-21",
-    "title": "ICE History Tracker Update — Mon Sep 21, 2026",
-    "summary": "AP Exclusive: ICE Quietly Removes Thousands of Detainees with Final Removal Orders from Public Locator. DHS Awards Up to $7.3 Billion in Construction Contracts to Expand ICE Detention in Five States.",
-    "sectionsUpdated": [
-      "events"
-    ],
-    "source": "freshness",
-    "provenance": {
-      "method": "heuristic",
-      "generatedAt": "2026-09-23T19:42:58.025Z",
-      "pipeline": "ensure-digests"
-    }
-  },
-  {
-    "date": "2026-09-20",
-    "title": "ICE History Tracker Update — Sun Sep 20, 2026",
-    "summary": "An ICE officer shot and wounded Wilber Rafael Garces Perez, a 28-year-old Venezuelan national, in North Austin, Texas just before 1 p.m.",
-    "sectionsUpdated": [
-      "events"
-    ],
-    "source": "freshness",
-    "provenance": {
-      "method": "heuristic",
-      "generatedAt": "2026-09-21T20:32:27.309Z",
-      "pipeline": "ensure-digests"
-    }
-  },
-  {
-    "date": "2026-09-19",
-    "title": "ICE History Tracker Update — Sat Sep 19, 2026",
-    "summary": "ICE agents took two men, ages 44 and 52, into custody during a targeted operation in West Sedona, Arizona on Saturday, September 19, 2026.",
-    "sectionsUpdated": [
-      "events"
-    ],
-    "source": "freshness",
-    "provenance": {
-      "method": "heuristic",
-      "generatedAt": "2026-09-21T20:32:27.309Z",
-      "pipeline": "ensure-digests"
-    }
-  },
-  {
-    "date": "2026-09-18",
-    "title": "ICE History Tracker Update — Fri Sep 18, 2026",
-    "summary": "The White House withdrew Lance Schroyer's ICE director nomination on Sept 17 after Sen. Rand Paul withheld a confirmation hearing pending answers on civilian deaths during ICE operations. A day earlier, ICE confirmed a five-day Indianapolis-area surge, 'Operation Safe Community — Indiana,' resulted in 426 arrests, and DHS announced 16 consecutive months of zero border releases. On Sept 18, ICE officer Christian Castro pleaded not guilty to federal charges of lying to the FBI about the January Minneapolis shooting of Julio Cesar Sosa-Celis, becoming the first federal officer charged over Operation Metro Surge. The 287(g) local-police program grew to 2,510 agreements.",
-    "sectionsUpdated": [
-      "events",
-      "kpis",
-      "mapPoints",
-      "political",
-      "meta"
-    ],
-    "source": "daily",
-    "provenance": {
-      "method": "llm",
-      "model": "claude",
-      "generatedAt": "2026-09-18T21:00:00.000Z",
-      "pipeline": "update-data"
-    }
-  },
-  {
-    "date": "2026-09-17",
-    "title": "ICE History Tracker Update — Thu Sep 17, 2026",
-    "summary": "The White House withdrew Lance Schroyer's nomination to be ICE Director on September 17, 2026, without giving a public reason.",
-    "sectionsUpdated": [
-      "events"
-    ],
-    "source": "freshness",
-    "provenance": {
-      "method": "heuristic",
-      "generatedAt": "2026-09-18T19:03:56.843Z",
-      "pipeline": "ensure-digests"
-    }
-  },
-  {
-    "date": "2026-09-16",
-    "title": "ICE History Tracker Update — Wed Sep 16, 2026",
-    "summary": "ICE Confirms 'Operation Safe Community — Indiana' Netted 426 Arrests Over Five Days. DHS Announces 16 Consecutive Months of Zero Releases at the Southern Border.",
-    "sectionsUpdated": [
-      "events"
-    ],
-    "source": "freshness",
-    "provenance": {
-      "method": "heuristic",
-      "generatedAt": "2026-09-18T19:03:56.842Z",
       "pipeline": "ensure-digests"
     }
   }

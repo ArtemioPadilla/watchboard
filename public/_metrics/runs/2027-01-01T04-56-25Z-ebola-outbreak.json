@@ -1,0 +1,43 @@
+{
+  "timestamp": "2027-01-01T04:56:25Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "ebola-outbreak"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "sourceFetch": [
+    {
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPMVdRNWgtMGFxSVhSaHR3ZVlNX1JKY3JmeW05TTQ0UGw0a1hfUzZ2YUZvYVVIcXV6aGNsVjQ3bGVjR2IyQTFCMU9qa3ZWZ3BoVVc0cHNmSWJqbkJkSmFJRVM0OEdqdzVLM3J1VUVVd0pWM0tDLTAxRkR6ZmlpUzJfSGZjN2U?oc=5",
+      "kind": "aggregator",
+      "ok": false
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQR2J4TTlZOG5RVll0eC1HS3N2ZTQyTUhMMGptYVJoRmE4cGxzM1lYUTVlVjhnRkpMcldxX050RWprbENFNXNkd0tEeC16TlpVNU5YQ2J3dmlFVFZILTlUaTZ1YWRjOGZ1YU9odFlFSDFiZnI3ZVZCV05ic3M0eXFYZ3l3ZmVxMWJvZ0hfVTJZNi1NSld4SHNUVGpiN2p4dXNnVExnWk9tRk5WTDhKVVMxUUV6UFZOelVk?oc=5",
+      "kind": "aggregator",
+      "ok": false
+    },
+    {
+      "url": "https://www.garoweonline.com/en/health/infectious-diseases/dr-congo-ebola-outbreak-passes-14000-cases-and-7000-deaths",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNVUNDZmJIdDJsemVxZjBOUXE0Z0RGbU5hNHpvS3BSYVFiaUduYmViMl9aM2lXTFdvakduS3ZxWEhYbnZIYkJaRWJYb1JUSi11Ry1UZzRmV29XR3lxMlJYNEZrRmZhWnFEbXVSaTRkdjdoWF9hbWxpQThSVVVfWHliWjJabDFyOG1aREFXQktrbEtaNnc5VFJsel9sZVFqVGNTUDlwZUc0LXdac1BJSnlUUDJ3SDFnMlNFUHlMVEtYbHBnUQ?oc=5",
+      "kind": "aggregator",
+      "ok": false
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNb1RISDVaUFdKUkY3WUItc3FmaFBFUXZBcDQ1cDZ1Zk00bWVZTVN6bnhFTU1rSm83SzczVHl4QVdMWTZWcjl6WTFiMk1TaTc3dVJ5YTFVWmJ0X0h3OS1IVTJiM3liSElRa3RxSkdlVi1RdkVtNEtLVThsLVQwU0llS0pJZWgtQTE2TFZGcFhDSVZVcDdrY3M3SElUVDVtaDJmT2RJNnBUUTZodUlGeFpta1V1MA?oc=5",
+      "kind": "aggregator",
+      "ok": false
+    }
+  ]
+}

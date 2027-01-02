@@ -19,7 +19,7 @@ import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { eventPermalink } from './event-slug';
 import { recordedTranslationHash, servedLocaleData } from './locale-data';
-import { getEntityPages } from './ontology/entity-pages-node';
+import { builtEntityPages } from './ontology/entity-pages-node';
 import { namedThreads } from './ontology/threads-node';
 import {
   latestDay,
@@ -158,7 +158,7 @@ export function buildSeoIndex(rootDir: string, now: Date): SeoIndex {
   // /entity/ routes generate their pages from, so the sitemap lists exactly
   // the pages that were built.
   const entityPages = new Map<string, EntitySeoEntry>();
-  for (const page of getEntityPages(rootDir, now).values()) entityPages.set(page.id, { lastmod: page.lastmod });
+  for (const page of builtEntityPages(rootDir, now)) entityPages.set(page.id, { lastmod: page.lastmod });
   const editions = path.join(rootDir, 'public/_edition');
   const latestEdition = fs.existsSync(editions)
     ? fs.readdirSync(editions).filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort().at(-1)?.slice(0, 10)

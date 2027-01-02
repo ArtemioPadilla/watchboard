@@ -35,6 +35,12 @@ concurrency:
   group: sections-refresh
   cancel-in-progress: false
 
+# The sessions here get everything they need in their prompt. CLAUDE.md is for
+# whoever edits the code: it was 90,000 tokens in each one, read again at every
+# turn (tests/ci/claude-md-off.test.ts).
+env:
+  CLAUDE_CODE_DISABLE_CLAUDE_MDS: '1'
+
 jobs:
   resolve:
     runs-on: ubuntu-latest
@@ -154,7 +160,7 @@ jobs:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           show_full_output: false
           claude_args: >-
-            --allowedTools "Read,Edit(/.sections/heroes.json)"
+            --allowedTools "Read,Edit(/.sections/heroes.json)" --disallowedTools "Read(//proc/**)"
             --max-turns 16 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-6' }}
           prompt: |
             Write the opening texts of some Watchboard topics. Work alone: no sub-agents or background tasks, and read no file other than the context file named below.
@@ -244,7 +250,7 @@ jobs:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           show_full_output: false
           claude_args: >-
-            --allowedTools "Read,Edit(/.sections/sources.json),WebSearch,WebFetch"
+            --allowedTools "Read,Edit(/.sections/sources.json),WebSearch,WebFetch" --disallowedTools "Read(//proc/**)"
             --max-turns 70 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-6' }}
           prompt: |
             Find the page behind some rows of the Watchboard topic ${{ matrix.slug }}. Work alone: no sub-agents or background tasks.
@@ -338,7 +344,7 @@ jobs:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           show_full_output: false
           claude_args: >-
-            --allowedTools "Read,Edit(/.sections/history.json),WebSearch,WebFetch"
+            --allowedTools "Read,Edit(/.sections/history.json),WebSearch,WebFetch" --disallowedTools "Read(//proc/**)"
             --max-turns 70 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-6' }}
           prompt: |
             Find the page that tells some facts of the timelines of Watchboard. Work alone: no sub-agents or background tasks.
@@ -403,11 +409,11 @@ jobs:
           path: ${{ runner.temp }}/sections
 
       - name: Download proposals
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         continue-on-error: true
-        with:
-          pattern: sections-*
-          path: ${{ runner.temp }}/results
+        # Not download-artifact: with one match it makes no folder (scripts/ci/download-artifacts.sh).
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/ci/download-artifacts.sh 'sections-*' "$RUNNER_TEMP/results"
 
       - name: Judge and apply
         id: apply
@@ -437,7 +443,7 @@ jobs:
           done < "$RUNNER_TEMP/files.txt"
           if git diff --cached --quiet; then echo "Nothing to commit"; exit 0; fi
           git commit -m "chore(sections): ${TEXTS:-0} opening text(s), ${SOURCED:-0} sourced row(s), ${LINKED:-0} fact(s) linked $(date -u +%Y-%m-%d)"
-          bash scripts/ci/push-state.sh sections-refresh 5
+          bash scripts/ci/push-state.sh sections-refresh 5 --resolve none
           if [ "$DATA" = "true" ]; then echo "data=true" >> "$GITHUB_OUTPUT"; fi
 
       # The Spanish of the new texts is in the translation memory: the daily

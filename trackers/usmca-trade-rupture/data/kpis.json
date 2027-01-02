@@ -9,7 +9,7 @@
     "delta": "in effect since 12:01am ET Aug 22, 2026",
     "deltaNote": "Talks collapsed late Aug 21; tariffs now cover ~$20B (C$28B) of Canadian goods — electronics, plastics, wood, paper, dairy, alcohol, cement, clothing, hockey equipment — about 5% of Canada's US-bound exports. Energy, potash, fish and critical minerals remain exempt.",
     "trend": "up",
-    "lastUpdated": "2026-12-22",
+    "lastUpdated": "2026-12-28",
     "sourceUrl": "https://www.thomsonreuters.com/en-us/help/onesource-global-trade/imcr/section-338-additional-duties-certain-goods-can"
   },
   {
@@ -22,7 +22,7 @@
     "delta": "took effect as scheduled, 12:01am ET Sept 8, 2026",
     "deltaNote": "Tariffs of 15, 25 and 50% on ~893 tariff lines of US goods. Hours later the US answered with import bans on Canadian dairy, alcohol and motor vehicle products.",
     "trend": "up",
-    "lastUpdated": "2026-09-11T17:30:00Z",
+    "lastUpdated": "2026-12-28",
     "sourceUrl": "https://www.bnnbloomberg.ca/tariffs/2026/08/29/albertas-current-former-premiers-offer-contradicting-views-on-us-counter-tariffs/"
   },
   {
@@ -30,13 +30,13 @@
     "label": "Canada Worker & Business Support Package",
     "value": "C$7.5B",
     "color": "blue",
-    "source": "BNN Bloomberg",
+    "source": "Department of Finance Canada (Aug 25, 2026)",
     "contested": false,
     "delta": "announced Aug 25, 2026",
     "deltaNote": "EI eligibility changes (C$3.5B, waived 1-week wait + 20 extra weeks for long-tenured workers), Regional Tariff Response Initiative (C$1.5B), BDC liquidity (C$500M), Canada Strong Diversification Fund (C$2B).",
     "trend": "up",
-    "lastUpdated": "2026-08-25T15:19:56Z",
-    "sourceUrl": "https://www.bnnbloomberg.ca/tariffs/2026/08/25/ottawa-to-announce-details-of-retaliatory-tariffs-on-us-today/"
+    "lastUpdated": "2026-12-31",
+    "sourceUrl": "https://www.canada.ca/en/department-finance/news/2026/08/canada-announces-targeted-countermeasures-and-substantive-support-for-workers-and-businesses-in-response-to-us-tariffs.html"
   },
   {
     "id": "steel-aluminum-tariff-rate",
@@ -46,7 +46,7 @@
     "source": "Section 232 proclamation, Feb 2026",
     "contested": false,
     "trend": "stable",
-    "lastUpdated": "2026-12-20",
+    "lastUpdated": "2026-12-28",
     "sourceUrl": "https://www.everycrsreport.com/files/2026-09-17_IN12519_8d8b2b79a208aac182ae6214a1cc7846896bee4e.html"
   },
   {
@@ -54,11 +54,11 @@
     "label": "Mexico Non-USMCA Baseline Tariff",
     "value": "10%",
     "color": "amber",
-    "source": "USTR / Mexico Solidarity Media",
+    "source": "Mexican government, via KJZZ, Jul 24, 2026",
     "contested": true,
     "contestNote": "Sheinbaum says tariffs on Mexico 'did not change' from the pre-existing 10% non-USMCA rate; USTR gave the floated additional 10% concrete effect via a Section 301 forced-labor tariff implemented Jul 24, 2026 (USMCA-compliant goods remain exempt).",
     "trend": "stable",
-    "lastUpdated": "2026-12-20",
+    "lastUpdated": "2026-12-28",
     "sourceUrl": "https://www.kjzz.org/fronteras-desk/2026-07-24/u-s-mexico-wrap-up-third-round-of-usmca-talks-as-trumps-new-tariffs-take-effect"
   },
   {
@@ -78,7 +78,7 @@
     "label": "US Net Tariff Revenue (Oct 2025–Sep 2026)",
     "value": "$173.2B",
     "color": "blue",
-    "source": "PIIE tariff revenue tracker (FY2026)",
+    "source": "PIIE tariff revenue tracker, to Sep 30, 2026",
     "contested": false,
     "delta": "$317.8B gross, $144.6B refunded",
     "deltaNote": "Net of refunds tied to the IEEPA ruling",
@@ -105,31 +105,35 @@
     "source": "Statistics Canada via BNN Bloomberg (Nov 30, 2026)",
     "contested": false,
     "trend": "up",
-    "lastUpdated": "2026-12-22",
+    "lastUpdated": "2026-12-28",
     "sourceUrl": "https://bnnbloomberg.ca/business/economics/2026/11/30/economy-grew-22-annualized-in-q3-despite-september-decline-statcan/"
   },
   {
     "id": "us-household-tariff-cost",
     "label": "US Household Tariff Cost, 2026",
-    "value": "$900–$2,500/yr",
+    "value": "$820–$2,500/yr",
     "color": "amber",
-    "source": "Reason/JEC estimates",
+    "source": "Tax Foundation (Nov 23, 2026); JEC Democrats (Mar 13, 2026)",
     "contested": true,
-    "contestNote": "Estimates range from $600-$900 (industry-aligned analyses) to $2,500 (Senate Joint Economic Committee Democrats); methodology and which tariffs are counted vary widely.",
-    "trend": "up",
-    "lastUpdated": "2026-08-20T00:00:00Z"
+    "contestNote": "Low end is the Tax Foundation's average 2026 tax increase per household. High end is a March 2026 projection by Joint Economic Committee Democrats assuming tariff revenue held at January levels. Other groups estimate less, such as the Tax Policy Center's $920 per tax unit.",
+    "trend": "down",
+    "lastUpdated": "2026-12-31",
+    "sourceUrl": "https://taxfoundation.org/research/federal-tax/trump-tariffs-trade-war/",
+    "static": true
   },
   {
     "id": "canada-trade-war-job-losses",
     "label": "Canada Trade War Job-Loss Estimate",
-    "value": "up to 100,000",
+    "value": "up to 185,000",
     "color": "red",
-    "source": "Peacock Tariff Consulting / Oxford Economics via Al Jazeera",
+    "source": "Parliamentary Budget Officer (Oct 20, 2026)",
     "contested": true,
-    "contestNote": "Trade consultant Ashley Kalyn's 100,000-job estimate has not been independently modeled by Statistics Canada; Oxford Economics' Tony Stillo separately estimates the tariff war shaves roughly 0.3 percentage points off Canadian GDP growth versus the pre-tariff path.",
-    "delta": "cited Aug 28, 2026",
+    "contestNote": "PBO's modelled figure assumes current trade measures stay permanent, peaking six quarters after the shock; it is not a count of layoffs. Economist Trevor Tombe put jobs at risk near 87,200 in August, and consultant Ashley Kalyn said upwards of 100,000.",
+    "delta": "+85,000 vs. the Aug 28, 2026 estimate",
+    "deltaDetail": { "value": 85000, "direction": "up", "period": "since Aug 28, 2026" },
     "trend": "up",
-    "lastUpdated": "2026-09-02T19:18:33Z"
+    "lastUpdated": "2026-12-31",
+    "sourceUrl": "https://www.pbo-dpb.ca/en/publications/NT-2627-014-S--economic-fiscal-outlook-assessment-note-economic-impact-recent-canada-us-trade-measures--note-evaluation-perspectives-economiques-financieres-incidence-economique-recentes-mesures-commercia"
   },
   {
     "id": "us-section338-canada-import-bans",
@@ -141,6 +145,6 @@
     "delta": "effective Sept 29, 2026",
     "deltaNote": "Five proclamations signed Sept 8 in response to Canada's retaliation. They cover most alcoholic beverages, whey and molasses, and motor vehicles, motorcycles included.",
     "trend": "up",
-    "lastUpdated": "2026-09-23T16:00:00Z"
+    "lastUpdated": "2026-12-28"
   }
 ]

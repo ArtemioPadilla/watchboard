@@ -1,5 +1,5 @@
 ---
-/** "Follow" a topic, the same button on its page, its events and the edition (plan 4.1; follow-client.ts). */
+/** "Follow" a topic or a name, the same button on its page, its events and the edition (plan 4.1; follow-client.ts). */
 import type { Locale } from '../../i18n/translations';
 import { FOLLOW_TEXT } from '../../lib/follow-text';
 
@@ -9,7 +9,7 @@ interface Props {
   name: string;
   nameLang?: string;
   locale: Locale;
-  from: 'topic' | 'event' | 'edition';
+  from: 'topic' | 'event' | 'edition' | 'name' | 'list';
   /** Say, once pressed, what following does and offer alerts. */
   hint?: boolean;
 }
@@ -20,7 +20,7 @@ const w = FOLLOW_TEXT[locale];
 <span class="follow">
   <button type="button" class="follow-btn" data-follow-topic={slug} data-from={from} data-off={w.follow} data-on={w.following} data-stop={w.stop}><span data-follow-label>{w.follow}</span><span class="sr-only" lang={nameLang}> {name}</span></button>
   {hint && (
-    <span class="follow-hint" role="status"><span data-follow-hint hidden>{w.hint} <button type="button" class="follow-alerts" data-follow-alerts hidden>{w.alerts}</button></span></span>
+    <span class="follow-hint" role="status"><span data-follow-hint hidden>{from === 'name' ? w.hintName : w.hint} <button type="button" class="follow-alerts" data-follow-alerts hidden>{w.alerts}</button></span></span>
   )}
 </span>
 
@@ -34,7 +34,7 @@ const w = FOLLOW_TEXT[locale];
   .follow-btn {
     min-height: 32px;
     padding: 0.25rem 0.9rem;
-    border: 1px solid var(--border-light);
+    border: 1px solid var(--pill-border);
     border-radius: 999px;
     background: transparent;
     color: var(--text-primary);

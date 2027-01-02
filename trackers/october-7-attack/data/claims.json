@@ -2,16 +2,11 @@
   {
     "id": "total-killed-count",
     "question": "How many people were killed on October 7, 2023?",
-    "sideA": {
-      "label": "Israeli Government",
-      "text": "1,195 Israelis killed (revised from initial ~1,400). Includes ~859 civilians and ~336 military/security personnel. This is the most comprehensive verified count, cross-referenced by Israel Police, IDF, and forensic teams."
-    },
-    "sideB": {
-      "label": "Hamas / Al Jazeera",
-      "text": "Hamas does not dispute the scale of Israeli deaths but asserts the attack was a legitimate resistance operation against an occupying power. Some analysts note the initial Israeli figure of ~1,400 was inflated by counting foreign nationals who died and were later reclassified."
-    },
-    "resolution": "The revised Israeli figure of ~1,195 is accepted by major international bodies including the UN. The initial 1,400 figure has been revised down; 1,195 is now the official and most-cited count.",
-    "lastUpdated": "2026-03-20"
+    "sideA": {"label": "Israeli government", "text": "Israel first said about 1,400 people had been killed and lowered it to around 1,200 on November 10, 2023. Its social security data of December 2023 gave 1,139: 695 Israeli civilians, 373 members of the security forces and 71 foreigners."},
+    "sideB": {"label": "Hamas", "text": "In a report of January 2024, Hamas called the attack a “necessary step” against the occupation and said many Israelis were killed by their own army and police “due to their confusion”."},
+    "resolution": "The figure in use is about 1,200, foreigners included. Israel lowered its first count of 1,400 in November 2023.",
+    "lastUpdated": "2026-12-31",
+    "sources": [{"name": "AFP via Al-Monitor", "url": "https://al-monitor.com/originals/2023/12/israel-social-security-data-reveals-true-picture-oct-7-deaths", "tier": 2}, {"name": "Al Jazeera", "url": "https://www.aljazeera.com/news/2023/11/10/israel-revises-death-toll-from-october-7-hamas-attack-to-1200-people", "tier": 2}, {"name": "The New Arab", "url": "https://www.newarab.com/news/hamas-releases-report-7-october-admits-faults", "tier": 3}]
   },
   {
     "id": "sexual-violence-claims",

@@ -1,0 +1,22 @@
+{
+  "timestamp": "2026-12-30T17:27:32Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "crispr-gene-therapy"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "sourceFetch": [
+    {
+      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBRS1BORUp4VVBqWUYxQ0J5UTZqdW0xWWlld3h2Z2k3dmlLUnB2bDdpWjlic190V0FnRDc2RjZzajloY3BYb2E5bjU2a196bVkwSzEyZXVSTWl2VVhScENUR1o5a3pDd2tlTWJKQXloN0hDVUxCeGc?oc=5",
+      "kind": "aggregator",
+      "ok": true
+    }
+  ]
+}

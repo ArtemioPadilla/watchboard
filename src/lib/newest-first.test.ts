@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { claimsNewestFirst, latestYear, peopleNewestFirst, tollNewestFirst } from './newest-first';
+import { claimsNewestFirst, latestYear, peopleNewestFirst, rulersFirst, tollNewestFirst } from './newest-first';
 
 const egypt = (file: string) => JSON.parse(readFileSync(`trackers/egypt/data/${file}.json`, 'utf8'));
 
@@ -22,4 +22,11 @@ describe('a country that is still followed starts with today', () => {
     const questions = claimsNewestFirst<{ question: string; sideA: { text: string }; sideB: { text: string }; resolution: string }>(egypt('claims')).map((c) => c.question);
     expect(questions.slice(0, 5).join()).not.toMatch(/Pyramids|Cleopatra|Akhenaten|Exodus/);
   });
+});
+
+it('who governs the country goes first, and nobody who did or governs another', () => {
+  const rows = ['Pope (since May 2025)', 'Former President of Nicaragua', 'President of Costa Rica', "President of Nicaragua's National Assembly", 'President of Nicaragua (1990–1997)', 'Co-President of Nicaragua'].map((role) => ({ role }));
+  expect(rulersFirst(rows, 'Nicaragua').map((r) => r.role)[0]).toBe('Co-President of Nicaragua');
+  expect(rulersFirst(rows, 'Nicaragua').slice(1)).toEqual(rows.slice(0, 5));
+  expect(rulersFirst(rows, undefined)).toEqual(rows);
 });

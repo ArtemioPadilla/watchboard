@@ -16,8 +16,11 @@ import type { MapCategory } from '../../lib/map-utils';
 import type { MapProfile } from '../../lib/map-profile';
 import { useTrackerData } from './shared/useTrackerData';
 import { AlsoInContext } from './shared/AlsoInContext';
+import CategoryMark from './shared/CategoryMark';
+import { buildCategoryIndex, filterCategories, OTHER_CATEGORY_ID } from '../../lib/map-style';
 import { t, type Locale } from '../../i18n/translations';
 import { withEventPlaces } from '../../lib/event-places-view';
+import { mapInLocale } from '../../lib/map-english';
 import { inertAround } from '../../lib/dialog-a11y';
 import { isMapAddress } from '../../lib/home-client';
 
@@ -43,7 +46,7 @@ interface Props {
 }
 
 /** Something open over the map that takes Esc before full screen does. */
-const TAKES_ESC = '.sel-card, .map-dossier, .map-radio-card, .replay-bar, [data-testid="events-panel"]';
+const TAKES_ESC = '.map-sheet-head, .sel-card, .map-dossier, .map-radio-card, .replay-bar, [data-testid="events-panel"]';
 
 /** Data saver on, or a connection that takes many seconds for a map (Chromium says; others get the map). */
 export function savesData(nav: { connection?: { saveData?: boolean; effectiveType?: string } } = navigator as never): boolean {
@@ -68,7 +71,8 @@ export default function TopicMap(props: Props) {
 }
 
 function LoadedMap({ trackerSlug, dataUrl, locale = 'en', categories, ...map }: Props) {
-  const { data, error } = useTrackerData(dataUrl ?? `/api/data/${trackerSlug}.json`);
+  const { data: served, error } = useTrackerData(dataUrl ?? `/api/data/${trackerSlug}.json`);
+  const data = useMemo(() => served && { ...served, ...mapInLocale(served, locale) }, [served, locale]);
   const root = useRef<HTMLDivElement>(null);
   const [full, setFull] = useState(false);
   const [layers, setLayers] = useState(false);
@@ -98,8 +102,36 @@ function LoadedMap({ trackerSlug, dataUrl, locale = 'en', categories, ...map }: 
     };
   }, [full]);
 
+  // The sheet of layers covers the map and its buttons: the focus goes in with
+  // it and comes back, and Esc closes it before anything under it.
+  useEffect(() => {
+    const el = root.current;
+    if (!layers || !el) return;
+    el.querySelector<HTMLElement>('.map-sheet-head button')?.focus({ preventScroll: true });
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      e.stopImmediatePropagation();
+      setLayers(false);
+    };
+    window.addEventListener('keydown', onKey, true);
+    return () => {
+      window.removeEventListener('keydown', onKey, true);
+      setTimeout(() => el.querySelector<HTMLElement>('.topic-map-narrow')?.focus({ preventScroll: true }), 0);
+    };
+  }, [layers]);
+
+  const key = useMemo(() => {
+    if (!merged || !data) return [];
+    const index = buildCategoryIndex(merged.categories);
+    const used = [...new Set([...merged.points, ...data.mapLines].map((x) => x.cat))];
+    const has = new Set(used.map((c) => index.resolve(c).filterId));
+    return filterCategories(merged.categories, used, t('map.otherCategory', locale)).filter((c) => has.has(c.id))
+      .map((c) => ({ ...c, family: c.id === OTHER_CATEGORY_ID ? 'place' as const : index.resolve(c.id).family }));
+  }, [merged, data, locale]);
+
   const cls = ['topic-map', full && 'is-full', layers && 'show-layers', more && 'show-more'].filter(Boolean).join(' ');
   return (
+    <>
     <div ref={root} className={cls} data-testid="topic-map" {...(full ? { role: 'dialog', 'aria-modal': true, 'aria-label': t('map.sectionTitle', locale) } : {})}>
       {data && merged ? (
         <>
@@ -127,5 +159,11 @@ function LoadedMap({ trackerSlug, dataUrl, locale = 'en', categories, ...map }: 
         <p className="topic-map-note" role={error ? 'alert' : undefined}>{t(error ? 'trackerData.loadError' : 'map.loading', locale)}</p>
       )}
     </div>
+    {key.length > 0 && (
+      <ul className="topic-map-key" aria-label={t('map.key', locale)}>
+        {key.map((c) => <li key={c.id}><CategoryMark family={c.family} color={c.color} />{c.label}</li>)}
+      </ul>
+    )}
+    </>
   );
 }

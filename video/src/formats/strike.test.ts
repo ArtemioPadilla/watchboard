@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { FeatureCollection } from 'geojson';
 import { describe, expect, it } from 'vitest';
-import { contextBottom, headlineBottom, pinFade } from './beats';
+import { contextBottom, headlineBottom, headlineLines, pinFade } from './beats';
 import type { StoryContext } from './context';
 import { briefStory } from './judge';
 import { namesAttacker, strikeStated } from './strike';
@@ -57,6 +57,16 @@ describe("the brief's arrow", () => {
     expect(briefStory(s, entry('strike'), world).arcs).toEqual([]);
     expect(briefStory(s, entry('link'), world).arcs).toHaveLength(1);
   });
+});
+
+// The lines Chromium breaks each headline into, at its size and width.
+describe('the lines of a headline', () => {
+  it.each([
+    // 73 characters: by their count, three lines; its long words take four, and the context line was drawn over the last one.
+    ['SpaceX coloca en la plataforma su primer propulsor Super Heavy en Florida', 4],
+    ['SpaceX puts its first Florida Super Heavy booster on the pad', 3],
+    ['NASA begins rolling the Artemis III moon rocket to the launch pad', 3],
+  ])('%s', (headline, lines) => expect(headlineLines(headline)).toBe(lines));
 });
 
 describe('pins and the text around them', () => {

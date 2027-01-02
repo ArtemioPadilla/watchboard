@@ -67,9 +67,9 @@
   {
     "id": "brent-crude-oil-price",
     "label": "Brent Crude",
-    "value": "$93.05",
-    "change": "+1.1% since Dec 21, +0.3% in 30 days, -19.8% in 90 days",
-    "direction": "up",
+    "value": "$88.09",
+    "change": "-2.2% since Dec 24, -11.8% in 30 days, -23.3% in 90 days",
+    "direction": "down",
     "sparkData": [
       78,
       82,
@@ -83,9 +83,8 @@
       87
     ],
     "color": "#e67e22",
-    "source": "US EIA, Europe Brent spot price (FRED), Dec 22, 2026",
-    "lastUpdated": "2026-12-24",
-    "sourceUrl": "https://fred.stlouisfed.org/series/DCOILBRENTEU"
+    "source": "U.S. Energy Information Administration, 2026-12-29",
+    "lastUpdated": "2026-12-30"
   },
   {
     "id": "consumer-price-index-cpi",
@@ -239,8 +238,8 @@
   {
     "id": "10yr-treasury-yield",
     "label": "US 10-Year Treasury Yield",
-    "value": "5.04%",
-    "change": "+0.01 pp since Dec 23, +0.13 pp in 30 days, -0.13 pp in 90 days",
+    "value": "5.2%",
+    "change": "+0.14 pp on Dec 31",
     "direction": "up",
     "sparkData": [
       2.4,
@@ -255,8 +254,8 @@
       5.0
     ],
     "color": "#c0392b",
-    "source": "U.S. Department of the Treasury, 2026-12-24",
-    "lastUpdated": "2026-12-24",
-    "sourceUrl": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value_month=202612"
+    "source": "NBC News, Dec 31, 2026 (year-end level)",
+    "lastUpdated": "2027-01-01",
+    "sourceUrl": "https://www.nbcnews.com/business/markets/trump-copper-tariffs-oil-iran-markets-rcna617217"
   }
 ]

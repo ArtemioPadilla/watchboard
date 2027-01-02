@@ -35,6 +35,12 @@ describe('pageWords', () => {
     });
   });
 
+  it('the line that says where a figure comes from, when it is more than a name', () => {
+    put('zzyzx/data/kpis.json', [{ value: '1', source: 'INEGI' }, { value: '2', source: 'Calculated from the statement of Feb 1, 2021' }]);
+    expect(texts('zzyzx', 'es')[FIGURES_FILE]).toContain('Calculated from the statement of Feb 1, 2021');
+    expect(texts('zzyzx', 'es')[FIGURES_FILE]).not.toContain('INEGI');
+  });
+
   it('in Spanish, not what the table of names or the rules of the figures already say', () => {
     expect(texts('zzyzx', 'es')[FIGURES_FILE]).not.toContain('13 killed');
     put('yemen-conflict/tracker.json', { slug: 'yemen-conflict', shortName: 'Yemen Conflict' });

@@ -68,11 +68,13 @@ describe('priorityOf', () => {
     expect(second.map((x) => x.tier)).toEqual([TIERS.recentEvents, TIERS.recentEvents, TIERS.recentEvents]);
     expect(second.map((x) => x.group)).toEqual([...second.map((x) => x.group)].sort((a, b) => a - b));
     expect(p('events/2026-12-01.json')).toMatchObject({ tier: TIERS.backlog, group: 0 });
-    expect(p('timeline.json')).toMatchObject({ tier: TIERS.backlog, group: 1 });
-    expect(p('events/2025-01-01.json')).toMatchObject({ tier: TIERS.backlog, group: 4 });
+    // A topic's page whole, disputes before history, then the next topic (rank comes between group and sub).
+    expect(p('claims.json')).toMatchObject({ tier: TIERS.backlog, group: 1, sub: 0 });
+    expect(p('timeline.json')).toMatchObject({ tier: TIERS.backlog, group: 1, sub: 2 });
+    expect(p('events/2025-01-01.json')).toMatchObject({ tier: TIERS.backlog, group: 3 });
     const digests = [{ date: '2026-12-18' }, { date: '2026-11-01' }];
     expect(p('digests.json', { data: digests, root: 0 }).tier).toBe(TIERS.recentDigests);
-    expect(p('digests.json', { data: digests, root: 1 })).toMatchObject({ tier: TIERS.backlog, group: 5 });
+    expect(p('digests.json', { data: digests, root: 1 })).toMatchObject({ tier: TIERS.backlog, group: 4 });
   });
 });
 

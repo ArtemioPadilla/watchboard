@@ -2,6 +2,7 @@
   "slug": "russia",
   "name": "Russia: History & Power",
   "shortName": "Russia",
+  "subject": "Q159",
   "description": "Intelligence dashboard tracing Russian history from Kievan Rus (862 AD) through the Soviet era to Putin's Russia — empire, revolution, Cold War, and the ongoing Ukraine conflict.",
   "icon": "🐻",
   "color": "#cc0000",
@@ -26,6 +27,10 @@
     "cold-war"
   ],
   "related": [
+    {
+      "slug": "peace-processes",
+      "relation": "context"
+    },
     {
       "slug": "ukraine",
       "relation": "context"

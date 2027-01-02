@@ -7556,5 +7556,221 @@
       "es": "Se corrigió con su fuente."
     },
     "reference": "https://github.com/ArtemioPadilla/watchboard/pull/831"
+  },
+  {
+    "id": "2026-12-29-video-maps",
+    "date": "2026-12-29",
+    "trackers": [
+      "pakistan",
+      "nato-airspace-incursions"
+    ],
+    "sections": [
+      "other"
+    ],
+    "wrong": {
+      "en": "Two of our daily videos showed a story on the wrong country's map. The one of 25 December, in English and Spanish, placed the funeral bombing in northwest Pakistan in Sudan. The one of 26 December, in English, placed Finland's summoning of the Russian ambassador in Poland. The text of both stories was right.",
+      "es": "Dos de nuestros videos diarios mostraron una noticia en el mapa de otro país. El del 25 de diciembre, en inglés y en español, puso en Sudán el atentado contra un funeral en el noroeste de Pakistán. El del 26 de diciembre, en inglés, puso en Polonia la noticia de que Finlandia convocó al embajador ruso. El texto de las dos noticias era correcto."
+    },
+    "fixed": {
+      "en": "We withdrew both videos from the site and from Bluesky, and changed how the place of each story is chosen.",
+      "es": "Retiramos los dos videos del sitio y de Bluesky, y cambiamos la forma de elegir el lugar de cada noticia."
+    },
+    "reference": "https://github.com/ArtemioPadilla/watchboard/pull/860"
+  },
+  {
+    "id": "2026-12-30-twin-counts",
+    "date": "2026-12-30",
+    "trackers": ["israel-palestine", "lebanon", "ukraine", "gaza-war", "october-7-attack"],
+    "sections": ["timeline"],
+    "wrong": {
+      "en": "Two topics gave a different number of victims for one incident, because only one of them was updated when the count changed. The clashes after the Tel Aviv rally of 26 December had 13 injured officers on one page and 31 on another. The same happened with the gunfire in Beirut on 20 December, the strikes on Pavlohrad and Oleksandrivka, a strike near a school in Gaza City and a building collapse there, and with the Nova festival and Kibbutz Be'eri on 7 October 2023.",
+      "es": "Dos temas daban un número distinto de víctimas para el mismo hecho, porque solo uno se actualizó cuando cambió la cuenta. Los choques tras el mitin de Tel Aviv del 26 de diciembre tenían 13 policías heridos en una página y 31 en otra. Pasaba lo mismo con el tiroteo de Beirut del 20 de diciembre, los ataques contra Pavlohrad y Oleksandrivka, un ataque cerca de una escuela y el derrumbe de un edificio en la ciudad de Gaza, y con el festival Nova y el kibutz Beeri el 7 de octubre de 2023."
+    },
+    "fixed": {
+      "en": "Both pages now carry the latest confirmed count, with its source: 31 officers in Tel Aviv, one killed in Beirut, five in Pavlohrad and five in Oleksandrivka, two near the school, at least 21 in the building, 378 at Nova and 101 civilians in Be'eri. We also corrected what we said about the tank fire in Be'eri. Each topic is now told when another counts the same victims differently.",
+      "es": "Las dos páginas llevan ahora la última cuenta confirmada, con su fuente: 31 policías en Tel Aviv, un muerto en Beirut, cinco en Pavlohrad y cinco en Oleksandrivka, dos cerca de la escuela, al menos 21 en el edificio, 378 en Nova y 101 civiles en Beeri. También corregimos lo que decíamos sobre los disparos de tanque en Beeri. Cada tema recibe ahora un aviso cuando otro cuenta distinto a las mismas víctimas."
+    },
+    "reference": "https://github.com/ArtemioPadilla/watchboard/pull/870"
+  },
+  {
+    "id": "2026-12-30-sample-of-70",
+    "date": "2026-12-30",
+    "trackers": ["peace-processes", "somalia-conflict", "taiwan-conflict", "philippines-disasters-2026", "lebanon", "iran-conflict", "spacex-history", "trump-presidencies", "bad-bunny", "global-recession-risk", "super-el-nino-2026", "european-conquest-americas", "france", "yemen-conflict"],
+    "sections": ["timeline", "kpis", "casualties"],
+    "wrong": {
+      "en": "We read 70 published items against their sources, picked at random. Fourteen were wrong and two were out of date. Among them: we said Israeli strikes killed 13 people in southern Lebanon on 8 May 2026, and the source says at least 20; that food aid reached 6.5 million Somalis, when that is the number who faced crisis-level hunger; a wrong day for a Chinese helicopter crossing the Taiwan Strait median line and for tropical depression Luis; a count of days shown as a count of crossings; and numbers of wounded that no source gave for the Lebanese civil war and for Iran.",
+      "es": "Comprobamos contra su fuente 70 datos publicados, elegidos al azar. Catorce estaban mal y dos, atrasados. Entre ellos: dijimos que ataques israelíes mataron a 13 personas en el sur de Líbano el 8 de mayo de 2026, y la fuente dice que al menos a 20; que la ayuda alimentaria llegaba a 6.5 millones de somalíes, cuando ese es el número de quienes enfrentaban hambre de nivel de crisis; un día equivocado para un helicóptero chino que cruzó la línea media del estrecho de Taiwán y para la depresión tropical Luis; una cuenta de días mostrada como cuenta de cruces; y números de heridos que ninguna fuente daba para la guerra civil libanesa y para Irán."
+    },
+    "fixed": {
+      "en": "All of them, and fourteen more with a detail their source did not carry, now say what the source says. Nearly all the wrong news items were written before the checks we added on 20 December. Every day we now read some 800 of those older texts against the pages they cite and take out the sentences with figures, records or quotations that are not there.",
+      "es": "Todos, y otros catorce con algún detalle que su fuente no traía, dicen ahora lo que dice la fuente. Casi todas las noticias equivocadas se escribieron antes de los controles que añadimos el 20 de diciembre. Cada día comparamos unos 800 de esos textos viejos con las páginas que citan, y quitamos las frases con cifras, récords o citas que no están ahí."
+    },
+    "reference": "https://github.com/ArtemioPadilla/watchboard/pull/877"
+  },
+  {
+    "id": "2026-12-31-chile-1973",
+    "date": "2026-12-31",
+    "trackers": ["chile-allende-pinochet"],
+    "sections": ["casualties", "claims", "political", "map", "timeline"],
+    "wrong": {
+      "en": "We got the breakdown of the Rettig report wrong: we called the 957 disappeared “executions”, and our parts did not add up to its 2,279 victims. We also gave Eduardo Paredes, a former police director, as Allende’s doctor and a witness of his death; described Paul Schäfer as a Nazi fugitive; wrote of a coup in October 1972, when there was a strike; said the Valech Commission documented more than 40,000 torture survivors; and gave a breakdown by city of the Caravan of Death that our source did not carry.",
+      "es": "Dimos mal el desglose del Informe Rettig: llamamos “ejecuciones” a los 957 desaparecidos y nuestras partes no sumaban sus 2,279 víctimas. También presentamos a Eduardo Paredes, exdirector de la policía, como médico de Allende y testigo de su muerte; a Paul Schäfer, como prófugo nazi; hablamos de un golpe en octubre de 1972, cuando hubo un paro; dijimos que la Comisión Valech documentó a más de 40,000 sobrevivientes de tortura, y dimos un reparto por ciudad de la Caravana de la Muerte que nuestra fuente no traía."
+    },
+    "fixed": {
+      "en": "The breakdown is now 1,068 killed, 957 disappeared, 90 killed by private citizens for political reasons and 164 victims of political violence. The witness is Dr. Patricio Guijón, Schäfer is a preacher who fled child abuse charges in Germany, October 1972 is a strike, the survivors are 38,254 and the breakdown by city is gone.",
+      "es": "El desglose es ahora de 1,068 muertos, 957 desaparecidos, 90 víctimas de particulares por motivos políticos y 164 de violencia política. El testigo es el doctor Patricio Guijón, Schäfer es un predicador que huyó de acusaciones de abuso infantil en Alemania, octubre de 1972 es un paro, los sobrevivientes son 38,254 y el reparto por ciudad ya no está."
+    },
+    "reference": "https://github.com/ArtemioPadilla/watchboard/pull/878"
+  },
+  {
+    "id": "2026-12-31-soviet-prisoners",
+    "date": "2026-12-31",
+    "trackers": ["world-war-2"],
+    "sections": ["casualties"],
+    "wrong": {
+      "en": "We said more than 5 million Soviet prisoners of war died in German captivity. That is close to the number captured.",
+      "es": "Dijimos que más de 5 millones de prisioneros de guerra soviéticos murieron en cautiverio alemán. Ese es, más o menos, el número de capturados."
+    },
+    "fixed": {
+      "en": "It now says about 3.3 million of some 5.7 million, the figures of the US Holocaust Memorial Museum.",
+      "es": "Ahora dice cerca de 3.3 millones de unos 5.7 millones, las cifras del Museo Conmemorativo del Holocausto de EE. UU."
+    },
+    "reference": "https://github.com/ArtemioPadilla/watchboard/pull/878"
+  },
+  {
+    "id": "2026-12-31-who-is-who",
+    "date": "2026-12-31",
+    "trackers": ["cuba-crises", "brazil", "mencho-cjng", "bts"],
+    "sections": ["political", "kpis"],
+    "wrong": {
+      "en": "Four entries of “Who is who” were wrong. We gave Robert F. Kennedy, of the 1962 missile crisis, the office his son holds today. We had Lula’s new term start on January 1 instead of January 5, 2027. We gave the US reward for the CJNG’s leader as $5 million, when it was raised to $25 million on August 5. And we said RM gave all of BTS’s speeches at the UN.",
+      "es": "Cuatro fichas de “Quién es quién” estaban mal. A Robert F. Kennedy, el de la crisis de los misiles de 1962, le pusimos el cargo que hoy tiene su hijo. Dijimos que el nuevo mandato de Lula empieza el 1 de enero, y es el 5 de enero de 2027. Dimos la recompensa de EE. UU. por el líder del CJNG como de 5 millones de dólares, cuando el 5 de agosto subió a 25 millones. Y dijimos que RM dio todos los discursos de BTS en la ONU."
+    },
+    "fixed": {
+      "en": "All four are corrected with their sources, and a person whose years of birth and death are given no longer takes the office of a living namesake.",
+      "es": "Las cuatro están corregidas con su fuente, y una persona con sus años de nacimiento y muerte ya no recibe el cargo de un tocayo vivo."
+    },
+    "reference": "https://github.com/ArtemioPadilla/watchboard/pull/878"
+  },
+  {
+    "id": "2026-12-31-bts-mexico",
+    "date": "2026-12-31",
+    "trackers": ["bts"],
+    "sections": ["timeline", "other"],
+    "wrong": {
+      "en": "We said BTS had not played in Mexico City since their 2019 tour, which never went there, and gave three different crowds for the May 2026 shows: 105,000, 136,000 and 45,000 for a night. We also said the North American leg ended in May with more than $800 million, and that some 260,000 people went to the Las Vegas shows.",
+      "es": "Dijimos que BTS no tocaba en la Ciudad de México desde su gira de 2019, que nunca pasó por ahí, y dimos tres asistencias distintas para los conciertos de mayo de 2026: 105,000, 136,000 y 45,000 en una noche. También dijimos que el tramo norteamericano terminó en mayo con más de 800 millones de dólares, y que unas 260,000 personas fueron a los conciertos de Las Vegas."
+    },
+    "fixed": {
+      "en": "They were the group’s first concerts of its own in Mexico since July 2015, with around 150,000 people by its agency’s count. Las Vegas drew 246,000. The $800 million is gone.",
+      "es": "Fueron los primeros conciertos propios del grupo en México desde julio de 2015, con unas 150,000 personas según su agencia. Las Vegas reunió a 246,000. Los 800 millones ya no están."
+    },
+    "reference": "https://github.com/ArtemioPadilla/watchboard/pull/878"
+  },
+  {
+    "id": "2026-12-31-israel-gaza",
+    "date": "2026-12-31",
+    "trackers": ["gaza-war", "israel-palestine", "october-7-attack"],
+    "sections": ["casualties", "kpis", "claims", "economic"],
+    "wrong": {
+      "en": "Several numbers of wounded in our Gaza tables (children, women, health workers, journalists, aid workers) were not in the source we cited, and two topics gave different ones. The number of wounded Israeli soldiers was wrong in all three topics. We called the 1,200 people killed on 7 October “Israelis”, though dozens were foreigners; gave a breakdown of 859 civilians and 336 security personnel without a source; and said that Gaza’s true toll may exceed 90,000 to 100,000 without saying who calculated it.",
+      "es": "Varios números de heridos en nuestras tablas de Gaza (menores, mujeres, personal de salud, periodistas, trabajadores humanitarios) no estaban en la fuente citada, y dos temas daban cifras distintas. El número de soldados israelíes heridos estaba mal en los tres temas. Llamamos “israelíes” a las 1,200 personas muertas el 7 de octubre, aunque decenas eran extranjeras; dimos sin fuente un desglose de 859 civiles y 336 miembros de las fuerzas de seguridad, y dijimos que el total real de Gaza podría pasar de 90,000 a 100,000 sin decir quién lo calculó."
+    },
+    "fixed": {
+      "en": "The wounded nobody publishes now read “Unknown”, the soldiers are 6,428, and the two topics take these figures from one place. The 7 October breakdown is the one of Israel’s social security data. The 90,000 to 100,000 is gone.",
+      "es": "Los heridos que nadie publica dicen ahora que no hay dato, los soldados son 6,428 y los dos temas toman estas cifras de un solo lugar. El desglose del 7 de octubre es el del seguro social de Israel. Los 90,000 a 100,000 ya no están."
+    },
+    "reference": "https://github.com/ArtemioPadilla/watchboard/pull/878"
+  },
+  {
+    "id": "2026-12-31-artemis-orbit",
+    "date": "2026-12-31",
+    "trackers": ["artemis-2"],
+    "sections": ["kpis", "timeline"],
+    "wrong": {
+      "en": "We said the Artemis II crew orbited the Moon, and gave their greatest distance from Earth as 252,706 miles, a figure NASA had published before the flyby.",
+      "es": "Dijimos que la tripulación de Artemis II orbitó la Luna, y dimos como su mayor distancia de la Tierra 252,706 millas, una cifra que la NASA había publicado antes del sobrevuelo."
+    },
+    "fixed": {
+      "en": "They flew around it without entering orbit, and the distance NASA gave after the mission is 252,756 miles.",
+      "es": "Volaron alrededor de ella sin entrar en órbita, y la distancia que la NASA dio al terminar la misión es de 252,756 millas (406,771 km)."
+    },
+    "reference": "https://github.com/ArtemioPadilla/watchboard/pull/878"
+  },
+  {
+    "id": "2026-12-31-labels-and-sources",
+    "date": "2026-12-31",
+    "trackers": ["nato-airspace-incursions", "sudan-conflict", "iran", "sinaloa-fragmentation", "crispr-gene-therapy"],
+    "sections": ["kpis", "casualties", "other"],
+    "wrong": {
+      "en": "Some figures did not say what they were. The 43 “confirmed incursions” into NATO were Romania’s alone. The hunger figures for Sudan covered February to May 2026, and we credited 59,000 deaths to a UN mission when it was the UN’s news service that gave them. Iran’s inflation was credited to Euronews and came from Latin Times. The 3,619 displaced families of Sinaloa were a June figure, shown as a December rise. And the CRISPR page said it used only peer-reviewed results, while it also reported company announcements.",
+      "es": "Algunas cifras no decían qué eran. Las 43 “incursiones confirmadas” en la OTAN eran solo de Rumanía. Las cifras de hambre de Sudán eran de febrero a mayo de 2026, y atribuimos 59,000 muertes a una misión de la ONU cuando las dio el servicio de noticias de la ONU. La inflación de Irán se atribuía a Euronews y venía de Latin Times. Las 3,619 familias desplazadas de Sinaloa eran un dato de junio, mostrado como un aumento de diciembre. Y la página de CRISPR decía usar solo resultados revisados por pares, aunque también contaba anuncios de empresas."
+    },
+    "fixed": {
+      "en": "Each one now carries its period, its country and its real source.",
+      "es": "Cada una lleva ahora su periodo, su país y su fuente real."
+    },
+    "reference": "https://github.com/ArtemioPadilla/watchboard/pull/878"
+  },
+  {
+    "id": "2026-12-31-tiers",
+    "date": "2026-12-31",
+    "trackers": ["quantum-theory", "fusion-energy", "crispr-gene-therapy", "india-pakistan-conflict", "gaza-war", "israel-palestine", "october-7-attack"],
+    "sections": ["timeline", "casualties"],
+    "wrong": {
+      "en": "We marked as “tier 1, official” some sources that are not: companies’ releases about their own results, a private library, an encyclopedia and a newspaper.",
+      "es": "Marcamos como “nivel 1, oficial” algunas fuentes que no lo son: comunicados de empresas sobre sus propios resultados, una biblioteca privada, una enciclopedia y un periódico."
+    },
+    "fixed": {
+      "en": "The tier shown is now always the one our fixed table gives to the page cited. A company’s own release is tier 3.",
+      "es": "El nivel que se muestra es ahora siempre el que nuestra tabla fija da a la página citada. El comunicado de una empresa es de nivel 3."
+    },
+    "reference": "https://github.com/ArtemioPadilla/watchboard/pull/878"
+  },
+  {
+    "id": "2026-12-31-old-first-lines",
+    "date": "2026-12-31",
+    "trackers": [
+      "ukraine-war",
+      "afghanistan-pakistan-war",
+      "israel-palestine",
+      "yemen-conflict"
+    ],
+    "sections": [
+      "timeline"
+    ],
+    "wrong": {
+      "en": "In 78 news items written before 20 December, the first line gave a figure, a record or a quotation that none of the pages it cited had. Among them: 42 injured at the ammunition depot near Kyiv, when the sources say 20; two killed and 14 wounded in the attack of 27 August; and 90 minutes for the detention of US representative Ro Khanna.",
+      "es": "En 78 noticias escritas antes del 20 de diciembre, la primera línea daba una cifra, un récord o una cita que no estaba en ninguna de las páginas citadas. Entre ellas: 42 heridos en el depósito de municiones cerca de Kiev, cuando las fuentes dicen 20; dos muertos y 14 heridos en el ataque del 27 de agosto, y 90 minutos para la detención del representante estadounidense Ro Khanna."
+    },
+    "fixed": {
+      "en": "We rewrote 63 of them with what their sources say. The other 15 cite pages that do not tell the event, or not any more: they now read “unverified”.",
+      "es": "Reescribimos 63 con lo que dicen sus fuentes. Las otras 15 citan páginas que no cuentan el hecho, o ya no lo cuentan: ahora dicen «sin verificar»."
+    },
+    "reference": "https://github.com/ArtemioPadilla/watchboard/pull/879"
+  },
+  {
+    "id": "2026-12-31-old-first-lines-2",
+    "date": "2026-12-31",
+    "trackers": [
+      "israel-palestine",
+      "ukraine-war",
+      "myanmar-civil-war",
+      "gaza-war",
+      "afghanistan-pakistan-war",
+      "yemen-conflict"
+    ],
+    "sections": [
+      "timeline"
+    ],
+    "wrong": {
+      "en": "Another 75 news items written before 20 December gave in their first line something their sources do not. Among them: we told one killing in Deir Dibwan twice, on 22 and 23 April. And our daily check of old texts had taken sentences out of 14 items by comparing them with news lists that show other stories by now, which proves nothing.",
+      "es": "Otras 75 noticias escritas antes del 20 de diciembre daban en su primera línea algo que sus fuentes no dicen. Entre ellas: contamos dos veces una misma muerte en Deir Dibwan, el 22 y el 23 de abril. Además, nuestra revisión diaria de textos viejos había quitado frases de 14 noticias al compararlas con listas de noticias que hoy muestran otras, y eso no prueba nada."
+    },
+    "fixed": {
+      "en": "We rewrote 67 from their sources, and the other 8 now read “unverified”. The Deir Dibwan killing is told once, on 22 April. The 14 items have their sentences back, and the check no longer reads lists.",
+      "es": "Reescribimos 67 con sus fuentes, y las otras 8 dicen «sin verificar». La muerte de Deir Dibwan se cuenta una vez, el 22 de abril. Las 14 noticias recuperaron sus frases, y la revisión ya no lee listas."
+    },
+    "reference": "https://github.com/ArtemioPadilla/watchboard/pull/881"
   }
 ]

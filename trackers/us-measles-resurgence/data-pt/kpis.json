@@ -2,20 +2,22 @@
   {
     "id": "kpi-2026-national-cases",
     "label": "Casos confirmados de sarampo em 2026 (EUA)",
-    "value": "9,210",
+    "value": "9,934",
     "color": "red",
-    "source": "CDC measles data page, Dec 18, 2026 update (data through Dec 17)",
+    "source": "CDC measles data as of Dec 28, 2026",
     "contested": true,
     "contestNote": "O CDC publica apenas casos confirmados em laboratório até um corte semanal; painéis estaduais e monitores independentes costumam apresentar números mais altos.",
-    "delta": "+2,267",
-    "deltaNote": "contra 6.943 na atualização de 4 de dez.",
+    "delta": "+724",
+    "deltaNote": "vs. 9.210 na atualização de 18 de dezembro",
     "deltaDetail": {
-      "value": 2267,
+      "value": 724,
       "direction": "up",
-      "period": "since Dec 4"
+      "period": "since Dec 18"
     },
     "trend": "up",
-    "lastUpdated": "2026-12-20"
+    "lastUpdated": "2026-12-29",
+    "sourceUrl": "https://www.cdc.gov/measles/data-research/index.html",
+    "static": true
   },
   {
     "id": "kpi-2025-national-cases",
@@ -26,80 +28,90 @@
     "contested": false,
     "trend": "stable",
     "lastUpdated": "2026-08-20T04:28:03Z",
-    "static": true
+    "static": true,
+    "sourceUrl": "https://www.healio.com/news/pediatrics/20260724/us-measles-cases-surpass-2025-total-reach-35year-high"
   },
   {
     "id": "kpi-states-affected",
     "label": "Jurisdições com casos em 2026",
     "value": "47",
     "color": "amber",
-    "source": "CDC measles data page, Dec 18, 2026 update",
+    "source": "CDC data via Contagion Live, Dec 18, 2026",
     "contested": false,
     "trend": "stable",
-    "lastUpdated": "2026-12-20"
+    "lastUpdated": "2026-12-20",
+    "sourceUrl": "https://www.contagionlive.com/view/measles-update-december-18-2026"
   },
   {
     "id": "kpi-outbreak-associated-share",
     "label": "Casos associados a surtos (2026)",
     "value": "96%",
     "color": "red",
-    "source": "CDC measles data page, Dec 18, 2026 (8,868 of 9,210)",
+    "source": "CDC data via Contagion Live, Dec 18, 2026",
     "contested": false,
     "trend": "stable",
-    "lastUpdated": "2026-12-20"
+    "lastUpdated": "2026-12-20",
+    "sourceUrl": "https://www.contagionlive.com/view/measles-update-december-18-2026",
+    "static": true
   },
   {
     "id": "kpi-deaths-total",
-    "label": "Mortes confirmadas por sarampo",
-    "value": "22",
+    "label": "Mortes por sarampo (2026)",
+    "value": "23",
     "color": "red",
-    "source": "CDC measles data page, Dec 18, 2026 update; Reuters Dec 18",
+    "source": "CDC measles data, Dec 29, 2026",
     "contested": true,
     "contestNote": "A Pensilvânia usa uma classificação ampla de 'associada ao sarampo' (teste positivo, independentemente da causa imediata). O legista do condado de Lancaster concluiu em 9 de set. que apenas 1 das 2 primeiras mortes na Pensilvânia foi causada diretamente pelo sarampo. O CDC adotou uma definição de morte no estilo estadual em 11 de dez.",
-    "delta": "+5 CDC",
-    "deltaNote": "O CDC passou de 17 (11 de dez.) para 22 (18 de dez.)",
+    "delta": "+1",
+    "deltaNote": "O CDC passou de 22 (18 de dezembro) para 23 (29 de dezembro)",
     "deltaDetail": {
-      "value": 5,
+      "value": 1,
       "direction": "up",
-      "period": "7d"
+      "period": "since Dec 18"
     },
     "trend": "up",
-    "lastUpdated": "2026-12-20"
+    "lastUpdated": "2026-12-29",
+    "sourceUrl": "https://www.cdc.gov/measles/data-research/index.html",
+    "static": true
   },
   {
     "id": "kpi-mmr-kindergarten-coverage",
     "label": "Cobertura nacional da MMR na pré-escola",
     "value": "92.4%",
     "color": "amber",
-    "source": "CDC SchoolVaxView, 2025-2026 school year (released Aug 17, 2026)",
+    "source": "CDC SchoolVaxView, 2025-2026 school year (updated Aug 17, 2026)",
     "contested": false,
     "delta": "-0.1pp",
     "deltaNote": "contra 92,5% em 2024-2025",
     "trend": "down",
-    "lastUpdated": "2026-08-20T04:28:03Z"
+    "lastUpdated": "2026-12-31",
+    "sourceUrl": "https://www.cdc.gov/schoolvaxview/data/index.html"
   },
   {
     "id": "kpi-kindergarten-exemption-rate",
     "label": "Taxa de isenção de vacinas na pré-escola",
     "value": "4.2%",
     "color": "amber",
-    "source": "CDC SchoolVaxView, 2025-2026 school year",
+    "source": "CDC SchoolVaxView, 2025-2026 school year (updated Aug 17, 2026)",
     "contested": false,
     "delta": "+0.6pp",
     "deltaNote": "contra 3,6% no ano anterior; máxima histórica",
     "trend": "up",
-    "lastUpdated": "2026-08-20T04:28:03Z"
+    "lastUpdated": "2026-12-31",
+    "sourceUrl": "https://www.cdc.gov/schoolvaxview/data/index.html"
   },
   {
     "id": "kpi-hospitalization-rate-2026",
     "label": "Taxa de hospitalização em 2026",
-    "value": "11%",
+    "value": "10%",
     "color": "blue",
-    "source": "CIDRAP, Nov 6, 2026 (CDC data)",
+    "source": "CDC data via Contagion Live, Dec 18, 2026",
     "contested": false,
-    "delta": "+2pp",
-    "deltaNote": "contra 8% em setembro; 37 hospitalizações a mais que na semana anterior",
-    "trend": "up",
-    "lastUpdated": "2026-11-07T18:36:52.000Z"
+    "delta": "-1pp",
+    "deltaNote": "930 pessoas hospitalizadas em 17 de dezembro; a taxa era de 11% no início de novembro",
+    "trend": "down",
+    "lastUpdated": "2026-12-24",
+    "sourceUrl": "https://www.contagionlive.com/view/measles-update-december-18-2026",
+    "static": true
   }
 ]

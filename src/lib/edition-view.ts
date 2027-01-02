@@ -14,7 +14,7 @@ export type EditionLocale = 'en' | 'es';
 
 export interface TrackerInfo { name: string; icon?: string }
 /** An event as the site has it now: the day of its page, whether there is one in Spanish too and, when it has one large enough, its picture. */
-export interface EventInfo { day: string; es?: true; /** When its first source came out (published-at.ts). */ published?: string; image?: { src: string; credit?: string } }
+export interface EventInfo { day: string; es?: true; /** When its first source came out (published-at.ts). */ published?: string; /** Outlets that told it, as its page counts them (event-view.ts `carriedBy`). */ outlets?: number; image?: { src: string; credit?: string } }
 
 export interface EditionDeps {
   basePath: string;
@@ -54,7 +54,7 @@ export interface EditionView {
   year: string;
   lede: string;
   stories: StoryView[];
-  next: { day: string; label: string; text: Piece; href: string; topic: { slug: string; name: string; href: string } }[];
+  next: { day: string; label: string; text: Piece; /** In English, to know it from the topics' own dates. */ english: string; href: string; topic: { slug: string; name: string; href: string } }[];
   previous?: { date: string; label: string; href: string };
   newer?: { date: string; label: string; href: string };
   archiveHref: string;
@@ -136,18 +136,22 @@ export function editionView(e: Edition, locale: EditionLocale, deps: EditionDeps
     const image = [s, ...(s.alsoIn ?? [])].map((x) => deps.event(x.tracker, x.eventId)?.image).find(Boolean);
     // Half a story in Spanish is not a Spanish story: title and text change language together.
     const own = es && !(s.title.es && s.text.es) ? 'en' : locale;
+    const live = deps.event(s.tracker, s.eventId)?.outlets;
+    // The count of the morning and the one of the event's page were two; its own sources are never more than it says.
+    const outlets = live ? Math.max(live, s.sources.length) : s.outlets;
     const lang = es && own === 'en' ? { lang: 'en' as const } : {};
     return {
       n: i + 1,
       href: page ?? dashboard(s.tracker),
       title: { text: own === 'es' ? s.title.es! : s.title.en, ...lang, ...(es ? {} : localOf(s.title)) },
       text: { text: own === 'es' ? s.text.es! : s.text.en, ...lang },
-      ...(s.why ? { why: piece(s.why, locale) } : {}),
+      // A Spanish edition goes without the box rather than with an English one.
+      ...(s.why && !(es && own === 'es' && !s.why.es) ? { why: piece(s.why, locale) } : {}),
       tracker: { slug: s.tracker, name: info?.name ?? s.tracker, ...(info?.icon ? { icon: info.icon } : {}), href: dashboard(s.tracker) },
       day: s.day,
       ...(image ? { image } : {}),
       sources: s.sources,
-      outlets: es ? `${s.outlets} medios la publicaron` : `${s.outlets} outlets carried it`,
+      outlets: es ? `${outlets} medios la publicaron` : `${outlets} outlets carried it`,
       ...(deps.event(s.tracker, s.eventId)?.published ? { published: deps.event(s.tracker, s.eventId)!.published } : {}),
       ...(es && !page && englishHref(s.tracker, s.eventId) ? { eventHref: englishHref(s.tracker, s.eventId)! } : {}),
       ...(storyline ? { storyline } : {}),
@@ -178,7 +182,7 @@ export function editionView(e: Edition, locale: EditionLocale, deps: EditionDeps
     year: e.date.slice(0, 4),
     lede,
     stories,
-    next: e.next.map((n) => ({ day: n.day, label: shortDay(n.day, locale), text: piece(n.text, locale), href: eventHref(n.tracker, n.eventId) ?? dashboard(n.tracker), topic: { slug: n.tracker, name: name(n.tracker), href: dashboard(n.tracker) } })),
+    next: e.next.map((n) => ({ day: n.day, label: shortDay(n.day, locale), text: piece(n.text, locale), english: n.text.en, href: eventHref(n.tracker, n.eventId) ?? dashboard(n.tracker), topic: { slug: n.tracker, name: name(n.tracker), href: dashboard(n.tracker) } })),
     ...(previous ? { previous } : {}),
     ...(newer ? { newer } : {}),
     archiveHref: editionArchivePath(locale, base),
@@ -224,10 +228,14 @@ export function editionTitle(day: string, locale: EditionLocale): string {
 
 /** Title and description of the page, for search and for a shared link. `latest`: /today/, which is always the last one. */
 export function editionMeta(e: Edition, locale: EditionLocale, latest = false): { title: string; description: string } {
-  const lead = e.stories.map((s) => piece(s.title, locale).text);
+  const titles = e.stories.map((s) => piece(s.title, locale));
   const heading = editionHeading(e.date, locale);
-  const [first] = splitSentences(lead[0]);
+  // A Spanish page whose lead is still English describes itself with the first
+  // headline that is in Spanish, so the description is not half in each language.
+  const own = locale === 'es' ? titles.find((p) => !p.lang) ?? titles[0] : titles[0];
+  const [first] = splitSentences(own.text);
+  const more = titles.length - 1;
   return locale === 'es'
-    ? { title: latest ? `Hoy: ${heading} de ${e.date.slice(0, 4)}` : editionTitle(e.date, locale), description: `${first.replace(/\.$/, '')}, y ${COUNT.es[lead.length - 1]} historias más, con sus fuentes.` }
-    : { title: latest ? `Today: ${heading}, ${e.date.slice(0, 4)}` : editionTitle(e.date, locale), description: `${first.replace(/\.$/, '')}, and ${COUNT.en[lead.length - 1]} more stories, with their sources.` };
+    ? { title: latest ? `Hoy: ${heading} de ${e.date.slice(0, 4)}` : editionTitle(e.date, locale), description: `${first.replace(/\.$/, '')}, y ${COUNT.es[more]} historias más, con sus fuentes.` }
+    : { title: latest ? `Today: ${heading}, ${e.date.slice(0, 4)}` : editionTitle(e.date, locale), description: `${first.replace(/\.$/, '')}, and ${COUNT.en[more]} more stories, with their sources.` };
 }

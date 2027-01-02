@@ -2,14 +2,20 @@
   {
     "id": "car-t-approvals",
     "label": "Terapias celulares CAR-T aprobadas por la FDA",
-    "value": "7",
+    "value": "8",
     "color": "green",
-    "source": "FDA CBER, 2024",
+    "source": "FDA Approved Cellular and Gene Therapy Products list (Dec 22, 2026)",
+    "sourceUrl": "https://www.fda.gov/vaccines-blood-biologics/cellular-gene-therapy-products/approved-cellular-and-gene-therapy-products",
     "contested": false,
-    "delta": "+6 since 2017",
-    "deltaNote": "De 1 terapia aprobada (Kymriah, agosto de 2017) a 7 a fines de 2024",
+    "delta": "+7 since 2017",
+    "deltaDetail": {
+      "value": 1,
+      "direction": "up",
+      "period": "since Apr 30, 2026"
+    },
+    "deltaNote": "De 1 terapia aprobada (Kymriah, agosto de 2017) a 8 con Zenddmya (anito-cel) en diciembre de 2026",
     "trend": "up",
-    "lastUpdated": "2026-04-30"
+    "lastUpdated": "2026-12-29"
   },
   {
     "id": "mrna-4157-efficacy",
@@ -47,60 +53,64 @@
   {
     "id": "active-oncology-trials",
     "label": "Ensayos clínicos oncológicos activos (mundial)",
-    "value": "~8,000",
+    "value": "18,957",
     "color": "blue",
-    "source": "ClinicalTrials.gov, 2024",
+    "source": "ClinicalTrials.gov, recruiting cancer studies (Dec 29, 2026)",
+    "sourceUrl": "https://clinicaltrials.gov/api/v2/studies?query.cond=cancer&filter.overallStatus=RECRUITING&countTotal=true&pageSize=1&fields=NCTId",
     "contested": false,
-    "delta": "+40% vs. 2018",
+    "deltaNote": "Cuenta los estudios listados como en reclutamiento bajo la búsqueda por condición “cancer”, incluidos los observacionales. La cifra anterior de cerca de 8,000 usaba una base no especificada, por lo que ambas no son comparables.",
     "trend": "up",
-    "lastUpdated": "2026-04-30"
+    "lastUpdated": "2026-12-29"
   },
   {
     "id": "keytruda-indications",
     "label": "Indicaciones de pembrolizumab aprobadas por la FDA",
     "value": "40+",
     "color": "blue",
-    "source": "FDA Drug Approvals Database, 2024",
+    "source": "FDA prescribing information via DailyMed (revised Oct 2026)",
+    "sourceUrl": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9333c79b-d487-4538-a9f0-71b91a02b287",
     "contested": false,
     "delta": "Broadest indication portfolio in oncology history",
     "trend": "up",
-    "lastUpdated": "2026-04-30"
+    "lastUpdated": "2026-12-29"
   },
   {
     "id": "adc-approvals",
     "label": "Aprobaciones oncológicas de ADC desde 2019",
     "value": "11+",
     "color": "green",
-    "source": "FDA CDER, May 2026",
+    "source": "ProteinIQ count from FDA Purple Book (Dec 6, 2026)",
+    "sourceUrl": "https://proteiniq.io/guides/how-many-monoclonal-antibodies-are-fda-approved",
     "contested": false,
     "delta": "Enhertu (T-DXd) expanded to early-stage HER2+ breast cancer May 2026 — first ADC in curative-intent setting",
     "deltaNote": "Incluye T-DXd (metastásico y ahora en etapa temprana), sacituzumab govitecán, mirvetuximab soravtansina, loncastuximab tesirina y otros. La aprobación de T-DXd en etapa temprana es un hito de la plataforma: los ADC ya abarcan indicaciones desde curativas hasta paliativas",
     "trend": "up",
-    "lastUpdated": "2026-05-22"
+    "lastUpdated": "2026-12-29"
   },
   {
     "id": "car-t-average-cost",
     "label": "Costo promedio de terapia CAR-T (EE. UU.)",
-    "value": "$400K–$500K",
+    "value": "$462K–$618K",
     "color": "amber",
-    "source": "ICER Value Assessment Reports, 2022–2023",
+    "source": "HMPI study of 2025 list prices (Feb 2026); STAT on Zenddmya's price (Dec 22, 2026)",
+    "sourceUrl": "https://hmpi.org/2026/02/18/car-t-therapy-escalating-costs-in-an-expanding-market/",
     "contested": true,
-    "contestNote": "Los fabricantes sostienen que las remisiones duraderas justifican el costo único; los pagadores y defensores de la equidad cuestionan su relación calidad-precio",
+    "contestNote": "Precios de lista por terapia, no el costo total de la atención ni un promedio. Los fabricantes sostienen que las remisiones duraderas justifican el costo único; las aseguradoras y los defensores de la equidad cuestionan la relación entre costo y beneficio.",
     "delta": "Major global access barrier",
-    "trend": "stable",
-    "lastUpdated": "2026-04-30"
+    "trend": "up",
+    "lastUpdated": "2026-12-29"
   },
   {
     "id": "melanoma-stage4-survival",
     "label": "Supervivencia a 5 años en melanoma metastásico",
-    "value": "~50%",
+    "value": "34%",
     "color": "green",
-    "source": "ASCO Annual Meeting data 2023; SEER Database, NCI",
+    "source": "NCI SEER Cancer Stat Facts, diagnoses 2016–2022 (read Dec 29, 2026)",
+    "sourceUrl": "https://seer.cancer.gov/statfacts/html/melan.html",
     "contested": true,
-    "contestNote": "Era de ~18% antes de la inmunoterapia; ~50% con terapia anti-PD-1/CTLA-4, pero varía según el estado de biomarcadores y la línea de tratamiento",
-    "delta": "+32 pp vs. pre-immunotherapy baseline",
+    "contestNote": "Cifra poblacional para el melanoma de piel en etapa distante. La cifra anterior de cerca de 50% reflejaba a pacientes con inmunoterapia combinada, y los resultados varían según el estado de los biomarcadores y la línea de tratamiento.",
     "trend": "up",
-    "lastUpdated": "2026-04-30"
+    "lastUpdated": "2026-12-29"
   },
   {
     "id": "q1-2026-fda-oncology-approvals",
@@ -133,19 +143,21 @@
   {
     "id": "fda-oncology-approvals-2026-ytd",
     "label": "Aprobaciones oncológicas de la FDA en 2026 (en lo que va del año)",
-    "value": "29+",
+    "value": "55",
     "color": "green",
-    "source": "FDA CDER/CBER Drug Approval Databases — cumulative through September 14, 2026",
+    "source": "FDA oncology and hematologic malignancy approval notifications (read Dec 29, 2026)",
+    "sourceUrl": "https://www.fda.gov/drugs/resources-information-approved-drugs/oncology-cancer-hematologic-malignancies-approval-notifications",
     "contested": false,
-    "delta": "Sep additions: sevabertinib (Hyrnuo) expanded to first-line HER2-mutant NSCLC (Sep 9, 75% ORR), Pixclara (floretyrosine F 18) first-ever FET-PET glioma imaging agent (Sep 14)",
-    "deltaNote": "En el año hubo aprobaciones para cáncer de riñón, próstata, sarcoma, mama, melanoma, mieloma, gastroesofágico, páncreas y de la sangre.",
+    "delta": "+21 notices since Sep 14, including anito-cel (Zenddmya)",
+    "deltaNote": "Cuenta los avisos de aprobación de la FDA fechados del 27 de enero al 21 de diciembre de 2026, incluidos nuevos usos de medicamentos existentes. La cifra anterior de 29+ era un límite inferior compilado de otra forma.",
     "deltaDetail": {
-      "value": 1,
+      "value": 21,
       "direction": "up",
-      "period": "since Sep 4"
+      "period": "since Sep 14, 2026"
     },
     "trend": "up",
-    "lastUpdated": "2026-09-14"
+    "lastUpdated": "2026-12-29",
+    "static": true
   },
   {
     "id": "zenbexus-celmod-mrd-response",

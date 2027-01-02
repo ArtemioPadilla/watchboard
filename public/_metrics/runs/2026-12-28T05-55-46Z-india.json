@@ -1,0 +1,23 @@
+{
+  "timestamp": "2026-12-28T05:55:46Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "india"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "sourceFetch": [
+    {
+      "url": "https://bsky.app/profile/lemonde.fr/post/3n5kmhozfhj2l",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}

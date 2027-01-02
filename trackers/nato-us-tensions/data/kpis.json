@@ -14,14 +14,16 @@
   {
     "id": "nato-members-at-2pct",
     "label": "NATO Members Meeting 2% GDP Target",
-    "value": "32 / 32",
+    "value": "30",
     "color": "green",
-    "source": "NATO Annual Report 2025, released Mar 26, 2026",
+    "source": "UK Ministry of Defence bulletin on NATO 2026 estimates (Dec 10, 2026)",
     "contested": false,
-    "delta": "+9",
-    "deltaNote": "All 32 members meet 2% for first time in NATO history; up from 23 in 2025 and 3 in 2014",
+    "delta": "+2",
+    "deltaDetail": { "value": 2, "direction": "up", "period": "since 2025" },
+    "deltaNote": "Slovenia, at 1.61% of GDP, is the only country listed as missing the 2% guideline in 2026.",
     "trend": "up",
-    "lastUpdated": "2026-03-26T00:00:00Z"
+    "lastUpdated": "2027-01-01",
+    "sourceUrl": "https://www.gov.uk/government/publications/international-defence-expenditure-2026/finance-and-economics-annual-statistical-bulletin-international-defence-2026"
   },
   {
     "id": "us-troops-europe",
@@ -31,9 +33,8 @@
     "source": "Stars and Stripes, Dec 9, 2026",
     "contested": true,
     "contestNote": "The Pentagon's figure. Luke Coffey of the Hudson Institute counts roughly 68,000 permanently assigned and 12,000 rotational troops, ~80,000 in all. Options under review in September ranged from cutting 25,000 to 40,000.",
-    "delta": "Nov 6: Pentagon due to give Hegseth 4 sets of troop-level options; Dec: review completes",
-    "deltaNote": "Down from ~80,000 before the Iran war. In September NBC reported options of up to 40,000 fewer troops, half of those in Europe.",
-    "lastUpdated": "2026-12-24",
+    "deltaNote": "In September NBC reported options of up to 40,000 fewer troops, half of those in Europe.",
+    "lastUpdated": "2027-01-01",
     "sourceUrl": "https://www.stripes.com/theaters/europe/2026-12-09/ndaa-eucom-troop-levels-23710517.html"
   },
   {
@@ -41,11 +42,12 @@
     "label": "EU ReArm Europe Defense Fund",
     "value": "€800B",
     "color": "blue",
-    "source": "European Commission, ReArm Europe Plan, Mar 2025",
+    "source": "European Commission defence page (updated Nov 19, 2025)",
     "contested": true,
     "contestNote": "€650B is fiscal flexibility for member states, not direct EU spending; €150B is the binding SAFE loan instrument",
     "trend": "up",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "lastUpdated": "2027-01-01",
+    "sourceUrl": "https://commission.europa.eu/topics/defence/future-european-defence_en"
   },
   {
     "id": "germany-defense-spending",
@@ -57,20 +59,22 @@
     "delta": "up from 2.22% in 2025",
     "deltaNote": "Germany is Europe's largest military spender in 2026 at $114B (24% YoY increase); pledged to reach 3.5% GDP by 2029",
     "trend": "up",
-    "lastUpdated": "2026-12-24",
+    "lastUpdated": "2027-01-01",
     "sourceUrl": "https://www.deutschland.de/en/videos/1247-billion-euros-germanys-defence-spending-at-a-record-high"
   },
   {
     "id": "poland-defense-spending",
     "label": "Poland Defense Spending (% GDP)",
-    "value": "4.12%",
+    "value": "4.68%",
     "color": "green",
-    "source": "NATO, 2024",
+    "source": "UK Ministry of Defence bulletin on NATO 2026 estimates (Dec 10, 2026)",
     "contested": false,
-    "delta": "+0.36%",
-    "deltaNote": "Highest in NATO; projected 4.48% in 2025",
+    "delta": "+0.56 pp",
+    "deltaDetail": { "value": 0.56, "direction": "up", "period": "since 2024" },
+    "deltaNote": "Fourth in NATO on this measure in the 2026 estimates.",
     "trend": "up",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "lastUpdated": "2027-01-01",
+    "sourceUrl": "https://www.gov.uk/government/publications/international-defence-expenditure-2026/finance-and-economics-annual-statistical-bulletin-international-defence-2026"
   },
   {
     "id": "nato-new-spending-target",
@@ -81,30 +85,34 @@
     "contested": true,
     "contestNote": "3.5% for core defense + 1.5% for infrastructure/resilience; Spain and Belgium initially resisted",
     "trend": "up",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "lastUpdated": "2026-12-28",
+    "sourceUrl": "https://www.nato.int/en/what-we-do/introduction-to-nato/defence-expenditures-and-natos-5-commitment"
   },
   {
     "id": "nato-total-spending",
     "label": "NATO Total Annual Defense Spending",
-    "value": "$1.51T",
+    "value": "$1.81T",
     "color": "blue",
-    "source": "NATO Defence Expenditure Report 2024",
+    "source": "UK Ministry of Defence bulletin on NATO 2026 estimates (Dec 10, 2026)",
     "contested": false,
-    "delta": "+$120B",
-    "deltaNote": "Increase from 2023; represents ~55% of global military expenditure",
+    "delta": "+$0.30T",
+    "deltaDetail": { "value": 0.3, "direction": "up", "period": "since 2024" },
+    "deltaNote": "Estimate for 2026. The earlier $1.51T figure was for 2024.",
     "trend": "up",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "lastUpdated": "2027-01-01",
+    "sourceUrl": "https://www.gov.uk/government/publications/international-defence-expenditure-2026/finance-and-economics-annual-statistical-bulletin-international-defence-2026"
   },
   {
     "id": "european-underinvestment-since-2014",
     "label": "Estimated European NATO Underinvestment Since 2014",
     "value": "~$828B",
     "color": "red",
-    "source": "Heritage Foundation estimate",
+    "source": "Heritage Foundation testimony to the US House (docs.house.gov, Jun 4, 2025)",
     "contested": true,
     "contestNote": "Methodology disputed; based on gap between actual spending and 2% target across all European members since Wales Pledge",
     "trend": "stable",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "lastUpdated": "2026-12-28",
+    "sourceUrl": "https://docs.house.gov/meetings/FA/FA14/20250604/118313/HHRG-119-FA14-Wstate-GardinerN-20250604.pdf"
   },
   {
     "id": "nato-size",
@@ -122,78 +130,82 @@
   {
     "id": "german-defense-fund",
     "label": "Germany Special Defense Fund (Sondervermögen)",
-    "value": "€500B",
+    "value": "€100B",
     "color": "green",
-    "source": "Bundestag vote, Mar 21, 2025",
+    "source": "bundeswehr-journal (Aug 6, 2026), citing the German Defence Ministry",
     "contested": false,
-    "delta": "+€400B",
-    "deltaNote": "Original €100B fund from 2022 Zeitenwende expanded to €500B via constitutional amendment",
-    "trend": "up",
-    "lastUpdated": "2026-03-20T00:00:00Z"
+    "deltaNote": "Set up in 2022 for the Bundeswehr; about €50.7B had been spent by Jun 30, 2026. The separate €500B fund approved in March 2025 is for infrastructure and climate, not defence.",
+    "trend": "stable",
+    "lastUpdated": "2026-12-28",
+    "sourceUrl": "https://www.bundeswehr-journal.de/2026/ueber-das-sondervermoegen-fuer-die-bundeswehr/"
   },
   {
     "id": "us-nato-share",
     "label": "US Share of NATO Defense Spending",
-    "value": "~67%",
+    "value": "57%",
     "color": "red",
-    "source": "NATO, 2024",
+    "source": "UK Ministry of Defence bulletin on NATO 2026 estimates (Dec 10, 2026)",
     "contested": true,
-    "contestNote": "US spending includes the Indo-Pacific and other global commitments, so European analysts argue that Europe's share of its own defense is higher. CSIS put the US share at roughly 70% in September 2026.",
+    "contestNote": "Share of total allied defence spending in 2026. US spending includes the Indo-Pacific and other global commitments, so it overstates what goes to Europe's defence.",
+    "deltaDetail": { "value": -2, "direction": "down", "period": "since 2025" },
     "trend": "down",
-    "lastUpdated": "2026-09-08T00:00:00.000Z"
+    "lastUpdated": "2027-01-01",
+    "sourceUrl": "https://www.gov.uk/government/publications/international-defence-expenditure-2026/finance-and-economics-annual-statistical-bulletin-international-defence-2026"
   },
   {
     "id": "republican-nato-support-pew-apr2026",
     "label": "Republicans Who Say NATO Benefits US (Pew, Apr 2026)",
     "value": "38%",
     "color": "red",
-    "source": "Pew Research Center, April 6, 2026",
+    "source": "Pew Research Center (Apr 6, 2026)",
     "contested": false,
     "delta": "-11 pp in one year",
     "deltaNote": "Down from 49% in Apr 2025 — steepest single-year decline in Pew polling history; correlated with Iran war fallout and Trump's anti-NATO messaging. 82% of Democrats still say NATO benefits the US.",
     "trend": "down",
-    "lastUpdated": "2026-04-12T14:41:19Z",
-    "sourceUrl": "https://www.pewresearch.org/short-reads/2026/04/06/republicans-have-become-less-likely-to-say-nato-membership-benefits-the-us/"
+    "lastUpdated": "2026-12-28",
+    "sourceUrl": "https://www.pewresearch.org/short-reads/2026/04/06/republicans-have-become-less-likely-to-say-nato-membership-benefits-the-us/",
+    "static": true
   },
   {
     "id": "europe-total-military-spending-sipri2026",
     "label": "European Military Spending Total (SIPRI 2026)",
     "value": "$864B",
     "color": "blue",
-    "source": "SIPRI Global Military Spending Report 2026, released April 2026",
+    "source": "SIPRI press release (Apr 27, 2026), covering 2025",
     "contested": false,
     "delta": "+14% vs 2024",
     "deltaNote": "Largest single-year European military spending increase since the Cold War. All 32 NATO members now meet or exceed 2% GDP target — second consecutive year.",
     "trend": "up",
-    "lastUpdated": "2026-04-29T14:18:00.000Z",
-    "sourceUrl": "https://www.sipri.org/media/press-release/2026/global-military-spending-rise-continues-european-and-asian-expenditures-surge"
+    "lastUpdated": "2026-12-28",
+    "sourceUrl": "https://www.sipri.org/media/press-release/2026/global-military-spending-rise-continues-european-and-asian-expenditures-surge",
+    "static": true
   },
   {
     "id": "rutte-ukraine-pledge-status",
     "label": "NATO Aid Pledge to Ukraine (2026–27)",
     "value": "€70B/year",
     "color": "red",
-    "source": "Kyiv Independent Jul 8, 2026; Al Jazeera Jul 8, 2026; Janes Jul 2026; NATO Ankara Summit Declaration Jul 8, 2026",
+    "source": "European Pravda, eurointegration.com.ua (Dec 2, 2026)",
     "contested": true,
     "contestNote": "A non-binding commitment adopted at the Ankara summit (Jul 7–8, 2026) in place of a mandatory pledge of 0.25% of GDP. Much of it draws on existing loans and commitments rather than new money, and none is from the US.",
     "delta": "Resolved: €70B/year (€140B total, 2026–27) adopted at Ankara, non-binding, Europe/Canada-financed",
     "deltaNote": "Formal shelving at Helsingborg (May 22) gave way to a softer, non-binding €70B/year formula that allied leaders adopted at Ankara (Jul 7–8).",
     "trend": "down",
-    "lastUpdated": "2026-08-14T12:00:00.000Z",
-    "sourceUrl": "https://kyivindependent.com/nato-allies-pledge-70-billion-euros-in-defense-help-to-ukraine/"
+    "lastUpdated": "2026-12-28",
+    "sourceUrl": "https://www.eurointegration.com.ua/eng/news/2026/12/2/7251222/"
   },
   {
     "id": "allied-spending-vs-us-purchasing-power",
     "label": "European Allies' Defense Spending vs. US (PPP)",
-    "value": "111%",
+    "value": "81%",
     "color": "blue",
-    "source": "Defense News — May 12, 2026 (citing NATO Defence Expenditure Report analysis)",
+    "source": "Defense News (May 12, 2026), citing an Economist analysis of SIPRI data",
     "contested": true,
-    "contestNote": "European NATO allies collectively surpassed the US in defense spending purchasing power parity in 2025 — the first time in alliance history. In nominal USD terms, US still leads.",
-    "delta": "First time allies surpass US in purchasing power",
-    "deltaNote": "Driven by surge in European defense budgets post-Iran crisis and US drawdown signals. Norway's per-capita figure reflects SIPRI 2026 data. Marks structural shift in burden-sharing metrics that undermines Trump's 'free-rider' framing.",
+    "contestNote": "European NATO allies plus Canada, 2025, adjusted for purchasing power. The 111% reported alongside it also counts Japan, South Korea, Australia, Thailand and the Philippines.",
+    "deltaNote": "On this measure Europe and Canada together still spend less than the US.",
     "trend": "up",
-    "lastUpdated": "2026-05-17T14:30:00.000Z"
+    "lastUpdated": "2026-12-28",
+    "sourceUrl": "https://www.defensenews.com/global/europe/2026/05/12/allies-surpassed-the-us-in-military-budget-purchasing-power-last-year-new-report-shows/"
   },
   {
     "id": "us-nato-hardware-contribution-cuts-may26",
@@ -215,25 +227,27 @@
     "label": "Lithuania Defense Spending — First NATO Member Over 5% GDP",
     "value": "5.38% GDP (€4.79B)",
     "color": "green",
-    "source": "Lithuanian Seimas / Ministry of National Defence, approved June 7, 2026",
+    "source": "LRT, on the Seimas vote of Dec 11, 2025",
     "contested": false,
     "delta": "First NATO member to exceed Hague 5% target (9 years early)",
-    "deltaNote": "Approved on June 7, 2026; the 2025 Hague summit had agreed 5% by 2035. For comparison: Poland 4.12%, Latvia 3.73%, Estonia 3.38%.",
+    "deltaNote": "The 2026 budget, approved Dec 11, 2025. The 2027 budget, passed Dec 22, 2026, sets defence at 5% of GDP, just over €4.8B.",
     "trend": "up",
-    "lastUpdated": "2026-06-07T14:15:00.000Z"
+    "lastUpdated": "2026-12-28",
+    "sourceUrl": "https://www.lrt.lt/en/news-in-english/19/2772232/lithuanian-seimas-approves-2026-budget-with-record-military-spending"
   },
   {
     "id": "france-nuclear-umbrella-european-coverage-may28",
     "label": "Countries Under France's Nuclear Deterrence",
-    "value": "9",
+    "value": "10",
     "color": "blue",
-    "source": "SCMP May 28, 2026; UNITED24 Media May 28, 2026; Narvik Agreement signing, Paris",
+    "source": "Defence24 (Dec 25, 2026)",
     "contested": true,
-    "contestNote": "Norway became the 9th European country to enter France's nuclear umbrella framework via the Narvik Agreement (May 28). The French nuclear guarantee is bilateral and not integrated into NATO's Nuclear Planning Group (NPG) — it supplements rather than replaces US extended deterrence.",
-    "delta": "+1 (Norway) in May 2026",
-    "deltaNote": "France began offering 'strategic dialogue' on extended deterrence in 2024. The Narvik Agreement (May 28, 2026) is the most consequential expansion to date — Norway's Arctic border with Russia and its High North surveillance infrastructure makes it strategically the most significant addition to the French nuclear guarantee network.",
+    "contestNote": "European partners in France's forward deterrence; counts that leave out Britain give nine. France keeps sole control of its weapons, and the scheme supplements rather than replaces US extended deterrence.",
+    "delta": "+1 since May 2026",
+    "deltaDetail": { "value": 1, "direction": "up", "period": "since May 28, 2026" },
+    "deltaNote": "Finland joined in September 2026, after Norway in May.",
     "trend": "up",
-    "lastUpdated": "2026-05-28T00:00:00.000Z",
-    "sourceUrl": "https://www.scmp.com/news/world/europe/article/3355095/norway-join-frances-nuclear-umbrella-move-away-us-reliance"
+    "lastUpdated": "2026-12-28",
+    "sourceUrl": "https://defence24.com/defence-policy/denmark-moves-closer-to-frances-nuclear-umbrella"
   }
 ]

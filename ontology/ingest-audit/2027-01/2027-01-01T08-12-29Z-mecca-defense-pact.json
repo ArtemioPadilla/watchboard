@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "pipeline": "hourly-scan",
+  "at": "2027-01-01T08:12:29.324Z",
+  "scope": "mecca-defense-pact",
+  "method": "A proposed happening id is accepted when it names a happening of ontology/happenings/, an id other events already carry, or the id the ingest context gave one event (happeningId of ON-06), and the event shares an article (articleKey; articles cited by more than 6 events are roundups) with one of those events within 2 days: the model is one signal, the shared article the other (plan §6.3). Without a shared article, each title must be told by the other event's text (textAgreement >= 0.4). Rejected otherwise, and when the target already has an event of the same tracker, the span exceeds the window or ontology/happenings/overrides.json rejects the pair. A rejected proposal loses the field. build-happenings.ts confirms the accepted pairs at the weekly refresh.",
+  "decisions": [
+    {"event":"mecca-defense-pact/iran-calls-tehran-security-meeting-pact-ministers-dec31","date":"2026-12-31","title":"Iran calls Saudi, Pakistani, Turkish, Egyptian and Qatari ministers to Tehran security talks","proposed":"hp_20261231_cb8893","outcome":"accepted","rule":"texts-agree","target":"context-id","with":["iran-conflict/iran-to-host-regional-summit-egypt-saudi-expected-2026-12-31"],"articles":[],"reason":"no article in common; 57 % of the two titles is told by the other event (iran-conflict/iran-to-host-regional-summit-egypt-saudi-expected-2026-12-31)"}
+  ]
+}

@@ -21,14 +21,14 @@ Public JSON files, no key, read-only. Base: `https://watchboard.dev/api/v1`
 
 1. Find the slug in `/trackers.json` (match `name`, `shortName`, `tags`). Do not guess it.
 2. Read the topic's file. For a figure read `/kpis/{slug}.json`; for what happened, `/events/{slug}.json`.
-3. Say the date. Every figure has its own `lastUpdated` (the day it was last checked), often older than the file's. `paused: true` or `status: "archived"` means the topic is no longer updated.
+3. Say the date. A figure's `dataDate` is the day or month it is of: give that one. `lastUpdated` is only the day it was last checked; with `dataDate: null`, say "checked on". `paused: true` or `status: "archived"` means the topic is no longer updated.
 4. Say who says it: each event has `sources` with `name`, `url` and `tier` (1 official, 2 major outlet, 3 institutional, 4 unverified).
 5. An event with `status: "unverified"` is below Watchboard's sourcing bar: say so. A figure with `contested: true` has a `contestNote`: give it.
-6. The summaries are written by AI from the cited sources. Say so, and link the topic: `https://watchboard.dev/{slug}/`.
+6. The summaries are written by AI from the cited sources. Say so, and link the event (`eventUrl`) or the topic: `https://watchboard.dev/{slug}/`.
 
 ```bash
 curl -sf https://watchboard.dev/api/v1/trackers.json | jq -r '.trackers[] | select(.status=="active") | .slug + "  " + .name'
-curl -sf https://watchboard.dev/api/v1/kpis/ukraine-war.json | jq -r '.kpis[] | .label + ": " + .value + " (" + .lastUpdated + ")"'
+curl -sf https://watchboard.dev/api/v1/kpis/ukraine-war.json | jq -r '.kpis[] | .label + ": " + .value + " (" + (.dataDate // "checked " + .lastUpdated) + ")"'
 curl -sf https://watchboard.dev/api/v1/search-index.json | jq '[.events[] | select(.title | test("ceasefire"; "i"))][:10]'
 ```
 

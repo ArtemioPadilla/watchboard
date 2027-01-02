@@ -1,0 +1,50 @@
+{
+  "timestamp": "2027-01-01T11:27:23Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "cuba-crises"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 3,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOZWhOdTV4cjhxNHdmNnlXbWhJRGxXS3hnaWVwa3NpLUFQaWVzNFRFdnBxT3lZWVF5NFZMc3ZTeHltM2c4c2ZlemFMbFIxcHY2aUlMVWxJQnp0NFB2Z2NGQTVKTWZKdjl4S295ZTl1bWhSQ0VxZW5iSHdlUzVSTHFKRndjOFdLaV9iNWNITFJxc2k4cFpNU3MyeHhpS21DMTlqdEVGN3VhWk8wMTl6aUHSAa4BQVVfeXFMTVAwZkVFS3JTSUV3RzJfeVBocHh1RXNtM3pldFJHS3lQWmI4N0tiSjVseVk5QnozTGFOSzJHOWlhV2dUMU5oZ25tMkJFMVlSbUFTNFlZRG9JVjRZSnVHZ1B0RXM5T2prMzFYUWU4OXRZNDQxS0NqR3ZTTndIYXllcndHZloxWHlUVm04OGZjc3l4Y1kybjVJWFR1QkJ4V0ZUbFJsakNhWTQtaDFMNDVR?oc=5",
+      "kind": "aggregator",
+      "ok": true
+    },
+    {
+      "url": "https://www.bbc.com/mundo/articles/cmvggqxqqld4o?at_medium=RSS&at_campaign=rss",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.latercera.com/mundo/noticia/raul-castro-rompe-el-silencio-tras-ataque-de-eeuu-a-cuba-venceremos-todos-los-obstaculos/",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.bbc.co.uk/news/articles/c6d99l5721g3o?at_medium=RSS&at_campaign=rss",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}

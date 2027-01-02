@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { addressesLike, addressLanguage, addressWords, missingSpanishEvent, topicLike } from './not-found';
+import { addressesLike, addressLanguage, addressWords, missingSpanishEvent, topicLike, topicNamed } from './not-found';
 import type { TopicNames } from './topic-names';
 
 describe('the 404 page', () => {
@@ -47,6 +47,12 @@ describe('the 404 page', () => {
     expect(addressesLike('/wb/es/today/', '/wb/')[0]).toBe('/wb/es/hoy/');
   });
 
+  it('knows the Spanish word for a page whose address stayed in English', () => {
+    expect(addressesLike('/es/buscar/')).toEqual(['/es/search/', '/search/']);
+    expect(addressesLike('/wb/buscar', '/wb/')[0]).toBe('/wb/es/search/');
+    expect(addressesLike('/es/fuentes/')).toEqual(['/es/sources/', '/sources/']);
+  });
+
   it('finds the topic an address was written for', () => {
     const topics: TopicNames[] = [
       { slug: 'ice-history', names: ['ICE', 'ice history'], label: {} },
@@ -60,5 +66,8 @@ describe('the 404 page', () => {
     expect(like('/ukrane-war.html')).toBe('ukraine-war');
     expect(like('/zzqxj/')).toBeUndefined();
     expect(like('/es/')).toBeUndefined();
+    // The whole name leads there; a part of it, or more than it, is only offered.
+    const named = (path: string) => topicNamed(path, '/', topics)?.slug;
+    expect(['/es/ice/', '/ice', '/guerra-en-ucrania/', '/es/ice/x/', '/ukraine/', '/es/'].map(named)).toEqual(['ice-history', 'ice-history', 'ukraine-war', undefined, undefined, undefined]);
   });
 });

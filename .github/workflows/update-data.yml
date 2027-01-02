@@ -25,6 +25,12 @@ concurrency:
   group: nightly-data-update
   cancel-in-progress: false
 
+# The sessions here get everything they need in their prompt. CLAUDE.md is for
+# whoever edits the code: it was 90,000 tokens in each one, read again at every
+# turn (tests/ci/claude-md-off.test.ts).
+env:
+  CLAUDE_CODE_DISABLE_CLAUDE_MDS: '1'
+
 jobs:
   # ── Phase 1: Resolve eligible trackers + generate shared context ──
   resolve:
@@ -67,6 +73,16 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: npx tsx scripts/ci/state-branch.ts pull light-scan --optional
 
+      # Lower caps while savings mode is on (scripts/ci/savings-mode.ts). On a
+      # failure, or with SAVINGS_MODE=off, both outputs are empty and the
+      # defaults below apply.
+      - name: Savings mode limits
+        id: savings
+        continue-on-error: true
+        env:
+          SAVINGS_MODE: ${{ vars.SAVINGS_MODE }}
+        run: npx tsx scripts/ci/savings-mode.ts limits >> "$GITHUB_OUTPUT"
+
       - name: Resolve eligible trackers
         id: resolve
         # The dispatch input reaches the shell through env, never as `${{ }}`
@@ -78,9 +94,9 @@ jobs:
           # Activity pulse cap (scripts/self-heal/pulse.ts): trackers pulled
           # forward a night. Unset = the default (8); 0 = no pulls (cadence
           # still adapts). docs/runbooks/secrets-and-variables.md.
-          PULSE_MAX_PER_NIGHT: ${{ vars.PULSE_MAX_PER_NIGHT }}
+          PULSE_MAX_PER_NIGHT: ${{ vars.PULSE_MAX_PER_NIGHT || steps.savings.outputs.pulse_max }}
           # Trackers a night takes by cadence (default 45; the pulse adds its own).
-          NIGHTLY_MAX_TRACKERS: ${{ vars.NIGHTLY_MAX_TRACKERS }}
+          NIGHTLY_MAX_TRACKERS: ${{ vars.NIGHTLY_MAX_TRACKERS || steps.savings.outputs.nightly_max }}
         run: |
           mkdir -p /tmp/pulse
           if [ "$MANUAL_SLUG" != "all" ]; then
@@ -128,7 +144,7 @@ jobs:
             # A frozen tracker (scripts/lib/freezer.ts) stays `active` for the
             # site but takes no automatic update until the light scan thaws it,
             # which dispatches this workflow for its slug (the manual path above).
-            STATUS=$(node -e "const c = JSON.parse(require('fs').readFileSync('$config','utf8')); console.log(c.status === 'active' && c.frozen ? 'frozen' : c.status)")
+            STATUS=$(node -e "const c = JSON.parse(require('fs').readFileSync('$config','utf8')); console.log(c.catchAll ? 'catch-all' : c.status === 'active' && c.frozen ? 'frozen' : c.status)")
             # Interval: escalation[step] (or updateIntervalDays). The step is
             # the adaptive cadence's (public/_metrics/cadence.json, written by
             # this workflow's finalize from visits and the activity pulse),
@@ -532,6 +548,7 @@ jobs:
         # so the prompt and the checks cannot drift apart.
         env:
           SLUG: ${{ matrix.slug }}
+          SAVINGS_MODE: ${{ vars.SAVINGS_MODE }}
         run: |
           {
             echo "today=$(date -u +%Y-%m-%d)"
@@ -550,6 +567,8 @@ jobs:
           # could not read in 3 days, to retry (scripts/prompts/source-reading.ts).
           npx tsx scripts/prompts/source-reading.ts nightly --slug "$SLUG" --runs public/_metrics/runs --out /tmp/source-rules.txt
           bash scripts/ci/set-output-file.sh sources /tmp/source-rules.txt
+          # How many searches and pages a run may use (scripts/ci/savings-mode.ts).
+          npx tsx scripts/ci/savings-mode.ts research > /tmp/research.txt && bash scripts/ci/set-output-file.sh research /tmp/research.txt
 
       - name: Build ontology context for prompt
         id: onto
@@ -616,7 +635,10 @@ jobs:
           # agent step (AI-09). 40 turns, up from 30: the research minimum and
           # the per-KPI pass add turns, and an agent cut off by the limit loses
           # its digest and its report. The median run used 7 of 30 (audit
-          # 2026-12); the limit is a ceiling, not a cost. --json-schema makes
+          # 2026-12); the limit is a ceiling, not a cost. 120 since 2026-12-26:
+          # on 25 Dec 42 of 46 sessions ended well after 40-184 turns (median
+          # 116) and the action failed each one and dropped its report; the
+          # research ceiling in the prompt is what bounds the spend. --json-schema makes
           # the agent's closing report a validated `structured_output` that
           # "Record run report" checks against git and the tool calls it
           # actually made (AI-02 / R6).
@@ -634,8 +656,8 @@ jobs:
           # Edit tools; "/x" is relative to the checkout. JSON files under
           # this tracker's data/ only, the same slug the snapshot validated.
           claude_args: >-
-            --allowedTools "Read,Edit(/trackers/${{ matrix.slug }}/data/**/*.json),Glob,Grep,WebSearch,WebFetch"
-            --max-turns 40 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-6' }}
+            --allowedTools "Read,Edit(/trackers/${{ matrix.slug }}/data/**/*.json),Glob,Grep,WebSearch,WebFetch" --disallowedTools "Read(//proc/**)"
+            --max-turns 120 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-6' }}
             --json-schema '{"type":"object","properties":{"searches":{"type":"integer","minimum":0},"fetches":{"type":"integer","minimum":0},"eventIds":{"type":"array","items":{"type":"string"}},"kpisUpdated":{"type":"array","items":{"type":"string"}},"kpisVerified":{"type":"array","items":{"type":"string"}},"kpisUnverified":{"type":"array","items":{"type":"string"}},"sections":{"type":"array","items":{"type":"string"}},"quietReason":{"type":"string"},"statements":{"type":"array","items":{"type":"object","properties":{"property":{"type":"string","enum":["headOfState","headOfGovernment","policyRate"]},"subject":{"type":"string"},"value":{"type":"string"},"validFrom":{"type":"string"},"eventId":{"type":"string"}},"required":["property","subject","value","validFrom","eventId"]}}},"required":["searches","fetches","eventIds","kpisUpdated","kpisUnverified","sections"]}'
           prompt: |
             You are the nightly data updater for the Watchboard platform.
@@ -674,6 +696,8 @@ jobs:
             GOAL: leave this tracker's data as current as the public record allows. A run
             that changes nothing is acceptable ONLY after the research minimum below was
             done and found nothing new.
+
+            ${{ steps.ctx.outputs.research }}
 
             STEP 1 — CONTEXT (one turn, read these in parallel):
             - src/lib/schemas.ts (the exact schemas; validation failures block the commit)
@@ -1065,6 +1089,12 @@ jobs:
     # again, and the matrix artifacts stay downloadable. The update result is
     # checked where it matters, at "Download all tracker artifacts".
     if: ${{ !cancelled() }}
+    # The workflow's own, and reading this run's artifacts.
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+      actions: read
     runs-on: ubuntu-latest
     # 20 min was hitting the wall — Astro build (95 trackers, ~6800 pages) is
     # ~10-15 min on its own, then social-queue generation adds 1-3 min. Giving
@@ -1093,10 +1123,10 @@ jobs:
 
       - name: Download all tracker artifacts
         if: needs.resolve.outputs.has_trackers == 'true' && needs.update.result != 'skipped'
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          pattern: tracker-*
-          path: /tmp/artifacts/
+        # Not download-artifact: with one match it makes no folder (scripts/ci/download-artifacts.sh).
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/ci/download-artifacts.sh 'tracker-*' "/tmp/artifacts"
 
       - name: Download run reports
         if: needs.resolve.outputs.has_trackers == 'true'
@@ -1121,6 +1151,11 @@ jobs:
             cp -r "$dir/"* "trackers/$SLUG/data/"
             CHANGED=true
           done
+          # Files that came and went nowhere are a night lost in green (31 Dec 2026).
+          if [ "$CHANGED" = false ] && [ -n "$(ls -A /tmp/artifacts 2>/dev/null)" ]; then
+            echo "::error::artifacts were downloaded and none of them is of a topic: $(ls /tmp/artifacts | head -5 | tr '\n' ' ')"
+            exit 1
+          fi
           echo "changed=$CHANGED" >> $GITHUB_OUTPUT
 
       - name: Validate JSON syntax
@@ -1712,7 +1747,7 @@ jobs:
           # Edit(<path>) instead of a bare Write/Edit (round 3, N6): it may
           # write JSON under trackers/ and nowhere else on the runner.
           claude_args: >-
-            --allowedTools "Read,Edit(/trackers/**/*.json),Glob,Grep"
+            --allowedTools "Read,Edit(/trackers/**/*.json),Glob,Grep" --disallowedTools "Read(//proc/**)"
             --max-turns 20 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-6' }}
 
       - name: Confine the fix agent's writes
@@ -1811,9 +1846,38 @@ jobs:
         if: steps.validate.outputs.valid == 'false' && steps.revalidate.outputs.valid != 'true'
         run: npx tsx scripts/ci/hold-broken-trackers.ts schema --held-dir /tmp/held
 
+      - name: Dedupe event IDs
+        # Two events with one ID share a permalink, so only one gets a page.
+        # validate-tracker-data fails on them, but only in deploy.yml, after
+        # the data is on main: merge/rename them before committing. A no-op on
+        # clean data; a crash must not cost the night's data commit.
+        if: |
+          steps.changes.outputs.changed == 'true' && (
+            steps.validate.outputs.valid == 'true' ||
+            steps.revalidate.outputs.valid == 'true' ||
+            steps.hold_schema.outputs.valid == 'true'
+          )
+        continue-on-error: true
+        run: npx tsx scripts/dedupe-event-ids.ts || echo "::warning::dedupe-event-ids failed; any duplicate will fail deploy.yml's validate gate"
+
+      - name: Hold back the trackers deploy would refuse
+        id: hold_data
+        # deploy.yml stops on more than Zod: repeated KPI ids, a map point away
+        # from its place, one figure with two values, a person with two offices.
+        # The settle steps above fix most of it, and all of them may fail
+        # without failing the night, so what is left is looked for here (#866).
+        # A crash of the validator is a warning: deploy.yml still runs it.
+        if: |
+          steps.changes.outputs.changed == 'true' && (
+            steps.validate.outputs.valid == 'true' ||
+            steps.revalidate.outputs.valid == 'true' ||
+            steps.hold_schema.outputs.valid == 'true'
+          )
+        run: npx tsx scripts/ci/hold-broken-trackers.ts data --held-dir /tmp/held || echo "::warning::could not check what deploy.yml checks"
+
       - name: Keep what was held back
         # What those trackers had written, for whoever wants to recover it.
-        if: ${{ !cancelled() && (steps.json_check.outputs.held != '' || steps.hold_schema.outputs.held != '') }}
+        if: ${{ !cancelled() && (steps.json_check.outputs.held != '' || steps.hold_schema.outputs.held != '' || steps.hold_data.outputs.held != '') }}
         continue-on-error: true
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -1823,16 +1887,17 @@ jobs:
           if-no-files-found: ignore
 
       - name: Alert about held trackers
-        if: ${{ !cancelled() && (steps.json_check.outputs.held != '' || steps.hold_schema.outputs.held != '') }}
+        if: ${{ !cancelled() && (steps.json_check.outputs.held != '' || steps.hold_schema.outputs.held != '' || steps.hold_data.outputs.held != '') }}
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_ALERT_CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
           TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
-          HELD: ${{ steps.json_check.outputs.held }} ${{ steps.hold_schema.outputs.held }}
+          HELD: ${{ steps.json_check.outputs.held }} ${{ steps.hold_schema.outputs.held }} ${{ steps.hold_data.outputs.held }}
           CAUSE_JSON: ${{ steps.json_check.outputs.cause }}
           CAUSE_SCHEMA: ${{ steps.hold_schema.outputs.cause }}
+          CAUSE_DATA: ${{ steps.hold_data.outputs.cause }}
         run: |
-          bash scripts/ci/ops-alert.sh "⚠️ Nightly: held back $(echo "$HELD" | xargs) (the other trackers go on). ${CAUSE_JSON} ${CAUSE_SCHEMA} Their data is in this run's held-trackers artifact; they are due again tomorrow."
+          bash scripts/ci/ops-alert.sh "⚠️ Nightly: held back $(echo "$HELD" | xargs) (the other trackers go on). ${CAUSE_JSON} ${CAUSE_SCHEMA} ${CAUSE_DATA} Their data is in this run's held-trackers artifact; they are due again tomorrow."
 
       - name: Build gate (catch runtime errors Zod misses)
         id: build_check
@@ -1873,16 +1938,6 @@ jobs:
           RESOLVED_SLUGS: ${{ needs.resolve.outputs.slugs }}
         run: npx tsx scripts/stamp-provenance.ts --trackers "$RESOLVED_SLUGS" --pipeline update-data
 
-      - name: Dedupe event IDs
-        # Two events with one ID share a permalink, so only one gets a page.
-        # validate-tracker-data fails on them, but only in deploy.yml, after
-        # the data is on main: merge/rename them before committing. A no-op on
-        # clean data; a crash must not cost the night's data commit.
-        if: |
-          steps.build_check.outputs.build_ok == 'true'
-        continue-on-error: true
-        run: npx tsx scripts/dedupe-event-ids.ts || echo "::warning::dedupe-event-ids failed; any duplicate will fail deploy.yml's validate gate"
-
       - name: Normalise new ontology data
         # New raw event types get a provisional alias and the topics audit
         # recounts tags (scripts/ontology/normalize-new-data.ts, no model), so
@@ -1919,6 +1974,14 @@ jobs:
             exit 0
           fi
           git add -A ontology/event-entities ontology/happenings
+          # The share of facts told twice, again now that they are linked: the
+          # lint above counts before the graph joins two topics that told one
+          # fact this same night, and read 10.9 % on 2026-12-30 where 3.1 % was
+          # left (2 of 64). This is the number the metrics keep.
+          if npx tsx scripts/lint-new-events.ts --ingest-out /tmp/ingest-linked.json > /tmp/lint-linked.txt 2>&1 || [ -s /tmp/ingest-linked.json ]; then
+            mv /tmp/ingest-linked.json /tmp/ingest-duplicates.json
+            { echo ""; echo "**After linking:** $(grep 'ontology (ON-07)' /tmp/lint-linked.txt || true)"; } >> "$GITHUB_STEP_SUMMARY"
+          fi
 
       - name: Commit and push data
         id: push_data
@@ -1961,7 +2024,7 @@ jobs:
           VALIDATE_VALID: ${{ steps.validate.outputs.valid }}
           REVALIDATE_VALID: ${{ steps.revalidate.outputs.valid }}
           HOLD_VALID: ${{ steps.hold_schema.outputs.valid }}
-          HELD: ${{ steps.json_check.outputs.held }} ${{ steps.hold_schema.outputs.held }}
+          HELD: ${{ steps.json_check.outputs.held }} ${{ steps.hold_schema.outputs.held }} ${{ steps.hold_data.outputs.held }}
           VALIDATE_ERRORS: ${{ steps.validate.outputs.error_count || 0 }}
           REVALIDATE_ERRORS: ${{ steps.revalidate.outputs.error_count || 0 }}
           RESOLVED_SLUGS: ${{ needs.resolve.outputs.slugs || '' }}
@@ -2045,6 +2108,9 @@ jobs:
                 ? { ingest: JSON.parse(require('fs').readFileSync('/tmp/ingest-duplicates.json', 'utf8')) }
                 : {}),
             };
+            // Nothing was searched nor written: untouched files validate, and that is no success (metrics-index.ts nothingDone).
+            const did = run.research;
+            if (did && did.trackers > 0 && did.medianSearches === 0 && did.eventsAdded === 0 && did.kpisUpdated === 0) run.status = 'failure';
             require('fs').writeFileSync('public/_metrics/runs/${FILENAME}.json', JSON.stringify(run, null, 2));
             console.log('Wrote metrics run file');
           "
@@ -2113,7 +2179,7 @@ jobs:
           # timeout_minutes is not a valid input for this action; the
           # step's own timeout-minutes (above) bounds it instead.
           claude_args: >-
-            --allowedTools "Read,Edit(/public/_social/raw-queue.json)"
+            --allowedTools "Read,Edit(/public/_social/raw-queue.json)" --disallowedTools "Read(//proc/**)"
             --max-turns 15 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-6' }}
           prompt: |
             Read the file public/_social/prompt-latest.txt — it contains a complete prompt for generating a social media queue.
@@ -2249,10 +2315,10 @@ jobs:
       - name: Download quota readings
         if: always() && needs.resolve.outputs.has_trackers == 'true'
         continue-on-error: true
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          pattern: quota-*
-          path: /tmp/quota-readings/
+        # Not download-artifact: with one match it makes no folder (scripts/ci/download-artifacts.sh).
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/ci/download-artifacts.sh 'quota-*' "/tmp/quota-readings"
 
       - name: Record quota readings
         if: always() && needs.resolve.outputs.has_trackers == 'true'
@@ -2363,7 +2429,7 @@ jobs:
           SCHEMA_VALID: ${{ steps.validate.outputs.valid || 'skipped' }}
           FIX_OUTCOME: ${{ steps.fix_agent.outcome || 'skipped' }}
           REVALIDATE_VALID: ${{ steps.revalidate.outputs.valid || 'skipped' }}
-          HELD: ${{ steps.json_check.outputs.held }} ${{ steps.hold_schema.outputs.held }}
+          HELD: ${{ steps.json_check.outputs.held }} ${{ steps.hold_schema.outputs.held }} ${{ steps.hold_data.outputs.held }}
         run: |
           echo "## Nightly Data Update Report" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY

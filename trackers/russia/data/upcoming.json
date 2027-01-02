@@ -1,11 +1,16 @@
 [
   {
-    "id": "christmas-pause-in-strikes",
-    "date": "2026-12-24",
-    "until": "2026-12-25",
-    "title": "Christmas truce between Russia and Ukraine, until 23:01 Kyiv time on the second day",
-    "titleEs": "Tregua por Navidad entre Rusia y Ucrania, hasta las 23:01 de Kiev del segundo día",
+    "id": "new-year-pause-in-strikes",
+    "date": "2026-12-30",
+    "until": "2027-01-01",
+    "title": "New Year truce between Russia and Ukraine, from 23:01 on December 30 to 23:01 on January 1, Kyiv time",
+    "titleEs": "Tregua por Año Nuevo entre Rusia y Ucrania, del 30 de diciembre a las 23:01 al 1 de enero a las 23:01, hora de Kiev",
     "sources": [
+      {
+        "name": "Kyiv Independent",
+        "url": "https://kyivindependent.com/russian-attacks-cut-power-heating-and-water-hours-before-new-years-ceasefire-as-8-killed-56-injured-across-ukraine/",
+        "tier": 2
+      },
       {
         "name": "Al Jazeera",
         "url": "https://www.aljazeera.com/news/2026/12/14/russia-agrees-additional-holiday-pause-in-hostilities-against-ukraine",
@@ -19,22 +24,16 @@
     ]
   },
   {
-    "id": "new-year-pause-in-strikes",
-    "date": "2026-12-31",
-    "until": "2027-01-01",
-    "title": "New Year truce between Russia and Ukraine, until 23:01 Kyiv time on the second day",
-    "titleEs": "Tregua por Año Nuevo entre Rusia y Ucrania, hasta las 23:01 de Kiev del segundo día",
-    "tentative": true,
+    "id": "eu-russian-lng-import-ban",
+    "date": "2027-01-01",
+    "title": "EU ban on seaborne imports of Russian liquefied natural gas is set to begin",
+    "titleEs": "Entrará en vigor el veto de la UE a las importaciones marítimas de gas natural licuado ruso",
+    "eventId": "russia-fico-meets-putin-moscow-2026-12-28",
     "sources": [
       {
-        "name": "Al Jazeera",
-        "url": "https://www.aljazeera.com/news/2026/12/14/russia-agrees-additional-holiday-pause-in-hostilities-against-ukraine",
+        "name": "Kyiv Independent",
+        "url": "https://kyivindependent.com/slovak-pm-fico-meets-putin-in-moscow-criticizes-eu-plans-to-ban-russian-gas/",
         "tier": 2
-      },
-      {
-        "name": "LIGA.net",
-        "url": "https://news.liga.net/en/politics/news/trump39s-holiday-truce-putin-declares-nine-day-silence",
-        "tier": 3
       }
     ]
   },
@@ -42,8 +41,8 @@
     "id": "orthodox-christmas-pause-in-strikes",
     "date": "2027-01-06",
     "until": "2027-01-07",
-    "title": "Orthodox Christmas truce between Russia and Ukraine, until 23:01 Kyiv time on the second day",
-    "titleEs": "Tregua por la Navidad ortodoxa entre Rusia y Ucrania, hasta las 23:01 de Kiev del segundo día",
+    "title": "Orthodox Christmas truce between Russia and Ukraine, until 23:01 on January 7, Kyiv time",
+    "titleEs": "Tregua por la Navidad ortodoxa entre Rusia y Ucrania, hasta el 7 de enero a las 23:01, hora de Kiev",
     "tentative": true,
     "sources": [
       {
@@ -55,6 +54,20 @@
         "name": "LIGA.net",
         "url": "https://news.liga.net/en/politics/news/trump39s-holiday-truce-putin-declares-nine-day-silence",
         "tier": 3
+      }
+    ]
+  },
+  {
+    "id": "russia-ukraine-prisoner-exchange-january-7",
+    "date": "2027-01-07",
+    "title": "Russia and Ukraine plan a further prisoner exchange",
+    "titleEs": "Rusia y Ucrania prevén un nuevo intercambio de prisioneros",
+    "eventId": "russia-trump-says-spoke-with-putin-2026-12-30",
+    "sources": [
+      {
+        "name": "La Nación",
+        "url": "https://www.lanacion.com.ar/el-mundo/el-llamativo-mensaje-de-trump-a-putin-el-dia-de-una-ola-de-ataques-de-rusia-que-dejaron-a-kiev-a-nid30122026/",
+        "tier": 2
       }
     ]
   }

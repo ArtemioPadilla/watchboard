@@ -179,7 +179,7 @@ export function readState(path: string): KpiRefreshState {
 
 export interface TrackerInput {
   slug: string;
-  config: { status?: string; temporal?: string; frozen?: unknown };
+  config: { status?: string; temporal?: string; frozen?: unknown; catchAll?: boolean };
   /** Parsed kpis.json (anything: validated here). */
   kpis: unknown;
   /**
@@ -253,7 +253,7 @@ export interface PickOptions {
 type RawKpi = { id?: unknown; label?: unknown; value?: unknown; source?: unknown; lastUpdated?: unknown; dayCounter?: unknown; static?: unknown };
 
 function isLive(c: TrackerInput['config']): boolean {
-  return c.status === 'active' && (c.temporal ?? 'live') === 'live' && !c.frozen;
+  return c.status === 'active' && (c.temporal ?? 'live') === 'live' && !c.frozen && !c.catchAll;
 }
 
 const ageKey = (a: number | null) => (a === null ? Infinity : a);

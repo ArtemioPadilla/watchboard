@@ -65,14 +65,15 @@
   {
     "id": "crispr-research-publications",
     "label": "CRISPR Research Publications (PubMed)",
-    "value": "45,000+",
+    "value": "74,029",
     "color": "blue",
-    "source": "PubMed / NIH (2026)",
+    "source": "PubMed / NIH search for \"CRISPR\" (Dec 31, 2026)",
     "contested": false,
-    "delta": "+8,000 papers in 2024",
-    "deltaNote": "Exponential growth since 2013; field expanding to base editing, prime editing, CRISPRi/a",
+    "delta": "11,629 records dated 2026, vs 10,797 dated 2025",
+    "deltaNote": "Counts all PubMed records matching a search for CRISPR, including reviews and commentary. The query behind the earlier 45,000+ figure was not recorded, so the gap between the two is not a measure of growth.",
     "trend": "up",
-    "lastUpdated": "2026-04-14"
+    "lastUpdated": "2026-12-31",
+    "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/?term=CRISPR"
   },
   {
     "id": "us-sickle-cell-patients",
@@ -114,13 +115,14 @@
   {
     "id": "approved-gene-therapies-count-2026",
     "label": "FDA-Approved Gene Therapies (Cumulative, as of Apr 2026)",
-    "value": "30+",
+    "value": "28",
     "color": "green",
-    "source": "FDA CBER Gene Therapy Approvals List (2026); includes Casgevy, Otarmeni, Lyfgenia, Hemgenix, Zynrelef, and others",
+    "source": "Regulatory Affairs Professionals Society (RAPS), Apr 9, 2026",
     "contested": false,
-    "delta": "+2 in Apr 2026 alone",
-    "deltaNote": "April 2026: FDA approved Otarmeni (hearing loss) and the HAELO Phase 3 results for lonvo-z bring a new approval to near-term pipeline; Casgevy remains the only approved CRISPR genome-editing therapy",
+    "delta": "28 gene therapies plus 5 cell therapies, 33 in total",
+    "deltaNote": "Count as of Apr 9, 2026, before Otarmeni (hearing loss) was approved on Apr 23. Casgevy is the only approved CRISPR genome-editing therapy. The FDA's combined cell and gene therapy list, which includes cord blood products, had 56 entries as of Dec 22, 2026.",
     "trend": "up",
-    "lastUpdated": "2026-04-29"
+    "lastUpdated": "2026-12-31",
+    "sourceUrl": "https://www.raps.org/resource/expert-fda-industry-still-wary-of-enrolling-patients-in-early-cell-and-gene-therapy-trials.html"
   }
 ]

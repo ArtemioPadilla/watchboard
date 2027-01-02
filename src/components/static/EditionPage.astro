@@ -12,6 +12,7 @@ import { economyRows, editionDatesOf } from '../../lib/edition-page';
 import { EDITION_DATES_SHOWN } from '../../lib/upcoming';
 import { glossarist } from '../../lib/glossary';
 import { paragraphs } from '../../lib/paragraphs';
+import BreakingNow from './BreakingNow.astro';
 import EditionStale from './EditionStale.astro';
 import DateList from './DateList.astro';
 import FollowButton from './FollowButton.astro';
@@ -77,6 +78,7 @@ const label = {
     )}
     {!latest && v.newer && <p class="ed-newer"><a href={v.latestHref}>{label.latest}</a></p>}
   </header>
+  {latest && <BreakingNow locale={locale} />}
 
   {latest && <FollowedTopics locale={locale} />}
 
@@ -91,7 +93,7 @@ const label = {
         <h2 class="en-mark" id={`story-${s.n}`} lang={s.title.lang}><a href={s.href}>{s.title.text}</a></h2>
         {s.image && (
           <figure class="ed-image">
-            <img src={s.image.src} alt="" width="960" height="540" loading={s.n === 1 ? 'eager' : 'lazy'} decoding="async" referrerpolicy="no-referrer" />
+            <img src={s.image.src} alt={s.title.text} width="960" height="540" loading={s.n === 1 ? 'eager' : 'lazy'} decoding="async" referrerpolicy="no-referrer" />
             {s.image.credit && <figcaption>{es ? 'Foto' : 'Photo'}: {s.image.credit}</figcaption>}
           </figure>
         )}
@@ -103,7 +105,7 @@ const label = {
           {s.sources.map((x) => (
             <span class="ed-source"><a href={x.url} rel="noopener noreferrer" target="_blank">{x.name}</a> <TierPill tier={x.tier} locale={locale} /></span>
           ))}
-          <span class="ed-outlets">{s.outlets}<PublishedAt at={s.published} day={s.day} locale={locale} before=" · " /></span>
+          <span class="ed-outlets">{s.outlets}<PublishedAt at={s.published} day={v.date} locale={locale} before=" · " /></span>
         </p>
         <p class="ed-more">
           <a href={s.tracker.href}>{label.context}: {s.tracker.name}</a>
@@ -128,13 +130,13 @@ const label = {
       <h2 id="ed-economy-h">{label.economy}</h2>
       <ul>
         {economy.map((e) => (
-          <li><a href={e.href} hreflang={e.hreflang} lang={e.lang}>{e.title}</a> <span>{e.topic}<PublishedAt at={e.published} day={e.day} locale={locale} before=" · " /></span></li>
+          <li><a href={e.href} hreflang={e.hreflang} lang={e.lang}>{e.title}</a> <span>{e.topic}<PublishedAt at={e.published} day={v.date} locale={locale} before=" · " /></span></li>
         ))}
       </ul>
       <p><a href={`${basePath}${es ? 'es/temas' : 'topics'}/#g-economy`}>{label.economyAll}</a></p>
     </section>
   )}
-  <EditionPeople date={v.date} locale={locale} latest={latest} />
+  <EditionPeople date={v.date} locale={locale} />
 
   {dates.length > 0 && (
     <section class="ed-next" aria-labelledby="ed-next-h" data-testid="edition-next">
