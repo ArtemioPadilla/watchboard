@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2027-01-01T05:32:01.025Z",
+  "generatedAt": "2027-01-02T05:31:17.471Z",
   "windowStart": "2026-11-30",
   "followers": {
     "bluesky": 21,
@@ -14,7 +14,7 @@
     "posthog": "ok"
   },
   "coverageStart": {
-    "telegram/tracker_update": "2026-12-25"
+    "telegram/tracker_update": "2026-12-28"
   },
   "rows": [
     {
@@ -569,17 +569,17 @@
       "channel": "bluesky",
       "kind": "alert",
       "week": "2026-W53",
-      "posts": 27,
-      "likes": 2,
+      "posts": 36,
+      "likes": 3,
       "reposts": 1,
       "replies": 1,
-      "quotes": 0,
-      "interactions": 4,
-      "interactionsPerPost": 0.15,
+      "quotes": 2,
+      "interactions": 7,
+      "interactionsPerPost": 0.19,
       "langs": {
-        "en": 27
+        "en": 36
       },
-      "utmClicks": 0
+      "utmClicks": 1
     },
     {
       "channel": "bluesky",
@@ -931,20 +931,6 @@
     },
     {
       "channel": "telegram",
-      "kind": "tracker_update",
-      "week": "2026-W52",
-      "posts": 8,
-      "likes": null,
-      "reposts": null,
-      "replies": null,
-      "quotes": null,
-      "interactions": null,
-      "interactionsPerPost": null,
-      "langs": {},
-      "utmClicks": 0
-    },
-    {
-      "channel": "telegram",
       "kind": "video_brief",
       "week": "2026-W52",
       "posts": 7,
@@ -989,7 +975,7 @@
       "channel": "telegram",
       "kind": "tracker_update",
       "week": "2026-W53",
-      "posts": 42,
+      "posts": 52,
       "likes": null,
       "reposts": null,
       "replies": null,
@@ -1003,7 +989,7 @@
       "channel": "telegram",
       "kind": "alert",
       "week": "2026-W53",
-      "posts": 8,
+      "posts": 11,
       "likes": null,
       "reposts": null,
       "replies": null,
@@ -1188,7 +1174,7 @@
         "createdAt": "2026-12-28T00:16:06.721Z",
         "interactions": 0
       },
-      "worstTies": 51
+      "worstTies": 58
     }
   ],
   "history": [
@@ -1595,7 +1581,7 @@
         "clicks": 10
       },
       "telegram": {
-        "posts": 65,
+        "posts": 57,
         "clicks": 0
       }
     },
@@ -1603,12 +1589,12 @@
       "week": "2026-W53",
       "start": "2026-12-28",
       "bluesky": {
-        "posts": 53,
-        "interactions": 4,
-        "clicks": 0
+        "posts": 62,
+        "interactions": 7,
+        "clicks": 1
       },
       "telegram": {
-        "posts": 60,
+        "posts": 73,
         "clicks": 0
       }
     }
