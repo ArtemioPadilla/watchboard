@@ -32,6 +32,8 @@
 import { eventToSlug } from './event-slug';
 
 export const OG_EVENT_WINDOW_DAYS = 30;
+/** Cards in Spanish: 33 KB each that do not compress, twice what their page takes. */
+export const OG_EVENT_WINDOW_DAYS_ES = 14;
 export const OG_EVENT_MIN_DATES = 3;
 
 const ISO_DAY = /^\d{4}-\d{2}-\d{2}$/;

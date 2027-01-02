@@ -70,7 +70,7 @@
 
 ## 7. Web Vitals (Enabled)
 
-Watchboard collects Core Web Vitals from real users via PostHog's built-in capture. Configured in `src/layouts/BaseLayout.astro` as `capture_performance: { web_vitals: true }` on `posthog.init`.
+Watchboard collects Core Web Vitals from real users via PostHog's built-in capture. Configured in `src/lib/posthog.ts` as `capture_performance: { web_vitals: true }` on `posthog.init`.
 
 PostHog auto-buffers and sends LCP, INP (replaces FID), CLS, FCP, and TTFB samples with each `$pageview`. No additional client code required.
 

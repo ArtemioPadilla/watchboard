@@ -33,11 +33,12 @@ import { partitionYear, resolveEventDate } from './timeline-utils';
 import { cachedMemory, eventFromMemory, type EventText, type Memory } from './translation-memory';
 
 /**
- * Event pages built in Spanish, newest first. About 75 KB each in a site whose
- * artifact has 1 GB: the ones past this lose their Spanish page and their
- * address answers with the English one (404.astro).
+ * Event pages built in Spanish, newest first: room for all there are (3,608 on
+ * 2 Jan 2027, some 100 more a day) and a brake, since each takes 17 KB of the
+ * 1 GB the compressed site may weigh. The ones past this lose their Spanish page
+ * and their address answers with the English one (404.astro).
  */
-export const ES_EVENT_PAGES_MAX = 1500;
+export const ES_EVENT_PAGES_MAX = 7000;
 
 function readJson(file: string): unknown {
   try {

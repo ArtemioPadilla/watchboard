@@ -99,6 +99,9 @@ export default defineConfig({
       allowedHosts: ['.trycloudflare.com'],
     },
     build: {
+      // Styles and scripts over 1 KB are files the pages share: inline, the same
+      // blocks were 97 MB of the 1 GB the site may weigh (2 Jan 2027).
+      assetsInlineLimit: 1024,
       // Optimal chunking strategy for better caching & parallel loading
       rollupOptions: {
         output: {
