@@ -36,14 +36,14 @@ export interface BigStory {
 
 interface Item { c: Candidate; t: number; outlet: string; tokens: string[]; worthy: boolean; verbs: string[] }
 
-export function bigStories(log: readonly TriageLogEntry[], now: Date, minOutlets = BIG_MIN_OUTLETS): BigStory[] {
+export function bigStories(log: readonly TriageLogEntry[], now: Date, minOutlets = BIG_MIN_OUTLETS, windowHours = BIG_WINDOW_HOURS): BigStory[] {
   const seen = new Set<string>();
   const light = log.filter((e) => {
     if (e.scanType !== 'light' || !e.candidate?.title || seen.has(e.candidate.url)) return false;
     seen.add(e.candidate.url);
     return true;
   });
-  const from = now.getTime() - BIG_WINDOW_HOURS * 3_600_000;
+  const from = now.getTime() - windowHours * 3_600_000;
   const items: Item[] = [];
   for (const { candidate: c, timestamp } of light) {
     const t = Date.parse(timestamp);

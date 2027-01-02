@@ -818,7 +818,8 @@ const en = {
   'trackerData.loadError': 'Could not load this section\'s data. Reload the page to try again.',
   // Homepage positioning (review 2026-12, D-01 / decision D7).
   'breaking.title': 'Last hours',
-  'breaking.note': 'Automatic alerts, not reviewed yet. Each links to the outlet that tells it.',
+  'breaking.note': 'Automatic alerts, not reviewed yet.',
+  'breaking.more': '{n} more',
   'breaking.written': 'our story is up',
   'homeEd.intro': 'Every morning, the few stories that matter, each with its sources and what came before.',
   'homeEd.soon': "This is the latest edition. Today's is out around {time}.",
@@ -1741,7 +1742,8 @@ const es: TranslationKeys = {
   'trackerData.loadError': 'No se pudieron cargar los datos de esta sección. Recarga la página para intentarlo de nuevo.',
   // Homepage positioning (review 2026-12, D-01 / decision D7).
   'breaking.title': 'Última hora',
-  'breaking.note': 'Alertas automáticas, sin verificar. Cada una lleva al medio que la cuenta.',
+  'breaking.note': 'Alertas automáticas, sin verificar.',
+  'breaking.more': '{n} más',
   'breaking.written': 'ya está nuestra noticia',
   'homeEd.intro': 'Cada mañana, las pocas historias que importan, con sus fuentes y lo que venía de antes.',
   'homeEd.soon': 'Esta es la edición más reciente. La de hoy sale alrededor de las {time}.',
@@ -2664,7 +2666,8 @@ const fr: TranslationKeys = {
   'trackerData.loadError': 'Impossible de charger les données de cette section. Rechargez la page pour réessayer.',
   // Homepage positioning (review 2026-12, D-01 / decision D7).
   'breaking.title': 'Dernières heures',
-  'breaking.note': 'Alertes automatiques, non vérifiées. Chacune renvoie au média qui la rapporte.',
+  'breaking.note': 'Alertes automatiques, non vérifiées.',
+  'breaking.more': '{n} de plus',
   'breaking.written': 'notre article est en ligne',
   'homeEd.intro': 'Chaque matin, les quelques sujets qui comptent, avec leurs sources et ce qui a précédé.',
   'homeEd.soon': "C'est l'édition la plus récente. Celle d'aujourd'hui paraît vers {time}.",
@@ -3587,7 +3590,8 @@ const pt: TranslationKeys = {
   'trackerData.loadError': 'Não foi possível carregar os dados desta seção. Recarregue a página para tentar novamente.',
   // Homepage positioning (review 2026-12, D-01 / decision D7).
   'breaking.title': 'Últimas horas',
-  'breaking.note': 'Alertas automáticos, sem verificação. Cada um leva ao veículo que o noticia.',
+  'breaking.note': 'Alertas automáticos, sem verificação.',
+  'breaking.more': 'Mais {n}',
   'breaking.written': 'nossa notícia já está no ar',
   'homeEd.intro': 'Toda manhã, as poucas histórias que importam, com suas fontes e o que veio antes.',
   'homeEd.soon': 'Esta é a edição mais recente. A de hoje sai por volta das {time}.',

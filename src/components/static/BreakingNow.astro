@@ -14,6 +14,7 @@ const urls = alertsUrls(getLiveLayer('pending-candidates'), ALERTS_WORKER_ALLOWE
   <h2 id="bn-h">{t('breaking.title', locale)}</h2>
   <p class="bn-note">{t('breaking.note', locale)}</p>
   <ol></ol>
+  <button type="button" class="wb-pill" aria-expanded="false" data-label={t('breaking.more', locale)}></button>
 </section>
 
 <script>
@@ -31,4 +32,11 @@ const urls = alertsUrls(getLiveLayer('pending-candidates'), ALERTS_WORKER_ALLOWE
   .bn :global(li > a:hover) { text-decoration: underline; }
   .bn :global(li p) { margin: 2px 0 0; font-size: 0.75rem; line-height: 1.4; color: var(--text-muted); }
   .bn :global(li p a) { color: inherit; }
+  .bn button { display: none; margin-top: 10px; }
+  /* A phone opens on the day's headline too: one alert, and the others at a press. */
+  @media (max-width: 767px) {
+    .bn { padding: 10px 12px; margin: 12px 0 16px; }
+    .bn:not([data-open]) :global(li + li) { display: none; }
+    .bn:not([data-open]) button:not([hidden]) { display: inline-flex; }
+  }
 </style>

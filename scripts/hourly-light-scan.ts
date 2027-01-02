@@ -77,7 +77,7 @@ import { parseGdacsRss, buildGdacsFile, gdacsToCandidates, GDACS_RSS_URL } from 
 import { loadAllTrackers } from './lib/load-trackers-node.js';
 import { refreshGazetteerFile } from './lib/gazetteer-node.js';
 import { loadCatalog } from './ontology/extract-entities.js';
-import { wideStories, WIDE_REASON, WIDE_SCORE } from './lib/wide-stories.js';
+import { talkOfTheDay, wideStories, WIDE_REASON, WIDE_SCORE } from './lib/wide-stories.js';
 import { loadEntityAnchors } from './lib/entity-anchors-node.js';
 import { collectRecentEventUrls } from './lib/event-urls-node.js';
 import { geoparse } from '../src/lib/gazetteer.js';
@@ -105,7 +105,9 @@ import {
 import { alertWorthiness, refersBack } from './lib/alert-worthiness.js';
 import { RELEVANCE_MIN, relevanceOf, reportedDeaths } from './lib/telegram-relevance.js';
 import { bigStories } from './lib/big-stories.js';
+import { tellsNews } from './ci/heavy-dispatch.js';
 import { breakingFeed } from './lib/breaking-feed.js';
+import { BREAKING_HOURS } from '../src/lib/breaking-live.js';
 import { topicName } from '../src/lib/local-text.js';
 import { SUPPORTED_LOCALES } from '../src/i18n/locales.js';
 import { toldInChannel, type ChannelTold } from './lib/channel-told.js';
@@ -1387,11 +1389,12 @@ async function main() {
   };
   const logged = readTriageLog(PATHS.triageLog).entries;
   const alertsFile = buildAlertsFile(logged, new Date(), resolvedUrls, eventPathOf);
-  const bigUrls = new Set(bigStories(logged, new Date()).flatMap((s) => s.items.map((c) => c.url)));
-  alertsFile.breaking = breakingFeed(alertsFile.entries, bigUrls, (slug) => {
+  const outletsOf = new Map(bigStories(logged, new Date(), undefined, BREAKING_HOURS).flatMap((s) => s.items.map((c) => [c.url, s.outlets] as const)));
+  alertsFile.breaking = breakingFeed(alertsFile.entries, outletsOf, (slug) => {
     const tr = trackers.find((x) => x.slug === slug);
     return tr && Object.fromEntries(SUPPORTED_LOCALES.map((l) => [l, topicName(slug, tr.shortName, l)]));
-  }, new Date());
+  }, new Date(), talkOfTheDay(logged, new Date(), tellsNews),
+  (c) => { const hit = told.match(c, { now: new Date() })?.event; return hit ? eventPermalink(hit.tracker, hit.date, hit.id) : null; });
   writeFileSync(PATHS.alerts, JSON.stringify(alertsFile, null, 2), 'utf8');
   console.log(`[light-scan] alerts.json: ${alertsFile.entries.length} entries (${Buffer.byteLength(JSON.stringify(alertsFile))} bytes)`);
   state.lastScan = new Date().toISOString();

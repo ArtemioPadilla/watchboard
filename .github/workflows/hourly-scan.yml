@@ -125,18 +125,19 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: npx tsx scripts/ci/state-branch.ts pull light-scan hourly-scan
 
-      # A story five major outlets tell (heavy-dispatch.ts): the plan is made by
-      # rule, for one topic. No poll and no triage session, so everything below
-      # that asks for `has_candidates` is skipped, and lastHeavyScan stays.
-      - name: Plan the express story
-        id: express
-        if: inputs.reason == 'express'
-        run: npx tsx scripts/ci/express-plan.ts
-
+      # An express run (heavy-dispatch.ts) polls nothing and leaves lastHeavyScan
+      # alone. A story five major outlets tell in a topic gets its plan by rule:
+      # `found`, and everything below that asks for `has_candidates` is skipped.
+      # One that no topic's words match goes through the triage, alone.
       - name: Poll news sources
         id: poll
-        if: inputs.reason != 'express'
+        env:
+          DISPATCH_REASON: ${{ inputs.reason }}
         run: |
+          if [ "$DISPATCH_REASON" = "express" ]; then
+            npx tsx scripts/ci/express-plan.ts
+            exit 0
+          fi
           npx tsx scripts/hourly-scan.ts
           if [ -f /tmp/hourly-candidates.json ]; then
             count=$(node -e "console.log(JSON.parse(require('fs').readFileSync('/tmp/hourly-candidates.json','utf8')).length)")
@@ -490,7 +491,7 @@ jobs:
 
       - name: Parse triage results
         id: triage
-        if: steps.poll.outputs.has_candidates == 'true' || steps.express.outputs.found == 'true'
+        if: steps.poll.outputs.has_candidates == 'true' || steps.poll.outputs.found == 'true'
         # Every slug in the plan comes from a model that read untrusted feed
         # content. parse-triage-plan.ts drops any that is not lowercase
         # kebab-case (S-01: `a";id;"` used to reach shell via ${{ }}), any
@@ -512,7 +513,7 @@ jobs:
 
       - name: Record triage decisions
         id: triage-log
-        if: steps.poll.outputs.has_candidates == 'true' || steps.express.outputs.found == 'true'
+        if: steps.poll.outputs.has_candidates == 'true' || steps.poll.outputs.found == 'true'
         # One audit entry per candidate (update / new_tracker / discard, with
         # scanType 'heavy') in public/_hourly/heavy-triage.json; the light scan
         # folds it into triage-log.json (src/lib/triage-log.ts explains why
@@ -614,7 +615,7 @@ jobs:
 
       - name: Commit state
         env:
-          POLL_OUTCOME: ${{ steps.poll.outcome }}
+          POLL_OUTCOME: ${{ inputs.reason != 'express' && steps.poll.outcome || '' }}
           TRIAGE_RECORDED: ${{ steps.triage-log.outputs.recorded || 0 }}
           PREFILTER_RECORDED: ${{ steps.decider-prefilter.outputs.recorded || 0 }}
           # state-branch.ts alerts the PRIVATE ops chat on a final push failure.

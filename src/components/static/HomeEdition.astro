@@ -91,6 +91,8 @@ const edition = data?.kind === 'edition';
   }
   .he-intro { margin: 8px 0 0; font-size: 1.05rem; line-height: 1.5; color: var(--text-secondary); }
   .he-head :global(.he-stale) { margin: 10px 0 0; line-height: 1.5; color: var(--accent-amber); }
+  /* On a phone the alert takes the place of what the page is for. */
+  @media (max-width: 767px) { .he-head:has(+ :global([data-breaking]:not([hidden]))) .he-intro { display: none; } }
   .he-lead { display: grid; gap: 18px 32px; margin: 24px 0 0; padding: 24px 0 26px; border-top: 1px solid var(--border); }
   .he-image { margin: 0; }
   .he-image figcaption { margin-top: 5px; font-size: var(--size-note); color: var(--text-secondary); }

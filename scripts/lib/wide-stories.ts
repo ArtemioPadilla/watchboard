@@ -65,16 +65,12 @@ export function namesOf(title: string): Set<string> {
 /** The better the outlet and the more direct its link, the better it stands for the story. */
 const standing = (i: Item): number => i.tier * 10 + (/news\.google\./.test(i.c.url) ? 5 : 0);
 
-export function wideStories(
-  log: readonly TriageLogEntry[],
-  entities: (title: string) => readonly NamedEntity[],
-  now: Date,
-): WideStory[] {
+/** The headlines of the last `windowHours`, and what reads around one of them. */
+function readWindow(log: readonly TriageLogEntry[], now: Date, windowHours: number): { items: Item[]; near: (i: number) => Item[] } {
   const sent = new Set(log.flatMap((e) => e.candidate?.wide?.urls ?? []));
-  const from = now.getTime() - WINDOW_HOURS * 3_600_000;
+  const from = now.getTime() - windowHours * 3_600_000;
   const seen = new Map<string, Item>();
   const before = { n: 0, words: new Map<string, number>() };
-  const mentions = new Map<string, number>();
   for (const e of log) {
     if (e.scanType !== 'light' || !e.candidate?.title) continue;
     const ts = Date.parse(e.timestamp);
@@ -82,7 +78,7 @@ export function wideStories(
     const words = wordsOf(e.candidate.title);
     const taken = e.decision !== 'discard' || sent.has(e.candidate.url);
     // What was queued stays in view twice as long, so its follow-ups are not queued again.
-    if (ts < from && !(taken && ts >= from - WINDOW_HOURS * 3_600_000)) {
+    if (ts < from && !(taken && ts >= from - windowHours * 3_600_000)) {
       before.n++;
       for (const w of words) before.words.set(w, (before.words.get(w) ?? 0) + 1);
       continue;
@@ -123,6 +119,18 @@ export function wideStories(
       return both.length >= 3 && sum(both) >= 0.5 * Math.min(mine, sum(items[j].words));
     }).map(([j]) => items[j]);
   };
+  return { items, near };
+}
+
+const outletsOf = (g: readonly Item[]): Set<string> => new Set(g.map((it) => it.outlet));
+
+export function wideStories(
+  log: readonly TriageLogEntry[],
+  entities: (title: string) => readonly NamedEntity[],
+  now: Date,
+): WideStory[] {
+  const { items, near } = readWindow(log, now, WINDOW_HOURS);
+  const mentions = new Map<string, number>();
 
   // Who a headline names, less who is in every other one.
   const named = new Map<Item, string[]>();
@@ -134,7 +142,6 @@ export function wideStories(
   const common = (id: string): boolean => (mentions.get(id) ?? 0) > Math.max(5, COMMON_NAME_SHARE * items.length);
 
   const groups = items.map((it, i) => (it.taken ? [] : near(i))).filter((g) => g.length && !g.some((it) => it.taken));
-  const outletsOf = (g: readonly Item[]): Set<string> => new Set(g.map((it) => it.outlet));
   const used = new Set<Item>();
   const out: WideStory[] = [];
   for (const { g, any } of groups.map((g) => ({ g, any: outletsOf(g) })).sort((a, b) => b.any.size - a.any.size)) {
@@ -156,4 +163,47 @@ export function wideStories(
     });
   }
   return out.slice(0, MAX_PER_SCAN);
+}
+
+/** A story no topic's words match, told by this many major outlets in these hours, is news for everybody. */
+export const TALK_MAJOR = 5;
+export const TALK_HOURS = 12;
+
+export interface TalkStory {
+  outlets: number;
+  /** When the fifth outlet told it. */
+  since: string;
+  /** Newest first. */
+  items: Candidate[];
+}
+
+/**
+ * The news most outlets tell and our topics' words do not reach, for "Last
+ * hours" and the express lane. The law that bans Chinese cars had Reuters, BBC,
+ * NYT, AP, CNN and ten more on 31 Dec 2026, scored 0.26 for one shared word and
+ * was never shown as an alert. Queued or not, it counts; told in a topic by most
+ * of its headlines, it is big-stories.ts's. `worthy`: a headline that tells
+ * something that happened, so a puppy at the Vatican is not. Read over a day, so
+ * that `since` does not move while outlets keep telling it.
+ */
+export function talkOfTheDay(log: readonly TriageLogEntry[], now: Date, worthy: (title: string) => boolean): TalkStory[] {
+  const { items, near } = readWindow(log, now, 24);
+  const fifth = (g: readonly Item[]): number | undefined => {
+    const byTime = [...g].sort((a, b) => a.ts - b.ts);
+    return byTime.find((x) => outletsOf(byTime.filter((y) => y.ts <= x.ts && y.ts > x.ts - TALK_HOURS * 3_600_000)).size >= TALK_MAJOR)?.ts;
+  };
+  const groups = items
+    .map((it, i) => (it.tier <= 2 && !it.c.matchedTracker ? near(i).filter((x) => x.tier <= 2) : []))
+    .map((g) => ({ g, outlets: outletsOf(g).size }))
+    .filter(({ g, outlets }) => outlets >= TALK_MAJOR && g.filter((x) => !x.c.matchedTracker).length * 2 > g.length && g.filter((x) => worthy(x.c.title)).length * 2 > g.length)
+    .sort((a, b) => b.outlets - a.outlets);
+  const used = new Set<Item>();
+  const out: TalkStory[] = [];
+  for (const { g, outlets } of groups) {
+    const since = fifth(g);
+    if (since === undefined || g.some((x) => used.has(x))) continue;
+    for (const x of g) used.add(x);
+    out.push({ outlets, since: new Date(since).toISOString(), items: [...g].sort((a, b) => b.ts - a.ts).map((x) => x.c) });
+  }
+  return out;
 }

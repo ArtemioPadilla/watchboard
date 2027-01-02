@@ -17,7 +17,7 @@ describe('what the block shows', () => {
       alert(STRIKES),
       alert('EE.UU. e Israel lanzan nuevos ataques contra Irán con explosiones en Teherán', { url: 'https://www.bbc.com/mundo/1', source: 'bbc-mundo' }),
       alert('Earthquake kills 40 in Peru', { tracker: 'peru' }),
-    ], new Set(), name, NOW);
+    ], new Map(), name, NOW);
     expect(f.en.map((i) => i.title)).toEqual([STRIKES, 'Earthquake kills 40 in Peru']);
     expect(f.es.map((i) => i.lang)).toEqual(['es', 'en']);
   });
@@ -29,13 +29,22 @@ describe('what the block shows', () => {
       alert('Bombing kills 12 in Lahore', { tracker: 'b', severity: 'elevated' }),
       alert('Bombing kills 12 in Quito', { tracker: 'c', timestamp: '2027-01-01T12:00:00Z' }),
       alert("CNN's Patrick Oppmann takes an up-close look at the base that was attacked", { tracker: 'd' }),
-    ], new Set(), name, NOW);
+    ], new Map(), name, NOW);
     expect(f.en.map((i) => i.tracker)).toEqual(['iran-conflict']);
+  });
+  it('takes a story of no topic that five outlets tell, with our page on it when there is one', () => {
+    const c = (title: string, url: string, source: string) => ({ title, url, source, timestamp: '2027-01-01T22:00:00Z', matchedTracker: null, feedOrigin: 'rss', sourceTier: 2 }) as never;
+    const talk = [{ outlets: 5, since: '2027-01-01T22:00:00Z', items: [c('Trump signs law to ban Chinese cars', 'https://www.reuters.com/9', 'reuters'), c('Trump cierra el mercado estadounidense a los coches chinos', 'https://elpais.com/9', 'elpais-america')] }];
+    const f = breakingFeed([], new Map(), name, NOW, talk, () => '/united-states/events/2026-12-30-x/');
+    expect(f.en).toEqual([expect.objectContaining({ title: 'Trump signs law to ban Chinese cars', eventPath: '/united-states/events/2026-12-30-x/' })]);
+    expect(f.es[0].lang).toBe('es');
+    expect(f.es[0].tracker).toBeUndefined();
+    expect(breakingFeed([], new Map(), name, NOW, [{ ...talk[0], since: '2027-01-01T12:00:00Z' }]).en).toEqual([]);
   });
   it('puts first what most outlets tell', () => {
     const quake = alert('Earthquake kills 40 in Peru', { tracker: 'peru', timestamp: '2027-01-01T23:45:00Z' });
     const big = alert(STRIKES);
-    expect(breakingFeed([quake, big], new Set([big.url]), name, NOW).en[0].title).toBe(STRIKES);
+    expect(breakingFeed([quake, big], new Map([[big.url, 11]]), name, NOW).en[0].title).toBe(STRIKES);
   });
 });
 
