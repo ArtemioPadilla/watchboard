@@ -205,6 +205,10 @@ export function refersBack(headline: string): boolean {
   return !/\p{Lu}/u.test(clause.replace(/^\S+/, ''));
 }
 
+/** Pictures, or a report on the news and not the news: "CNN's Patrick Oppmann takes an up-close look at…", "Meet Max, a Chow Chow puppy…". */
+const PIECE = /^(?:photos|in pictures|fotos|meet|conoce a|what to know|when|why|how|what|inside|watch|cómo|por qué|cuándo|qué)\b|^\S+['’]s \p{Lu}\p{L}+ \p{Lu}\p{L}+ \p{Ll}|\b(?:(?:up-close|close-up) look|see the photos|celebrations)\b/iu;
+export const isPiece = (title: string): boolean => PIECE.test(title.trim());
+
 /** The headline without the outlet suffix ("… - Reuters") and without links. */
 function headlineText(title: string): string {
   return title

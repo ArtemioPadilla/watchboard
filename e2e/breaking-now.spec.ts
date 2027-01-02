@@ -43,6 +43,12 @@ test('no block when there is nothing recent, and none when the alerts do not ans
   await expect(page.getByTestId('breaking-now')).toBeHidden();
 });
 
+test('a story of no topic names its outlet only', async ({ page }) => {
+  await serve(page, [item({ tracker: undefined, topic: undefined, eventPath: undefined })]);
+  await page.goto('es/');
+  await expect(page.getByTestId('breaking-now').locator('li p')).toHaveText('Reuters · hace 20 minutos');
+});
+
 test('the block fits a 280 px phone', async ({ page }) => {
   await page.setViewportSize({ width: 280, height: 700 });
   await serve(page, [item({ title: 'Explosions in Tehran, Isfahan, Mashhad and other cities as the United States and Israel launch a new wave of strikes on Iran' })]);

@@ -54,6 +54,8 @@ import { readTriageLog } from '../../src/lib/triage-log.js';
 import type { TriageLogEntry } from '../hourly-types.js';
 import { alreadyHandled, bigStories, type BigStory } from '../lib/big-stories.js';
 import { isFrozen, type FreezerConfig } from '../lib/freezer.js';
+import { alertWorthiness, isPiece } from '../lib/alert-worthiness.js';
+import { TALK_HOURS, TALK_MAJOR, talkOfTheDay, type TalkStory } from '../lib/wide-stories.js';
 
 /** The workflow this module dispatches. Nothing else, whatever the input. */
 export const HEAVY_WORKFLOW = 'hourly-scan.yml';
@@ -245,6 +247,20 @@ export function expressStory(log: readonly TriageLogEntry[], heavy: readonly Tri
   return bigStories(log, now).find((s) => open(s.tracker) && !alreadyHandled(s, heavy));
 }
 
+/** What tells that something happened, with no topic to tell it from. */
+export const tellsNews = (title: string): boolean => !isPiece(title) && alertWorthiness({ title, tracker: { slug: '' }, sources: TALK_MAJOR }).worthy;
+
+/**
+ * The biggest story no topic's words match and no heavy scan has judged, in its
+ * first hours. Its express run has a triage, of that story alone, which says
+ * whose it is: half of the day's express runs at most.
+ */
+export const EXPRESS_TALK_MAX_PER_24H = 3;
+export function expressTalk(log: readonly TriageLogEntry[], heavy: readonly TriageLogEntry[], now: Date): TalkStory | undefined {
+  const judged = new Set(heavy.flatMap((e) => [e.candidate?.url, ...(e.candidate?.wide?.urls ?? [])]));
+  return talkOfTheDay(log, now, tellsNews).find((s) => now.getTime() - Date.parse(s.since) < TALK_HOURS * 3_600_000 && !s.items.some((c) => judged.has(c.url)));
+}
+
 /** Active and not frozen, as parse-triage-plan.ts asks. */
 export function openTopic(slug: string): boolean {
   const c = readJsonSafe<FreezerConfig & { status?: string }>(`trackers/${slug}/tracker.json`);
@@ -252,11 +268,11 @@ export function openTopic(slug: string): boolean {
 }
 
 /** Whether an express run may start now; why not, when it may not. Pure. */
-export function expressAllowed(runs: readonly RunSummary[], now: Date, quota?: QuotaHint): { ok: boolean; detail: string } {
+export function expressAllowed(runs: readonly RunSummary[], now: Date, quota?: QuotaHint, max = EXPRESS_MAX_PER_24H): { ok: boolean; detail: string } {
   if (runs.some((r) => r.status !== 'completed')) return { ok: false, detail: 'a heavy scan is queued or in progress' };
   const ago = runs.filter(isExpress).map((r) => pastTime(r.created_at, now)).filter((t): t is number => t !== undefined).map((t) => minutes(now.getTime() - t));
   const today = ago.filter((m) => m < 24 * 60).length;
-  if (today >= EXPRESS_MAX_PER_24H) return { ok: false, detail: `${today} express runs in the last 24 h (cap ${EXPRESS_MAX_PER_24H})` };
+  if (today >= max) return { ok: false, detail: `${today} express runs in the last 24 h (cap ${max})` };
   if (ago.some((m) => m < EXPRESS_MIN_INTERVAL_MIN)) return { ok: false, detail: `an express run less than ${EXPRESS_MIN_INTERVAL_MIN} min ago` };
   const reserve = quotaReserve(quota, now);
   return reserve.exhausted ? { ok: false, detail: reserve.detail } : { ok: true, detail: `${today} express runs in the last 24 h` };
@@ -465,10 +481,13 @@ export async function runDispatch(deps: CliDeps): Promise<number> {
   let reason: string | undefined = decision.dispatch ? decision.reason : undefined;
   let detail = decision.detail;
   if (!decision.dispatch && decision.reason !== 'in-flight') {
-    const story = expressStory(readTriageLog(deps.triageLogPath ?? PATHS.triageLog).entries, readTriageLog(deps.decisionsPath ?? heavyDecisionsPath()).entries, deps.openTopic ?? openTopic, now);
+    const log = readTriageLog(deps.triageLogPath ?? PATHS.triageLog).entries;
+    const judged = readTriageLog(deps.decisionsPath ?? heavyDecisionsPath()).entries;
+    const inTopic = expressStory(log, judged, deps.openTopic ?? openTopic, now);
+    const story = inTopic ?? expressTalk(log, judged, now);
     if (story) {
-      const may = expressAllowed(runs, now, quota);
-      const what = `${story.tracker}, ${story.outlets} major outlets`;
+      const may = expressAllowed(runs, now, quota, inTopic ? EXPRESS_MAX_PER_24H : EXPRESS_TALK_MAX_PER_24H);
+      const what = `${inTopic?.tracker ?? 'no topic'}, ${story.outlets} major outlets`;
       if (may.ok) { reason = EXPRESS_REASON; detail = `${what}; ${may.detail}`; } else deps.log(`[heavy-dispatch] big story waits (${what}): ${may.detail}`);
     }
   }

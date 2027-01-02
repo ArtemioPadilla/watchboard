@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import type { Candidate, TriageLogEntry } from '../scripts/hourly-types';
 import { alreadyHandled, bigStories } from '../scripts/lib/big-stories';
-import { EXPRESS_SOURCES, expressPlan } from '../scripts/ci/express-plan';
-import { countsAgainstCap, EXPRESS_MAX_PER_24H, expressAllowed, expressStory, type RunSummary } from '../scripts/ci/heavy-dispatch';
+import { EXPRESS_SOURCES, expressPlan, talkCandidates } from '../scripts/ci/express-plan';
+import { countsAgainstCap, EXPRESS_MAX_PER_24H, expressAllowed, expressStory, expressTalk, type RunSummary } from '../scripts/ci/heavy-dispatch';
 import { parseTriagePlan } from '../scripts/lib/triage-plan';
 
 const NOW = new Date('2027-01-02T00:30:00Z');
@@ -69,5 +69,33 @@ describe('the express lane', () => {
     expect(ev.sources.length).toBeLessThanOrEqual(EXPRESS_SOURCES);
     expect(ev.summary).not.toMatch(/[<>]/);
     expect(candidates).toHaveLength(5);
+  });
+});
+
+describe('a story no topic matches', () => {
+  // As they came on 31 Dec 2026, over thirteen hours: none scored more than 0.28.
+  const CARS = ([
+    ['reuters.com', 'Trump signs legislation to ban Chinese cars through at least 2042', 560],
+    ['bbc.com', 'Trump signs legislation to ban Chinese cars from US market', 450],
+    ['bloomberg.com', 'President Donald Trump has signed a bill banning Chinese cars from the US market, putting fresh pressure on ties', 320],
+    ['thehindu.com', 'Trump signs bill banning Chinese car sales in U.S. for 15 years', 230],
+    ['theguardian.com', 'Trump signs legislation to ban Chinese cars from the US until at least 2042', 20],
+  ] as const).map(([host, title, min]) => { const e = entry(host, title, 'x', min); e.candidate.matchedTracker = null; return { ...e, decision: 'discard' as const }; });
+  const OTHER = Array.from({ length: 200 }, (_, i) => entry(`o${i}.com`, `Village council number${i} votes budget${i * 3} tonight`, 'markets', 3000));
+
+  it('is found when five have told it in a day, and goes to the triage alone', () => {
+    const s = expressTalk([...OTHER, ...CARS], [], NOW)!;
+    expect(s.outlets).toBe(5);
+    expect(s.since).toBe(CARS[4].timestamp);
+    const [first, ...rest] = talkCandidates(s);
+    expect(first.wide).toMatchObject({ outlets: 5 });
+    expect(rest).toHaveLength(4);
+    expect([first, ...rest].every((c) => c.matchedTracker === null)).toBe(true);
+  });
+  it('not with four, not once the heavy scan judged it, and not a puppy', () => {
+    expect(expressTalk([...OTHER, ...CARS.slice(1)], [], NOW)).toBeUndefined();
+    expect(expressTalk([...OTHER, ...CARS], [{ ...CARS[0], scanType: 'heavy' }], NOW)).toBeUndefined();
+    const puppy = CARS.map((e, i) => ({ ...e, candidate: { ...e.candidate, title: `Meet Max, a Chow Chow puppy, the newest member of the papal household ${i}` } }));
+    expect(expressTalk([...OTHER, ...puppy], [], NOW)).toBeUndefined();
   });
 });

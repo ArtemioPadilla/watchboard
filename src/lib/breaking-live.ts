@@ -20,9 +20,10 @@ export interface BreakingItem {
   url: string;
   source: string;
   at: string;
-  tracker: string;
+  /** Absent when no topic of ours is about it. */
+  tracker?: string;
   /** The topic's short name by language. */
-  topic: Record<string, string>;
+  topic?: Record<string, string>;
   /** Our page on it, on `main`: it may still be on its way to the site. */
   eventPath?: string;
 }
@@ -85,10 +86,13 @@ export async function refreshBreaking(box: HTMLElement, get: typeof fetch = fetc
       if (r.lang !== locale) a.lang = r.lang;
       if (!r.ours) { a.rel = 'noopener noreferrer'; a.target = '_blank'; }
       const note = doc.createElement('p');
-      const topic = doc.createElement('a');
-      topic.href = `${base}${locale === 'en' ? '' : `${locale}/`}${r.tracker}/`;
-      topic.textContent = r.topic[locale] ?? r.topic.en;
-      note.append(topic, ` · ${r.source} · ${age(r.at, now, locale)}${r.ours ? ` · ${written}` : ''}`);
+      if (r.tracker && r.topic) {
+        const topic = doc.createElement('a');
+        topic.href = `${base}${locale === 'en' ? '' : `${locale}/`}${r.tracker}/`;
+        topic.textContent = r.topic[locale] ?? r.topic.en;
+        note.append(topic, ' · ');
+      }
+      note.append(`${r.source} · ${age(r.at, now, locale)}${r.ours ? ` · ${written}` : ''}`);
       li.append(a, note);
       return li;
     }));
