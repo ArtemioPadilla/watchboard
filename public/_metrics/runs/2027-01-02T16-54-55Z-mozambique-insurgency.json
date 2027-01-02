@@ -1,0 +1,22 @@
+{
+  "timestamp": "2027-01-02T16:54:55Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "mozambique-insurgency"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "sourceFetch": [
+    {
+      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOb0VFazN4ZFRKdzlpc2VEZmc5UnVpVVJKUEdqZkJ2MHVfZGZ5dS14NWRuQVhzM0pvckhmdVg0UGFsa3AwY09XaE5vN3dsanhLemxYdXhTX3RBVTBDUXoyTE9IWldkZXJRcGIxdjhtRXAtWVhzbFB3cG1GdEgzb3N4OThXSmVkS0VVTWVEMG1kZElCczZHZVE?oc=5",
+      "kind": "aggregator",
+      "ok": false
+    }
+  ]
+}
