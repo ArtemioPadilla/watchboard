@@ -4,7 +4,8 @@
     "year": "Jan 2, 2027",
     "title": "US and Israel launch new air strikes on Iran, hitting Tehran and other cities",
     "type": "conflict.assault",
-    "detail": "President Donald Trump said the US military had begun major missile attacks. The first explosions were reported around 2 a.m. local time on Saturday in Mashhad, where state television said a residential area was targeted and three buildings were on fire. Air defenses were activated in Tehran after blasts in the east of the capital. US aircraft carrying heavy bombs, including the so-called \"Mother of all Bombs,\" targeted Iranian sites, CNN reported, citing a US official. Iran responded with a wave of attacks, according to NPR. Israel sounded sirens and warned that Iran was firing missiles.",
+    "detail": "President Donald Trump announced new US missile, air and drone strikes, and Israel confirmed it had resumed attacks. Blasts were reported in Tehran, Mashhad, Isfahan and Bandar Abbas, first around 2 a.m. Saturday in Mashhad. The International Atomic Energy Agency said it was informed that the Fordow nuclear site was hit. Iran's state news agency reported no rise in radiation. Iranian state media said former nuclear negotiator Saeed Jalili was killed. Trump put at \"50-50, maybe 70-30\" the chance that a strike on a meeting killed Supreme Leader Mojtaba Khamenei and Revolutionary Guard chief Ahmad Vahidi. He also said US forces dropped the so-called \"Mother of all Bombs.\"",
+    "whyItMatters": "The strikes follow months of lower-intensity fighting, and Trump has said he is no longer interested in negotiating with Tehran.",
     "weaponTypes": [
       "mixed"
     ],
@@ -56,8 +57,102 @@
         "url": "https://www.thehindu.com/news/international/us-allies-urged-restraint-before-strikes-on-iran/article71882521.ece",
         "pole": "international",
         "publishedAt": "2027-01-02T01:25:44Z"
+      },
+      {
+        "name": "Kyiv Independent",
+        "tier": 2,
+        "url": "https://kyivindependent.com/trump-announces-new-us-strikes-on-iran-threatens-to-destroy-energy-infrastructure/",
+        "pole": "western",
+        "publishedAt": "2027-01-01T23:20:00Z"
+      },
+      {
+        "name": "Al Jazeera",
+        "tier": 2,
+        "url": "https://www.aljazeera.com/news/2027/1/2/us-israeli-brutal-aggression-wont-force-iran-into-surrender-pezeshkian",
+        "pole": "middle_eastern",
+        "publishedAt": "2027-01-02T07:40:24Z"
+      },
+      {
+        "name": "The New York Times",
+        "tier": 2,
+        "url": "https://www.nytimes.com/2027/01/02/world/middleeast/iran-war-us-moab-mother-of-all-bombs.html",
+        "pole": "western"
       }
     ],
     "media": []
+  },
+  {
+    "id": "iran-retaliates-israel-us-targets-region-jan-2027",
+    "year": "Jan 2, 2027",
+    "title": "Iran attacks Israel and US targets across the region after renewed strikes",
+    "type": "conflict.assault",
+    "detail": "Tehran struck Israel and targeted US positions and other sites in Kuwait, Qatar, the United Arab Emirates and Saudi Arabia, Iran's state news agency IRNA reported. Al Jazeera also lists Jordan among the places attacked. Israel's military said Iran launched retaliatory missile strikes against the country. The Revolutionary Guard called the operation Fath al-Mobin.",
+    "whyItMatters": "The response pulls Gulf states into the exchange, with sites in Kuwait, Qatar, the United Arab Emirates and Saudi Arabia targeted.",
+    "weaponTypes": [
+      "unknown"
+    ],
+    "confidence": "high",
+    "eventConfidence": "verified",
+    "sources": [
+      {
+        "name": "Kyiv Independent",
+        "tier": 2,
+        "url": "https://kyivindependent.com/trump-announces-new-us-strikes-on-iran-threatens-to-destroy-energy-infrastructure/",
+        "pole": "western",
+        "publishedAt": "2027-01-01T23:20:00Z"
+      },
+      {
+        "name": "Al Jazeera",
+        "tier": 2,
+        "url": "https://www.aljazeera.com/news/2027/1/2/us-israeli-brutal-aggression-wont-force-iran-into-surrender-pezeshkian",
+        "pole": "middle_eastern",
+        "publishedAt": "2027-01-02T07:40:24Z"
+      }
+    ],
+    "media": [
+      {
+        "type": "image",
+        "url": "https://bsky.app/profile/kyivindependent.com/post/3n64bb7mtns2l",
+        "thumbnail": "https://assets.kyivindependent.com/content/images/2027/01/GettyImages-2311939628_20270102-073941_20270102-074332-16x9.jpg",
+        "caption": "Iran retaliates after US-Israeli strikes",
+        "source": "Kyiv Independent",
+        "width": 1200,
+        "height": 675,
+        "format": "jpeg",
+        "bytes": 106669
+      }
+    ]
+  },
+  {
+    "id": "iran-pezeshkian-vows-crushing-response-jan-2027",
+    "year": "Jan 2, 2027",
+    "title": "Iran's president vows a 'crushing' response to renewed US-Israeli attacks",
+    "type": "diplomacy.statement",
+    "detail": "\"Iran's response to the aggressors will be crushing and the will of the Iranian nation is unbreakable,\" President Masoud Pezeshkian said in a statement on Saturday. He said the US and Israel will fail to force Iran into surrender. He described the attacks as a continuation of the \"imposed 12-day war\" and the \"40-day Ramadan war\" and urged national unity.",
+    "whyItMatters": "The president rejects surrender as Iran hits back, and Trump has said he is no longer interested in negotiating with Tehran.",
+    "confidence": "high",
+    "eventConfidence": "verified",
+    "sources": [
+      {
+        "name": "Al Jazeera",
+        "tier": 2,
+        "url": "https://www.aljazeera.com/news/2027/1/2/us-israeli-brutal-aggression-wont-force-iran-into-surrender-pezeshkian",
+        "pole": "middle_eastern",
+        "publishedAt": "2027-01-02T07:40:24Z"
+      }
+    ],
+    "media": [
+      {
+        "type": "image",
+        "url": "https://bsky.app/profile/aljazeera.com/post/3n64amisy4v2s",
+        "thumbnail": "https://www.aljazeera.com/wp-content/uploads/2026/11/getty_6af5af1ca5-1794486044.jpg?resize=1920%2C1440",
+        "caption": "Iranian President Masoud Pezeshkian",
+        "source": "Al Jazeera",
+        "width": 1920,
+        "height": 1440,
+        "format": "webp",
+        "bytes": 122846
+      }
+    ]
   }
 ]
