@@ -67,5 +67,46 @@
     "confidenceReason": "Facts come from The Washington Post's own Bluesky post and its link card; the linked article returned HTTP 403. The card calls it a reported tornado. The hour it touched down is not stated, so the event is filed under the report's date.",
     "lastUpdated": "2027-01-01T21:10:22Z",
     "status": "unverified"
+  },
+  {
+    "id": "southern-california-flooding-rose-bowl-postponed-jan-1-2027",
+    "year": "Jan 1, 2027",
+    "title": "Flooding storm in Southern California pushes Rose Bowl to Saturday",
+    "type": "disaster.hazard",
+    "detail": "Flash flood risk lingered on Friday, Jan 1. By the afternoon, coastal parts of Los Angeles County had received up to 7 inches of rain, and some higher elevations nearly 2 feet. Crews rescued dozens of people from homes, cars and elsewhere, including five whom an air unit saved from floodwaters. Two dams overtopped their spillways, something the county said had not happened in decades. A mountain road in the Angeles National Forest was reported completely collapsed. The Rose Bowl and the Rose Parade were postponed to Saturday, Jan 2, with kickoff set for 1 p.m. Pacific time.",
+    "whyItMatters": "The flood threat forecast on Dec 31 has turned into actual damage, with dozens of people rescued and two dams overtopping their spillways.",
+    "sources": [
+      {
+        "name": "NBC News",
+        "tier": 2,
+        "url": "https://www.nbcnews.com/weather/storms/new-year-starts-california-drenching-rains-blizzard-conditions-mountai-rcna617347",
+        "pole": "western",
+        "publishedAt": "2027-01-02T02:17:51Z"
+      },
+      {
+        "name": "Reuters",
+        "tier": 2,
+        "url": "https://www.reuters.com/sports/rose-bowl-ticket-prices-spike-after-postponement--flm-2027-01-02/",
+        "pole": "western"
+      }
+    ],
+    "media": [
+      {
+        "type": "image",
+        "url": "https://www.reuters.com/sports/rose-bowl-ticket-prices-spike-after-postponement--flm-2027-01-02/",
+        "thumbnail": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreifpkjfwwaei7xa4bwfqe6rxkfzwh7tklkkwivhiupt2xurr43dxuq",
+        "caption": "Storm postpones the Rose Bowl",
+        "source": "Reuters",
+        "width": 1000,
+        "height": 523,
+        "format": "webp",
+        "bytes": 61956
+      }
+    ],
+    "confidence": "high",
+    "eventConfidence": "unverified",
+    "confidenceReason": "NBC News (tier 2) gives the rain, rescues, dams, road collapse and postponement. Reuters' own Bluesky post and link card confirm the Rose Bowl move to Saturday; the linked Reuters article could not be opened. Neither source text reports mudslides, so they are left out.",
+    "lastUpdated": "2027-01-02T05:11:16Z",
+    "status": "unverified"
   }
 ]
