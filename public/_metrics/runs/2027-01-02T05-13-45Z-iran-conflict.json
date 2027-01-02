@@ -1,0 +1,63 @@
+{
+  "timestamp": "2027-01-02T05:13:45Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "iran-conflict"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 2,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://bsky.app/profile/thehindu.com/post/3n63pvatxaj2t",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.aljazeera.com/video/newsfeed/2027/1/2/iran-fires-missiles-at-israel-in-retaliation-to-us-israeli-strikes?traffic_source=rss",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://bsky.app/profile/nytimes.com/post/3n63q4sw3rk2u",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://bsky.app/profile/cnn.com/post/3n63ougcjoy2d",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://www.infobae.com/america/agencias/2027/01/02/qatar-intercepta-ataques-aereos-en-plena-escalada-regional-iniciada-por-eeuu-e-israel/",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOTEE1a216TndJcmJxSGlMZ1ZSSTdEVGNNYVNwVVJhc19sT2h3YlRqTjFYT24tTUJIaWZJdDM4aFBmazd1LV92bGRGaHB4YTQwLWJUUUJsX1JBeXJqWXNkeHZjZW1ZVU5kLUNLRk45c25zN2puZ1pxT1Z5WXVHRW1feFhvZTdxby1HTHVZT21PR3p0ZWlOcVJ4b2dKU3A4MlROTUNaN2lqUUcyTXFVRUQ2SUlPTTYxMGlvZkE?oc=5",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
