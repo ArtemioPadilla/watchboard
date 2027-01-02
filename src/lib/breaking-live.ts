@@ -96,6 +96,9 @@ export async function refreshBreaking(box: HTMLElement, get: typeof fetch = fetc
       li.append(a, note);
       return li;
     }));
+    const more = box.querySelector('button')!;
+    more.textContent = (more.dataset.label ?? '').replace('{n}', String(rows.length - 1));
+    more.hidden = rows.length < 2;
     box.hidden = rows.length === 0;
   } catch (e) {
     // Rows already drawn stay, with their hour; a block never drawn stays hidden.
@@ -106,6 +109,10 @@ export async function refreshBreaking(box: HTMLElement, get: typeof fetch = fetc
 export function installBreaking(doc: Document): void {
   const box = doc.querySelector<HTMLElement>('[data-breaking]');
   if (!box) return;
+  box.querySelector('button')!.addEventListener('click', () => {
+    box.dataset.open = '';
+    box.querySelector<HTMLElement>('li + li > a')?.focus();
+  });
   void refreshBreaking(box);
   setInterval(() => { if (!doc.hidden) void refreshBreaking(box); }, POLL_MS);
 }

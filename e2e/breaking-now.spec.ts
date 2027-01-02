@@ -49,6 +49,19 @@ test('a story of no topic names its outlet only', async ({ page }) => {
   await expect(page.getByTestId('breaking-now').locator('li p')).toHaveText('Reuters · hace 20 minutos');
 });
 
+test('on a phone one alert leaves room for the headline of the day, and a press opens the others', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const long = 'EE. UU. e Israel lanzan nuevos ataques contra Irán con explosiones en Teherán y otras ciudades';
+  await serve(page, [1, 2, 3].map((n) => item({ title: `${long} ${n}`, lang: 'es', tracker: `t${n}`, eventPath: undefined })));
+  await page.goto('es/');
+  const box = page.getByTestId('breaking-now');
+  await expect(box.locator('li:visible')).toHaveCount(1);
+  await expect(page.getByTestId('home-story').first().getByRole('heading')).toBeInViewport({ ratio: 0.9 });
+  await box.getByRole('button', { name: '2 más' }).click();
+  await expect(box.locator('li:visible')).toHaveCount(3);
+  await expect(box.getByRole('button')).toBeHidden();
+});
+
 test('the block fits a 280 px phone', async ({ page }) => {
   await page.setViewportSize({ width: 280, height: 700 });
   await serve(page, [item({ title: 'Explosions in Tehran, Isfahan, Mashhad and other cities as the United States and Israel launch a new wave of strikes on Iran' })]);
