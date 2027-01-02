@@ -46,9 +46,9 @@
   {
     "id": "us-embassy-riyadh-on-fire-after-attack-jan-2",
     "year": "Jan 2, 2027",
-    "title": "US embassy in Riyadh on fire after being struck in an attack, officials say",
+    "title": "Iranian drones hit US Embassy in Riyadh, Saudi Defense Ministry says",
     "type": "attack",
-    "detail": "The Associated Press reported the fire on Saturday. NDTV attributes it to Iranian drones and reports that the US embassy in Iraq was also on fire. On Friday, President Donald Trump said the US and Israel had launched new joint strikes against Iran.",
+    "detail": "Two drones launched from Iran attacked the embassy on Saturday morning, causing a limited fire and minor damage, the ministry said. No deaths or injuries were reported. Spokesman Maj. Gen. Turki Al-Maliki said evidence established Iran's involvement. The White House confirmed the attack and said the US embassies in Bahrain and Iraq were also struck. Qatar reported a drone attack on the US Embassy in Doha.",
     "whyItMatters": "A US diplomatic mission in the Saudi capital was hit on the same day Saudi Arabia said it shot down five Iranian ballistic missiles headed for Al-Kharj.",
     "sources": [
       {
@@ -63,13 +63,79 @@
         "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPSkhoVVZOaHYtUllMTjZkSEQ1ZGJKaG1mcmNtSnQ3bDdsS3drV3BxMVI4enhuQXZWMnFZRV9xMGx3MG9PcUs1V3V3YWFiNlBVQklGcWNRejlKTDNNa19BZFNiRm45NUxWM2VnM2dHLXM1THVJWURUZ2VjNHdHckpvbTBOaDZHb1RIaGpWSzlkaFl6bHM3N285MmV4TDVvdWJMVGllM0pMZ3h1WVBVd2tpWmFIdEUwUlN0YVJERjZNLWVJeW5JY0HSAc4BQVVfeXFMT2tNdmZFQ2FLaWYxME5ONGY5c1FaQzUybVJvZlNvU1RsbUdkcXFUNjNKVV9HLVdvSWVMTGtuZG8zSkR1bmhXOEFaemF4N2swOHBRM0JYVmg1ci1CeEIxV3VlRzB5cGtOTHBaZWJfZW1JbHptbEhiZ0ZtbUU0d055S0h0RjM3c0YxbEVUZl9xWkRRVk9PeTJPOFpNYjdJY3JJS2RHRUNsX2h5ZTVWdGRUQXdZQnBPT2NJalluMlZqRHZSWVRyYXNLbFFwVXZVdmc?oc=5",
         "pole": "eastern",
         "publishedAt": "2027-01-02T11:19:46Z"
+      },
+      {
+        "name": "Al Jazeera",
+        "tier": 2,
+        "url": "https://www.aljazeera.com/news/2027/1/2/us-embassies-in-saudi-arabia-qatar-iraq-targeted-in-iranian-attacks",
+        "pole": "middle_eastern",
+        "publishedAt": "2027-01-02T14:03:11Z"
+      },
+      {
+        "name": "The Washington Post",
+        "tier": 2,
+        "url": "https://bsky.app/profile/washingtonpost.com/post/3n64v7opmxb2t",
+        "pole": "western",
+        "publishedAt": "2027-01-02T14:08:42Z"
       }
     ],
-    "confidence": "medium",
+    "confidence": "high",
+    "eventConfidence": "verified",
+    "confidenceReason": "Al Jazeera carries the Saudi Defense Ministry statement and the White House confirmation, and the Washington Post and AP report the attack.",
+    "lastUpdated": "2027-01-02T16:54:45Z",
+    "weaponTypes": [
+      "drone"
+    ],
+    "media": [
+      {
+        "type": "image",
+        "url": "https://www.aljazeera.com/news/2027/1/2/us-embassies-in-saudi-arabia-qatar-iraq-targeted-in-iranian-attacks",
+        "thumbnail": "https://www.aljazeera.com/wp-content/uploads/2027/01/2027-01-02T090049Z_640467327_RC28KPAHALZZ_RTRMADP_3_IRAN-CRISIS-IRAQ-1798894353.jpg?resize=1920%2C1440",
+        "caption": "Image from the report on the attacks on US embassies",
+        "source": "Al Jazeera",
+        "width": 1920,
+        "height": 1440,
+        "format": "webp",
+        "bytes": 190538
+      }
+    ]
+  },
+  {
+    "id": "iranian-missile-debris-kills-12-south-of-riyadh-jan-2",
+    "year": "Jan 2, 2027",
+    "title": "Debris from intercepted Iranian missiles kills 12 south of Riyadh, Saudi officials say",
+    "type": "attack",
+    "detail": "Falling debris from the interception of two Iranian ballistic missiles killed 12 people and wounded 13 others on Saturday, Saudi Civil Defense said. The missiles had been launched toward Riyadh. The debris struck workshops for furniture and household materials. The Washington Post reports it was the biggest single loss of life in an attack since the Houthis struck Riyadh's airport in October.",
+    "whyItMatters": "Iran's retaliation has now caused deaths inside the kingdom, which was already under Houthi fire that killed two women in Riyadh on Dec 26.",
+    "sources": [
+      {
+        "name": "The Hindu",
+        "tier": 2,
+        "url": "https://www.thehindu.com/news/international/iranian-drone-debris-in-saudi-arabia-casualties/article71883547.ece",
+        "pole": "eastern",
+        "publishedAt": "2027-01-02T12:50:22Z"
+      },
+      {
+        "name": "Al Jazeera",
+        "tier": 2,
+        "url": "https://www.aljazeera.com/news/2027/1/2/us-embassies-in-saudi-arabia-qatar-iraq-targeted-in-iranian-attacks",
+        "pole": "middle_eastern",
+        "publishedAt": "2027-01-02T14:03:11Z"
+      },
+      {
+        "name": "The Washington Post",
+        "tier": 2,
+        "url": "https://www.washingtonpost.com/national-security/2027/01/02/live-updates-iran-retaliates-after-us-israel-launch-fresh-round-strikes/",
+        "pole": "western"
+      }
+    ],
+    "weaponTypes": [
+      "ballistic"
+    ],
+    "confidence": "high",
     "eventConfidence": "official_claim",
-    "confidenceReason": "AP's post reports the strike and fire, citing officials. The attribution to Iranian drones and the Iraq embassy fire rest on NDTV's headline; the AP live page could not be opened. No damage or casualty figures were read.",
-    "lastUpdated": "2027-01-02T11:40:07Z",
-    "status": "unverified",
+    "confidenceReason": "The toll and cause come from Saudi Civil Defence, carried by The Hindu and Al Jazeera. The Hindu's headline says drone debris, but its text and Al Jazeera say ballistic missiles.",
+    "lastUpdated": "2027-01-02T16:54:45Z",
     "media": []
   }
 ]
