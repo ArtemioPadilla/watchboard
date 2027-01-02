@@ -124,6 +124,13 @@
         "tier": 2,
         "url": "https://www.lemonde.fr/international/live/2027/01/02/en-direct-iran-israel-confirme-avoir-vise-le-guide-supreme-mojtaba-khamenei-et-cherche-a-savoir-s-il-est-mort-le-conflit-s-etend-dans-toute-la-region-apres-les-bombardements-israelo-americains_6827344_3210.html",
         "pole": "western"
+      },
+      {
+        "name": "The Hindu",
+        "tier": 2,
+        "url": "https://www.thehindu.com/news/international/irans-supreme-leader-mojtaba-khamenei-targeted-us-israel-strikes-army-assessment/article71883341.ece",
+        "pole": "eastern",
+        "publishedAt": "2027-01-02T11:39:20Z"
       }
     ],
     "weaponTypes": [
@@ -510,9 +517,9 @@
   {
     "id": "iran-health-ministry-60-killed-us-israeli-strikes-2027-01-02",
     "year": "Jan 2, 2027",
-    "title": "At least 60 people killed in attacks across Iran, health ministry says",
+    "title": "US-Israeli strikes have killed 97 people in Iran, health ministry spokesman says",
     "type": "humanitarian.crisis",
-    "detail": "Iran's health ministry gave the toll on Saturday after the new wave of US-Israeli strikes, Al Jazeera reports. Officials have said that children are among the dead.",
+    "detail": "The spokesman also said 389 people were wounded, The Washington Post reports. Among the injured were 91 women and 25 children. He did not say how many of the dead and injured were Iranian military or government personnel. An earlier ministry toll on Saturday was at least 60 dead, according to Al Jazeera.",
     "whyItMatters": "The toll shows the human cost inside Iran of a return to major operations after a months-long lull in the war.",
     "sources": [
       {
@@ -521,6 +528,19 @@
         "url": "https://www.aljazeera.com/news/2027/1/2/world-reacts-to-renewed-us-israeli-attacks-on-iran",
         "pole": "middle_eastern",
         "publishedAt": "2027-01-02T11:19:59Z"
+      },
+      {
+        "name": "The Washington Post",
+        "tier": 2,
+        "url": "https://bsky.app/profile/washingtonpost.com/post/3n64t4k4qfk2k",
+        "pole": "western",
+        "publishedAt": "2027-01-02T13:31:09Z"
+      },
+      {
+        "name": "Le Monde",
+        "tier": 2,
+        "url": "https://www.lemonde.fr/international/live/2027/01/02/en-direct-iran-teheran-recense-pres-de-100-morts-apres-les-bombardements-americains-et-israeliens-incertitude-autour-du-sort-du-guide-supreme-iranien-mojtaba-khamenei_6827344_3210.html",
+        "pole": "western"
       }
     ],
     "media": [
@@ -538,8 +558,8 @@
     ],
     "confidence": "high",
     "eventConfidence": "official_claim",
-    "confidenceReason": "Iran's health ministry figure, carried by Al Jazeera. No independent count was read.",
-    "lastUpdated": "2027-01-02T11:40:14Z"
+    "confidenceReason": "Iran's health ministry figures: the 97 dead and 389 wounded are in The Washington Post's own post, and Le Monde's live headline reports nearly 100 dead. The earlier toll of 60 is from Al Jazeera. No independent count was read.",
+    "lastUpdated": "2027-01-02T14:03:28Z"
   },
   {
     "id": "shrapnel-kills-three-egyptians-kuwait-2027-01-02",
@@ -667,5 +687,46 @@
     "eventConfidence": "official_claim",
     "confidenceReason": "On-record government statements, carried by Al Jazeera; Reuters reports the EU statement.",
     "lastUpdated": "2027-01-02T11:40:14Z"
+  },
+  {
+    "id": "iran-security-officials-would-take-charge-if-khamenei-dead-2027-01-02",
+    "year": "Jan 2, 2027",
+    "title": "Security officials would run Iran if Khamenei is confirmed dead, Reuters reports",
+    "type": "politics.government",
+    "detail": "A secretive group of senior security officials would take charge of the country, three senior people in Iran told Reuters. The news agency says Iran's security chiefs are poised to steer the war while Supreme Leader Mojtaba Khamenei's fate is unclear. Israel's military has confirmed it targeted him and said it was still assessing the result, The Hindu reports.",
+    "whyItMatters": "It points to who would direct Iran's side of the war if the supreme leader is dead, with Iranian missiles already fired at Israel and Gulf states.",
+    "sources": [
+      {
+        "name": "Reuters",
+        "tier": 2,
+        "url": "https://www.reuters.com/world/middle-east/us-israel-attacks-raise-question-over-fate-irans-new-supreme-leader-2027-01-02/",
+        "pole": "western"
+      },
+      {
+        "name": "The Hindu",
+        "tier": 2,
+        "url": "https://www.thehindu.com/news/international/irans-supreme-leader-mojtaba-khamenei-targeted-us-israel-strikes-army-assessment/article71883341.ece",
+        "pole": "eastern",
+        "publishedAt": "2027-01-02T11:39:20Z"
+      }
+    ],
+    "media": [
+      {
+        "type": "image",
+        "url": "https://www.reuters.com/world/middle-east/us-israel-attacks-raise-question-over-fate-irans-new-supreme-leader-2027-01-02/",
+        "thumbnail": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:jbvnehrrdqoulco4rf5gxg5r/bafkreid6rjx5hf3ohg4kguz4ktsqvfbdufngfev2cobcqm7wh67o6rg2nq",
+        "caption": "Iran's security chiefs and Khamenei's unclear fate",
+        "source": "Reuters",
+        "width": 1000,
+        "height": 523,
+        "format": "webp",
+        "bytes": 44362
+      }
+    ],
+    "confidence": "medium",
+    "confidenceReason": "The succession arrangement rests on Reuters alone, citing three unnamed senior people in Iran; Reuters' own post and link card were read, the full article could not be opened. The Hindu is cited only for the Israeli military's confirmation of the targeting.",
+    "lastUpdated": "2027-01-02T14:03:28Z",
+    "status": "unverified",
+    "eventConfidence": "unverified"
   }
 ]
