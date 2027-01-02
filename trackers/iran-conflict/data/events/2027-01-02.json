@@ -69,10 +69,9 @@
   {
     "id": "strikes-target-mojtaba-khamenei-mashhad-2027-01-02",
     "year": "Jan 2, 2027",
-    "title": "Israel confirms it targeted Supreme Leader Mojtaba Khamenei",
+    "title": "Israeli officials believe Khamenei was killed; Iran's foreign minister denies it",
     "type": "conflict.assault",
-    "detail": "The Israeli military confirmed it targeted him in overnight strikes, the Associated Press (AP) reports. His fate and whereabouts were in question on Saturday, Reuters reports. President Trump put the chance that he and the Revolutionary Guard chief were killed at \"50-50, maybe 70-30\". Trump cited a US strike on a meeting they were believed to be attending. Axios and Fox News said Israel tried to kill Khamenei at his Mashhad home on Friday evening, according to Al Jazeera. Iran's government had not commented. Khamenei has made no public appearance since the Feb 28 strike that killed his father.",
-    "whyItMatters": "US-Israeli attacks killed his father and predecessor, Ali Khamenei, on Feb 28, 2026, and Israel now says it has targeted the successor too.",
+    "detail": "Israeli officials said they believed Supreme Leader Mojtaba Khamenei was killed in US-Israeli strikes, The New York Times reports. A former Israeli military official, speaking anonymously, told The Washington Post the same. Iranian Foreign Minister Abbas Araghchi told CNN he had not been killed and was confident the leader was \"fine\". The Israeli military earlier confirmed it targeted him, the Associated Press (AP) reports. President Trump had put the chance that he and the Revolutionary Guard chief were killed at \"50-50, maybe 70-30\". Axios and Fox News said Israel tried to kill Khamenei at his Mashhad home on Friday evening, according to Al Jazeera.",
     "sources": [
       {
         "name": "La Tercera",
@@ -131,15 +130,35 @@
         "url": "https://www.thehindu.com/news/international/irans-supreme-leader-mojtaba-khamenei-targeted-us-israel-strikes-army-assessment/article71883341.ece",
         "pole": "eastern",
         "publishedAt": "2027-01-02T11:39:20Z"
+      },
+      {
+        "name": "The Washington Post",
+        "tier": 2,
+        "url": "https://bsky.app/profile/washingtonpost.com/post/3n655ymgwcq2o",
+        "pole": "western",
+        "publishedAt": "2027-01-02T16:45:49Z"
+      },
+      {
+        "name": "CNN",
+        "tier": 2,
+        "url": "https://bsky.app/profile/cnn.com/post/3n64xdbvnib2l",
+        "pole": "western",
+        "publishedAt": "2027-01-02T14:46:31Z"
+      },
+      {
+        "name": "The New York Times",
+        "tier": 2,
+        "url": "https://www.nytimes.com/live/2027/01/02/world/iran-war-trump-strikes",
+        "pole": "western"
       }
     ],
     "weaponTypes": [
       "unknown"
     ],
-    "confidence": "high",
-    "eventConfidence": "official_claim",
-    "confidenceReason": "The Israeli military's confirmation is reported in AP's own post and Le Monde's live headline; the AP, Reuters and Le Monde pages could not be opened. The Al Jazeera feature carries the Mashhad account (Axios, Fox News) and President Trump's estimate. No Iranian confirmation of Khamenei's status was read.",
-    "lastUpdated": "2027-01-02T09:33:17Z",
+    "confidence": "medium",
+    "eventConfidence": "disputed",
+    "confidenceReason": "The Washington Post's and CNN's own posts and The New York Times' post headline carry the Israeli belief and Araghchi's denial; Khamenei's death is not confirmed. The Israeli military's confirmation of the targeting is in AP's own post and Le Monde's live headline; the AP, Reuters and Le Monde pages could not be opened. The Al Jazeera feature carries the Mashhad account and President Trump's estimate.",
+    "lastUpdated": "2027-01-02T16:54:26Z",
     "media": [
       {
         "type": "image",
@@ -601,9 +620,9 @@
   {
     "id": "drone-attacks-us-embassy-baghdad-2027-01-02",
     "year": "Jan 2, 2027",
-    "title": "Five drone attacks target the US embassy in Baghdad, Iraqi officials say",
+    "title": "Two drones hit the US embassy in Baghdad, Iraqi forces say",
     "type": "conflict.assault",
-    "detail": "Iraqi officials reported the attacks on Saturday. Video obtained by CNN shows what appears to be an attack drone being shot down over the city.",
+    "detail": "The embassy in the Green Zone was targeted in five drone attacks in total on Saturday, and two drones hit it, Al Jazeera reports. It cites the security media office of Iraq's armed forces commander in chief. Video obtained by CNN shows what appears to be an attack drone being shot down over the city.",
     "whyItMatters": "A US diplomatic mission in Iraq came under attack on the same day that officials said the US embassy in Riyadh had been struck.",
     "sources": [
       {
@@ -612,23 +631,30 @@
         "url": "https://bsky.app/profile/cnn.com/post/3n64j5prufx2l",
         "pole": "western",
         "publishedAt": "2027-01-02T10:32:51Z"
+      },
+      {
+        "name": "Al Jazeera",
+        "tier": 2,
+        "url": "https://www.aljazeera.com/news/2027/1/2/us-embassies-in-saudi-arabia-qatar-iraq-targeted-in-iranian-attacks",
+        "pole": "middle_eastern",
+        "publishedAt": "2027-01-02T14:03:11Z"
       }
     ],
     "weaponTypes": [
       "drone"
     ],
-    "confidence": "medium",
+    "confidence": "high",
     "eventConfidence": "official_claim",
-    "confidenceReason": "Iraqi officials' account, carried in CNN's own post. No party responsible is named in the text read.",
-    "lastUpdated": "2027-01-02T11:40:14Z",
+    "confidenceReason": "Iraqi armed forces statement carried by Al Jazeera, and Iraqi officials' account in CNN's own post.",
+    "lastUpdated": "2027-01-02T16:54:26Z",
     "media": []
   },
   {
     "id": "us-embassy-riyadh-fire-after-attack-2027-01-02",
     "year": "Jan 2, 2027",
-    "title": "US embassy in Riyadh catches fire after being struck, officials say",
+    "title": "Saudi Arabia says two drones from Iran hit the US embassy in Riyadh",
     "type": "conflict.assault",
-    "detail": "Officials said the embassy in the Saudi capital was hit in an attack on Saturday, the Associated Press (AP) reports. Saudi Arabia had earlier said it shot down five Iranian ballistic missiles bound for Al-Kharj, southeast of the city.",
+    "detail": "The attack on Saturday morning caused a limited fire and minor damage, the Saudi Defense Ministry said, according to Al Jazeera. Officials reported no deaths or injuries at the site. Ministry spokesman Maj. Gen. Turki al-Maliki said evidence established Iran's involvement. The Associated Press (AP) also reported that the embassy was hit.",
     "whyItMatters": "A US diplomatic mission has been hit on a day when Iran is retaliating against US and Israeli targets across the region.",
     "sources": [
       {
@@ -636,24 +662,30 @@
         "tier": 2,
         "url": "https://apnews.com/live/iran-trump-strikes-israel-attack-01-01-2027",
         "pole": "western"
+      },
+      {
+        "name": "Al Jazeera",
+        "tier": 2,
+        "url": "https://www.aljazeera.com/news/2027/1/2/us-embassies-in-saudi-arabia-qatar-iraq-targeted-in-iranian-attacks",
+        "pole": "middle_eastern",
+        "publishedAt": "2027-01-02T14:03:11Z"
       }
     ],
     "weaponTypes": [
-      "unknown"
+      "drone"
     ],
     "confidence": "high",
     "eventConfidence": "official_claim",
-    "confidenceReason": "Officials' account, carried in AP's own post; the AP live page could not be opened. The text read does not name who struck the embassy.",
-    "lastUpdated": "2027-01-02T11:40:14Z",
-    "status": "unverified",
+    "confidenceReason": "Saudi Defense Ministry statement, carried by Al Jazeera; AP's own post reports the embassy hit.",
+    "lastUpdated": "2027-01-02T16:54:26Z",
     "media": []
   },
   {
     "id": "china-eu-call-halt-escalation-iran-2027-01-02",
     "year": "Jan 2, 2027",
-    "title": "China and the EU call for a halt to the escalation over Iran",
+    "title": "China and Russia condemn the strikes on Iran; the EU urges restraint",
     "type": "diplomacy.statement",
-    "detail": "China said it \"opposes and condemns\" the renewed US-Israeli strikes and sought an immediate end to military operations, Al Jazeera reports. The EU urged maximum restraint and a return to talks on Iran's nuclear and ballistic missile programs. British Prime Minister Andy Burnham pressed President Trump to consider alternatives to military action. India urged restraint and dialogue. Pakistan regretted the renewed fighting and condemned Iran's attacks on several Gulf states and Jordan.",
+    "detail": "China \"opposes and condemns\" the renewed US-Israeli strikes and wants military operations to end immediately, Al Jazeera reports. Russia called the attacks unprovoked. The EU urged maximum restraint and a return to talks. French President Emmanuel Macron urged Iran not to escalate and to negotiate. Turkey called for a swift ceasefire and offered to mediate. Italian Prime Minister Giorgia Meloni proposed an emergency video call of EU leaders on Iran and Cuba. British Prime Minister Andy Burnham pressed President Trump to consider alternatives to military action. India urged restraint, and Pakistan condemned Iran's attacks on Gulf states and Jordan.",
     "whyItMatters": "The US and Iran had been in diplomatic deadlock since a June deal to end the war expired, and the new strikes have reopened the fighting.",
     "sources": [
       {
@@ -686,7 +718,7 @@
     "confidence": "high",
     "eventConfidence": "official_claim",
     "confidenceReason": "On-record government statements, carried by Al Jazeera; Reuters reports the EU statement.",
-    "lastUpdated": "2027-01-02T11:40:14Z"
+    "lastUpdated": "2027-01-02T16:54:26Z"
   },
   {
     "id": "iran-security-officials-would-take-charge-if-khamenei-dead-2027-01-02",
@@ -728,5 +760,128 @@
     "lastUpdated": "2027-01-02T14:03:28Z",
     "status": "unverified",
     "eventConfidence": "unverified"
+  },
+  {
+    "id": "trump-says-strikes-on-iran-continue-until-total-victory-2027-01-02",
+    "year": "Jan 2, 2027",
+    "title": "Trump says strikes on Iran will continue until 'total victory'",
+    "type": "diplomacy.statement",
+    "detail": "President Trump said at his Mar-a-Lago resort on Saturday that the US and Israel will keep up military operations, Al Jazeera reports. Reuters reports he vowed to strike until Iran's \"war machine\" is destroyed. He said the latest attack \"dwarfed\" the opening strikes of February. Defense Secretary Pete Hegseth said it used twice the air and sea power. Bloomberg reports Trump also cited new chemical warfare threats. Iran's foreign minister has called accusations that Tehran is building a chemical weapons stockpile \"ridiculous\", according to CNN.",
+    "whyItMatters": "Trump is tying the end of the campaign to the destruction of Iran's war machine, while China and Russia condemn the strikes and the EU urges restraint.",
+    "sources": [
+      {
+        "name": "Al Jazeera",
+        "tier": 2,
+        "url": "https://www.aljazeera.com/news/2027/1/2/trump-touts-scale-of-iran-strikes-during-mar-a-lago-press-conference",
+        "pole": "middle_eastern",
+        "publishedAt": "2027-01-02T14:43:40Z"
+      },
+      {
+        "name": "Reuters",
+        "tier": 2,
+        "url": "https://bsky.app/profile/reuters.com/post/3n64zdtf7ec2f",
+        "pole": "western",
+        "publishedAt": "2027-01-02T15:22:37Z"
+      },
+      {
+        "name": "Bloomberg",
+        "tier": 2,
+        "url": "https://www.bloomberg.com/news/articles/2027-01-02/trump-defends-fresh-iran-strikes-while-lashing-out-at-democrats",
+        "pole": "western"
+      },
+      {
+        "name": "CNN",
+        "tier": 2,
+        "url": "https://bsky.app/profile/cnn.com/post/3n64xdbvnib2l",
+        "pole": "western",
+        "publishedAt": "2027-01-02T14:46:31Z"
+      }
+    ],
+    "media": [
+      {
+        "type": "image",
+        "url": "https://www.aljazeera.com/news/2027/1/2/trump-touts-scale-of-iran-strikes-during-mar-a-lago-press-conference?traffic_source=rss",
+        "thumbnail": "https://www.aljazeera.com/wp-content/uploads/2027/01/AP26362594027182-1798898487.jpg?resize=1920%2C1440",
+        "caption": "Trump's Mar-a-Lago news conference on Iran",
+        "source": "Al Jazeera",
+        "width": 1920,
+        "height": 1440,
+        "format": "webp",
+        "bytes": 100316
+      }
+    ],
+    "confidence": "high",
+    "eventConfidence": "official_claim",
+    "confidenceReason": "On-record remarks at a news conference, read on Al Jazeera's page and in Reuters' own post. The chemical warfare point rests on Bloomberg's post headline.",
+    "lastUpdated": "2027-01-02T16:54:26Z"
+  },
+  {
+    "id": "iran-state-media-says-ali-bagheri-kani-killed-2027-01-02",
+    "year": "Jan 2, 2027",
+    "title": "Iranian state media says security official Ali Bagheri Kani was killed",
+    "type": "conflict.assault",
+    "detail": "Bagheri Kani, deputy secretary of the Supreme National Security Council for international affairs, was killed in the US-Israeli attacks, state television reported, according to Reuters. Tasnim, a semiofficial news agency associated with the Revolutionary Guard, also reported the death, The Washington Post reports. The newspaper describes Bagheri Kani as Iran's chief negotiator in nuclear talks. The death was reported on Saturday.",
+    "whyItMatters": "It is the second death tied to Iran's top security council announced on Saturday, after that of Saeed Jalili, the supreme leader's representative on it.",
+    "sources": [
+      {
+        "name": "The Washington Post",
+        "tier": 2,
+        "url": "https://bsky.app/profile/washingtonpost.com/post/3n64spqpv6l24",
+        "pole": "western",
+        "publishedAt": "2027-01-02T13:24:00Z"
+      },
+      {
+        "name": "Reuters",
+        "tier": 2,
+        "url": "https://bsky.app/profile/reuters.com/post/3n64txmdg322w",
+        "pole": "western",
+        "publishedAt": "2027-01-02T13:46:18Z"
+      }
+    ],
+    "media": [
+      {
+        "type": "image",
+        "url": "https://bsky.app/profile/washingtonpost.com/post/3n64spqpv6l24",
+        "thumbnail": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:k5nskatzhyxersjilvtnz4lh/bafkreihmwye6pjifrmywa64nshdygna3jehirsx6fbhwgad33hylgpyq6y",
+        "caption": "Ali Bagheri Kani reported killed",
+        "source": "The Washington Post",
+        "width": 1000,
+        "height": 750,
+        "format": "webp",
+        "bytes": 136302
+      }
+    ],
+    "weaponTypes": [
+      "unknown"
+    ],
+    "confidence": "high",
+    "eventConfidence": "official_claim",
+    "confidenceReason": "Iranian state television and Tasnim announced the death; Reuters and The Washington Post carry it in their own posts.",
+    "lastUpdated": "2027-01-02T16:54:26Z"
+  },
+  {
+    "id": "saudi-intercepted-iranian-missile-debris-kills-12-2027-01-02",
+    "year": "Jan 2, 2027",
+    "title": "Debris from intercepted Iranian missiles kills at least 12 in Saudi Arabia",
+    "type": "conflict.assault",
+    "detail": "Saudi Civil Defense said debris from the interception of two Iranian ballistic missiles fired toward Riyadh killed at least 12 people and wounded 13 others, Al Jazeera reports. The toll was reported on Saturday, as Iran retaliated for the US-Israeli strikes.",
+    "whyItMatters": "Iran's retaliation has now killed people in Saudi Arabia as well as in Kuwait and Dubai.",
+    "sources": [
+      {
+        "name": "Al Jazeera",
+        "tier": 2,
+        "url": "https://www.aljazeera.com/news/2027/1/2/us-embassies-in-saudi-arabia-qatar-iraq-targeted-in-iranian-attacks",
+        "pole": "middle_eastern",
+        "publishedAt": "2027-01-02T14:03:11Z"
+      }
+    ],
+    "weaponTypes": [
+      "ballistic"
+    ],
+    "confidence": "high",
+    "eventConfidence": "official_claim",
+    "confidenceReason": "Saudi Civil Defense figures, carried by Al Jazeera.",
+    "lastUpdated": "2027-01-02T16:54:26Z",
+    "media": []
   }
 ]
