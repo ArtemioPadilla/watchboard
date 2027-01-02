@@ -5,7 +5,7 @@
   "events": {
     "100-billion-spotify-streams": {"entities":["Q44333953"]},
     "100-hot100-entries": {"entities":["Q44333953","Q30"]},
-    "2026-mtv-vma-best-latin-nuevayol-win-sep27-2026": {"entities":["Q44333953"],"agent":"Q44333953","place":{"name":"Angeles","lat":34.05,"lon":-118.24,"kind":"point"}},
+    "2026-mtv-vma-best-latin-nuevayol-win-sep27-2026": {"entities":["Q44333953","Q55741"],"agent":"Q44333953","place":{"name":"Angeles","lat":34.05,"lon":-118.24,"kind":"point","id":"Q55741"}},
     "2026-mtv-vma-nomination-nuevayol-best-latin-aug18-2026": {"entities":["Q44333953"],"agent":"Q44333953"},
     "adidas-badbo-1-launch": {"entities":["Q44333953"]},
     "adidas-badbo-1-registration": {"entities":["Q44333953"]},
@@ -117,7 +117,7 @@
     "paris-la-defense-arena-debut-july4-5-2026": {"entities":["Q44333953","Q90","Q46","Q142","Q1183"],"agent":"Q44333953","place":{"name":"Paris","lat":48.85,"lon":2.35,"kind":"point","id":"Q90"}},
     "pedro-pascal-super-bowl-halftime-volunteer-reveal": {"entities":["Q44333953"]},
     "perfumito-nuevo-latin-airplay-number-one": {"entities":["Q44333953"]},
-    "pollstar-latin-tour-of-year-2026": {"entities":["Q44333953","Q30"],"agent":"Q44333953","place":{"name":"Angeles","lat":34.05,"lon":-118.24,"kind":"point"}},
+    "pollstar-latin-tour-of-year-2026": {"entities":["Q44333953","Q55741","Q30"],"agent":"Q44333953","place":{"name":"Angeles","lat":34.05,"lon":-118.24,"kind":"point","id":"Q55741"}},
     "pollstar-year-end-2026-bad-bunny-fourth-dec11-2026": {"entities":["Q44333953"]},
     "porto-rico-film-announcement": {"entities":["Q1183","Q44333953","Q664609","Q29"],"agent":"Q1183","place":{"name":"Puerto Rico","lat":18.2,"lon":-66.5,"kind":"country","id":"Q1183"}},
     "porto-rico-film-residente-deadline-interview-may14-2026": {"entities":["Q1183","Q664609","Q44333953","Q29","Q1492"],"place":{"name":"Puerto Rico","lat":18.2,"lon":-66.5,"kind":"country","id":"Q1183"}},
@@ -145,9 +145,9 @@
     "spotify-wrapped-2026-top-artist-fifth-time-dec2-2026": {"entities":["Q44333953"],"agent":"Q44333953"},
     "steely-clevie-dembow-ruling-reversed-sep1-2026": {"entities":["Q44333953","Q30","Q766"]},
     "stockholm-dtmf-67weeks-july10-11-2026": {"entities":["Q44333953"],"place":{"name":"Stockholm","lat":59.33,"lon":17.95,"kind":"point"}},
-    "super-bowl-halftime-seven-emmys-sep5-2026": {"entities":["Q44333953","Q29"],"place":{"name":"Angeles","lat":34.05,"lon":-118.24,"kind":"point"}},
+    "super-bowl-halftime-seven-emmys-sep5-2026": {"entities":["Q55741","Q44333953","Q29"],"place":{"name":"Angeles","lat":34.05,"lon":-118.24,"kind":"point","id":"Q55741"}},
     "super-bowl-lx-announcement": {"entities":["Q44333953","Q29"]},
-    "super-bowl-lx-halftime": {"entities":["Q44333953","Q29","Q30"],"place":{"name":"Levi's Stadium","lat":37.4033,"lon":-121.9694,"kind":"point"}},
+    "super-bowl-lx-halftime": {"entities":["Q44333953","Q29","Q30","Q461391"],"place":{"name":"Levi's Stadium","lat":37.4033,"lon":-121.9694,"kind":"point"}},
     "super-bowl-lx-post-show-records": {"entities":["Q30","Q44333953","Q29"]},
     "tarot-jhayco-1b-spotify-streams-bad-bunny-32nd-may2026": {"entities":["Q44333953","Q1065","Q1183"]},
     "tarot-qpq-32-songs-1-billion-streams": {"entities":["Q44333953"]},
@@ -180,8 +180,8 @@
     "yo-perreo-sola-drag": {"entities":["Q44333953"]},
     "zara-benito-antonio-announcement-wave-may19-2026": {"entities":["Q44333953","Q46","Q1183","Q828","Q1492"]},
     "zara-benito-antonio-campaign-reveal-may20-2026": {"entities":["Q44333953","Q1183","Q30","Q29","Q414","Q148","Q1492"]},
-    "zara-benito-antonio-collection-2026": {"entities":["Q44333953","Q1183","Q1492"],"place":{"name":"Miami","lat":25.7617,"lon":-80.1918,"kind":"point","id":"Q8652"}},
-    "zara-benito-antonio-collection-may21-2026": {"entities":["Q44333953","Q1183","Q1492"],"place":{"name":"Miami","lat":25.7617,"lon":-80.1918,"kind":"point","id":"Q8652"}},
+    "zara-benito-antonio-collection-2026": {"entities":["Q44333953","Q55741","Q1183","Q1492"],"place":{"name":"Miami","lat":25.7617,"lon":-80.1918,"kind":"point","id":"Q8652"}},
+    "zara-benito-antonio-collection-may21-2026": {"entities":["Q44333953","Q55741","Q1183","Q1492"],"place":{"name":"Miami","lat":25.7617,"lon":-80.1918,"kind":"point","id":"Q8652"}},
     "zara-benito-antonio-pr-popup-viral-may18-2026": {"entities":["Q1183","Q828","Q44333953","Q1492"],"place":{"name":"Puerto Rico","lat":18.2,"lon":-66.5,"kind":"country","id":"Q1183"}}
   }
 }
