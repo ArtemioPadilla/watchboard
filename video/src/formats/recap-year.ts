@@ -17,7 +17,7 @@ import { z } from 'zod';
 import type { FeatureCollection } from 'geojson';
 import { saysFigure, sharedWords } from '../../../scripts/lib/figure-link.js';
 import { plainWords } from '../../../scripts/lib/evidence-check.js';
-import { classifySource } from '../../../src/lib/source-tiers.js';
+import { classifySource, hostMatches, hostOf } from '../../../src/lib/source-tiers.js';
 import type { TrackerEvent } from './data.js';
 import { notProgress } from './good-news.js';
 import { styleProblem, ungrounded } from './judge.js';
@@ -175,6 +175,35 @@ function tidyFigure(t: { value?: string | null; label?: string | null }): void {
   t.value = m[1] ? t.value.replace(/\d[\d.,]*(?:\s?%)?/, '$&+') : `~${t.value}`;
 }
 
+/**
+ * Who may be the source of a piece of good news besides the listed outlets,
+ * official bodies and institutions of source-tiers.ts. That table gives tier 3
+ * to any domain it does not know, and the first rehearsal (2027-01-02) put
+ * "TIER 3 · INSTITUTIONAL — MapMyTimes" on screen for the WHO's own figure.
+ * This list only says who may be cited; the tier still comes from the table.
+ */
+export const GOOD_NEWS_HOSTS: readonly string[] = [
+  // Health
+  'dana-farber.org', 'cartercenter.org', 'gavi.org', 'theglobalfund.org', 'polioeradication.org', 'dndi.org', 'path.org', 'cancer.org', 'cancerresearchuk.org', 'wellcome.org', 'statnews.com',
+  // Animals and the planet
+  'iucn.org', 'iucnredlist.org', 'cites.org', 'birdlife.org', 'worldwildlife.org', 'panda.org', 'wcs.org', 'nature.org', 'audubon.org', 'fauna-flora.org', 'darwinfoundation.org', 'galapagos.org', 'monarchwatch.org', 'wetlands.org', 'rewildingeurope.com', 'damremoval.eu', 'fundacion-biodiversidad.es', 'wri.org', 'globalforestwatch.org', 'oceana.org',
+  // Energy and data
+  'ember-energy.org', 'carbonbrief.org', 'ren21.net', 'ourworldindata.org', 'pv-magazine.com',
+  // Science and its press
+  'eso.org', 'rubinobservatory.org', 'home.cern', 'nationalgeographic.com', 'scientificamerican.com', 'newscientist.com', 'smithsonianmag.com', 'sciencenews.org', 'agenciasinc.es', 'phys.org', 'mongabay.com', 'insideclimatenews.org', 'downtoearth.org.in', 'agenciabrasil.ebc.com.br',
+  // People
+  'apminebanconvention.org', 'maginternational.org', 'halotrust.org', 'equalitynow.org', 'globalvoices.org',
+];
+/** Only a university can register these. */
+const UNIVERSITY = /\.edu$|\.(?:edu|ac)\.[a-z]{2}$/;
+
+/** Whether the good news may rest on this page: someone the table knows, or the list above. */
+export function recognised(s: { name: string; url: string }): boolean {
+  if (classifySource(s).kind !== 'unknown') return true;
+  const host = hostOf(s.url);
+  return !!host && (UNIVERSITY.test(host) || GOOD_NEWS_HOSTS.some((d) => hostMatches(host, d)));
+}
+
 const digits = (x: string) => (x.match(/\d+/g) ?? []).join('');
 
 /** What the session wrote against the pages it cites: the story as it may be told, or why not. */
@@ -186,6 +215,8 @@ export function checkPick(raw: unknown, edition: RecapEdition, year: number, unt
   if (parsed.success && parsed.data.es.value) parsed.data.es.value = UNITS_ES.reduce((v, [en, es]) => v.replace(en, es), parsed.data.es.value);
   // "645 millones de personas".
   if (parsed.success && /millones$/.test(parsed.data.es.value ?? '') && parsed.data.es.label && !/^de(?:l)? /.test(parsed.data.es.label)) parsed.data.es.label = `de ${parsed.data.es.label}`;
+  // A trial's median is "mediana"; "supervivencia media" is another number.
+  if (parsed.success && /\bmedian\b/i.test(parsed.data.en.label ?? '') && parsed.data.es.label) parsed.data.es.label = parsed.data.es.label.replace(/\bmedia\b/i, 'mediana');
   if (!parsed.success) return { problems: parsed.error.issues.slice(0, 4).map((i) => `${i.path.join('.')}: ${i.message}`) };
   const p = parsed.data;
   const problems: string[] = [];
@@ -210,8 +241,8 @@ export function checkPick(raw: unknown, edition: RecapEdition, year: number, unt
 
   // The first page, best tier first, that could be read, is about this and prints the figure.
   const ranked = p.sources.map((s) => ({ ...s, tier: classifySource(s).bestTier })).sort((a, b) => a.tier - b.tier);
-  const allowed = ranked.filter((s) => s.tier <= (edition === 'good' ? 3 : 2));
-  if (!allowed.length) problems.push(`no source of tier ${edition === 'good' ? '1–3' : '1–2'}: ${ranked.map((s) => `${s.name} ${s.tier}`).join(', ')}`);
+  const allowed = ranked.filter((s) => (edition === 'good' ? s.tier <= 3 && recognised(s) : s.tier <= 2));
+  if (!allowed.length) problems.push(`no source ${edition === 'good' ? 'that is an official body, a major outlet or one of the recognised institutions' : 'of tier 1–2'}: ${ranked.map((s) => `${s.name} ${s.tier}`).join(', ')}`);
   const why: string[] = [];
   let told: { s: (typeof ranked)[number]; figure: boolean } | undefined;
   for (const s of allowed) {
