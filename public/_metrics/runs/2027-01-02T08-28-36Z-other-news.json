@@ -1,0 +1,33 @@
+{
+  "timestamp": "2027-01-02T08:28:36Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "other-news"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNLWZXM29zc2hZN09Kajd3ZHVlamlzdjBMem1EVzRuaGVuaTlOUVZkMTJXLTYyRGhjR2lPSTVnbjJDdXlrS1otaTBOSlY3ZzYxdW41MFdPVHh3Z2JIbXYtZUIyOElVdnpJdDk5V3pEd1M3SU1QZ29aZmpvQ3lqVU44akVZV0tSamxYemxheTVMc0JLTjVYX21kdWdzZzNzbHY2cTNqcF9mSFFPZG9keURLNWRyTVQ?oc=5",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
