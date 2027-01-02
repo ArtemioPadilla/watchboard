@@ -66,6 +66,8 @@ video/output/*.delay-ms
 # contexts, script and render under output/formats/, its narration, photos and
 # nothing else under public/formats/ (rewritten by every run).
 video/output/formats/
+# The year recap's working files (recap-cli.ts).
+video/output/recap/
 video/public/formats/
 # The site's copies: written by `cli.ts site`, brought by deploy.yml.
 video/output/site/

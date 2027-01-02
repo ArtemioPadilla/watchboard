@@ -1,8 +1,7 @@
 /**
  * The year recap: one sentence, one figure and one place per story, in the
- * order they happened. Unlike the brief and the deep dive no model writes it
- * at night: its plan is written and checked by hand against the sources, once
- * a year, and rendered from that file.
+ * order they happened. Its plan comes from year-recap.yml once a year
+ * (recap-year.ts, ADR-0007); those of 2026 were written by hand.
  *
  * The sentence on screen is the sentence the voice says, so a viewer without
  * sound reads the same video, and nothing else competes with it.
@@ -24,6 +23,8 @@ export const RecapStorySchema = z.object({
   /** The figure, verbatim from its source, and what it counts (with its as-of date when it is still moving). */
   figure: z.object({ value: z.string(), label: z.string() }).optional(),
   place: PlaceSchema,
+  /** The whole world and no one place: the globe without a pin. */
+  whole: z.boolean().optional(),
   focus: z.array(z.string()),
   cam: CamSchema,
   tone: z.enum(['news', 'good']).default('news'),
