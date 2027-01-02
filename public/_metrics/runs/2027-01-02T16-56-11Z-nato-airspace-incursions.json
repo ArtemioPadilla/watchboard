@@ -1,0 +1,38 @@
+{
+  "timestamp": "2027-01-02T16:56:11Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "nato-airspace-incursions"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "ingest": {
+    "newEvents": 1,
+    "duplicates": 0,
+    "titleOnly": 0,
+    "linked": 0,
+    "sharedArticle": 0,
+    "duplicateShare": 0,
+    "sharedArticleShare": 0,
+    "examples": []
+  },
+  "sourceFetch": [
+    {
+      "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPT2d2cmIybGNUZlVMWG1aUTVrMUk0bXIzdnpFVW5wUmtNV2FoOFZqSG8zYlA1clRmT1dneGlncWt1RU9HRGF0N3BzeW9vZXVLTzBJdVRrUUVEOXg5cXIyT09nSHVUcFp6VFZRSTh0UkpPQ1lmaVFldlgyZlllTzRJSnZFeHBZNmtGMFAwalRYcFZBRmlzV3RHN2htX1V0Ym1RWlNRbnk3NldpLXpVRVVTWFY4V2t4SVNFQmRGSW50TTIzcHBoTzRXbUIzd9IB0AFBVV95cUxQeGdpNko0TTMxd3lrbGU2NjV1cjJtQk5qeElNSE14U21DNE54c2FaLVhIc2pHTUtVaHU3dFNyVFl1NFFRSzJNazV5UWlLdHIwVzlyZ0xHS190UDFFNkU0d1M3UUlFdEFaeU9NeHJrNlNjbGFBMWpZckNST2VxazViUzV2Y3BtZnhHWlhhZkhKaDBid3hKMllpeTdwdGZ4bjBGbTJjWDY0VEtBaEFaaVBOejYzNnM1YUlJSl8tZFRtZDBiUkg0OWdXVXhydVBsaV9Q?oc=5",
+      "kind": "aggregator",
+      "ok": false
+    },
+    {
+      "url": "https://bsky.app/profile/euronews.com/post/3n6553ti72427",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
