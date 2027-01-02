@@ -20,8 +20,18 @@ for (const vp of [{ width: 1280, height: 800 }, { width: 390, height: 844 }]) {
     test.use({ viewport: vp, isMobile: vp.width < 768, hasTouch: vp.width < 768 });
 
     test('opens on a headline, and the picture of the map leads to it', async ({ page }) => {
+      const alerts = page.waitForResponse((r) => r.url().endsWith('/_hourly/alerts.json'), { timeout: 15_000 }).catch(() => null);
       await page.goto('./es/', { waitUntil: 'load' });
-      await expect(page.getByTestId('home-story').first().getByRole('heading')).toBeInViewport({ ratio: 0.9 });
+      await alerts;
+      const breaking = page.getByTestId('breaking-now');
+      const editionHeading = page.getByTestId('home-story').first().getByRole('heading');
+      // Última hora sits above the edition when the alerts have a recent row.
+      // On a phone that block can fill the first screen; the edition headline is then one scroll down.
+      if (await breaking.isVisible()) await expect(breaking.getByRole('heading')).toBeInViewport({ ratio: 0.9 });
+      else await expect(editionHeading).toBeInViewport({ ratio: 0.9 });
+      await editionHeading.scrollIntoViewIfNeeded();
+      await expect(editionHeading).toBeVisible();
+      await page.evaluate(() => window.scrollTo(0, 0));
       expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
       const picture = page.getByTestId('home-to-map');
       await picture.scrollIntoViewIfNeeded();
