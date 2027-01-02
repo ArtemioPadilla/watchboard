@@ -1,0 +1,23 @@
+{
+  "timestamp": "2027-01-02T05:12:00Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "china"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "sourceFetch": [
+    {
+      "url": "https://bsky.app/profile/theguardian.com/post/3n627u3ztmo2g",
+      "kind": "bluesky",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
