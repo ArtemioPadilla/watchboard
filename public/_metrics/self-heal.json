@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01T17:45:00.445Z",
+  "updatedAt": "2027-01-02T10:51:28.617Z",
   "actions": [
     {
       "at": "2026-12-21T00:50:21.352Z",
@@ -51,14 +51,13 @@
       "outcome": "ok"
     }
   ],
-  "problems": {},
+  "problems": {
+    "wf:video-formats.yml": {
+      "since": "2027-01-02T10:51:28.617Z",
+      "detail": "video formats (video-formats.yml) failing: 1 failed run in a row at \"Fail the job if something did not go out\": The Spanish cut was not made or failed its check — see 'Make the Spanish cut'. The English video is not affected."
+    }
+  },
   "resolved": [
-    {
-      "key": "out:heavy-queue",
-      "since": "2026-12-31T06:51:50.472Z",
-      "at": "2026-12-31T08:49:43.561Z",
-      "detail": "heavy-queue: 1 candidate scored ≥ 0.85 not triaged by the heavy scan (oldest queued 7.3 h ago)"
-    },
     {
       "key": "wf:translate-data.yml",
       "since": "2026-12-31T18:35:15.554Z",
@@ -67,16 +66,6 @@
     }
   ],
   "failures": {
-    "51732281093": {
-      "runId": 51732281093,
-      "at": "2026-12-25T05:32:12Z",
-      "job": "collect",
-      "step": "Fail if a configured collector failed",
-      "error": "Collector(s) failed: images — see their step logs",
-      "signature": "metrics-daily.yml|collect|Fail if a configured collector failed|Collector(s) failed: images — see their step logs",
-      "transient": false,
-      "doNotRerun": false
-    },
     "51797388894": {
       "runId": 51797388894,
       "at": "2026-12-25T15:29:35Z",
@@ -456,8 +445,18 @@
       "signature": "translate-data.yml|translate|Commit and push|resolve-rebase-conflicts: no policy for conflicted path iNn/memory/es.json — aborting",
       "transient": false,
       "doNotRerun": false
+    },
+    "53277307947": {
+      "runId": 53277307947,
+      "at": "2027-01-02T09:38:01Z",
+      "job": "video",
+      "step": "Fail the job if something did not go out",
+      "error": "The Spanish cut was not made or failed its check — see 'Make the Spanish cut'. The English video is not affected.",
+      "signature": "video-formats.yml|video|Fail the job if something did not go out|The Spanish cut was not made or failed its check — see 'Make the Spanish cut'. The English video is not affected.",
+      "transient": false,
+      "doNotRerun": true
     }
   },
   "gaveUp": {},
-  "lastDigestDate": "2027-01-01"
+  "lastDigestDate": "2027-01-02"
 }
