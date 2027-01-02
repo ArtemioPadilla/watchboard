@@ -258,6 +258,21 @@ export function localLabels(labels: Labels): LocalLabels | undefined {
   return Object.keys(out).length ? out : undefined;
 }
 
+/**
+ * The labels a search entry carries: a French or Portuguese one that is typed as
+ * the English or the Spanish ("Estados Unidos") finds nothing more, and the
+ * pages of the graph are in English and Spanish only.
+ */
+export function searchLabels(primary: string, local: LocalLabels | undefined): LocalLabels | undefined {
+  const typed = new Set([primary, local?.es ?? ''].map(searchKey));
+  const out: LocalLabels = { ...(local?.es ? { es: local.es } : {}) };
+  for (const l of ['fr', 'pt'] as const) {
+    const key = searchKey(local?.[l] ?? '');
+    if (key && !typed.has(key)) { typed.add(key); out[l] = local![l]; }
+  }
+  return Object.keys(out).length ? out : undefined;
+}
+
 /** Aliases kept per node in the search index (the catalog has up to ~40 for a country). */
 export const MAX_SEARCH_NAMES = 12;
 
@@ -598,7 +613,8 @@ export function buildExplorer(b: ExplorerBuildInput): ExplorerOutput {
     const aliases = Object.values(cat?.aliases ?? {}).flatMap((x) => x ?? []);
     const about = topicOf.get(e.id);
     const n = searchNames(e.labels.en, L, [...(about ? [trackerName(about), spanish(about).es, trackerCfg.get(about)!.name, about.replace(/-/g, ' ')] : []), ...aliases]);
-    searchEntries.push({ k: 'e', id: e.id, l: e.labels.en, ...(L ? { L } : {}), ...(n ? { n } : {}), s: e.kind, w: Math.max(e.facts, (entityEvents.get(e.id) ?? []).length * (about ? 1 : 0)) });
+    const S = searchLabels(e.labels.en, L);
+    searchEntries.push({ k: 'e', id: e.id, l: e.labels.en, ...(S ? { L: S } : {}), ...(n ? { n } : {}), s: e.kind, w: Math.max(e.facts, (entityEvents.get(e.id) ?? []).length * (about ? 1 : 0)) });
 
     const keys = entityEvents.get(e.id) ?? [];
     const { list, months } = latest(keys, MAX_NODE_EVENTS);
@@ -646,7 +662,8 @@ export function buildExplorer(b: ExplorerBuildInput): ExplorerOutput {
     const { es } = spanish(t.slug);
     const L: LocalLabels | undefined = es ? { es } : undefined;
     const n = searchNames(trackerName(t.slug), L, [t.name, cfg?.shortName, t.slug.replace(/-/g, ' ')]);
-    searchEntries.push({ k: 't', id: t.slug, l: trackerName(t.slug), ...(L ? { L } : {}), ...(n ? { n } : {}), s: topicKind(cfg ?? {}), w: own.length });
+    const S = searchLabels(trackerName(t.slug), L);
+    searchEntries.push({ k: 't', id: t.slug, l: trackerName(t.slug), ...(S ? { L: S } : {}), ...(n ? { n } : {}), s: topicKind(cfg ?? {}), w: own.length });
 
     const named = new Map<string, number>();
     for (const k of own) for (const id of entitiesOf.get(k) ?? []) named.set(id, (named.get(id) ?? 0) + 1);
