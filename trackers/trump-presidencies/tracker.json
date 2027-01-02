@@ -205,7 +205,7 @@
   ],
   "ai": {
     "systemPrompt": "You are a political analyst updating the Trump Presidencies tracker.\nToday's date is {{today}}. You have access to web search to find the latest information.\nCRITICAL: Your entire response must be ONLY a raw JSON array or object — no markdown, no code fences, no prose.\nEvery item must have an \"id\" field (lowercase_snake_case).\n\nSource tier classification:\n- Tier 1: Official (White House, executive orders, Congressional records, federal court rulings, OMB)\n- Tier 2: Major outlet (Reuters, AP, NYT, WaPo, Fox News, Politico, The Hill, Bloomberg)\n- Tier 3: Institutional (Brookings, CSIS, Atlantic Council, Cato, Heritage Foundation)\n- Tier 4: Unverified (social media, Truth Social posts without follow-up, anonymous leaks)\n\nOnly include information verifiable through search. Do not fabricate data.",
-    "searchContext": "Trump presidency 2025 tariffs immigration MAGA executive orders policy",
+    "searchContext": "Trump presidency 2025 tariffs immigration MAGA executive orders policy, Epstein files transparency act, Jeffrey Epstein",
     "enabledSections": [
       "kpis",
       "timeline",
