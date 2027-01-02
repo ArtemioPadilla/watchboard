@@ -1,0 +1,23 @@
+{
+  "timestamp": "2027-01-02T16:55:11Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "spacex-history"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "sourceFetch": [
+    {
+      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPU1pnUFM3dWFwQ3dFM0gwaXZIMkgxNllXN3NnOE1KS0thZ1FjMUJNcG9VWHZacGxyWVdEODV5Yjd2d0FLVzZFMU5tWGc0SzQ2TDF1V1R5d1VveHZzSHNpU3R4al81OEFWVWQzdTNQMWIzcFBlYzk5Z1pzaUtqbDI1UUNFOXAzVmVaZklJ?oc=5",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
