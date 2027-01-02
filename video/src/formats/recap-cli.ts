@@ -83,6 +83,8 @@ async function readPage(url: string): Promise<PageRead> {
   try {
     const res = await fetch(url, { headers: { 'user-agent': UA, accept: 'text/html,*/*;q=0.5', 'accept-language': 'en,es;q=0.8' }, redirect: 'follow', signal: AbortSignal.timeout(25_000) });
     if (!res.ok) return { url, ok: false, text: '', why: `HTTP ${res.status}` };
+    // Its bytes read as text say nothing: the WHO's fact sheet "did not seem to be about" its own report.
+    if (/application\/pdf/i.test(res.headers.get('content-type') ?? '')) return { url, ok: false, text: '', why: 'a PDF: cite the web page that says it' };
     const html = (await res.text()).slice(0, 4_000_000);
     const { publishedAt, title, description } = extractMeta(html, url);
     return { url, ok: true, text: `${title ?? ''} ${description ?? ''} ${pageText(html)}`, ...(publishedAt ? { publishedAt } : {}) };

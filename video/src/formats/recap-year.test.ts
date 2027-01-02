@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import type { FeatureCollection } from 'geojson';
 import { describe, expect, it } from 'vitest';
 import { RecapPlanSchema, REEL_MAX, recapTimeline } from './recap';
-import { MAX_STORIES, TARGET_SECONDS, buildPlan, candidates, checkPick, choose, estimatedSeconds, frame, leaveOut, yearPage, type PageRead, type RecapPick, type Verdict } from './recap-year';
+import { MAX_STORIES, TARGET_SECONDS, buildPlan, candidates, checkPick, choose, estimatedSeconds, frame, leaveOut, recognised, yearPage, type PageRead, type RecapPick, type Verdict } from './recap-year';
 import { atWidth, credit, strip, usable, CREDIT_MAX } from './recap-photos';
 import { pathsOf, photoPrompt, pickPrompt, repairPrompt } from './recap-prompt';
 import type { TrackerEvent } from './data';
@@ -39,6 +39,18 @@ describe('a story against the pages it cites', () => {
   });
   it('fails when only a local station, a wiki or an unlisted site tells it', () => {
     expect(why(check(pick({ sources: [{ name: 'OPB (AP)', url: 'https://www.opb.org/a' }] })))).toContain('no source of tier');
+  });
+  it('good news rests on someone known, not on any site that prints the figure', () => {
+    const at = (name: string, url: string) => check(pick({ sources: [{ name, url }] }), new Map([[url, { ...page(GOOD).get('https://www.aljazeera.com/a')! }]]), 'good');
+    expect(why(at('MapMyTimes', 'https://mapmytimes.com/articles/a'))).toContain('no source that is');
+    expect(why(at('Fake', 'https://notmongabay.com/a'))).toContain('no source that is');
+    expect(at('Mongabay', 'https://news.mongabay.com/a')).toMatchObject({ ok: { source: { name: 'Mongabay', tier: 3 } } });
+    for (const url of ['https://www.who.int/a', 'https://www.euronews.com/a', 'https://www.cidrap.umn.edu/a', 'https://www.ox.ac.uk/a', 'https://www.hrw.org/a']) expect(recognised({ name: '', url }), url).toBe(true);
+    for (const url of ['https://thewhistler.ng/a', 'https://education.com/a', 'nothing']) expect(recognised({ name: 'x', url }), url).toBe(false);
+  });
+  it('a median is "mediana" in Spanish', () => {
+    const p = pick({ en: { ...pick().en, label: 'median share of the runoff vote' }, es: { ...pick().es, label: 'de participación media en la segunda vuelta' } });
+    expect(check(p)).toMatchObject({ ok: { pick: { es: { label: 'de participación mediana en la segunda vuelta' } } } });
   });
   it('never says "record" when the page does not', () => {
     const p = pick();
@@ -176,4 +188,8 @@ it('the prompts name the files of their edition and no story of another year', (
     for (const t of [pickPrompt(e, 2027, '2027-12-30'), repairPrompt(e, 2027, '2027-12-30'), photoPrompt(e)]) expect(t).not.toMatch(/2026|Mencho|undefined/);
   }
   expect(pickPrompt('good', 2027, '2027-12-30')).not.toContain('year-page.md');
+  for (const p of [pickPrompt, repairPrompt]) {
+    expect(p('good', 2027, '2027-12-30')).toContain('darwinfoundation.org');
+    expect(p('year', 2027, '2027-12-30')).not.toContain('darwinfoundation.org');
+  }
 });

@@ -2,7 +2,7 @@
  * What the sessions of the year recap are asked (year-recap.yml, through a
  * step output). The rules that matter are enforced by recap-year.ts.
  */
-import { LIMITS, MAX_STORIES, type RecapEdition } from './recap-year.js';
+import { GOOD_NEWS_HOSTS, LIMITS, MAX_STORIES, type RecapEdition } from './recap-year.js';
 
 const DIR = 'video/output/recap';
 export const pathsOf = (e: RecapEdition) => ({
@@ -19,6 +19,9 @@ const WHAT: Record<RecapEdition, (year: number) => string> = {
   good: (y) => `the good news of ${y}: what went right for people, animals and the planet. Things done, approved, found, recovered or measured: a species back, a disease down, a treatment approved, a treaty in force, a record of clean energy. Mix them: no more than four of medicine, four of animals, two of space. Leave out company announcements, promises, politics, sport and anything contested by its own experts. When the good news has a limit, its figure's label says it ("since 2000, though 72,000 still died").`,
 };
 
+/** A rule refuses any other site, so the session is told which ones it takes. */
+const MAY_CITE = `Official bodies, news agencies, major outlets, universities and these institutions and specialised press: ${GOOD_NEWS_HOSTS.join(', ')}. Any other site fails the check, however right it is: cite the body or the outlet it took the news from.`;
+
 /** What each field of a story must be: the same for the one who chooses and the one who mends. */
 const RULES = `
 - date: the day it happened. For a figure published about a stretch of time, the day it was published.
@@ -26,7 +29,7 @@ const RULES = `
 - value and label: one figure that gives the size of it, printed by a page you cite, written as the page writes it ("2,663", "51.7%", "13.2 months", "16 of 20"; at most ${LIMITS.value} characters), and what it counts (at most 64 characters, lower case, reads on from the figure). Read the two together aloud: "6,159 people killed, activists say". "At least" or "more than" is a plus sign on the value ("10,000+"), never words in the label. For something that kept growing, the latest figure and not the first day's. The same digits in both languages, the unit in each one's ("64 million", "64 millones"). Leave both out rather than use one you did not see on a page. If it is already in the text, give another. One page has to print the figure and tell the story. Never a year as the figure.
 - Never write "first", "record", "largest", "worst" or the like unless a page you cite says it.
 - highlight: one to four words copied from the text, letter by letter, that carry the news.
-- es: write it again from the facts as a Mexican newsroom would say it, never word by word from the English. "Estados Unidos", never "EE. UU."; names as the Spanish press writes them; figures with the same digits.
+- es: write it again from the facts as a Mexican newsroom would say it, never word by word from the English. "Estados Unidos", never "EE. UU."; names as the Spanish press writes them; figures with the same digits. Everyday words ("calles y carreteras", never "vialidades"). "Median" is "mediana", never "media". The label keeps the year and the limit that the English one gives.
 - place: the town, region or sea where it happened, at most ${LIMITS.place} characters, with its latitude and longitude. News of the whole world has the city of who reports it ("WHO, Geneva"/"OMS, Ginebra"), and a flight its launch site. country: the English name a world map gives it ("United States of America", "Dem. Rep. Congo"), or null at sea.
 - "aroundTheMoon": true only for a flight to the Moon.
 - photos: two or three short searches, in English, for a freely licensed photo on Wikimedia Commons of the subject: first the most exact ("Floreana giant tortoise"), last the safest ("Galapagos tortoise"). People by their full name.
@@ -44,7 +47,7 @@ You are the editor of Watchboard's year recap, an 80-second vertical video in En
 1. Read ${p.candidates}: our own events of ${year}, month by month. "topics" and "outlets" say how widely each was told. It is incomplete: our coverage is thin in some months and misses whole stories.
 2. ${e === 'year' ? `Read ${p.yearPage}: the events a public page of the year lists. It is there to find stories by, never a source. Then search` : 'So search'} the web too: the year in review of several major outlets and agencies, and for each month its biggest stories. Anything that belongs here and is not in our file comes in the same way. Do this before you choose.
 3. Choose 24 stories from January 1 to ${until}: at least two for every month that has ended. Up to ${MAX_STORIES} are told; the others stand in when one of yours fails its check. "rank" 1 is the one that matters most, 24 the least, no ties.
-4. For each, open at least one of its pages with WebFetch and take the facts from it. Use pages that open: an article, not a live blog, a video or a home page. ${e === 'good' ? 'Official bodies, agencies, major outlets and recognised institutions.' : 'Official bodies, news agencies and major outlets only.'} The outlet's own page (apnews.com, npr.org, reuters.com), never the copy at a local station or an aggregator. No wikis, no social networks. Give two pages from different publishers when you can, best first: a rule will open them again and drop the story when none says what you wrote.
+4. For each, open at least one of its pages with WebFetch and take the facts from it. Use pages that open: an article, not a PDF, a live blog, a video or a home page. ${e === 'good' ? MAY_CITE : 'Official bodies, news agencies and major outlets only.'} The outlet's own page (apnews.com, npr.org, reuters.com), never the copy at a local station or an aggregator. No wikis, no social networks. Give two pages from different publishers when you can, best first: a rule will open them again and drop the story when none says what you wrote.
 5. Write ONLY the JSON below to ${p.picks}, and stop. Write no other file.
 
 {${open.split(':')[0]}:{"en":["…"],"es":["…"]},"stories":[{
@@ -65,7 +68,7 @@ export function repairPrompt(e: RecapEdition, year: number, until: string): stri
   return `
 You are the editor of Watchboard's year recap of ${year} (${e === 'good' ? 'its good news' : 'the news that shaped it'}). Some of the stories in ${p.picks} did not pass their check: ${p.problems} says which, why, and which months have none left.
 
-Read both. Mend each story that deserves it: find with WebSearch and open with WebFetch a page that says it and can be read, correct the text, or give another figure that the page prints. When it cannot be mended, put another story of the same month in its place. Every month that has ended needs at least one that passes. Keep the stories that passed as they are, except for what problems.md says of them, and "rank" without ties. Dates from January 1 to ${until}.
+Read both. Mend each story that deserves it: find with WebSearch and open with WebFetch a page that says it and can be read, correct the text, or give another figure that the page prints. When it cannot be mended, put another story of the same month in its place. Every month that has ended needs at least one that passes. Keep the stories that passed as they are, except for what problems.md says of them, and "rank" without ties. Dates from January 1 to ${until}. No PDFs.${e === 'good' ? ` ${MAY_CITE}` : ''}
 
 ${RULES}
 
