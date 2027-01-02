@@ -1,0 +1,23 @@
+{
+  "timestamp": "2027-01-02T08:26:34Z",
+  "status": "success",
+  "trigger": "schedule",
+  "pipeline": "hourly",
+  "trackersResolved": [
+    "southeast-asia-escalation"
+  ],
+  "validation": {
+    "jsonValid": true,
+    "schemaValid": true,
+    "errors": []
+  },
+  "inventory": {},
+  "sourceFetch": [
+    {
+      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOOUdud01idlNaM3BGVUVreUtJQzJ4cC1EMkFTV185bFQ2aXk1dmdTY2hOVWM2TFlkRXZXYUVaVG05Zl9MdnFoLUFNVnFoaTdwX3pUdTRmSUNLVG8xNHdFc3lBUE5ObXQzWGVWWU1JcjhNM0xhLWVhSkJuN3Z6clQ1MjZqY0lHSWZ5YktnZVQ2UzNKNUd3My02Z1lqbWRuckpaY2pMeUhhM0g2N0hINWhvc096aGtNZDBFb1I1MVBCY9IBxAFBVV95cUxOMXZoRDZqMHZsZGZfNXFkdWNvOE4zamRoRHBadHoyNGxvZVYtZ2xldTRLV1o1VFRlcElIeTZqSm1Nd0lQeUdWTElITE9xMkJQYmVLeVA1MGtweTZHRGlBSDVhbzdRMXRlSWNiWHN5UnJEdzdGc3R4bU5wUVNWTkpiRjZTMENpV3h6VUZLQ3BwZTRScjJ5MmtzdTlNRHRRTzkxaW9CMWlaOGQtaFlUODM1bnNQZjN4M1ZBY3RkNDlmd2JpSU1y?oc=5",
+      "kind": "page",
+      "ok": true,
+      "status": 200
+    }
+  ]
+}
