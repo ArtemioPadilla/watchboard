@@ -108,14 +108,14 @@ The table is generated from the source by `scripts/list-env-vars.ts`
 | `ELIGIBLE_SLUGS` | CI scripts | `scripts/generate-review-manifest.ts` |
 | `ENTRY_DATA` | CI scripts | `scripts/ci/prefetch-sources.ts`, `scripts/ci/write-breaking-digest.ts` |
 | `EVENT_ISSUE` | CI scripts | `scripts/story-queue.ts` |
-| `EXECUTION_FILE` | CI scripts | `scripts/ci/agent-denials.ts`, `scripts/ci/structured-output.ts`, `scripts/ci/write-breaking-digest.ts`, `scripts/kpi-refresh-check.ts`, `scripts/ontology/statements-write.ts` |
+| `EXECUTION_FILE` | CI scripts | `scripts/ci/agent-denials.ts`, `scripts/ci/remember-spanish.ts`, `scripts/ci/structured-output.ts`, `scripts/ci/write-breaking-digest.ts`, `scripts/kpi-refresh-check.ts`, `scripts/ontology/statements-write.ts` |
 | `FRESHNESS_CADENCE_FACTOR` | CI scripts | `scripts/check-data-freshness.ts` |
 | `FRESHNESS_GLOBAL_STALE_DAYS` | CI scripts | `scripts/check-data-freshness.ts` |
 | `FRESHNESS_KPI_STALE_RATIO` | CI scripts | `scripts/check-data-freshness.ts`, `scripts/kpi-refresh-pick.ts` |
 | `FRESHNESS_STALE_RATIO` | CI scripts | `scripts/check-data-freshness.ts` |
 | `GH_TOKEN` | CI scripts | `scripts/self-heal/repair-publish.ts`, `scripts/tally-tracker-votes.ts` |
 | `GITHUB_API_URL` | CI scripts | `scripts/self-heal/repair-publish.ts` |
-| `GITHUB_OUTPUT` | CI scripts, video render | `scripts/check-data-freshness.ts`, `scripts/check-hero-freshness.ts`, `scripts/check-kpi-contradictions.ts`, `scripts/ci/confine-agent-writes.ts`, `scripts/ci/freezer.ts`, `scripts/ci/hold-broken-trackers.ts`, `scripts/ci/parse-triage-plan.ts`, `scripts/ci/prune-candidates.ts`, `scripts/ci/schedule-guard.ts`, `scripts/ci/structured-output.ts`, `scripts/ci/triage-outcome.ts`, `scripts/decider/prefilter.ts`, `scripts/edition/cli.ts`, `scripts/kpi-data/cli.ts`, `scripts/kpi-refresh-check.ts`, `scripts/kpi-refresh-pick.ts`, `scripts/metrics/delivery-canary.ts`, `scripts/metrics/quota.ts`, `scripts/metrics/weekly-retro.ts`, `scripts/record-heavy-triage.ts`, `scripts/sections/cli.ts`, `scripts/self-heal/cli.ts`, `scripts/self-review-pick.ts`, `scripts/settle-casualty-rows.ts`, `scripts/settle-figures.ts`, `scripts/story-queue.ts`, `scripts/translate/cli.ts`, `scripts/translation-run.ts`, `video/src/resolve-cut.ts` |
+| `GITHUB_OUTPUT` | CI scripts, video render | `scripts/check-data-freshness.ts`, `scripts/check-hero-freshness.ts`, `scripts/check-kpi-contradictions.ts`, `scripts/ci/confine-agent-writes.ts`, `scripts/ci/express-plan.ts`, `scripts/ci/freezer.ts`, `scripts/ci/hold-broken-trackers.ts`, `scripts/ci/parse-triage-plan.ts`, `scripts/ci/prune-candidates.ts`, `scripts/ci/schedule-guard.ts`, `scripts/ci/structured-output.ts`, `scripts/ci/triage-outcome.ts`, `scripts/decider/prefilter.ts`, `scripts/edition/cli.ts`, `scripts/kpi-data/cli.ts`, `scripts/kpi-refresh-check.ts`, `scripts/kpi-refresh-pick.ts`, `scripts/metrics/delivery-canary.ts`, `scripts/metrics/quota.ts`, `scripts/metrics/weekly-retro.ts`, `scripts/record-heavy-triage.ts`, `scripts/sections/cli.ts`, `scripts/self-heal/cli.ts`, `scripts/self-review-pick.ts`, `scripts/settle-casualty-rows.ts`, `scripts/settle-figures.ts`, `scripts/story-queue.ts`, `scripts/translate/cli.ts`, `scripts/translation-run.ts`, `video/src/resolve-cut.ts` |
 | `GITHUB_REPOSITORY` | CI scripts | `scripts/ci/confine-agent-writes.ts`, `scripts/ci/host-release-asset.ts`, `scripts/ci/prune-merged-branches.ts`, `scripts/metrics/audience.ts`, `scripts/metrics/delivery-canary.ts`, `scripts/metrics/latency-ledger.ts`, `scripts/notify-social-proposals.ts`, `scripts/self-heal/repair-publish.ts`, `scripts/story-queue.ts`, `scripts/tally-tracker-votes.ts` |
 | `GITHUB_RUN_ID` | CI scripts | `scripts/self-heal/repair-publish.ts`, `scripts/story-queue.ts` |
 | `GITHUB_SERVER_URL` | CI scripts | `scripts/self-heal/cli.ts`, `scripts/self-heal/repair-publish.ts` |
@@ -165,7 +165,7 @@ The table is generated from the source by `scripts/list-env-vars.ts`
 | `SKIP_FETCH` | video render | `video/render.ts` |
 | `SOCIAL_ES_ENABLED` | CI scripts | `scripts/generate-social-queue.ts` |
 | `STAMP_TODAY` | CI scripts | `scripts/stamp-provenance.ts` |
-| `STRUCTURED_OUTPUT` | CI scripts | `scripts/ci/structured-output.ts`, `scripts/ci/write-breaking-digest.ts`, `scripts/kpi-refresh-check.ts`, `scripts/ontology/statements-write.ts` |
+| `STRUCTURED_OUTPUT` | CI scripts | `scripts/ci/remember-spanish.ts`, `scripts/ci/structured-output.ts`, `scripts/ci/write-breaking-digest.ts`, `scripts/kpi-refresh-check.ts`, `scripts/ontology/statements-write.ts` |
 | `TELEGRAM_ALERT_CHAT_ID` | CI scripts | `scripts/notify-social-proposals.ts`, `scripts/telegram-channel.ts`, `scripts/year-recap-post.ts` |
 | `TELEGRAM_API_BASE` | CI scripts | `scripts/year-recap-post.ts` |
 | `TELEGRAM_BOT_TOKEN` | CI scripts | `scripts/metrics/audience.ts`, `scripts/notify-social-proposals.ts`, `scripts/pin-intro.ts`, `scripts/repost-daily-telegram.ts`, `scripts/telegram-channel.ts`, `scripts/year-recap-post.ts` |

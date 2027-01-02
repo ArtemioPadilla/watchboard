@@ -9,6 +9,7 @@
  */
 import type { TriageLogEntry } from '../../scripts/hourly-types';
 import { alertWorthiness } from '../../scripts/lib/alert-worthiness';
+import type { BreakingFeed } from './breaking-live';
 import { cleanHeadline, tokens } from './coverage/text';
 import { severityFromScore, severityRank, type AlertSeverity } from './alert-severity';
 
@@ -43,6 +44,8 @@ export interface AlertsFile {
   /** Hours the list really reaches back: less than the window once it is cut at ALERTS_MAX_ENTRIES. */
   coveredHours?: number;
   entries: AlertEntry[];
+  /** What the home page and /today/ show (scripts/lib/breaking-feed.ts). */
+  breaking?: BreakingFeed;
 }
 
 /**

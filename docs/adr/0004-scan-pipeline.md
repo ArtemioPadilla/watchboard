@@ -131,6 +131,15 @@ bajarlas cuando `utilization` ≥ 0.85. Ese cableado no existe todavía.
 ventana de Max; si el probe de cuota marca ≥ 0.85 de forma sostenida, estas
 tres constantes son lo primero que hay que bajar.
 
+*Actualización 2027-01-02 (decisión del dueño): carril rápido.* El 1 de enero
+la alerta de los ataques a Irán salió a las 23:46 UTC con los seis heavy del
+día gastados; el siguiente tocaba a las 04:46. Una historia que cuentan cinco
+medios grandes en tres horas se escribe ya: `reason=express` salta el sondeo y
+el triage (la respuesta ya se sabe) y corre una sola sesión `act` sobre un
+tema, con su propio tope (6 al día, una por hora). No cuenta contra los topes
+de arriba ni mueve `lastHeavyScan`. El plan lo arma una regla
+(`express-plan.ts`) desde el state, no desde un input del dispatch.
+
 **Aislamiento de fallos.** Siguen separados. Si el triage se queda sin cuota,
 el heavy sale en rojo y el light (alertas, `state.alerted`, `alerts.json`)
 sigue verde. La deduplicación de alertas de fallo de `light-scan.yml`

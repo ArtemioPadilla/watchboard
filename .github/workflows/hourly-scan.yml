@@ -1,4 +1,6 @@
 name: Hourly Breaking News Scan
+# heavy-dispatch.ts tells an express run from the others by this title.
+run-name: Hourly Breaking News Scan${{ inputs.reason == 'express' && ' (express)' || '' }}
 
 # Triggers (docs/adr/0004-scan-pipeline.md). The light scan (light-scan.yml,
 # every 15 min) dispatches this workflow with reason=high|pending when its
@@ -13,9 +15,9 @@ on:
   workflow_dispatch:
     inputs:
       reason:
-        description: 'manual runs unconditionally; high/pending are what the light scan sends, and skip inside the minimum interval'
+        description: 'manual runs unconditionally; high/pending are what the light scan sends, and skip inside the minimum interval; express writes one big story, without triage'
         type: choice
-        options: [manual, high, pending]
+        options: [manual, high, pending, express]
         default: manual
 
 # One heavy run at a time, never cancelled: a cancelled run may have triaged
@@ -123,8 +125,17 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: npx tsx scripts/ci/state-branch.ts pull light-scan hourly-scan
 
+      # A story five major outlets tell (heavy-dispatch.ts): the plan is made by
+      # rule, for one topic. No poll and no triage session, so everything below
+      # that asks for `has_candidates` is skipped, and lastHeavyScan stays.
+      - name: Plan the express story
+        id: express
+        if: inputs.reason == 'express'
+        run: npx tsx scripts/ci/express-plan.ts
+
       - name: Poll news sources
         id: poll
+        if: inputs.reason != 'express'
         run: |
           npx tsx scripts/hourly-scan.ts
           if [ -f /tmp/hourly-candidates.json ]; then
@@ -464,7 +475,7 @@ jobs:
 
       - name: Parse triage results
         id: triage
-        if: steps.poll.outputs.has_candidates == 'true'
+        if: steps.poll.outputs.has_candidates == 'true' || steps.express.outputs.found == 'true'
         # Every slug in the plan comes from a model that read untrusted feed
         # content. parse-triage-plan.ts drops any that is not lowercase
         # kebab-case (S-01: `a";id;"` used to reach shell via ${{ }}), any
@@ -486,7 +497,7 @@ jobs:
 
       - name: Record triage decisions
         id: triage-log
-        if: steps.poll.outputs.has_candidates == 'true'
+        if: steps.poll.outputs.has_candidates == 'true' || steps.express.outputs.found == 'true'
         # One audit entry per candidate (update / new_tracker / discard, with
         # scanType 'heavy') in public/_hourly/heavy-triage.json; the light scan
         # folds it into triage-log.json (src/lib/triage-log.ts explains why
@@ -810,6 +821,8 @@ jobs:
           # The fixed event-type vocabulary (scripts/prompts/event-types.ts).
           npx tsx scripts/prompts/event-types.ts > /tmp/event-types.txt && bash scripts/ci/set-output-file.sh event_types /tmp/event-types.txt
           npx tsx scripts/prompts/why-it-matters.ts > /tmp/why.txt && bash scripts/ci/set-output-file.sh why /tmp/why.txt
+          # What it wrote, in Spanish too (scripts/prompts/spanish-event.ts).
+          npx tsx scripts/prompts/spanish-event.ts > /tmp/spanish.txt && bash scripts/ci/set-output-file.sh spanish /tmp/spanish.txt
           # Dates ahead: the rows there are and the rules (scripts/prompts/upcoming.ts).
           npx tsx scripts/prompts/upcoming.ts --slug "$TRACKER" > /tmp/upcoming.txt && bash scripts/ci/set-output-file.sh upcoming /tmp/upcoming.txt
 
@@ -898,7 +911,7 @@ jobs:
           claude_args: >-
             --allowedTools "Read,Edit(/trackers/${{ matrix.entry.tracker }}/data/**/*.json),Glob,Grep,WebFetch" --disallowedTools "Read(//proc/**)"
             --max-turns 20 --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-6' }}
-            --json-schema '{"type":"object","properties":{"eventIds":{"type":"array","items":{"type":"string"}},"sections":{"type":"array","items":{"type":"string","enum":["events","map-points","map-lines","kpis","meta","casualties","econ","claims","political","strike-targets","retaliation","assets","timeline"]}},"skipReason":{"type":"string"},"summaryEs":{"type":"string"},"statements":{"type":"array","items":{"type":"object","properties":{"property":{"type":"string","enum":["headOfState","headOfGovernment","policyRate"]},"subject":{"type":"string"},"value":{"type":"string"},"validFrom":{"type":"string"},"eventId":{"type":"string"}},"required":["property","subject","value","validFrom","eventId"]}}},"required":["eventIds","sections"]}'
+            --json-schema '{"type":"object","properties":{"eventIds":{"type":"array","items":{"type":"string"}},"sections":{"type":"array","items":{"type":"string","enum":["events","map-points","map-lines","kpis","meta","casualties","econ","claims","political","strike-targets","retaliation","assets","timeline"]}},"skipReason":{"type":"string"},"summaryEs":{"type":"string"},"spanish":{"type":"array","items":{"type":"object","properties":{"id":{"type":"string"},"title":{"type":"string"},"detail":{"type":"string"},"whyItMatters":{"type":"string"}},"required":["id"]}},"statements":{"type":"array","items":{"type":"object","properties":{"property":{"type":"string","enum":["headOfState","headOfGovernment","policyRate"]},"subject":{"type":"string"},"value":{"type":"string"},"validFrom":{"type":"string"},"eventId":{"type":"string"}},"required":["property","subject","value","validFrom","eventId"]}}},"required":["eventIds","sections"]}'
           prompt: |
             You are updating the Watchboard tracker "${{ matrix.entry.tracker }}" from one breaking-news item.
             Today is ${{ steps.run.outputs.today }} (UTC); now is ${{ steps.run.outputs.now }}.
@@ -962,7 +975,9 @@ jobs:
 
             ${{ steps.ctx.outputs.upcoming }}
 
-            FINALLY: return `eventIds` (the ids of events you created or updated), `sections` (only the files you actually wrote — never one you did not touch) and, when you wrote nothing, `skipReason`. Your reply is validated against a JSON schema.
+            ${{ steps.ctx.outputs.spanish }}
+
+            FINALLY: return `eventIds` (the ids of events you created or updated), `sections` (only the files you actually wrote — never one you did not touch), `spanish` (IN SPANISH above) and, when you wrote nothing, `skipReason`. Your reply is validated against a JSON schema.
             ${{ steps.es.outputs.ask == 'true' && 'When you wrote or updated an event, also return `summaryEs`: the triage item''s summary as ONE sentence in Spanish (Mexican/neutral register, sentence case, the same facts and the same figures, nothing added; "tracker" is "tema"; at most 300 characters). It is published as is in the Spanish channel; a sentence that is not Spanish or adds a figure is discarded.' || '' }}
 
       - name: Confine the update agent's writes
@@ -1018,6 +1033,16 @@ jobs:
           fi
           echo "::error::Agent step $UPDATE_RESULT and wrote nothing in $DATA_DIR — nothing to salvage"
           exit 1
+
+      # Before the steps that may edit the English: the Spanish is filed under
+      # the English as the session left it, and is not used once that changes.
+      - name: Remember the Spanish
+        if: matrix.entry.type == 'update' && steps.update_outcome.outputs.changed != '0'
+        continue-on-error: true
+        env:
+          STRUCTURED_OUTPUT: ${{ steps.update.outputs.structured_output }}
+          EXECUTION_FILE: ${{ steps.update.outputs.execution_file }}
+        run: npx tsx scripts/ci/remember-spanish.ts --tracker "$TRACKER"
 
       - name: Accept happening links
         # ON-07 (owner decision O5: automatic, audited): a `happening` the
@@ -1616,6 +1641,9 @@ jobs:
           if [ -d ontology/statements/inbox ]; then git add ontology/statements/inbox; fi
           # What "Feed the graph" wrote for this tracker's events.
           git add -A ontology/event-entities ontology/happenings || true
+          # The Spanish of what it wrote; parallel jobs add to the memory and
+          # resolve-rebase-conflicts.sh joins their entries.
+          git add i18n/memory/es.json
           if git diff --cached --quiet; then
             echo "No changes to commit"
             exit 0

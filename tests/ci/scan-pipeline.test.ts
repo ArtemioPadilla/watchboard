@@ -34,6 +34,8 @@ import {
   WINDOW_HOURS,
   BOT_LOGIN,
   countsAgainstCap,
+  EXPRESS_REASON,
+  EXPRESS_TITLE,
   type CliDeps,
   type RunSummary,
 } from '../../scripts/ci/heavy-dispatch.js';
@@ -644,7 +646,9 @@ describe('hourly-scan.yml: on demand, guarded, with a fallback schedule', () => 
   it('accepts the reasons the light scan sends, defaulting to manual', () => {
     const input = (doc.on.workflow_dispatch as { inputs: { reason: { type: string; options: string[]; default: string } } }).inputs.reason;
     expect(input.type).toBe('choice');
-    expect(input.options).toEqual(['manual', 'high', 'pending']);
+    expect(input.options).toEqual(['manual', 'high', 'pending', EXPRESS_REASON]);
+    // How the dispatch tells an express run from one that counts against the caps.
+    expect((doc as { 'run-name'?: string })['run-name']).toContain(EXPRESS_TITLE);
     expect(input.default).toBe('manual');
   });
 
